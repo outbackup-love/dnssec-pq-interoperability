@@ -41,6 +41,10 @@ Test-only key seeds in the generator scripts are public test material.
 - Public test-zone snapshots are in `evidence/`; live zone names and records
   are noted in `docs/ALG19-TEST-ZONES.md` and were changing during December
   2026.
+- Public resolver matrix snapshot 2026-12-15: `evidence/alg19-resolver-matrix-20261215/`
+  covers authoritative, patched Unbound, Cloudflare 1.1.1.1, Google 8.8.8.8
+  and Quad9 9.9.9.9 for 20 public zones. Script:
+  `independent/resolver-matrix.py`.
 
 ## Limits
 
