@@ -19,11 +19,13 @@ Symmetric failure fixtures and algorithm vectors now cover 8, 13, 18 and 19
 
 Remaining: **7, 10, 14, 15, 16, 23, then 17**.
 
-For the CDS/CDNSKEY lab exercise, use the existing lab domain
-`nineteen.polkadot`; no new lab or public child is to be created. The public
-rollover19 cycle S0-S5 is complete; before exercising CDS/CDNSKEY, add record
-type support in Mint/Assay and a validating resolver/Assay hook to the lab
-scanner (see `records/ALG19-ALGORITHM-PLAN-2026-12-15.md` in NomCertAlles).
+Mint and Assay support `CDS` (59) and `CDNSKEY` (60) record types. The
+CDS/CDNSKEY lab exercise used the existing lab domain `nineteen.polkadot`
+through Namingo, a validated-resolver scanner hook (patched Unbound) and the
+independent Assay verifier; no new lab or public child was created. The
+public rollover19 cycle S0-S5 is complete. Internal record:
+`records/ALG19-CDS-CDNSKEY-2026-12-15.md` in NomCertAlles; public offline
+support evidence: `evidence/cds-cdnskey-20261215/`.
 
 ## Registry status
 

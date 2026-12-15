@@ -106,10 +106,12 @@ def cshake128(data, outlen, n=b'', s=b''):
 TYPE_BY_NAME = {
     'A': 1, 'NS': 2, 'CNAME': 5, 'SOA': 6, 'PTR': 12, 'MX': 15, 'TXT': 16,
     'AAAA': 28, 'SRV': 33, 'DS': 43, 'RRSIG': 46, 'NSEC': 47, 'DNSKEY': 48,
-    'NSEC3': 50, 'NSEC3PARAM': 51, 'TLSA': 52, 'ZONEMD': 63, 'CAA': 257,
+    'NSEC3': 50, 'NSEC3PARAM': 51, 'TLSA': 52, 'CDS': 59, 'CDNSKEY': 60,
+    'ZONEMD': 63, 'CAA': 257,
 }
 NAME_BY_TYPE = {v: k for k, v in TYPE_BY_NAME.items()}
-SUPPORTED_INPUT = {'A', 'AAAA', 'NS', 'SOA', 'CNAME', 'PTR', 'MX', 'TXT', 'SRV', 'CAA', 'DS'}
+SUPPORTED_INPUT = {'A', 'AAAA', 'NS', 'SOA', 'CNAME', 'PTR', 'MX', 'TXT', 'SRV',
+                   'CAA', 'DS', 'CDS', 'CDNSKEY'}
 
 
 def wire_name(name):
@@ -169,7 +171,7 @@ def rdata_wire(rr):
     if t == 'SOA':
         return (wire_name(r[0]) + wire_name(r[1]) +
                 struct.pack('>IIIII', *[int(x) for x in r[2:7]]))
-    if t == 'DS':
+    if t in ('DS', 'CDS'):
         return struct.pack('>HBB', int(r[0]), int(r[1]), int(r[2])) + bytes.fromhex(r[3])
     if t == 'MX':
         return struct.pack('>H', int(r[0])) + wire_name(r[1])
@@ -183,7 +185,7 @@ def rdata_wire(rr):
         if len(tag) > 255:
             raise ValueError('CAA tag too long')
         return struct.pack('>B', int(r[0])) + bytes([len(tag)]) + tag + val
-    if t == 'DNSKEY':
+    if t in ('DNSKEY', 'CDNSKEY'):
         flags, proto, alg = int(r[0]), int(r[1]), int(r[2])
         key = base64.b64decode(''.join(r[3:]))
         return struct.pack('>HBB', flags, proto, alg) + key

@@ -141,7 +141,8 @@ def wire_name(name):
 TYPE_CODES = {
     'A': 1, 'NS': 2, 'CNAME': 5, 'SOA': 6, 'PTR': 12, 'MX': 15, 'TXT': 16,
     'AAAA': 28, 'SRV': 33, 'DS': 43, 'RRSIG': 46, 'NSEC': 47, 'DNSKEY': 48,
-    'NSEC3': 50, 'NSEC3PARAM': 51, 'TLSA': 52, 'ZONEMD': 63, 'CAA': 257,
+    'NSEC3': 50, 'NSEC3PARAM': 51, 'TLSA': 52, 'CDS': 59, 'CDNSKEY': 60,
+    'ZONEMD': 63, 'CAA': 257,
 }
 
 
@@ -155,7 +156,8 @@ class ZoneFormatError(Exception):
 
 RDATA_TYPES = {
     'A', 'NS', 'CNAME', 'SOA', 'PTR', 'MX', 'TXT', 'AAAA', 'SRV', 'DS',
-    'RRSIG', 'DNSKEY', 'NSEC', 'NSEC3', 'NSEC3PARAM', 'TLSA', 'ZONEMD', 'CAA',
+    'RRSIG', 'DNSKEY', 'CDS', 'CDNSKEY', 'NSEC', 'NSEC3', 'NSEC3PARAM',
+    'TLSA', 'ZONEMD', 'CAA',
 }
 
 
@@ -261,18 +263,18 @@ def parse_zone(path):
                     fail(lineno, 'SRV requires priority weight port and absolute target')
                 for token in r[:3]:
                     int(token)
-            elif rtype == 'DS':
+            elif rtype in ('DS', 'CDS'):
                 if len(r) != 4:
-                    fail(lineno, 'DS requires key tag, algorithm, digest type and digest')
+                    fail(lineno, f'{rtype} requires key tag, algorithm, digest type and digest')
                 int(r[0]), int(r[1]), int(r[2])
                 if len(r[3]) % 2 or not re.fullmatch(r'[0-9A-Fa-f]+', r[3]):
-                    fail(lineno, 'DS digest is not hex')
-            elif rtype == 'DNSKEY':
+                    fail(lineno, f'{rtype} digest is not hex')
+            elif rtype in ('DNSKEY', 'CDNSKEY'):
                 if len(r) < 4:
-                    fail(lineno, 'DNSKEY requires flags protocol algorithm and public key')
+                    fail(lineno, f'{rtype} requires flags protocol algorithm and public key')
                 int(r[0]), int(r[1]), int(r[2])
                 if not base64.b64decode(''.join(r[3:]), validate=True):
-                    fail(lineno, 'DNSKEY public key is empty or invalid base64')
+                    fail(lineno, f'{rtype} public key is empty or invalid base64')
             elif rtype == 'NSEC':
                 if len(r) < 2 or not r[0].endswith('.'):
                     fail(lineno, 'NSEC requires absolute next name and type list')
@@ -355,7 +357,7 @@ def rdata_wire(rr):
     if t == 'AAAA':
         import ipaddress
         return ipaddress.IPv6Address(r[0]).packed
-    if t == 'DNSKEY':
+    if t in ('DNSKEY', 'CDNSKEY'):
         flags, proto, alg = int(r[0]), int(r[1]), int(r[2])
         key = base64.b64decode(''.join(r[3:]))
         return struct.pack('>HBB', flags, proto, alg) + key
@@ -379,7 +381,7 @@ def rdata_wire(rr):
         return out
     if t == 'SRV':
         return struct.pack('>HHH', int(r[0]), int(r[1]), int(r[2])) + wire_name(r[3])
-    if t == 'DS':
+    if t in ('DS', 'CDS'):
         return struct.pack('>HBB', int(r[0]), int(r[1]), int(r[2])) + bytes.fromhex(r[3])
     if t == 'TLSA':
         return (bytes([int(r[0]), int(r[1]), int(r[2])]) +

@@ -21,7 +21,8 @@ import sys
 TYPE_CODES = {
     'A': 1, 'NS': 2, 'CNAME': 5, 'SOA': 6, 'PTR': 12, 'MX': 15, 'TXT': 16,
     'AAAA': 28, 'SRV': 33, 'DS': 43, 'RRSIG': 46, 'NSEC': 47, 'DNSKEY': 48,
-    'NSEC3': 50, 'NSEC3PARAM': 51, 'TLSA': 52, 'ZONEMD': 63, 'CAA': 257,
+    'NSEC3': 50, 'NSEC3PARAM': 51, 'TLSA': 52, 'CDS': 59, 'CDNSKEY': 60,
+    'ZONEMD': 63, 'CAA': 257,
 }
 CODE_TYPES = {v: k for k, v in TYPE_CODES.items()}
 HASH_NAMES = {1: 'sha384', 2: 'sha512'}
@@ -102,7 +103,7 @@ def rdata_wire(rr, origin):
         return (wire_name(abs_name(r[0], origin)) +
                 wire_name(abs_name(r[1], origin)) +
                 struct.pack('>IIIII', *[int(x) for x in r[2:7]]))
-    if t == 'DS':
+    if t in ('DS', 'CDS'):
         return struct.pack('>HBB', int(r[0]), int(r[1]), int(r[2])) + bytes.fromhex(r[3])
     if t == 'MX':
         return struct.pack('>H', int(r[0])) + wire_name(abs_name(r[1], origin))
@@ -114,7 +115,7 @@ def rdata_wire(rr, origin):
     if t == 'CAA':
         tag = r[1].encode('ascii')
         return struct.pack('>B', int(r[0])) + bytes([len(tag)]) + tag + r[2].encode('utf-8')
-    if t == 'DNSKEY':
+    if t in ('DNSKEY', 'CDNSKEY'):
         return (struct.pack('>HBB', int(r[0]), int(r[1]), int(r[2])) +
                 base64.b64decode(''.join(r[3:])))
     if t == 'NSEC':

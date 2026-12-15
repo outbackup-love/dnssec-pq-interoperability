@@ -46,6 +46,10 @@ use.
   (`mint/vectors/alg13-vectors.json`, 35 checks including the RFC 6605 §6.1
   example), symmetric failure fixtures (`mint/fixtures/alg13/`, 10
   scenarios) and mixed-algorithm policy fixtures.
+- CDS/CDNSKEY: Mint accepts `DS`, `CDS` (type 59) and `CDNSKEY` (type 60)
+  records, emits them in NSEC/NSEC3 bitmaps, signs their RRsets, and Assay
+  verifies the signatures and RDATA in `verify-mtl19.py` and
+  `verify-zonemd.py`. Evidence: `evidence/cds-cdnskey-20261215/`.
 - Assay trust hardening: exact DS-matched DNSKEY RDATA identity is preserved
   through `--require-dnskey-signers ALG:TAG:RDATA_SHA256` and the chain
   verifier; DNSKEY protocol, Zone Key flag, revoked-key, signer-name, label

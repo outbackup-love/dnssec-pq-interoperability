@@ -17,6 +17,8 @@ ldns, NSD or Unbound code.
 - Generates DNSKEY records, NSEC/NSEC3 chains, RRSIGs, DS records and
   optional RFC 8976 ZONEMD records (`--zonemd sha384 --zonemd sha512`).
   Supports KSK + ZSK or a single CSK.
+- Accepts and signs `DS` (43), `CDS` (59) and `CDNSKEY` (60) input records;
+  their RRsets are included in NSEC/NSEC3 type bitmaps and RRSIG coverage.
 - Full MTL signatures only; no condensed `0x02` path and no SigTag extension.
 
 ## Usage
@@ -71,8 +73,8 @@ ZONEMD signature uses a separate MTL node set SID per draft-05.
 
 Input is a simple zone file with `$ORIGIN`, `$TTL`, `@`/relative/absolute
 owner names, and these types: `A`, `AAAA`, `NS`, `SOA`, `CNAME`, `PTR`, `MX`,
-`TXT`, `SRV`, `CAA`. It creates NSEC or NSEC3 records for all owners and
-skips any existing `DNSKEY`, `RRSIG` or `NSEC` lines.
+`TXT`, `SRV`, `CAA`, `DS`, `CDS`, `CDNSKEY`. It creates NSEC or NSEC3 records
+for all owners and skips any existing `DNSKEY`, `RRSIG` or `NSEC` lines.
 
 ## Vectors and fixtures
 

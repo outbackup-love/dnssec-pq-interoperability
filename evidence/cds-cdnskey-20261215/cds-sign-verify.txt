@@ -1,0 +1,25 @@
+$ python3 assay/verify-mtl19.py cds.test.signed <ds19> --at-time 20261220000000 --require-algorithms 19
+owner: cds.test.
+DNSKEY tags: {59830: [(257, 19, 1312)], 53129: [(256, 19, 1312)]}
+evaluation_time_utc: 20261220000000
+ALG19 NS cds.test. RRSIG tag=53129 keyid=c0bfa470e9053e64: path=True sig=True (Signature Verified Successfully)
+ALG19 SOA cds.test. RRSIG tag=53129 keyid=c0bfa470e9053e64: path=True sig=True (Signature Verified Successfully)
+ALG19 NSEC cds.test. RRSIG tag=53129 keyid=c0bfa470e9053e64: path=True sig=True (Signature Verified Successfully)
+ALG19 DNSKEY cds.test. RRSIG tag=59830 keyid=d6b14e64add29b63: path=True sig=True (Signature Verified Successfully)
+ALG19 CDS cds.test. RRSIG tag=53129 keyid=c0bfa470e9053e64: path=True sig=True (Signature Verified Successfully)
+ALG19 CDNSKEY cds.test. RRSIG tag=53129 keyid=c0bfa470e9053e64: path=True sig=True (Signature Verified Successfully)
+ALG19 A ns1.cds.test. RRSIG tag=53129 keyid=c0bfa470e9053e64: path=True sig=True (Signature Verified Successfully)
+ALG19 NSEC ns1.cds.test. RRSIG tag=53129 keyid=c0bfa470e9053e64: path=True sig=True (Signature Verified Successfully)
+ALG19 ZONEMD cds.test. RRSIG tag=53129 keyid=c0bfa470e9053e64: path=True sig=True (Signature Verified Successfully)
+DS sha256 (tag 59830): 5F298A47947F1F94491DBD5BA8BA1E811503A6AFB0355705D37C98C02DA0BD2A
+CRYPTO PASS
+COVERAGE PASS
+CHAIN NOT_CHECKED
+DENIAL NOT_CHECKED
+ZONEMD NOT_CHECKED
+PASS
+
+$ python3 assay/verify-zonemd.py cds.test.signed --require-all
+ZONEMD serial=2026121501 scheme=1 hash=sha384 VALID digest=354e77f5dff22c12c47b43cdf25019dfe7d771e73347ec56dc2e93f269e0c7944ce971f50158d3e63bd9c30117a63209
+ZONEMD serial=2026121501 scheme=1 hash=sha512 VALID digest=315d59e49c0c3a0da70014000ae74d9558f0529cda1f5ce7ea557e9f308da3b6ea3b3504c1cb9bb9e40a8f2afd25fc9234df1803705cdcddb575de4251e3385b
+zonemd_records=2 valid=2 payload_bytes=24530

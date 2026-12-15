@@ -17,6 +17,7 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 VERIFY = os.path.join(HERE, 'verify-mtl19.py')
+SIGNER = os.path.join(REPO, 'mint', 'sign-mtl19.py')
 VECTORS = os.path.join(REPO, 'mint', 'vectors')
 
 
@@ -112,6 +113,9 @@ def main():
             'relative-owner.zone': 'relative 300 IN A 192.0.2.1\n',
             'paren.zone': 'x.example. 300 IN TXT ( "foo" )\n',
             'unknown-type.zone': 'x.example. 300 IN NOPE bar\n',
+            'cds-fields.zone': 'vector.test. 300 IN CDS 1 19 2\n',
+            'cds-digest.zone': 'vector.test. 300 IN CDS 1 19 2 XYZ\n',
+            'cdnskey-key.zone': 'vector.test. 300 IN CDNSKEY 257 3 19 ***\n',
         }
         for name, add in malformed.items():
             path = os.path.join(td, name)
@@ -155,6 +159,58 @@ def main():
         expect_fail(res, ['MISSING required alg13 RRSIG', 'COVERAGE FAIL'], 'coverage')
         if 'CRYPTO PASS' not in res.stdout:
             raise AssertionError(f'coverage failure should keep CRYPTO PASS\n{res.stdout}')
+        checks += 1
+
+        # CDS/CDNSKEY round trip: sign with Mint, verify with Assay, reject a
+        # mutated CDS/CDNSKEY signature.
+        ksk = os.path.join(td, 'cds-ksk.pem')
+        zsk = os.path.join(td, 'cds-zsk.pem')
+        for seed, path in (
+                ('000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f', ksk),
+                ('202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f', zsk)):
+            p = subprocess.run(['openssl', 'genpkey', '-algorithm', 'ML-DSA-44',
+                                '-pkeyopt', f'hexseed:{seed}', '-out', path],
+                               capture_output=True, text=True)
+            if p.returncode != 0:
+                raise RuntimeError(f'openssl genpkey failed: {p.stderr}')
+        cds_zone = os.path.join(td, 'cds.test.zone')
+        with open(cds_zone, 'w') as f:
+            f.write('''$ORIGIN cds.test.
+$TTL 300
+@ IN SOA ns1.cds.test. hostmaster.cds.test. 2026121501 300 60 86400 300
+@ IN NS ns1.cds.test.
+ns1 IN A 192.0.2.53
+@ IN CDS 65115 19 2 3187EABD932A80A433ED3B421F1B48DA4A7E8C548DAE69F1C4FB7129A681352F
+@ IN CDNSKEY 257 3 19 AQID
+''')
+        cds_signed = os.path.join(td, 'cds.test.signed')
+        cds_ds = os.path.join(td, 'cds.test.ds')
+        p = subprocess.run([sys.executable, SIGNER, cds_zone, '--algorithm', '19',
+                            '--ksk', ksk, '--zsk', zsk, '--out', cds_signed,
+                            '--ds-out', cds_ds, '--inception', '20261215000000',
+                            '--expiration', '20270114000000', '--work-dir',
+                            os.path.join(td, 'cds-sign'), '--deterministic',
+                            '--seed-hex',
+                            'a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf',
+                            '--quiet'], capture_output=True, text=True)
+        if p.returncode != 0:
+            raise AssertionError(f'CDS/CDNSKEY signing failed\n{p.stdout}\n{p.stderr}')
+        ds_value = next(line.split()[6] for line in open(cds_ds)
+                        if len(line.split()) >= 7 and line.split()[4] == '19')
+        res = run_verify(cds_signed, os.path.join(td, 'v-cds'), ds_value,
+                         '--at-time', '20261220000000', '--require-algorithms', '19')
+        if res.returncode != 0 or 'PASS' not in res.stdout:
+            raise AssertionError(f'CDS/CDNSKEY signed zone should pass\n{res.stdout}')
+        for needle in ('ALG19 CDS ', 'ALG19 CDNSKEY '):
+            if needle not in res.stdout:
+                raise AssertionError(f'CDS/CDNSKEY verification missing {needle!r}\n{res.stdout}')
+        checks += 1
+        mutate_rrsig(cds_signed, os.path.join(td, 'cds-bad.zone'),
+                     lambda f: f[0] == 'CDNSKEY' and f[1] == '19',
+                     8, lambda v: ('B' if v[0] != 'B' else 'C') + v[1:])
+        res = run_verify(os.path.join(td, 'cds-bad.zone'), os.path.join(td, 'v-cds-bad'),
+                         ds_value, '--at-time', '20261220000000', '--require-algorithms', '19')
+        expect_fail(res, ['CRYPTO FAIL'], 'corrupt CDNSKEY RRSIG')
         checks += 1
 
     print(f'PASS {checks} checks')

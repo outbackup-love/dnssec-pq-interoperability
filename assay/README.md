@@ -6,7 +6,8 @@ zones and fixtures; the Assay checks every signature and trust chain.
 - `verify-mtl19.py` — verifies every RRSIG (including ZONEMD RRSIGs) in a
   signed zone for algorithms
   8 (RSA/SHA-256 via OpenSSL, RFC 3110 DNSKEY parsing), 13 (ECDSA P-256),
-  18 (ML-DSA-44) and 19 (Python cSHAKE128 + Merkle path + ML-DSA-44), and
+  18 (ML-DSA-44) and 19 (Python cSHAKE128 + Merkle path + ML-DSA-44).
+  Parses and verifies `DS` (43), `CDS` (59) and `CDNSKEY` (60) RRsets and
   checks DS digests. Usage:
   `python3 verify-mtl19.py <signed-zone> [expected-ds-sha256]`.
   - Enforces RRSIG/DNSKEY preliminary checks: DNSKEY protocol 3, Zone Key
@@ -38,8 +39,9 @@ zones and fixtures; the Assay checks every signature and trust chain.
   `--require-dnskey-signers`. Reports `CHAIN`, `CRYPTO`, `COVERAGE`,
   `DENIAL NOT_CHECKED` and `ZONEMD NOT_CHECKED` separately.
 - `test-verifier.py` — offline regression checks for exact key-id binding,
-  strict parser rejection, DNSKEY protocol/flags, RRSIG labels/signer and
-  coverage separation.
+  strict parser rejection (including malformed `CDS`/`CDNSKEY`), DNSKEY
+  protocol/flags, RRSIG labels/signer, coverage separation, and a signed
+  `CDS`/`CDNSKEY` round trip with corrupt-signature rejection (17 checks).
 - `root-anchors.txt` — root trust anchor material used by `verify-chain.py`
   (algorithm 8 RSA/SHA-256 KSKs).
 

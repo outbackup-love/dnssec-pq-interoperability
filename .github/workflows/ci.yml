@@ -100,6 +100,8 @@ jobs:
           @ IN A 192.0.2.10
           www IN A 192.0.2.80
           ns1 IN A 192.0.2.53
+          @ IN CDS 12345 19 2 0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF
+          @ IN CDNSKEY 257 3 19 AQID
           EOF
 
           openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-384 -out "$WORK/p384.pem" 2>/dev/null
