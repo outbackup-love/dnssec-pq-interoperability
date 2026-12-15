@@ -59,11 +59,13 @@ Test-only key seeds in the generator scripts are public test material.
   recovery probe: 9/9 checks. Evidence:
   `evidence/alg19-polkadot-rollover-20261215/`,
   `evidence/alg19-cached-unbound-recovery-20261215/`.
-- Public `rollover19.sk8scott.love` baseline S0 live 2026-12-15: alg 19 only,
-  K1 KSK tag 12597 and Z1 tag 33421, DS1 tag 12597 at Porkbun, patched Unbound
-  `ad`; public resolvers without alg 19 return NOERROR without `ad`. Stages
-  S1–S5 are held for fleet actions. Evidence:
-  `evidence/alg19-rollover19-public-20261215/`.
+- Public `rollover19.sk8scott.love` cycle S0–S5 completed 2026-12-15:
+  5/5 stages PASS with 330 s waits. Final DNSKEY tags `22027` (K2 KSK) and
+  `33421` (Z1 ZSK); DS2 tag `22027` at Porkbun (id `611418125`); DS1 tag
+  `12597` id `611414900` deleted; patched Unbound `ad`; public resolvers
+  without alg 19 return NOERROR without `ad`. K1 retained for rollback.
+  Evidence: `evidence/alg19-rollover19-public-20261215/` and
+  `evidence/alg19-rollover19-cycle-20261215/`.
 - Legacy `cccp.sk8scott.love` retired 2026-12-15; `cccp19.sk8scott.love` is
   the deliberately broken algorithm-19 control. Evidence:
   `evidence/alg19-cccp-cutover-20261215/`.

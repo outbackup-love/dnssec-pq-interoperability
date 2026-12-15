@@ -1,9 +1,8 @@
 # Algorithm 19 rollover — lab-first plan — 2026-12-15
 
 Status: **R710 loopback trial 16/16, live `.polkadot` drill 8/8, and public
-`rollover19.sk8scott.love` baseline S0 live 2026-12-15.** Public rollover
-stages S1–S5 are ready for fleet actions and not started. See
-`records/ALG19-POLKADOT-ROLLOVER-LIVE.md` and
+`rollover19.sk8scott.love` cycle S0–S5 complete 2026-12-15 (5/5 stages PASS).**
+See `records/ALG19-POLKADOT-ROLLOVER-LIVE.md` and
 `records/ALG19-ROLLOVER19-PUBLIC.md`.
 
 Trial evidence: `evidence/alg19-rollover-lab-20261215/`; tools:

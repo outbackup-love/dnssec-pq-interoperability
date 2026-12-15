@@ -1,0 +1,988 @@
+{
+  "cloudflare": "enabled",
+  "records": [
+    {
+      "content": "51.79.89.14",
+      "id": "608912948",
+      "name": "indy.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "A"
+    },
+    {
+      "content": "51.68.159.210",
+      "id": "609648938",
+      "name": "mta-sts.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "A"
+    },
+    {
+      "content": "51.68.159.210",
+      "id": "609648951",
+      "name": "autoconfig.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "A"
+    },
+    {
+      "content": "51.68.159.210",
+      "id": "609648955",
+      "name": "autodiscover.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "A"
+    },
+    {
+      "content": "51.68.159.210",
+      "id": "609648959",
+      "name": "ua-auto-config.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "A"
+    },
+    {
+      "content": "51.68.159.210",
+      "id": "609649656",
+      "name": "ns.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "A"
+    },
+    {
+      "content": "139.99.227.152",
+      "id": "610437098",
+      "name": "onesies.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "600",
+      "type": "A"
+    },
+    {
+      "content": "139.99.227.152",
+      "id": "610437112",
+      "name": "namingo.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "600",
+      "type": "A"
+    },
+    {
+      "content": "139.99.227.152",
+      "id": "610437129",
+      "name": "*.namingo.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "600",
+      "type": "A"
+    },
+    {
+      "content": "148.113.58.240",
+      "id": "611206719",
+      "name": "ns-mtl.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "A"
+    },
+    {
+      "content": "2605:7380:1000:1310:140c:3bff:fe39:4c4b",
+      "id": "608583403",
+      "name": "gerald.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "AAAA"
+    },
+    {
+      "content": "2607:5300:205:300::27cd",
+      "id": "608912950",
+      "name": "indy.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "AAAA"
+    },
+    {
+      "content": "2001:41d0:601:2000::17b7",
+      "id": "609932108",
+      "name": "ns.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "AAAA"
+    },
+    {
+      "content": "2001:41d0:601:2000::17b7",
+      "id": "609932121",
+      "name": "mta-sts.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "AAAA"
+    },
+    {
+      "content": "2001:41d0:601:2000::17b7",
+      "id": "609932126",
+      "name": "autoconfig.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "AAAA"
+    },
+    {
+      "content": "2001:41d0:601:2000::17b7",
+      "id": "609932134",
+      "name": "autodiscover.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "AAAA"
+    },
+    {
+      "content": "2001:41d0:601:2000::17b7",
+      "id": "609932140",
+      "name": "ua-auto-config.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "AAAA"
+    },
+    {
+      "content": "2402:1f00:8102:100::93f",
+      "id": "610437104",
+      "name": "onesies.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "600",
+      "type": "AAAA"
+    },
+    {
+      "content": "2402:1f00:8102:100::93f",
+      "id": "610437125",
+      "name": "namingo.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "600",
+      "type": "AAAA"
+    },
+    {
+      "content": "2402:1f00:8102:100::93f",
+      "id": "610437137",
+      "name": "*.namingo.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "600",
+      "type": "AAAA"
+    },
+    {
+      "content": "2402:1f00:8303::7ae",
+      "id": "611206729",
+      "name": "ns-mtl.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "AAAA"
+    },
+    {
+      "content": "uixie.porkbun.com",
+      "id": "610214966",
+      "name": "sk8scott.love",
+      "notes": null,
+      "prio": null,
+      "ttl": "600",
+      "type": "ALIAS"
+    },
+    {
+      "content": "0 issue \"letsencrypt.org\"",
+      "id": "609884972",
+      "name": "sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "600",
+      "type": "CAA"
+    },
+    {
+      "content": "pixie.porkbun.com",
+      "id": "604326166",
+      "name": "*.sk8scott.love",
+      "notes": null,
+      "prio": null,
+      "ttl": "600",
+      "type": "CNAME"
+    },
+    {
+      "content": "6397 18 2 d48896a41a4cb8ed21f193f862cf59a9c89bd4aab6e68bc44bb2579ff5e09b2e",
+      "id": "609649660",
+      "name": "pqpostie.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "21907 18 2 482eadd4f0ccee7e0989d98071ac7e384d8f12086914aedfe15d7901bba068c2",
+      "id": "609650026",
+      "name": "_domainkey.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "11958 13 2 68c8c534cc8a00617fd28dc9ea62f862246e6aa2c07046b2a5194ddc23565073",
+      "id": "610163878",
+      "name": "pqpostie.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "27685 13 2 3ca6bc7959f51fd780aebb0900d1e64d9c28856a9194e37536d423ac17153324",
+      "id": "610163886",
+      "name": "_domainkey.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "16618 18 2 0ecb474884fc49f6309dfab9d64b2dc2a66f1cdb2e8b3fc97c52a075bf5784d7",
+      "id": "610433751",
+      "name": "_openpgpkey.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "600",
+      "type": "DS"
+    },
+    {
+      "content": "50168 13 2 6245c258381bf52bb82345a98a04ef398447965cae173159e940cefe3707bb05",
+      "id": "610433753",
+      "name": "_openpgpkey.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "600",
+      "type": "DS"
+    },
+    {
+      "content": "52625 19 2 f88a93c427c7cdcd79430999ffbbc90d1f357c6c5ce0d201e57264e9043567a8",
+      "id": "611206763",
+      "name": "nineteen.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "1868 13 2 de990f6c8d9e283ba2b02092ceb46627cae166f08b495e0f0b0a7f25c50d467d",
+      "id": "611213170",
+      "name": "quanta-classic.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "53106 18 2 845ea2cd9dc51eea41e6cf150cffa16d9b0d22e6f3a97e54c29bb873ea44e93a",
+      "id": "611213174",
+      "name": "quanta-classic.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "35584 19 2 5914e986c3bd994c60cca8ef3a2b711d837797675e071b39bb2b4a30a0cd87d4",
+      "id": "611213195",
+      "name": "quanta-classic.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "62773 18 2 8ad0ec48fe1bd78df05016e910f5bad6e9500f3a4e10406273399811955099ad",
+      "id": "611213241",
+      "name": "quantum-jewels.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "45800 19 2 cb205cedb25c8202595c3619afed6a6a3b2d1c2c8077eb2def5121cb5f998375",
+      "id": "611213254",
+      "name": "quantum-jewels.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "8449 18 2 463b86af9ba968e2ef0a0e2c36013dcf7c4a422257fc68955893c1770344b444",
+      "id": "611336224",
+      "name": "eighteen.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "22257 13 2 e787cba5a4ef8a8913e4631fe27b97c0eebb3e58494cf556be22291044b00994",
+      "id": "611336253",
+      "name": "3teen-9teen.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "64905 19 2 4a2ecaaeef62c6bf2623aadc4e16fb4202e7c038bb019ab14a1ddab262c99534",
+      "id": "611336271",
+      "name": "3teen-9teen.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "11998 18 2 f4b33f88d8246bb247b3124ca39d6e80faf4ba7e07e76c7256cc0a6f1bc5f488",
+      "id": "611347973",
+      "name": "cccp18.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "13474 13 2 425f2f1708424b5be8cb67c26fb0c1b42606b85f49e958d37ab39bc2a32f9514",
+      "id": "611347999",
+      "name": "cccp13-19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "42734 19 2 229df2650a46d2e55049e1b8427a1b6df111638419299b983538e5600c7f8a5f",
+      "id": "611348008",
+      "name": "cccp13-19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "48670 18 2 a132ccdb4dc0d1e11e0f20a5f4f56eeb78f6ce91b39b42355a36f1799782b7a8",
+      "id": "611348041",
+      "name": "expired18.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "9963 19 2 1404a054c089a2398f8a8380d46a935ffc400cabb0051cc68c0be84868c44edb",
+      "id": "611348067",
+      "name": "expired19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "12124 18 2 1c7cd3d3487fd26334e1053ef4881270e2a2bf7fc829ebfd212021789fc09bd7",
+      "id": "611348084",
+      "name": "future18.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "26937 19 2 4747e4c86ec895bae9d31196305c9c5ddaa467cd1dd52ed9d0b106405d435c5b",
+      "id": "611348113",
+      "name": "future19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "18179 18 2 b322d1c7ded993d1c8b30c27337c59715562567c2323b575245ae18e6e893a9b",
+      "id": "611348125",
+      "name": "bad-key18.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "18209 19 2 180ec4c4d32edb2744a9a9902730043be39b7980855d9ceb30585643dd0df874",
+      "id": "611348157",
+      "name": "bad-key19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "28682 18 2 947c2d384e7307038ed3da5bbab65c8f7adfd3b2f5dd7f7cd219f7cefa2c489a",
+      "id": "611348178",
+      "name": "bad-ds18.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "30532 19 2 dc4cfc7d37a6c8702a70c337b04754be6614f2a96766d4a914c1addbb2d0f9e0",
+      "id": "611348212",
+      "name": "bad-ds19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "60919 13 2 517421e5d3ef9817d2246834aedac67828d5baa2cf05755a6d6c09145cfacc7c",
+      "id": "611348244",
+      "name": "downgrade19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "38653 19 2 06f2e0ba79025a5deca72b60d20946f9c80cfe705aa3f02a714ff1883a1af821",
+      "id": "611348256",
+      "name": "downgrade19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "36940 13 2 08be254200af75354b7b7e3ada74f0db3797bcb5030c19837e3aa400452586e3",
+      "id": "611348289",
+      "name": "upgrade19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "18151 19 2 bca700f6e14fdfb43fb0b9cdf1f847cb44f9ac2f3a464b41433aa590730f2868",
+      "id": "611348315",
+      "name": "upgrade19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "25031 18 2 b4bad125c33d96a25868bab86b219799c5153ab340dcbe19469b35f9165a8ed8",
+      "id": "611348344",
+      "name": "downgrade-pq.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "38685 19 2 f4879e51b7a7b8b32cf620f62d1e680e0de2e78e57acad5cac3306dd9c757669",
+      "id": "611348358",
+      "name": "downgrade-pq.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "33671 18 2 35c6782bcd1bb9b0bfce08cd060d9802c44c19ef4d43141399885ed04bfcedd4",
+      "id": "611348392",
+      "name": "reverse-pq.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "41815 19 2 44959ce7ab73484fae6256955eb81c91aad27435f242811c037cfdd6cb31e58f",
+      "id": "611348409",
+      "name": "reverse-pq.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "61790 19 2 b8e94b16513e19fa64f7b30d22fa6c21f526fa520a71581834e1e5b45b181089",
+      "id": "611350313",
+      "name": "cccp19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "35210 18 2 f137dbb105234964614e749b24658d35439c4dd998380ffd0dea5800dbcb29ab",
+      "id": "611350346",
+      "name": "nsec3-18.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "40027 19 2 8aea078189b879c0fc236f3700d7ff6f7214f653a4b9ddcdb45c461d6ddc3e5a",
+      "id": "611350380",
+      "name": "nsec3-19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "42706 18 2 4b716825b2ff7b150be42feac5558d5cf3ec5a9c1f473e74940126a808ecb299",
+      "id": "611350402",
+      "name": "wildcard18.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "61442 19 2 ce0003e745b9ecde28844371ebcfba750737d38b18344e239b2a4076a31b4bc3",
+      "id": "611350429",
+      "name": "wildcard19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "12597 19 2 67903d5479903f0ca0ba5ec4a610638c1ee5c81f8e687457b9196ec810b2e1ce",
+      "id": "611414900",
+      "name": "rollover19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "pqpostie.sk8scott.love",
+      "id": "609644185",
+      "name": "sk8scott.love",
+      "notes": "",
+      "prio": "10",
+      "ttl": "300",
+      "type": "MX"
+    },
+    {
+      "content": "maceio.porkbun.com",
+      "id": "604326161",
+      "name": "sk8scott.love",
+      "notes": null,
+      "prio": null,
+      "ttl": "86400",
+      "type": "NS"
+    },
+    {
+      "content": "salvador.porkbun.com",
+      "id": "604326162",
+      "name": "sk8scott.love",
+      "notes": null,
+      "prio": null,
+      "ttl": "86400",
+      "type": "NS"
+    },
+    {
+      "content": "fortaleza.porkbun.com",
+      "id": "604326163",
+      "name": "sk8scott.love",
+      "notes": null,
+      "prio": null,
+      "ttl": "86400",
+      "type": "NS"
+    },
+    {
+      "content": "curitiba.porkbun.com",
+      "id": "604326164",
+      "name": "sk8scott.love",
+      "notes": null,
+      "prio": null,
+      "ttl": "86400",
+      "type": "NS"
+    },
+    {
+      "content": "ns.sk8scott.love.",
+      "id": "609649657",
+      "name": "pqpostie.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns.sk8scott.love.",
+      "id": "609650022",
+      "name": "_domainkey.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns.sk8scott.love.",
+      "id": "610433522",
+      "name": "_openpgpkey.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "600",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611206740",
+      "name": "nineteen.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611213166",
+      "name": "quanta-classic.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611213221",
+      "name": "quantum-jewels.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611336221",
+      "name": "eighteen.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611336243",
+      "name": "3teen-9teen.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611347962",
+      "name": "cccp18.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611347978",
+      "name": "cccp13-19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611348019",
+      "name": "expired18.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611348045",
+      "name": "expired19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611348077",
+      "name": "future18.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611348101",
+      "name": "future19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611348122",
+      "name": "bad-key18.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611348127",
+      "name": "bad-key19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611348166",
+      "name": "bad-ds18.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611348191",
+      "name": "bad-ds19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611348223",
+      "name": "downgrade19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611348273",
+      "name": "upgrade19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611348326",
+      "name": "downgrade-pq.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611348368",
+      "name": "reverse-pq.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611350305",
+      "name": "cccp19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611350328",
+      "name": "nsec3-18.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611350361",
+      "name": "nsec3-19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611350389",
+      "name": "wildcard18.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611350413",
+      "name": "wildcard19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611414895",
+      "name": "rollover19.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "1 993 pqpostie.sk8scott.love.",
+      "id": "609649188",
+      "name": "_imaps._tcp.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "SRV"
+    },
+    {
+      "content": "1 443 pqpostie.sk8scott.love.",
+      "id": "609649236",
+      "name": "_caldavs._tcp.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "SRV"
+    },
+    {
+      "content": "1 443 pqpostie.sk8scott.love.",
+      "id": "609649243",
+      "name": "_carddavs._tcp.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "SRV"
+    },
+    {
+      "content": "1 443 pqpostie.sk8scott.love.",
+      "id": "609649249",
+      "name": "_jmap._tcp.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "SRV"
+    },
+    {
+      "content": "1 465 pqpostie.sk8scott.love.",
+      "id": "609649258",
+      "name": "_submissions._tcp.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "SRV"
+    },
+    {
+      "content": "v=spf1 mx -all",
+      "id": "609644187",
+      "name": "sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "600",
+      "type": "TXT"
+    },
+    {
+      "content": "v=DMARC1; p=reject; rua=mailto:postmaster@sk8scott.love",
+      "id": "609644193",
+      "name": "_dmarc.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "TXT"
+    },
+    {
+      "content": "v=TLSRPTv1; rua=mailto:postmaster@sk8scott.love",
+      "id": "609644195",
+      "name": "_smtp._tls.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "TXT"
+    },
+    {
+      "content": "v=STSv1; id=7561185755914094040",
+      "id": "609649182",
+      "name": "_mta-sts.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "TXT"
+    },
+    {
+      "content": "v=UAAC1; a=sha256; d=6W0gOexBdw4naFb8GygCcPUvT/II+odK9qcerDhjVDA=",
+      "id": "609649186",
+      "name": "_ua-auto-config.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "TXT"
+    },
+    {
+      "content": "69HJq5aizPCUBozcYb017RFW3nY6gBLT0YsvLHusoKk",
+      "id": "610215206",
+      "name": "_acme-challenge.sk8scott.love",
+      "notes": null,
+      "prio": null,
+      "ttl": "600",
+      "type": "TXT"
+    },
+    {
+      "content": "pqBAeRMBWlCAiaBoo2dhFcyV3UAfgQbk6BGxXgG1DLU",
+      "id": "610215212",
+      "name": "_acme-challenge.sk8scott.love",
+      "notes": null,
+      "prio": null,
+      "ttl": "600",
+      "type": "TXT"
+    }
+  ],
+  "requestId": "01a278f3-ecc5-7868-9739-90218bb8355f",
+  "status": "SUCCESS"
+}

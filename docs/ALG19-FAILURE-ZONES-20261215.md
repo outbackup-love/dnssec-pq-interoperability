@@ -72,9 +72,11 @@ over to `cccp19`), `nsec3-18/19`, and `wildcard18/19`.
 | `wildcard19.sk8scott.love` | 19 | signed wildcard answer (alg 19) | DS 611350429, NS 611350413 | 61442 19 2 ce0003e745b9ecde28844371ebcfba750737d38b18344e239b2a4076a31b4bc3 |
 
 Evidence: `evidence/alg19-public-fixtures-later-20261215/`.
-`rollover19.sk8scott.love` public baseline S0 is live (DS1 tag `12597`,
-DNSKEY tags `12597`/`33421`, Porkbun NS `611414895` / DS `611414900`);
-stages S1–S5 are not started. See `records/ALG19-ROLLOVER19-PUBLIC.md`.
+`rollover19.sk8scott.love` public cycle S1–S5 completed 2026-12-15:
+final DNSKEY tags `22027`/`33421`, DS2 tag `22027` (Porkbun id `611418125`),
+DS1 id `611414900` deleted; NS `611414895`. See
+`records/ALG19-ROLLOVER19-PUBLIC.md` and
+`evidence/alg19-rollover19-cycle-20261215/`.
 R710 lab-first trial and live `.polkadot` drill passed:
 `evidence/alg19-rollover-lab-20261215/`,
 `evidence/alg19-polkadot-rollover-20261215/`.

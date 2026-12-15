@@ -62,7 +62,8 @@ Rollover baseline (2026-12-15, TTL 300):
 | owner | type | content | id |
 |---|---|---|---|
 | `rollover19` | NS | `ns-mtl.sk8scott.love.` | 611414895 |
-| `rollover19` | DS | `12597 19 2 67903d5479903f0ca0ba5ec4a610638c1ee5c81f8e687457b9196ec810b2e1ce` | 611414900 |
+| `rollover19` | DS1 | `12597 19 2 67903d5479903f0ca0ba5ec4a610638c1ee5c81f8e687457b9196ec810b2e1ce` | 611414900 (deleted S4) |
+| `rollover19` | DS2 | `22027 19 2 64eaf2b29b9aa30058db3f6614aa009e68c8375e89666115d1390d7626d26487` | 611418125 (added S2) |
 
 
 ## Keys
@@ -73,7 +74,7 @@ Rollover baseline (2026-12-15, TTL 300):
 | `nineteen` | 19 / 19 (existing) | 52625/46255 |
 | `quantum-jewels` | 18 / 18, 19 / 19 | 62773/19288, 45800/23867 |
 | `cccp19` | 19 / 19 | 61790/60756 |
-| `rollover19` | 19 / 19 (K1 12597, K2 22027; Z1 33421) | 12597/33421 |
+| `rollover19` | 19 / 19 (K2 22027 active, K1 12597 retained; Z1 33421) | 22027/33421 |
 | `eighteen` | 18 / 18 | 8449/31530 |
 | `3teen-9teen` | 13 / 13, 19 / 19 | 22257/61585, 64905/38278 |
 
@@ -89,7 +90,7 @@ Public resolvers, `www.<zone>.sk8scott.love A +dnssec`:
 | `quantum-jewels` | `ad` (uses alg 18) | NOERROR, no `ad` (no alg 13/18/19 support) | NOERROR, no `ad` | `ad` (harden-algo-downgrade validates both 18 and 19), log 19 success |
 | `nineteen` (19-only) | NOERROR, no `ad` | NOERROR, no `ad` | NOERROR, no `ad` | `ad`, log 19 success |
 | `cccp19` | NOERROR, no `ad`; serves the bad A and RRSIG 19 | NOERROR, no `ad` | NOERROR, no `ad` | `www` **SERVFAIL** (log `MTL signature (19) - Full Signature Verification FAILED!`); apex A still `ad` |
-| `rollover19` baseline | NOERROR, no `ad` EDE 1 | NOERROR, no `ad` | NOERROR, no `ad` | `ad`; DNSKEY tags 12597/33421; DS1 12597 |
+| `rollover19` final S5 | NOERROR, no `ad` EDE 1 | NOERROR, no `ad` | NOERROR, no `ad` | `ad`; DNSKEY tags 22027/33421; DS2 22027 |
 | `eighteen` | `ad`, RRSIG 18 | NOERROR, no `ad` (alg 18 unsupported) | NOERROR, no `ad` (alg 18 unsupported) | `ad`, log validation success |
 | `3teen-9teen` | `ad`, RRSIG 13/19 | `ad`, RRSIG 13/19 | `ad`, RRSIG 13/19 | `ad`, log MTL 19 full verification success; validates both 13 and 19 |
 
@@ -111,7 +112,7 @@ Independent verifier (`verify-mtl19.py`):
   OpenSSL ML-DSA verification, DS digest match).
 - `cccp19` — `FAIL`; apex A and DNSKEY verify, `www.cccp19` A gives
   `path=True mldsa=False` (`EVP_DigestVerify: provider signature failure`).
-- `rollover19` baseline — `PASS`; DNSKEY tags 12597/33421 and DS1 match.
+- `rollover19` final S5 — `PASS`; DNSKEY tags 22027/33421 and DS2 match. S1–S5 cycle: `evidence/alg19-rollover19-cycle-20261215/`.
 - All alg-19 RRSIGs in all valid and broken zones start `0x01` (full).
 
 ## Tool finding and patch cleanup

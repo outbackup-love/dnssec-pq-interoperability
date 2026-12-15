@@ -221,6 +221,6 @@ The separate cached-bogus probe recorded `BOGUS_KEY_TTL` 60 s (hardcoded) and
 `flush_zone` as immediate local recovery. Full details:
 `records/ALG19-POLKADOT-ROLLOVER-LIVE.md`.
 
-Public `rollover19.sk8scott.love` baseline S0 was created later on 2026-12-15
-(see `records/ALG19-ROLLOVER19-PUBLIC.md`); stages S1–S5 are held for fleet
-actions.
+Public `rollover19.sk8scott.love` baseline S0 and cycle S1–S5 completed on
+2026-12-15 (see `records/ALG19-ROLLOVER19-PUBLIC.md` and
+`evidence/alg19-rollover19-cycle-20261215/`).

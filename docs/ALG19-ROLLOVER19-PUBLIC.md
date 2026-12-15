@@ -1,49 +1,56 @@
-# Public `rollover19.sk8scott.love` baseline — 2026-12-15
+# Public `rollover19.sk8scott.love` KSK rollover — 2026-12-15
 
-Created the public algorithm-19 KSK rollover test zone baseline (S0) under
-`sk8scott.love`. Stages S1–S5 are not started; baseline is ready for fleet
-actions.
+Created the public algorithm-19 KSK rollover test zone under
+`sk8scott.love`. Baseline S0 was created and fleet cycle S1–S5 completed on
+2026-12-15 with 330 s waits and 5/5 stages PASS (`canary_complete_cycle`).
 
 ## Keys and records
 
 | role | tag | file | state |
 |---|---|---|---|
-| K1 old KSK | `12597` | `valkyrie/credentials/alg19-public-rollover/Krollover19.sk8scott.love.+019+12597.*` | in DNSKEY; signs DNSKEY; DS1 at Porkbun |
-| K2 next KSK | `22027` | `valkyrie/credentials/alg19-public-rollover/Krollover19.sk8scott.love.+019+22027.*` | stored only; pre-publish target S1 |
+| K1 old KSK | `12597` | `valkyrie/credentials/alg19-public-rollover/Krollover19.sk8scott.love.+019+12597.*` | retired from DNSKEY at S5; retained for rollback |
+| K2 current KSK | `22027` | `valkyrie/credentials/alg19-public-rollover/Krollover19.sk8scott.love.+019+22027.*` | in DNSKEY; signs DNSKEY; DS2 at Porkbun |
 | Z1 active ZSK | `33421` | `valkyrie/credentials/alg19-public-rollover/Krollover19.sk8scott.love.+019+33421.*` | signs zone data |
 
 - DS1: `12597 19 2 67903D5479903F0CA0BA5EC4A610638C1EE5C81F8E687457B9196EC810B2E1CE`
-- DS2 (prepared, not published): `22027 19 2 64EAF2B29B9AA30058DB3F6614AA009E68C8375E89666115D1390D7626D26487`
-- Porkbun NS id `611414895`: `ns-mtl.sk8scott.love.` TTL 300
-- Porkbun DS1 id `611414900`: TTL 300
-- Signed zone SOA serial `2026121501`; signatures valid 2026-12-15 to
-  2027-01-12. The zone is held out of weekly `sign-zone.sh` so staged signing
-  controls the rollover.
-- Backups: `/home/kenzie/alg19/backups-20261215-rollover19/`; Porkbun
-  before/after snapshots in `evidence/alg19-rollover19-public-20261215/`.
+  (Porkbun id `611414900`, deleted at S4).
+- DS2: `22027 19 2 64EAF2B29B9AA30058DB3F6614AA009E68C8375E89666115D1390D7626D26487`
+  (Porkbun id `611418125`, added at S2).
+- Porkbun NS id `611414895`: `ns-mtl.sk8scott.love.` TTL 300.
+- Signed zone SOA serial `2026121504`; final RRSIG validity 2026-12-15 to
+  2027-01-14. The zone is held out of weekly `sign-zone.sh` while rollover
+  keys are active.
+- Backups: `/home/kenzie/alg19/backups-20261215-rollover19/` and
+  `/home/kenzie/alg19/backups-20261215-rollover19-cycle/` (`s0` baseline,
+  `final` signed zone/keys).
 
-## Verification
+## Completed cycle
 
-- Authoritative Kenzie NSD (`148.113.58.240`): DNSKEY tags `12597` (KSK) and
-  `33421` (ZSK); `www` A signed by alg 19 tag `33421`.
+| Stage | DNSKEY tags | DNSKEY RRSIG | Parent DS | Result |
+|---|---|---|---|---|
+| `s1-prepublish-k2` | 12597, 22027, 33421 | 12597 | 12597 | PASS |
+| `s2-double-ds` | 12597, 22027, 33421 | 12597 | 12597, 22027 | PASS |
+| `s3-activate-k2` | 12597, 22027, 33421 | 12597, 22027 | 12597, 22027 | PASS |
+| `s4-remove-ds1` | 12597, 22027, 33421 | 12597, 22027 | 22027 | PASS |
+| `s5-retire-k1` | 22027, 33421 | 22027 | 22027 | PASS |
+
+At each stage patched Unbound returned `ad` for `www`, DNSKEY and DS; the
+independent verifier passed with all alg-19 RRSIGs full `0x01`; public
+resolvers without alg 19 returned NOERROR without `ad`. One S5 Quad9 query
+timed out; fresh final queries and verifier recheck all PASS.
+
+## Verification (final S5)
+
+- Authoritative Kenzie NSD (`148.113.58.240`): DNSKEY tags `22027` (K2 KSK)
+  and `33421` (Z1 ZSK); DNSKEY RRSIG tag `22027`; `www` A RRSIG tag `33421`.
 - Patched Unbound `100.104.97.15:5357`: `www`, DNSKEY and DS return `NOERROR`
   with `ad`.
-- Independent verifier: `PASS`, 8/8 RRSIGs, DS sha256 matches K1.
+- Independent verifier: `PASS`, 7/7 RRSIGs, DS sha256 matches K2 `22027`.
 - Cloudflare: NOERROR without `ad`, EDE 1 (unsupported alg 19); Google and
-  Quad9: NOERROR without `ad`. Expected for a 19-only child.
+  Quad9: NOERROR without `ad`.
 - `cccp19` remains the corrupted-RRSIG control (`SERVFAIL` at patched
-  Unbound). Legacy `cccp` is retired: Porkbun NS `611213203` and DS
-  `611213216` deleted, Kenzie zone/sign entries removed; see
+  Unbound). Legacy `cccp` retired; see
   `evidence/alg19-cccp-cutover-20261215/`.
 
-## Fleet staging plan (not started)
-
-1. S1 pre-publish K2: add K2 DNSKEY, sign DNSKEY with K1 only; wait 330 s.
-2. S2 add DS2 for tag 22027 at Porkbun; wait 330 s; verify double DS.
-3. S3 sign DNSKEY with K1 and K2; verify both DS paths.
-4. S4 remove DS1 id 611414900 and wait 330 s; verify DS2 only.
-5. S5 remove K1 from DNSKEY, sign with K2; retain K1 keys and DS1 rollback
-   material.
-
-Evidence: `evidence/alg19-rollover19-public-20261215/` (`README.md`,
-`report.json`, signed/unsigned zone, queries, verifier, Porkbun snapshots).
+Evidence: `evidence/alg19-rollover19-public-20261215/` (baseline) and
+`evidence/alg19-rollover19-cycle-20261215/` (S1–S5).

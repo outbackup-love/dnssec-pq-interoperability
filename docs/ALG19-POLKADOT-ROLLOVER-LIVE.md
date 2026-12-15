@@ -58,6 +58,6 @@ Resolved the earlier bogus-cache observation with
   `query_all()` queried bare `www`/`dnskey`/`ds` at the root. Fixed query
   path and resumed existing DS1 state via `--resume-existing`; preflight
   validated backups and DB state before continuing.
-- Public `rollover19.sk8scott.love` baseline S0 was created after this lab
-  drill; see `records/ALG19-ROLLOVER19-PUBLIC.md`. Public rollover stages
-  S1–S5 and fleet sweep remain unstarted.
+- Public `rollover19.sk8scott.love` baseline S0 and cycle S1–S5 were completed
+  after this lab drill; see `records/ALG19-ROLLOVER19-PUBLIC.md` and
+  `evidence/alg19-rollover19-cycle-20261215/`.

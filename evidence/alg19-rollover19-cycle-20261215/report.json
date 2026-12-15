@@ -1,0 +1,736 @@
+{
+  "backups": "/home/kenzie/alg19/backups-20261215-rollover19-cycle",
+  "canary_complete_cycle": true,
+  "description": "Public rollover19.sk8scott.love KSK rollover S1-S5",
+  "failures": 0,
+  "final": {
+    "a_rrsig": [
+      33421
+    ],
+    "child_dnskeys": [
+      22027,
+      33421
+    ],
+    "dnskey_rrsig": [
+      22027
+    ],
+    "full_alg19_count": 7,
+    "full_alg19_first_bytes": [
+      1
+    ],
+    "parent_ds": [
+      22027
+    ]
+  },
+  "keys_retained": [
+    "Krollover19.sk8scott.love.+019+12597",
+    "Krollover19.sk8scott.love.+019+22027",
+    "Krollover19.sk8scott.love.+019+33421"
+  ],
+  "note": "S5 first public quad9 query timed out; fresh final queries and verifier recheck all PASS.",
+  "stages": [
+    {
+      "checks": {
+        "a_rrsig": true,
+        "child_dnskeys": true,
+        "dnskey_rrsig": true,
+        "full_alg19_signatures": true,
+        "parent_ds": true,
+        "patched_unbound_secure": true,
+        "public_no_ad": true,
+        "verifier_pass": true
+      },
+      "expected": {
+        "a_rrsig": [
+          33421
+        ],
+        "child_dnskeys": [
+          12597,
+          22027,
+          33421
+        ],
+        "dnskey_rrsig": [
+          12597
+        ],
+        "parent_ds": [
+          12597
+        ]
+      },
+      "got": {
+        "a_rrsig": [
+          33421
+        ],
+        "child_dnskeys": [
+          12597,
+          22027,
+          33421
+        ],
+        "dnskey_rrsig": [
+          12597
+        ],
+        "full_alg19_count": 7,
+        "full_alg19_first_bytes": [
+          1
+        ],
+        "parent_ds": [
+          12597
+        ]
+      },
+      "ok": true,
+      "porkbun_records": [],
+      "resolver_status": {
+        "auth-child": [
+          {
+            "ad": false,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DNSKEY"
+          },
+          {
+            "ad": false,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          }
+        ],
+        "auth-parent": [
+          {
+            "ad": false,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DS"
+          },
+          {
+            "ad": false,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DS"
+          }
+        ],
+        "cloudflare": [
+          {
+            "ad": false,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          }
+        ],
+        "google": [
+          {
+            "ad": false,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          }
+        ],
+        "patched-unbound": [
+          {
+            "ad": true,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          },
+          {
+            "ad": true,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DNSKEY"
+          },
+          {
+            "ad": true,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DS"
+          }
+        ],
+        "quad9": [
+          {
+            "ad": false,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          }
+        ]
+      },
+      "stage": "s1-prepublish-k2",
+      "timestamp_utc": "2026-12-15T09:12:17+00:00"
+    },
+    {
+      "checks": {
+        "a_rrsig": true,
+        "child_dnskeys": true,
+        "dnskey_rrsig": true,
+        "full_alg19_signatures": true,
+        "parent_ds": true,
+        "patched_unbound_secure": true,
+        "public_no_ad": true,
+        "verifier_pass": true
+      },
+      "expected": {
+        "a_rrsig": [
+          33421
+        ],
+        "child_dnskeys": [
+          12597,
+          22027,
+          33421
+        ],
+        "dnskey_rrsig": [
+          12597
+        ],
+        "parent_ds": [
+          12597,
+          22027
+        ]
+      },
+      "got": {
+        "a_rrsig": [
+          33421
+        ],
+        "child_dnskeys": [
+          12597,
+          22027,
+          33421
+        ],
+        "dnskey_rrsig": [
+          12597
+        ],
+        "full_alg19_count": 7,
+        "full_alg19_first_bytes": [
+          1
+        ],
+        "parent_ds": [
+          12597,
+          22027
+        ]
+      },
+      "ok": true,
+      "porkbun_records": [
+        [
+          "rollover19.sk8scott.love",
+          "DS",
+          "12597 19 2 67903d5479903f0ca0ba5ec4a610638c1ee5c81f8e687457b9196ec810b2e1ce",
+          "611414900"
+        ],
+        [
+          "rollover19.sk8scott.love",
+          "DS",
+          "22027 19 2 64eaf2b29b9aa30058db3f6614aa009e68c8375e89666115d1390d7626d26487",
+          "611418125"
+        ],
+        [
+          "rollover19.sk8scott.love",
+          "NS",
+          "ns-mtl.sk8scott.love.",
+          "611414895"
+        ]
+      ],
+      "resolver_status": {
+        "auth-child": [
+          {
+            "ad": false,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DNSKEY"
+          },
+          {
+            "ad": false,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          }
+        ],
+        "auth-parent": [
+          {
+            "ad": false,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DS"
+          },
+          {
+            "ad": false,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DS"
+          }
+        ],
+        "cloudflare": [
+          {
+            "ad": false,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          }
+        ],
+        "google": [
+          {
+            "ad": false,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          }
+        ],
+        "patched-unbound": [
+          {
+            "ad": true,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          },
+          {
+            "ad": true,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DNSKEY"
+          },
+          {
+            "ad": true,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DS"
+          }
+        ],
+        "quad9": [
+          {
+            "ad": false,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          }
+        ]
+      },
+      "stage": "s2-double-ds",
+      "timestamp_utc": "2026-12-15T09:20:10.599154+00:00"
+    },
+    {
+      "checks": {
+        "a_rrsig": true,
+        "child_dnskeys": true,
+        "dnskey_rrsig": true,
+        "full_alg19_signatures": true,
+        "parent_ds": true,
+        "patched_unbound_secure": true,
+        "public_no_ad": true,
+        "verifier_pass": true
+      },
+      "expected": {
+        "a_rrsig": [
+          33421
+        ],
+        "child_dnskeys": [
+          12597,
+          22027,
+          33421
+        ],
+        "dnskey_rrsig": [
+          12597,
+          22027
+        ],
+        "parent_ds": [
+          12597,
+          22027
+        ]
+      },
+      "got": {
+        "a_rrsig": [
+          33421
+        ],
+        "child_dnskeys": [
+          12597,
+          22027,
+          33421
+        ],
+        "dnskey_rrsig": [
+          12597,
+          22027
+        ],
+        "full_alg19_count": 8,
+        "full_alg19_first_bytes": [
+          1
+        ],
+        "parent_ds": [
+          12597,
+          22027
+        ]
+      },
+      "ok": true,
+      "porkbun_records": [
+        [
+          "rollover19.sk8scott.love",
+          "DS",
+          "12597 19 2 67903d5479903f0ca0ba5ec4a610638c1ee5c81f8e687457b9196ec810b2e1ce",
+          "611414900"
+        ],
+        [
+          "rollover19.sk8scott.love",
+          "DS",
+          "22027 19 2 64eaf2b29b9aa30058db3f6614aa009e68c8375e89666115d1390d7626d26487",
+          "611418125"
+        ],
+        [
+          "rollover19.sk8scott.love",
+          "NS",
+          "ns-mtl.sk8scott.love.",
+          "611414895"
+        ]
+      ],
+      "resolver_status": {
+        "auth-child": [
+          {
+            "ad": false,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DNSKEY"
+          },
+          {
+            "ad": false,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          }
+        ],
+        "auth-parent": [
+          {
+            "ad": false,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DS"
+          },
+          {
+            "ad": false,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DS"
+          }
+        ],
+        "cloudflare": [
+          {
+            "ad": false,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          }
+        ],
+        "google": [
+          {
+            "ad": false,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          }
+        ],
+        "patched-unbound": [
+          {
+            "ad": true,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          },
+          {
+            "ad": true,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DNSKEY"
+          },
+          {
+            "ad": true,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DS"
+          }
+        ],
+        "quad9": [
+          {
+            "ad": false,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          }
+        ]
+      },
+      "stage": "s3-activate-k2",
+      "timestamp_utc": "2026-12-15T09:26:21.753204+00:00"
+    },
+    {
+      "checks": {
+        "a_rrsig": true,
+        "child_dnskeys": true,
+        "dnskey_rrsig": true,
+        "full_alg19_signatures": true,
+        "parent_ds": true,
+        "patched_unbound_secure": true,
+        "public_no_ad": true,
+        "verifier_pass": true
+      },
+      "expected": {
+        "a_rrsig": [
+          33421
+        ],
+        "child_dnskeys": [
+          12597,
+          22027,
+          33421
+        ],
+        "dnskey_rrsig": [
+          12597,
+          22027
+        ],
+        "parent_ds": [
+          22027
+        ]
+      },
+      "got": {
+        "a_rrsig": [
+          33421
+        ],
+        "child_dnskeys": [
+          12597,
+          22027,
+          33421
+        ],
+        "dnskey_rrsig": [
+          12597,
+          22027
+        ],
+        "full_alg19_count": 8,
+        "full_alg19_first_bytes": [
+          1
+        ],
+        "parent_ds": [
+          22027
+        ]
+      },
+      "ok": true,
+      "porkbun_records": [
+        [
+          "rollover19.sk8scott.love",
+          "DS",
+          "22027 19 2 64eaf2b29b9aa30058db3f6614aa009e68c8375e89666115d1390d7626d26487",
+          "611418125"
+        ],
+        [
+          "rollover19.sk8scott.love",
+          "NS",
+          "ns-mtl.sk8scott.love.",
+          "611414895"
+        ]
+      ],
+      "resolver_status": {
+        "auth-child": [
+          {
+            "ad": false,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DNSKEY"
+          },
+          {
+            "ad": false,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          }
+        ],
+        "auth-parent": [
+          {
+            "ad": false,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DS"
+          },
+          {
+            "ad": false,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DS"
+          }
+        ],
+        "cloudflare": [
+          {
+            "ad": false,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          }
+        ],
+        "google": [
+          {
+            "ad": false,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          }
+        ],
+        "patched-unbound": [
+          {
+            "ad": true,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          },
+          {
+            "ad": true,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DNSKEY"
+          },
+          {
+            "ad": true,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DS"
+          }
+        ],
+        "quad9": [
+          {
+            "ad": false,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          }
+        ]
+      },
+      "stage": "s4-remove-ds1",
+      "timestamp_utc": "2026-12-15T09:32:20.380372+00:00"
+    },
+    {
+      "checks": {
+        "a_rrsig": true,
+        "child_dnskeys": true,
+        "dnskey_rrsig": true,
+        "full_alg19_signatures": true,
+        "parent_ds": true,
+        "patched_unbound_secure": true,
+        "public_no_ad": true,
+        "verifier_pass": true
+      },
+      "expected": {
+        "a_rrsig": [
+          33421
+        ],
+        "child_dnskeys": [
+          22027,
+          33421
+        ],
+        "dnskey_rrsig": [
+          22027
+        ],
+        "parent_ds": [
+          22027
+        ]
+      },
+      "final_recheck_after_quad9_timeout": true,
+      "got": {
+        "a_rrsig": [
+          33421
+        ],
+        "child_dnskeys": [
+          22027,
+          33421
+        ],
+        "dnskey_rrsig": [
+          22027
+        ],
+        "full_alg19_count": 7,
+        "full_alg19_first_bytes": [
+          1
+        ],
+        "parent_ds": [
+          22027
+        ]
+      },
+      "ok": true,
+      "porkbun_records": [
+        [
+          "rollover19.sk8scott.love",
+          "DS",
+          "22027 19 2 64eaf2b29b9aa30058db3f6614aa009e68c8375e89666115d1390d7626d26487",
+          "611418125"
+        ],
+        [
+          "rollover19.sk8scott.love",
+          "NS",
+          "ns-mtl.sk8scott.love.",
+          "611414895"
+        ]
+      ],
+      "resolver_status": {
+        "auth-child": [
+          {
+            "ad": false,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DNSKEY"
+          },
+          {
+            "ad": false,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          }
+        ],
+        "auth-parent": [
+          {
+            "ad": false,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DS"
+          },
+          {
+            "ad": false,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DS"
+          }
+        ],
+        "cloudflare": [
+          {
+            "ad": false,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          }
+        ],
+        "google": [
+          {
+            "ad": false,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          }
+        ],
+        "patched-unbound": [
+          {
+            "ad": true,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          },
+          {
+            "ad": true,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DNSKEY"
+          },
+          {
+            "ad": true,
+            "name": "rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "DS"
+          }
+        ],
+        "quad9": [
+          {
+            "ad": false,
+            "name": "www.rollover19.sk8scott.love.",
+            "status": "NOERROR",
+            "type": "A"
+          }
+        ]
+      },
+      "stage": "s5-retire-k1",
+      "timestamp_utc": "2026-12-15T09:39:22.413254+00:00"
+    }
+  ],
+  "wait_seconds": 330,
+  "zone": "rollover19.sk8scott.love."
+}

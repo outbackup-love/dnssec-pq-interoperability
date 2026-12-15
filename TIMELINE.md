@@ -52,3 +52,8 @@ All dates 2026 UTC unless noted. Commit links point to this public repository.
 - **2026-12-15** — Block utilities renamed: `independent/` becomes `mint/`
   (the Mint) and `verifier/` becomes `assay/` (the Assay). Release
   [`v0.2.0`](https://github.com/outbackup-love/dnssec-pq-interoperability/releases/tag/v0.2.0).
+- **2026-12-15** — Public `rollover19.sk8scott.love` KSK rollover cycle S0–S5
+  completed: 5/5 stages PASS with 330 s waits; final K2 KSK tag `22027`, Z1
+  tag `33421`, parent DS2 tag `22027`; K1 tag `12597` retired from DNSKEY and
+  retained for rollback. Evidence:
+  `evidence/alg19-rollover19-cycle-20261215/`.
