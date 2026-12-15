@@ -1,13 +1,11 @@
-# cSHAKE review evidence — 2026-12-15
+# cSHAKE patch review evidence — 2026-12-15
 
-Public evidence for `docs/ALG19-CSHAKE-REVIEW-2026-12-15.md`.
+Evidence for `docs/ALG19-CSHAKE-REVIEW-2026-12-15.md`.
 
-- `cshake-differential.txt` — direct C harness results for
-  `mtl_hash_cshake()` and the leaf/internal node hash wrappers against
-  pycryptodome cSHAKE128/256.
-- `upstream-mtltest.txt` — upstream `mtltest` result with
-  `patches/alg19-mtl-cshake.patch` applied (`fa19f72`, liboqs 0.16.0).
-- `patch-sha256.txt` — hash of the revised patch.
+- `cshake-differential.txt` — C harness comparison of `mtl_hash_cshake`
+  against pycryptodome cSHAKE128/256 and leaf/internal node wrappers.
+- `upstream-mtltest.txt` — patched `mtltest` result (`fa19f72`, liboqs
+  0.16.0): 91/91 checks.
+- `patch-sha256.txt` — hashes of `patches/alg19-mtl-cshake.patch`.
 
-No private keys or credentials. The test key in
-`test/mtltest_test_vectors.h` is the upstream test-only key.
+Test-only/upstream test material; no private keys.

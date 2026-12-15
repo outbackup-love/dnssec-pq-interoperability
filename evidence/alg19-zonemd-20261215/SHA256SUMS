@@ -1,6 +1,6 @@
 02e71a70146adf715c8315b83b11131c86b0f62b14d7480a0095fa6cdd028b22  ./build-fixtures.out
 d870449417a0a02bdf723cf4f9495377633d73eca042a0e7c8a97c30fb25a46d  ./ldns-verify.txt
-4ddf706452c8f6d3a864ac2bc94734d934e7d110b2c4c47b4f5749b3cef5f0bc  ./README.md
+af15cff747cf503713d990eff8a51eceda8aaefb4610bd1441568558427925ee  ./README.md
 da437f6f2779903a7dd137ccf1a0ce4bc4951f80a92f596584bbd13fb14a927a  ./rfc8976-examples.txt
 e4dfe8ca16fe9c90e5690e69a8057cf7d424a90bb2932e3fc3cc66bedf935ea1  ./rollover19-zonemd.out
 8adf1557cbc47c6654c44bcc95e3fed1109eca4adb68b96ffac5400c50f519e9  ./signed/3teen-9teen.sk8scott.love.signed

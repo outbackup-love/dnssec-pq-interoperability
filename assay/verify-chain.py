@@ -37,7 +37,7 @@ args = ap.parse_args()
 ZONE = args.zone
 ROOT_ANCHOR = args.root_anchor
 VERIFY = os.path.join(HERE, "verify-mtl19.py")
-WORK = os.environ.get("CHAIN_WORK", "/home/drives/agents/scratch/alg19/verify-chain-run")
+WORK = os.environ.get("CHAIN_WORK", os.path.join(os.getcwd(), "chain-work"))
 os.makedirs(WORK, exist_ok=True)
 
 

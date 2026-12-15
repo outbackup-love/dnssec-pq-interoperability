@@ -19,10 +19,11 @@ import subprocess
 import sys
 import time
 
+HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser(description='Independent DNSSEC verifier for algorithms 8/13/18/19')
 SUPPORTED_ALGORITHMS = (8, 13, 18, 19)
-ap.add_argument('zone', nargs='?', default=
-                "/home/drives/agents/scratch/alg19/nineteen/nineteen.polkadot.signed")
+ap.add_argument('zone', nargs='?', default=os.path.join(
+    HERE, '..', 'mint', 'vectors', 'vector.test.alg19.signed'))
 ap.add_argument('expected_ds', nargs='?')
 ap.add_argument('--verify-present', action='store_true',
                 help='verify every supplied signature (default mode)')
@@ -34,7 +35,7 @@ ap.add_argument('--require-dnskey-signers', default='',
                 help='ALG:TAG[:RDATA_SHA256],... list; at least one must validly sign DNSKEY RRset')
 args = ap.parse_args()
 ZONE = args.zone
-WORK = os.environ.get("MTL19_WORK", "/home/drives/agents/scratch/alg19/verify-run")
+WORK = os.environ.get("MTL19_WORK", os.path.join(os.getcwd(), "mtl19-work"))
 os.makedirs(WORK, exist_ok=True)
 
 

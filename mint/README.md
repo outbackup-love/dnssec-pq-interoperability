@@ -1,144 +1,86 @@
 # Mint — independent DNSSEC signer, vectors and fixtures
 
-The Mint is the standalone signer and fixture workshop for algorithms 8, 13,
-18 and 19, with further algorithms tracked in `../docs/ALGORITHMS.md`.
-`sign-mtl19.py` signs simple master-format zones without Verisign's MTL,
+`sign-mtl19.py` signs simple master-format zones without Verisign MTL,
 ldns, NSD or Unbound code.
 
-- Algorithm 8: RSA/SHA-256 (RFC 5702) with RFC 3110 DNSKEY encoding,
-  RSASSA-PKCS1-v1_5 signatures and SHA-256 DS records.
-- Algorithm 13: ECDSA P-256 with SHA-256 (RFC 6605).
-- Algorithm 18: plain ML-DSA-44 signature over the RFC 4034 canonical RRset.
-- Algorithm 19: full MTL signature (`MTL-Type 0x01`), one cSHAKE128 Merkle
-  tree per signing key, signed ladder, per-leaf authentication path. Written
-  from `draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05` sections 4 and 5.
-- Uses OpenSSL for RSA, ECDSA and ML-DSA-44 key handling and signing;
-  cSHAKE128 is implemented in Python from SP 800-185.
-- Generates DNSKEY records, NSEC/NSEC3 chains, RRSIGs, DS records and
-  optional RFC 8976 ZONEMD records (`--zonemd sha384 --zonemd sha512`).
-  Supports KSK + ZSK or a single CSK.
-- Accepts and signs `DS` (43), `CDS` (59) and `CDNSKEY` (60) input records;
-  their RRsets are included in NSEC/NSEC3 type bitmaps and RRSIG coverage.
-- Full MTL signatures only; no condensed `0x02` path and no SigTag extension.
+- Algorithms: 8 (RSA/SHA-256, RFC 5702/RFC 3110), 13 (ECDSA P-256, RFC 6605),
+  18 (ML-DSA-44) and 19 (MTL-ML-DSA-44, full `0x01` signatures per
+  `draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05` §4–5).
+- Uses OpenSSL for RSA/ECDSA/ML-DSA-44; cSHAKE128 is implemented in Python
+  from SP 800-185.
+- Emits DNSKEY, NSEC/NSEC3, RRSIG and DS records; accepts `DS` (43),
+  `CDS` (59) and `CDNSKEY` (60) input records; includes them in NSEC/NSEC3
+  bitmaps and signatures.
+- Supports KSK+ZSK or CSK, repeatable `--alg-key ALG:KSK[:ZSK]`,
+  `--extra-ksk`, `--extra-zsk`, `--zonemd sha384|sha512`, deterministic test
+  signing (`--deterministic`, `--seed-hex`) and repeatable `--fault`
+  injection (`expired-a`, `future-a`, `expired-dnskey`, `future-dnskey`,
+  `bad-a`, `bad-dnskey`, `omit-a`, `omit-dnskey`, `bad-www-a`,
+  `omit-www-a`, optional `:ALG` suffix).
 
 ## Usage
 
 ```sh
 openssl genpkey -algorithm ML-DSA-44 -out ksk.pem
 openssl genpkey -algorithm ML-DSA-44 -out zsk.pem
-
 python3 sign-mtl19.py unsigned.zone \
   --algorithm 19 --ksk ksk.pem --zsk zsk.pem \
   --out signed.zone --ds-out signed.ds
 ```
 
-`--algorithm` defaults to `19`; single-algorithm values are `8`
-(RSA/SHA-256), `13` (ECDSA P-256), `18` (ML-DSA-44) and `19`
-(MTL-ML-DSA-44). Use `--ksk` only for a single CSK. `--inception`,
-`--expiration`, `--validity-days`, `--now`, `--work-dir` and `--quiet`
-control signing time, expiry and temporary files.
+`--algorithm` defaults to `19`; values are `8`, `13`, `18`, `19`.
+`--inception`, `--expiration`, `--validity-days`, `--now`, `--work-dir` and
+`--quiet` control time and output.
 
-RSA/SHA-256 single-algorithm example:
+Multi-algorithm example:
 
 ```sh
-openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out ksk.pem
-openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out zsk.pem
 python3 sign-mtl19.py unsigned.zone \
-  --algorithm 8 --ksk ksk.pem --zsk zsk.pem \
+  --alg-key 8:rsa.pem --alg-key 13:ec.pem \
+  --alg-key 18:ksk18.pem:zsk18.pem --alg-key 19:ksk19.pem:zsk19.pem \
   --out signed.zone --ds-out signed.ds
 ```
 
-Multi-algorithm signing uses repeatable `--alg-key ALG:KSK[:ZSK]`:
-
-```sh
-openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out ec.pem
-openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out rsa.pem
-python3 sign-mtl19.py unsigned.zone \
-  --alg-key 8:rsa.pem \
-  --alg-key 13:ec.pem \
-  --alg-key 18:ksk18.pem:zsk18.pem \
-  --alg-key 19:ksk19.pem:zsk19.pem \
-  --out signed.zone --ds-out signed.ds
-```
-
-Test options: `--deterministic` uses OpenSSL deterministic ML-DSA signing;
-`--seed-hex` fixes SID and randomizer bytes for reproducible test output.
-`--nsec3` emits an NSEC3 chain and NSEC3PARAM. Repeatable `--fault` injects
-`expired-a`, `future-a`, `expired-dnskey`, `future-dnskey`, `bad-a`,
-`bad-dnskey`, `omit-a`, `omit-dnskey`, `bad-www-a`, `omit-www-a`; append
-`:ALG` to target one algorithm in a mixed zone. `--zonemd sha384|sha512`
-(repeatable) adds SIMPLE ZONEMD placeholders before NSEC/NSEC3, computes
-RFC 8976 digests over final wire RRs and signs the ZONEMD RRset; the alg-19
-ZONEMD signature uses a separate MTL node set SID per draft-05.
-
-Input is a simple zone file with `$ORIGIN`, `$TTL`, `@`/relative/absolute
-owner names, and these types: `A`, `AAAA`, `NS`, `SOA`, `CNAME`, `PTR`, `MX`,
-`TXT`, `SRV`, `CAA`, `DS`, `CDS`, `CDNSKEY`. It creates NSEC or NSEC3 records
-for all owners and skips any existing `DNSKEY`, `RRSIG` or `NSEC` lines.
+Input zone: `$ORIGIN`, `$TTL`, `@`/relative/absolute owners and types `A`,
+`AAAA`, `NS`, `SOA`, `CNAME`, `PTR`, `MX`, `TXT`, `SRV`, `CAA`, `DS`,
+`CDS`, `CDNSKEY`. Existing `DNSKEY`, `RRSIG` and `NSEC` lines are skipped;
+NSEC/NSEC3 covers all owners.
 
 ## Vectors and fixtures
 
-- `vectors/alg19-vectors.json` — deterministic algorithm 18/19 KAT vectors
-  covering cSHAKE128, leaf/internal hashes, Merkle tree paths, signed
-  ladders, full signatures, DNSKEY and DS; checked by `verify-vectors.py`.
-- `vectors/alg8-vectors.json` — deterministic algorithm 8 RSA/SHA-256
-  vectors (39 checks): RFC 3110 DNSKEY encoding, key tags, SHA-256 DS
-  digests, every RRSIG in `vector.test.alg8.signed`, and the RFC 5702 §6.1
-  published example.
-- `vectors/alg13-vectors.json` — algorithm 13 ECDSA P-256/SHA-256 vectors
-  (35 checks): P-256 public keys, DNSKEY/DS fields, every RRSIG in
-  `vector.test.alg13.signed`, and the RFC 6605 §6.1 published example.
-  ECDSA signatures are randomised, so regeneration is not byte-identical.
-- `fixtures/` — symmetric algorithm 8/13/18/19 failure zones (`valid`,
-  `expired-a`, `future-a`, `expired-dnskey`, `future-dnskey`, `bad-a`,
-  `bad-dnskey`, `badds`, `nsec3`, `wildcard`) with manifest and validation
-  report; generated by `gen-test-zones.py` and checked by
-  `validate-fixtures.py`.
-- `policy-fixtures/` — mixed-algorithm policy zones (`13+18`, `13+19`,
-  `18+19`, `13+18+19`, downgrade/upgrade pairs with harden on/off
-  expectations); generated by `gen-policy-zones.py` and checked by
-  `validate-policy-fixtures.py`.
+- `vectors/` — deterministic KAT vectors: 87 checks for algorithms 18/19
+  (cSHAKE128, leaf/internal hashes, Merkle paths, ladders, signatures,
+  DNSKEY/DS), 39 for algorithm 8 and 35 for algorithm 13.
+- `fixtures/` — 10 symmetric failure scenarios per algorithm (40 zones
+  total), validated with patched NSD/Unbound.
+- `policy-fixtures/` — 11 mixed-algorithm downgrade/upgrade scenarios,
+  validated with `harden-algo-downgrade` on and off.
+- `rollover-lab/` — six staged KSK rollover fixtures with validator and
+  report.
+- `rollover/` — loopback and live rollover controllers:
+  `run_lab.py`, `validate_stages.py`, `run_live_polkadot.py`,
+  `run_public_rollover19.py` and `probe_cached_recovery.py`. The live
+  controllers use captured lab paths and external lab credentials/keys;
+  they are not standalone portable tools.
+- `ldns-ladder-cache-tests/` — four-test reproduction of the patched
+  `ldns-verify-zone` ladder-cache observation.
 
-## Rollover and public baseline — 2026-12-15
+## Lab verification
 
-- `rollover-lab/` — staged algorithm-19 KSK fixtures (`s0-baseline` through
-  `s5-retire-k1`), generator, validator, manifest and validation report.
-- `rollover/` — `run_lab.py` (R710 loopback 16-stage ZSK/KSK trial),
-  `validate_stages.py`, `run_live_polkadot.py` (Namingo/Onesies + R710 live
-  drill with rollback/retention checks) and `probe_cached_recovery.py`.
-- Evidence: `evidence/alg19-rollover-lab-20261215/`,
-  `evidence/alg19-polkadot-rollover-20261215/`,
-  `evidence/alg19-cached-unbound-recovery-20261215/` and public baseline
-  `evidence/alg19-rollover19-public-20261215/`.
-- Cached-Unbound finding: `BOGUS_KEY_TTL` is hardcoded 60 s; natural recovery
-  took 65.437 s, `flush_zone` recovered immediately, `flush_bogus` required
-  the cached wrong DS RRset to expire first.
-
-## Verified in the lab — 2026-12-15
-
-Evidence: `evidence/alg19-independent-signer-20261215/`.
-
-- Algorithm 8 and 13 fixtures: 10 scenarios each with test-only RSA/P-256
-  keys validate with patched NSD/Unbound; combined fixture run 40 scenarios
-  (8/13/18/19), 0 failed checks (`fixtures/validation-report.json`).
-- Algorithm 19 signed zone (`nineteen.polkadot` test zone):
-  `assay/verify-mtl19.py` returns `PASS` for all 8 RRSIGs and the DS; every
-  alg-19 RRSIG starts `0x01`.
-- The same zone served by patched NSD 4.10.1 and validated by patched
-  Unbound 1.21.0 (MTL/liboqs, not the signer) returns `ad` and logs
+- Algorithm 19 test zone: Assay verifies every RRSIG and DS (`PASS`); stock
+  NSD serves it; patched Unbound 1.21.0 returns `ad` and logs
   `MTL signature (19) - Full Signature Verification SUCCESS!`.
-- A zone with `AAAA`, `TXT`, `MX`, `CNAME`, and a nonexistent name validates
-  for all five queries through the same patched Unbound.
-- Algorithm 18 signed zone validates through the same patched Unbound
-  (`validation success`).
-- Single-CSK mode (`--ksk` only) also passes `assay/verify-mtl19.py`.
+- Algorithm 18 zone validates through patched Unbound; single-CSK mode
+  passes Assay.
+- Authority/denial types (`AAAA`, `TXT`, `MX`, `CNAME`, NXDOMAIN) validate
+  through patched Unbound.
+- Evidence: `evidence/alg19-independent-signer-20261215/`,
+  `evidence/alg19-independent-wire-20261215/`,
+  `evidence/alg19-rollover-lab-20261215/`.
 
 ## Limits
 
-This is a lab signer for interoperability and test zones. NSEC, NSEC3,
-wildcards, algorithms 8/13/18/19 and mixed-algorithm zones are implemented.
-Further algorithms are planned in `../docs/ALGORITHMS.md` (7, 10, 14, 15,
-16, 23, then 17 last). It does not implement DNAME, zone transfers, key
-rollover state, HSM key storage, or production hardening. The draft
-algorithm 19 is still an Internet-Draft; the signature format follows
-draft-05.
+Lab signer for interoperability and test zones; no DNAME, zone transfers,
+HSM support or production hardening. Algorithm 19 follows draft-05.
+Remaining roadmap algorithms: 7, 10, 14, 15, 16, 23, then 17 last; see
+`../docs/ALGORITHMS.md`.
