@@ -21,6 +21,11 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+_REPO = os.path.dirname(HERE)
+if _REPO not in sys.path:
+    sys.path.insert(0, _REPO)
+import dns_rdata as _rdata
+
 ap = argparse.ArgumentParser(description='Independent DNSSEC verifier for algorithms 7/8/10/13/14/15/16/18/19')
 SUPPORTED_ALGORITHMS = (7, 8, 10, 13, 14, 15, 16, 18, 19)
 RSA_VERIFY_HASH = {7: 'sha1', 8: 'sha256', 10: 'sha512'}
@@ -145,13 +150,7 @@ def wire_name(name):
     return out + b'\x00'
 
 
-TYPE_CODES = {
-    'A': 1, 'NS': 2, 'CNAME': 5, 'SOA': 6, 'PTR': 12, 'MX': 15, 'TXT': 16,
-    'AAAA': 28, 'SRV': 33, 'DS': 43, 'RRSIG': 46, 'NSEC': 47, 'DNSKEY': 48,
-    'NSEC3': 50, 'NSEC3PARAM': 51, 'TLSA': 52, 'CDS': 59, 'CDNSKEY': 60,
-    'ZONEMD': 63, 'CAA': 257,
-}
-
+TYPE_CODES = dict(_rdata.TYPE_CODES)
 
 def type_code(t):
     return TYPE_CODES[t]
@@ -161,11 +160,7 @@ class ZoneFormatError(Exception):
     pass
 
 
-RDATA_TYPES = {
-    'A', 'NS', 'CNAME', 'SOA', 'PTR', 'MX', 'TXT', 'AAAA', 'SRV', 'DS',
-    'RRSIG', 'DNSKEY', 'CDS', 'CDNSKEY', 'NSEC', 'NSEC3', 'NSEC3PARAM',
-    'TLSA', 'ZONEMD', 'CAA',
-}
+RDATA_TYPES = set(_rdata.RDATA_TYPES) | {'RRSIG'}
 
 
 def parse_zone(path):
@@ -248,7 +243,7 @@ def parse_zone(path):
                 if len(r) != 1:
                     fail(lineno, 'AAAA requires one address')
                 ipaddress.IPv6Address(r[0])
-            elif rtype in ('NS', 'CNAME', 'PTR'):
+            elif rtype in ('NS', 'CNAME', 'PTR', 'DNAME'):
                 if len(r) != 1 or not r[0].endswith('.'):
                     fail(lineno, f'{rtype} requires one absolute name')
             elif rtype == 'SOA':
@@ -307,13 +302,53 @@ def parse_zone(path):
                 if r[3] != '-':
                     if len(r[3]) % 2 or not re.fullmatch(r'[0-9A-Fa-f]+', r[3]):
                         fail(lineno, 'NSEC3PARAM salt is not hex')
-            elif rtype == 'TLSA':
+            elif rtype in ('TLSA', 'SMIMEA'):
                 if len(r) < 4:
-                    fail(lineno, 'TLSA requires usage selector matching and certificate data')
+                    fail(lineno, f'{rtype} requires usage selector matching and certificate data')
                 int(r[0]), int(r[1]), int(r[2])
                 cert = ''.join(r[3:])
-                if len(cert) % 2 or not re.fullmatch(r'[0-9A-Fa-f]+', cert):
-                    fail(lineno, 'TLSA certificate association is not hex')
+                if not cert or len(cert) % 2 or not re.fullmatch(r'[0-9A-Fa-f]+', cert):
+                    fail(lineno, f'{rtype} certificate association is not hex')
+            elif rtype == 'SSHFP':
+                if len(r) < 3:
+                    fail(lineno, 'SSHFP requires algorithm fingerprint type and fingerprint')
+                int(r[0]), int(r[1])
+                fp = ''.join(r[2:])
+                if not fp or len(fp) % 2 or not re.fullmatch(r'[0-9A-Fa-f]+', fp):
+                    fail(lineno, 'SSHFP fingerprint is not hex')
+            elif rtype == 'OPENPGPKEY':
+                if not r:
+                    fail(lineno, 'OPENPGPKEY requires base64 key data')
+                if not base64.b64decode(''.join(r), validate=True):
+                    fail(lineno, 'OPENPGPKEY key is empty or invalid base64')
+            elif rtype == 'CERT':
+                if len(r) < 4:
+                    fail(lineno, 'CERT requires type key tag algorithm and certificate')
+                int(r[0]), int(r[1]), int(r[2])
+                if not base64.b64decode(''.join(r[3:]), validate=True):
+                    fail(lineno, 'CERT data is empty or invalid base64')
+            elif rtype == 'NAPTR':
+                if len(r) != 6 or not r[5].endswith('.'):
+                    fail(lineno, 'NAPTR requires order preference flags services regexp and absolute replacement')
+                int(r[0]), int(r[1])
+            elif rtype == 'URI':
+                if len(r) != 3:
+                    fail(lineno, 'URI requires priority weight and target')
+                int(r[0]), int(r[1])
+            elif rtype == 'HINFO':
+                if len(r) != 2:
+                    fail(lineno, 'HINFO requires CPU and OS strings')
+            elif rtype == 'RP':
+                if len(r) != 2 or not r[0].endswith('.') or not r[1].endswith('.'):
+                    fail(lineno, 'RP requires two absolute names')
+            elif rtype in ('HTTPS', 'SVCB'):
+                if len(r) < 2 or not r[1].endswith('.'):
+                    fail(lineno, f'{rtype} requires priority and absolute target')
+                int(r[0])
+                try:
+                    _rdata.svcb_wire(r)
+                except Exception as exc:
+                    fail(lineno, f'malformed {rtype} record: {exc}')
             elif rtype == 'ZONEMD':
                 if len(r) < 4:
                     fail(lineno, 'ZONEMD requires serial scheme hash and digest')
@@ -357,61 +392,7 @@ def b32hex_decode(text):
 
 
 def rdata_wire(rr):
-    t = rr['type']
-    r = rr['rdata']
-    if t == 'A':
-        return bytes(int(x) for x in r[0].split('.'))
-    if t == 'AAAA':
-        import ipaddress
-        return ipaddress.IPv6Address(r[0]).packed
-    if t in ('DNSKEY', 'CDNSKEY'):
-        flags, proto, alg = int(r[0]), int(r[1]), int(r[2])
-        key = base64.b64decode(''.join(r[3:]))
-        return struct.pack('>HBB', flags, proto, alg) + key
-    if t in ('NS', 'CNAME', 'PTR'):
-        return wire_name(r[0])
-    if t == 'SOA':
-        return (wire_name(r[0]) + wire_name(r[1]) +
-                struct.pack('>IIIII', *[int(x) for x in r[2:7]]))
-    if t == 'MX':
-        return struct.pack('>H', int(r[0])) + wire_name(r[1])
-    if t == 'TXT':
-        out = b''
-        for token in r:
-            b = token.encode('utf-8')
-            if not b:
-                out += b'\x00'
-                continue
-            while b:
-                chunk, b = b[:255], b[255:]
-                out += bytes([len(chunk)]) + chunk
-        return out
-    if t == 'SRV':
-        return struct.pack('>HHH', int(r[0]), int(r[1]), int(r[2])) + wire_name(r[3])
-    if t in ('DS', 'CDS'):
-        return struct.pack('>HBB', int(r[0]), int(r[1]), int(r[2])) + bytes.fromhex(r[3])
-    if t == 'TLSA':
-        return (bytes([int(r[0]), int(r[1]), int(r[2])]) +
-                bytes.fromhex(''.join(r[3:])))
-    if t == 'CAA':
-        tag = r[1].encode('ascii')
-        return struct.pack('>B', int(r[0])) + bytes([len(tag)]) + tag + r[2].encode('utf-8')
-    if t == 'NSEC':
-        return wire_name(r[0]) + type_bitmap(r[1:])
-    if t == 'NSEC3PARAM':
-        salt = b'' if r[3] == '-' else bytes.fromhex(r[3])
-        return struct.pack('>BBH', int(r[0]), int(r[1]), int(r[2])) + bytes([len(salt)]) + salt
-    if t == 'NSEC3':
-        salt = b'' if r[3] == '-' else bytes.fromhex(r[3])
-        next_hash = b32hex_decode(r[4])
-        return (struct.pack('>BBH', int(r[0]), int(r[1]), int(r[2])) +
-                bytes([len(salt)]) + salt + bytes([len(next_hash)]) + next_hash +
-                type_bitmap(r[5:]))
-    if t == 'ZONEMD':
-        return (struct.pack('>IBB', int(r[0]), int(r[1]), int(r[2])) +
-                bytes.fromhex(''.join(r[3:])))
-    raise ValueError(t)
-
+    return _rdata.rdata_wire(rr['type'], rr['rdata'])
 
 def rrsig_rdata_wo_sig(rr, sig_override=None):
     covered = type_code(rr['covered'])

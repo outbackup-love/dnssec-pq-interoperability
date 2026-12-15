@@ -13,17 +13,19 @@ import base64
 import datetime
 import hashlib
 import ipaddress
+import os
 import shlex
 import struct
 import sys
 
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_REPO = os.path.dirname(_HERE)
+if _REPO not in sys.path:
+    sys.path.insert(0, _REPO)
+import dns_rdata as _rdata
 
-TYPE_CODES = {
-    'A': 1, 'NS': 2, 'CNAME': 5, 'SOA': 6, 'PTR': 12, 'MX': 15, 'TXT': 16,
-    'AAAA': 28, 'SRV': 33, 'DS': 43, 'RRSIG': 46, 'NSEC': 47, 'DNSKEY': 48,
-    'NSEC3': 50, 'NSEC3PARAM': 51, 'TLSA': 52, 'CDS': 59, 'CDNSKEY': 60,
-    'ZONEMD': 63, 'CAA': 257,
-}
+
+TYPE_CODES = dict(_rdata.TYPE_CODES)
 CODE_TYPES = {v: k for k, v in TYPE_CODES.items()}
 HASH_NAMES = {1: 'sha384', 2: 'sha512'}
 HASH_PARAMS = {1: (hashlib.sha384, 48), 2: (hashlib.sha512, 64)}
@@ -90,68 +92,8 @@ def b32hex_decode(text):
     return base64.b32hexdecode(t)
 
 
-def rdata_wire(rr, origin):
-    t = rr['type']
-    r = rr['rdata']
-    if t == 'A':
-        return ipaddress.IPv4Address(r[0]).packed
-    if t == 'AAAA':
-        return ipaddress.IPv6Address(r[0]).packed
-    if t in ('NS', 'CNAME', 'PTR'):
-        return wire_name(abs_name(r[0], origin))
-    if t == 'SOA':
-        return (wire_name(abs_name(r[0], origin)) +
-                wire_name(abs_name(r[1], origin)) +
-                struct.pack('>IIIII', *[int(x) for x in r[2:7]]))
-    if t in ('DS', 'CDS'):
-        return struct.pack('>HBB', int(r[0]), int(r[1]), int(r[2])) + bytes.fromhex(r[3])
-    if t == 'MX':
-        return struct.pack('>H', int(r[0])) + wire_name(abs_name(r[1], origin))
-    if t == 'TXT':
-        return txt_wire(r)
-    if t == 'SRV':
-        return (struct.pack('>HHH', int(r[0]), int(r[1]), int(r[2])) +
-                wire_name(abs_name(r[3], origin)))
-    if t == 'CAA':
-        tag = r[1].encode('ascii')
-        return struct.pack('>B', int(r[0])) + bytes([len(tag)]) + tag + r[2].encode('utf-8')
-    if t in ('DNSKEY', 'CDNSKEY'):
-        return (struct.pack('>HBB', int(r[0]), int(r[1]), int(r[2])) +
-                base64.b64decode(''.join(r[3:])))
-    if t == 'NSEC':
-        return wire_name(abs_name(r[0], origin)) + type_bitmap(r[1:])
-    if t == 'NSEC3PARAM':
-        salt = b'' if r[3] == '-' else bytes.fromhex(r[3])
-        return struct.pack('>BBH', int(r[0]), int(r[1]), int(r[2])) + bytes([len(salt)]) + salt
-    if t == 'NSEC3':
-        salt = b'' if r[3] == '-' else bytes.fromhex(r[3])
-        next_hash = b32hex_decode(r[4])
-        return (struct.pack('>BBH', int(r[0]), int(r[1]), int(r[2])) +
-                bytes([len(salt)]) + salt + bytes([len(next_hash)]) + next_hash +
-                type_bitmap(r[5:]))
-    if t == 'ZONEMD':
-        digest_hex = ''.join(r[3:])
-        return (struct.pack('>IBB', int(r[0]), int(r[1]), int(r[2])) +
-                bytes.fromhex(digest_hex))
-    if t == 'TLSA':
-        return (bytes([int(r[0]), int(r[1]), int(r[2])]) +
-                bytes.fromhex(''.join(r[3:])))
-    if t == 'RRSIG':
-        covered = TYPE_CODES[r[0].upper()]
-        labels = int(r[2])
-        ottl = int(r[3])
-        exp = int(datetime.datetime.strptime(r[4], '%Y%m%d%H%M%S')
-                  .replace(tzinfo=datetime.timezone.utc).timestamp())
-        inc = int(datetime.datetime.strptime(r[5], '%Y%m%d%H%M%S')
-                  .replace(tzinfo=datetime.timezone.utc).timestamp())
-        tag = int(r[6])
-        signer = abs_name(r[7], origin)
-        sig = base64.b64decode(r[8])
-        return (struct.pack('>HBBIIIH', covered, int(r[1]), labels, ottl,
-                            exp, inc, tag) +
-                wire_name(signer) + sig)
-    raise ValueError(f'unsupported RR type {t}')
-
+def rdata_wire(rr, origin=None):
+    return _rdata.rdata_wire(rr['type'], rr['rdata'], origin)
 
 def strip_paren_join(text):
     """Join parenthesized records; strip comments outside quoted strings."""
@@ -187,16 +129,16 @@ def strip_paren_join(text):
             i += 1
         cur.append(''.join(line))
         if depth == 0 and quote is None:
-            joined = ' '.join(cur).strip()
-            if joined:
-                records.append(joined)
+            joined = ' '.join(cur)
+            if joined.strip():
+                records.append(joined.rstrip())
             cur = []
     if depth != 0 or quote is not None:
         raise ValueError('unbalanced parentheses or quotes')
     if cur:
-        joined = ' '.join(cur).strip()
-        if joined:
-            records.append(joined)
+        joined = ' '.join(cur)
+        if joined.strip():
+            records.append(joined.rstrip())
     return records
 
 
@@ -253,7 +195,11 @@ def parse_zone(path):
             continue
         tokens = list(p)
         first = tokens[0]
-        if first == '@':
+        if line[:1].isspace():
+            if last_owner is None:
+                raise ValueError(f'missing owner: {line}')
+            owner = last_owner
+        elif first == '@':
             owner = origin
             tokens.pop(0)
             last_owner = owner
@@ -261,15 +207,10 @@ def parse_zone(path):
             owner = first.lower()
             tokens.pop(0)
             last_owner = owner
-        elif (not first.isdigit() and first.upper() != 'IN'
-              and first.upper() not in TYPE_CODES):
+        else:
             owner = abs_name(first, origin)
             tokens.pop(0)
             last_owner = owner
-        else:
-            if last_owner is None:
-                raise ValueError(f'missing owner: {line}')
-            owner = last_owner
         ttl = default_ttl
         if tokens and tokens[0].isdigit():
             ttl = int(tokens.pop(0))
@@ -284,7 +225,8 @@ def parse_zone(path):
             tokens[7] = abs_name(tokens[7], origin)
         if rtype == 'SOA' and apex is None:
             apex = owner
-        records.append({'owner': owner, 'ttl': ttl, 'type': rtype, 'rdata': tokens})
+        records.append({'owner': owner, 'ttl': ttl, 'type': rtype,
+                        'rdata': tokens, 'origin': origin})
     if apex is None:
         raise ValueError('no SOA found')
     return records, apex
@@ -295,7 +237,7 @@ def is_in_zone(owner, apex):
 
 
 def canonical_wire(rr, apex_origin):
-    rd = rdata_wire(rr, apex_origin)
+    rd = rdata_wire(rr, rr.get('origin', apex_origin))
     owner = wire_name(rr['owner'])
     t = TYPE_CODES[rr['type']]
     return (owner + struct.pack('>HHIH', t, 1, rr['ttl'], len(rd)) + rd,

@@ -1,0 +1,116 @@
+{
+  "bind_bin": "/home/drives/agents/scratch/bind921-root/opt/bind-9.21",
+  "checks": 21,
+  "cryptography_version": "50.0.1",
+  "failures": 0,
+  "ldns_verify": "/home/drives/agents/scratch/alg19/mtl-mode-ldns/src/examples/ldns-verify-zone",
+  "liboqs": "/home/drives/agents/scratch/alg19/local/lib64/liboqs.so.9",
+  "openssl_version": "OpenSSL 3.5.3 16 Sep 2025 (Library: OpenSSL 3.5.3 16 Sep 2025)",
+  "results": [
+    {
+      "detail": "/home/drives/agents/scratch/alg19/local/lib64/liboqs.so.9",
+      "name": "liboqs availability",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "alg7 RSA cryptography verify+exact sign",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "alg8 RSA cryptography verify+exact sign",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "alg10 RSA cryptography verify+exact sign",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "alg13 ECDSA cryptography verify+reverse sign",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "alg14 ECDSA cryptography verify+reverse sign",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "alg15 EdDSA cryptography verify+exact sign",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "alg16 EdDSA cryptography verify+exact sign",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "alg18 ML-DSA cryptography verify+reverse sign",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "alg18 liboqs verify",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "alg19 MTL inner ML-DSA cryptography verify",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "alg19 MTL inner liboqs verify",
+      "ok": true
+    },
+    {
+      "detail": "le '/home/drives/agents/scratch/alg19-public-clone/mint/vectors/vector.test.alg7.signed'\n\nVerifying the zone using the following algorithms:\n- NSEC3RSASHA1\nZone fully signed:\nAlgorithm: NSEC3RSASHA1: KSKs: 1 active, 0 stand-by, 0 revoked\n                         ZSKs: 1 active, 0 stand-by, 0 revoked",
+      "name": "alg7 BIND dnssec-verify",
+      "ok": true
+    },
+    {
+      "detail": "' from file '/home/drives/agents/scratch/alg19-public-clone/mint/vectors/vector.test.alg8.signed'\n\nVerifying the zone using the following algorithms:\n- RSASHA256\nZone fully signed:\nAlgorithm: RSASHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                      ZSKs: 1 active, 0 stand-by, 0 revoked",
+      "name": "alg8 BIND dnssec-verify",
+      "ok": true
+    },
+    {
+      "detail": " from file '/home/drives/agents/scratch/alg19-public-clone/mint/vectors/vector.test.alg10.signed'\n\nVerifying the zone using the following algorithms:\n- RSASHA512\nZone fully signed:\nAlgorithm: RSASHA512: KSKs: 1 active, 0 stand-by, 0 revoked\n                      ZSKs: 1 active, 0 stand-by, 0 revoked",
+      "name": "alg10 BIND dnssec-verify",
+      "ok": true
+    },
+    {
+      "detail": "drives/agents/scratch/alg19-public-clone/mint/vectors/vector.test.alg13.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked",
+      "name": "alg13 BIND dnssec-verify",
+      "ok": true
+    },
+    {
+      "detail": "drives/agents/scratch/alg19-public-clone/mint/vectors/vector.test.alg14.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP384SHA384\nZone fully signed:\nAlgorithm: ECDSAP384SHA384: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked",
+      "name": "alg14 BIND dnssec-verify",
+      "ok": true
+    },
+    {
+      "detail": "test.' from file '/home/drives/agents/scratch/alg19-public-clone/mint/vectors/vector.test.alg15.signed'\n\nVerifying the zone using the following algorithms:\n- ED25519\nZone fully signed:\nAlgorithm: ED25519: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked",
+      "name": "alg15 BIND dnssec-verify",
+      "ok": true
+    },
+    {
+      "detail": "ector.test.' from file '/home/drives/agents/scratch/alg19-public-clone/mint/vectors/vector.test.alg16.signed'\n\nVerifying the zone using the following algorithms:\n- ED448\nZone fully signed:\nAlgorithm: ED448: KSKs: 1 active, 0 stand-by, 0 revoked\n                  ZSKs: 1 active, 0 stand-by, 0 revoked",
+      "name": "alg16 BIND dnssec-verify",
+      "ok": true
+    },
+    {
+      "detail": "test.' from file '/home/drives/agents/scratch/alg19-public-clone/mint/vectors/vector.test.alg18.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked",
+      "name": "alg18 BIND dnssec-verify",
+      "ok": true
+    },
+    {
+      "detail": "Zone is verified and complete",
+      "name": "alg19 patched ldns-verify-zone",
+      "ok": true
+    }
+  ]
+}

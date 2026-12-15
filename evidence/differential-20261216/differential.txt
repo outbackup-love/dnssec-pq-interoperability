@@ -1,0 +1,22 @@
+PASS liboqs availability
+PASS alg7 RSA cryptography verify+exact sign
+PASS alg8 RSA cryptography verify+exact sign
+PASS alg10 RSA cryptography verify+exact sign
+PASS alg13 ECDSA cryptography verify+reverse sign
+PASS alg14 ECDSA cryptography verify+reverse sign
+PASS alg15 EdDSA cryptography verify+exact sign
+PASS alg16 EdDSA cryptography verify+exact sign
+PASS alg18 ML-DSA cryptography verify+reverse sign
+PASS alg18 liboqs verify
+PASS alg19 MTL inner ML-DSA cryptography verify
+PASS alg19 MTL inner liboqs verify
+PASS alg7 BIND dnssec-verify
+PASS alg8 BIND dnssec-verify
+PASS alg10 BIND dnssec-verify
+PASS alg13 BIND dnssec-verify
+PASS alg14 BIND dnssec-verify
+PASS alg15 BIND dnssec-verify
+PASS alg16 BIND dnssec-verify
+PASS alg18 BIND dnssec-verify
+PASS alg19 patched ldns-verify-zone
+21 checks, 0 failed

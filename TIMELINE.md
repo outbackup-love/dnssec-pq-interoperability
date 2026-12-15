@@ -18,3 +18,9 @@ Key milestones (2026 UTC). Commit history has the detailed changes.
   results plus the external-review fixes (DNSKEY signer help text, DS match
   without SEP requirement, ZONEMD apex tracking). Evidence:
   `evidence/algorithm-support-20261216/`.
+- **2026-12-16** — Shared RDATA codec `dns_rdata.py` adds TLSA, SMIMEA, SSHFP,
+  OPENPGPKEY, CERT, DNAME, NAPTR, URI, HINFO, RP and SVCB/HTTPS to Mint,
+  Assay and ZONEMD; 30 service-auth checks pass. Differential suite passes
+  21 checks against cryptography, liboqs, BIND 9.21.28 and patched ldns.
+  Evidence: `evidence/differential-20261216/`;
+  coverage: `docs/RECORD-COVERAGE.md`.

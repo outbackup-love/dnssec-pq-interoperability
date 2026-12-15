@@ -4,7 +4,7 @@
 Does not use Verisign's MTL library, patched ldns, patched NSD or patched
 Unbound. Algorithm 19 implements the full-signature (MTL-Type 0x01)
 construction from draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05 in Python and uses
-OpenSSL's ML-DSA-44 implementation for the ladder signature. Algorithm 8 is
+OpenSSL's ML-DSA-44 implementation for the ladder signature.
 RSA algorithms 7/8/10 use RFC 3110 DNSKEY encoding with SHA-1/256/512;
 algorithm 13/14 are ECDSA P-256/P-384; 15/16 are Ed25519/Ed448;
 algorithm 18 is ML-DSA-44; algorithm 19 is MTL-ML-DSA-44.
@@ -27,6 +27,12 @@ import subprocess
 import sys
 import tempfile
 import time
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+_REPO = os.path.dirname(_HERE)
+if _REPO not in sys.path:
+    sys.path.insert(0, _REPO)
+import dns_rdata as _rdata
 
 # ---------- Keccak / cSHAKE128 (SP 800-185) ----------
 MASK = (1 << 64) - 1
@@ -104,15 +110,9 @@ def cshake128(data, outlen, n=b'', s=b''):
 
 
 # ---------- DNS wire helpers ----------
-TYPE_BY_NAME = {
-    'A': 1, 'NS': 2, 'CNAME': 5, 'SOA': 6, 'PTR': 12, 'MX': 15, 'TXT': 16,
-    'AAAA': 28, 'SRV': 33, 'DS': 43, 'RRSIG': 46, 'NSEC': 47, 'DNSKEY': 48,
-    'NSEC3': 50, 'NSEC3PARAM': 51, 'TLSA': 52, 'CDS': 59, 'CDNSKEY': 60,
-    'ZONEMD': 63, 'CAA': 257,
-}
+TYPE_BY_NAME = dict(_rdata.TYPE_CODES)
 NAME_BY_TYPE = {v: k for k, v in TYPE_BY_NAME.items()}
-SUPPORTED_INPUT = {'A', 'AAAA', 'NS', 'SOA', 'CNAME', 'PTR', 'MX', 'TXT', 'SRV',
-                   'CAA', 'DS', 'CDS', 'CDNSKEY'}
+SUPPORTED_INPUT = set(_rdata.RDATA_TYPES)
 
 
 def wire_name(name):
@@ -161,55 +161,7 @@ def txt_wire(tokens):
 
 
 def rdata_wire(rr):
-    t = rr['type']
-    r = rr['rdata']
-    if t == 'A':
-        return ipaddress.IPv4Address(r[0]).packed
-    if t == 'AAAA':
-        return ipaddress.IPv6Address(r[0]).packed
-    if t in ('NS', 'CNAME', 'PTR'):
-        return wire_name(r[0] + ('' if r[0].endswith('.') else '.'))
-    if t == 'SOA':
-        return (wire_name(r[0]) + wire_name(r[1]) +
-                struct.pack('>IIIII', *[int(x) for x in r[2:7]]))
-    if t in ('DS', 'CDS'):
-        return struct.pack('>HBB', int(r[0]), int(r[1]), int(r[2])) + bytes.fromhex(r[3])
-    if t == 'MX':
-        return struct.pack('>H', int(r[0])) + wire_name(r[1])
-    if t == 'TXT':
-        return txt_wire(r)
-    if t == 'SRV':
-        return struct.pack('>HHH', int(r[0]), int(r[1]), int(r[2])) + wire_name(r[3])
-    if t == 'CAA':
-        tag = r[1].encode('ascii')
-        val = r[2].encode('utf-8')
-        if len(tag) > 255:
-            raise ValueError('CAA tag too long')
-        return struct.pack('>B', int(r[0])) + bytes([len(tag)]) + tag + val
-    if t in ('DNSKEY', 'CDNSKEY'):
-        flags, proto, alg = int(r[0]), int(r[1]), int(r[2])
-        key = base64.b64decode(''.join(r[3:]))
-        return struct.pack('>HBB', flags, proto, alg) + key
-    if t == 'NSEC':
-        return wire_name(r[0]) + type_bitmap(r[1:])
-    if t == 'NSEC3PARAM':
-        salt = b'' if r[3] == '-' else bytes.fromhex(r[3])
-        if len(salt) > 255:
-            raise ValueError('NSEC3 salt too long')
-        return struct.pack('>BBH', int(r[0]), int(r[1]), int(r[2])) + bytes([len(salt)]) + salt
-    if t == 'NSEC3':
-        salt = b'' if r[3] == '-' else bytes.fromhex(r[3])
-        next_hash = b32hex_decode(r[4])
-        if len(salt) > 255 or len(next_hash) > 255:
-            raise ValueError('NSEC3 field too long')
-        return (struct.pack('>BBH', int(r[0]), int(r[1]), int(r[2])) +
-                bytes([len(salt)]) + salt + bytes([len(next_hash)]) + next_hash +
-                type_bitmap(r[5:]))
-    if t == 'ZONEMD':
-        return (struct.pack('>IBB', int(r[0]), int(r[1]), int(r[2])) +
-                bytes.fromhex(''.join(r[3:])))
-    raise ValueError(f'unsupported RDATA type {t}')
-
+    return _rdata.rdata_wire(rr['type'], rr['rdata'])
 
 def type_bitmap(type_names):
     types = sorted(TYPE_BY_NAME[x] for x in type_names)
@@ -239,14 +191,7 @@ def b32hex_decode(text):
 
 
 def rdata_to_text(rr):
-    t = rr['type']
-    r = rr['rdata']
-    if t == 'TXT':
-        return ' '.join('"' + x.replace('\\', '\\\\').replace('"', '\\"') + '"' for x in r)
-    if t == 'CAA':
-        return f'{r[0]} {r[1]} "{r[2]}"'
-    return ' '.join(r)
-
+    return _rdata.rdata_to_text(rr['type'], rr['rdata'])
 
 def format_rr(rr):
     return f"{rr['owner']}\t{rr['ttl']}\tIN\t{rr['type']}\t{rdata_to_text(rr)}"
@@ -295,9 +240,11 @@ def parse_zone(path):
     records = []
     with open(path) as f:
         for lineno, raw in enumerate(f, 1):
-            line = raw.strip()
+            raw_line = raw.rstrip('\n').rstrip('\r')
+            line = raw_line.strip()
             if not line:
                 continue
+            omitted_owner = bool(raw_line[:1].isspace())
             lex = shlex.shlex(line, posix=True)
             lex.whitespace_split = True
             lex.commenters = ';'
@@ -315,7 +262,7 @@ def parse_zone(path):
                 else:
                     raise ValueError(f'{path}:{lineno}: unsupported directive {d}')
                 continue
-            if tokens[0] == '@' or tokens[0].endswith('.') or not tokens[0].isdigit() and tokens[0].upper() not in TYPE_BY_NAME and tokens[0].upper() != 'IN':
+            if not omitted_owner:
                 owner = abs_name(tokens.pop(0), origin)
                 last_owner = owner
             else:
@@ -336,7 +283,7 @@ def parse_zone(path):
                 raise ValueError(f'{path}:{lineno}: unsupported type {rtype}')
             if origin is None:
                 raise ValueError(f'{path}:{lineno}: zone must have $ORIGIN')
-            if rtype in ('NS', 'CNAME', 'PTR'):
+            if rtype in ('NS', 'CNAME', 'PTR', 'DNAME'):
                 if len(tokens) != 1:
                     raise ValueError(f'{path}:{lineno}: bad {rtype} RDATA')
                 tokens[0] = abs_name(tokens[0], origin)
@@ -353,6 +300,23 @@ def parse_zone(path):
                     raise ValueError(f'{path}:{lineno}: bad SOA RDATA')
                 tokens[0] = abs_name(tokens[0], origin)
                 tokens[1] = abs_name(tokens[1], origin)
+            elif rtype == 'NAPTR':
+                if len(tokens) != 6:
+                    raise ValueError(f'{path}:{lineno}: bad NAPTR RDATA')
+                tokens[5] = abs_name(tokens[5], origin)
+            elif rtype == 'RP':
+                if len(tokens) != 2:
+                    raise ValueError(f'{path}:{lineno}: bad RP RDATA')
+                tokens[0] = abs_name(tokens[0], origin)
+                tokens[1] = abs_name(tokens[1], origin)
+            elif rtype in ('HTTPS', 'SVCB'):
+                if len(tokens) < 2:
+                    raise ValueError(f'{path}:{lineno}: bad {rtype} RDATA')
+                tokens[1] = abs_name(tokens[1], origin)
+            try:
+                rdata_wire({'type': rtype, 'rdata': tokens})
+            except Exception as exc:
+                raise ValueError(f'{path}:{lineno}: bad {rtype} RDATA: {exc}')
             records.append({'owner': owner, 'ttl': ttl, 'type': rtype, 'rdata': tokens})
     if not records:
         raise ValueError('empty zone')

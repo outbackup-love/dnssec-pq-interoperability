@@ -44,10 +44,12 @@ python3 sign-mtl19.py unsigned.zone \
   --out signed.zone --ds-out signed.ds
 ```
 
-Input zone: `$ORIGIN`, `$TTL`, `@`/relative/absolute owners and types `A`,
-`AAAA`, `NS`, `SOA`, `CNAME`, `PTR`, `MX`, `TXT`, `SRV`, `CAA`, `DS`,
-`CDS`, `CDNSKEY`. Existing `DNSKEY`, `RRSIG` and `NSEC` lines are skipped;
-NSEC/NSEC3 covers all owners.
+Input zone: `$ORIGIN`, `$TTL`, `@`/relative/absolute owners and types
+`A`, `NS`, `CNAME`, `SOA`, `HINFO`, `PTR`, `MX`, `TXT`, `RP`, `AAAA`,
+`SRV`, `NAPTR`, `CERT`, `DNAME`, `DS`, `SSHFP`, `TLSA`, `SMIMEA`, `CDS`,
+`CDNSKEY`, `OPENPGPKEY`, `SVCB`, `HTTPS`, `URI`, `CAA`. Existing `DNSKEY`,
+`RRSIG` and `NSEC` lines are skipped; NSEC/NSEC3 covers all owners.
+Canonical wire encoding is shared with Assay through `../dns_rdata.py`.
 
 ## Vectors and fixtures
 

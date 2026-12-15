@@ -192,7 +192,7 @@
         },
         "scenario": "bad-a",
         "sha256_ds": "206ccbe2ae9d30abcdca8de19346ee5e894f438d7606c0fc532f693e1d69982f",
-        "sha256_zone": "73460acd7e25ec37ee63a8e0c5a9dce0c80639e4764a96a554c01e82eea96733",
+        "sha256_zone": "4129b180bc31508716ceb94d21ecb16ec1c306556822f1aaabfe9503a312b3ad",
         "zone": "alg13/bad-a.zone"
       },
       "bad-dnskey": {
@@ -209,7 +209,7 @@
         },
         "scenario": "bad-dnskey",
         "sha256_ds": "a6d14dacc116dd0609346d6b9785224ccad46cfd3b6fda33d4ebaf077ad7f3e4",
-        "sha256_zone": "92610e96b6736b7b88452d13fdd90e6626495b53ba2f0885af04bb97a1823616",
+        "sha256_zone": "65629e87f6a0cb414e69f95e765113cb487231a5b3c9f7832887dd18421feb85",
         "zone": "alg13/bad-dnskey.zone"
       },
       "badds": {
@@ -226,7 +226,7 @@
         },
         "scenario": "badds",
         "sha256_ds": "595ac25c98172902bf81d3e680f278c6e3f4aeb4b279a2ef4a3d760377a3fc12",
-        "sha256_zone": "f53245cb4be8b85d526b377348bd0d83e06db13771de3afc7cf8c72872cd4bd6",
+        "sha256_zone": "92a504c8a1db93039cce47921142f206abea7813429e0b3c2bd84969b82d8915",
         "zone": "alg13/badds.zone"
       },
       "expired-a": {
@@ -243,7 +243,7 @@
         },
         "scenario": "expired-a",
         "sha256_ds": "0bd751afea58cad36c3f97970b750f9338d42e59c6db51bdb89f5dbfbb2287c5",
-        "sha256_zone": "e1d1d0740f32cecfaac6df361142903513c208a3dba91c6367618b30f3def160",
+        "sha256_zone": "9dd73db760838d7e68cf01b99b052c56c06ac13ed0f2b5a0c53108387ea3e073",
         "zone": "alg13/expired-a.zone"
       },
       "expired-dnskey": {
@@ -260,7 +260,7 @@
         },
         "scenario": "expired-dnskey",
         "sha256_ds": "f1e3faab7e3d0bb44826fcbb2d95125b260215ea5b4b47dd3d00f2bcfc059c32",
-        "sha256_zone": "f65203105e88e1961206df956de304584b017792c7c62a0dce70afdc26b5a22a",
+        "sha256_zone": "da449caae9db941c688bf4041f75cf56ef8aaba2d5e0c74dcb0f6fc361e5a66a",
         "zone": "alg13/expired-dnskey.zone"
       },
       "future-a": {
@@ -277,7 +277,7 @@
         },
         "scenario": "future-a",
         "sha256_ds": "af29f44ef29d2b2bb5965dc4ea9c189b65183d03dda174d41822058ccf55e336",
-        "sha256_zone": "14e477d2a25273e142c77290056ab88b3f13b644e98adc8538dcc2e24d193aca",
+        "sha256_zone": "f9568ee3efed29127b6177eb9ba618106760678ed8d00efe90c460c22b17ef27",
         "zone": "alg13/future-a.zone"
       },
       "future-dnskey": {
@@ -294,7 +294,7 @@
         },
         "scenario": "future-dnskey",
         "sha256_ds": "94edf5f31e968674185b7f640d201331af80bf1a8c950fe00239af352af4dfc3",
-        "sha256_zone": "30c62662b6fd59b702a87eca8de04365885e720d998fb223a2976b02f23b555d",
+        "sha256_zone": "01e938034dc9588e4225349460daa918c2c9b8d9e10664c69b07ca09c6985d09",
         "zone": "alg13/future-dnskey.zone"
       },
       "nsec3": {
@@ -312,7 +312,7 @@
         },
         "scenario": "nsec3",
         "sha256_ds": "9929328827bd0dba3ffacd82f602f4152dc5fd52fef0f2eae7dce93d617885bb",
-        "sha256_zone": "34ff06d9f52ff93bbaa9bc59cd77298e1cd1dfa35e0d358869f40abeb9275c81",
+        "sha256_zone": "0ece79726ac91efbf7f0892fb94bb57b7e4395d7809c651dda9bc64d577d483c",
         "zone": "alg13/nsec3.zone"
       },
       "valid": {
@@ -328,7 +328,7 @@
         "options": {},
         "scenario": "valid",
         "sha256_ds": "921a6cb7f3693baaa9d7114e38c12ef02f374ab1b9b00df34d93358583550da3",
-        "sha256_zone": "355402f6e69bf8b51733f04daac0b0f413adc500861b06d034129aa043404bab",
+        "sha256_zone": "3fbb8d8d09d3310847bdc33157c8040b305fdedddce7941f981cd7ed7ad635ca",
         "zone": "alg13/valid.zone"
       },
       "wildcard": {
@@ -346,7 +346,7 @@
         },
         "scenario": "wildcard",
         "sha256_ds": "b7bda74a9a4382ffabc7ede42d265e8a1dc29eb102ae89fd05856ba82242899b",
-        "sha256_zone": "ab7bdf16349ce21564331262639f15582d91daa3d3878f89c264269fa3c049e6",
+        "sha256_zone": "fe9cf277ec6f5a60dc82bffa7032dad225789e2067c6780e60755fda3a4d94b1",
         "zone": "alg13/wildcard.zone"
       }
     },
@@ -365,7 +365,7 @@
         },
         "scenario": "bad-a",
         "sha256_ds": "2b3b6bee7f9f3ba93472d0b9cba9317cc4272cf3666c1d62c68782de5f28d036",
-        "sha256_zone": "b089459dd6f217ae148caa04df525ffe30222cf3f641cba8a9a3d714d07db1f4",
+        "sha256_zone": "09de568a2923215be6bcfd8b264ed82ef7e1186b6fd0d4df45c88cdd8dddaeee",
         "zone": "alg14/bad-a.zone"
       },
       "bad-dnskey": {
@@ -382,7 +382,7 @@
         },
         "scenario": "bad-dnskey",
         "sha256_ds": "41e1962edd01b92ea69431b19e668fd1faaff62aa227963bafcd76285d5aa88c",
-        "sha256_zone": "eb6f217dd9d0ffd3a3bd9c0bb277f22affae18b164c50522c0c8e3f90b4190cc",
+        "sha256_zone": "60418865886ecf0023732d03ea5b4941bf84724e4225c81e6c1d9445a0de8483",
         "zone": "alg14/bad-dnskey.zone"
       },
       "badds": {
@@ -399,7 +399,7 @@
         },
         "scenario": "badds",
         "sha256_ds": "98a4ebce72227126cedb1ddf6d80f9f3b6fedd315508ff5d2be3665ede146cba",
-        "sha256_zone": "d23fbb98b495bcc5993424045c8c48c11eb105c3a1472be514cfe3d94419d93a",
+        "sha256_zone": "0c4b4397a894a3abdc2a7702e2606774b93470e2a5dde5ee6e80bf045c3fa4db",
         "zone": "alg14/badds.zone"
       },
       "expired-a": {
@@ -416,7 +416,7 @@
         },
         "scenario": "expired-a",
         "sha256_ds": "7e2e25187a6bb7fbb1a6f0098deafa78a8d8355c361776e29b8b47134912cf38",
-        "sha256_zone": "e38697866deb8ba7a408b89d93f1df24f5ea4d6bd1e3ec4657e1b76e391b8fa1",
+        "sha256_zone": "55644cf6ccdf22c76f24afb5270fe9056586ec628d93e6456a7a06d441324a85",
         "zone": "alg14/expired-a.zone"
       },
       "expired-dnskey": {
@@ -433,7 +433,7 @@
         },
         "scenario": "expired-dnskey",
         "sha256_ds": "1f8b205c2d2f9d256f3203707e6048c632b9a045a977b63d0291a221ffb4a924",
-        "sha256_zone": "d9d38e1c8cd4a97670fae731fd2f6ffd109bfd0c04a7bf7a732279cf016a67f6",
+        "sha256_zone": "d50353223fe94ea9bdbc498181329e48f7257896219930c0ed73aab2272de9fd",
         "zone": "alg14/expired-dnskey.zone"
       },
       "future-a": {
@@ -450,7 +450,7 @@
         },
         "scenario": "future-a",
         "sha256_ds": "f07aaf2cbab4fb87bb1ccbf0c7ad68257b82a1ef9b3f1fba66f73eecb8942785",
-        "sha256_zone": "7e982dacce948ed83db2db89463839c9dc805b134b56da8eb78a7924e1f5c02c",
+        "sha256_zone": "7fb8183156db7ae7d920cb3f3898c6e4dcdc17b4b9f6ef09fe1252d596810c0c",
         "zone": "alg14/future-a.zone"
       },
       "future-dnskey": {
@@ -467,7 +467,7 @@
         },
         "scenario": "future-dnskey",
         "sha256_ds": "f16a36a976d68424c6a7b441f9bf2eebbf60a7eb1d363040b97e883647d67712",
-        "sha256_zone": "da0c1b1ac05f89184c17c473e6bbff802b427c4d11f635d77fabce204c47e5d9",
+        "sha256_zone": "1929a120cb4965141af279cb88d317fcf2eb17ff957e7edbb034eca2461690a9",
         "zone": "alg14/future-dnskey.zone"
       },
       "nsec3": {
@@ -485,7 +485,7 @@
         },
         "scenario": "nsec3",
         "sha256_ds": "708326d364593d9f8129e9a9397b9e73701bf5e493ea943630ea80b7577083a0",
-        "sha256_zone": "d952328d9ba3e68f06756f23390713c23b50b4d46ad707fc5d22a134e1751b01",
+        "sha256_zone": "f42cf71eeae25d4ae1d15930c1eb410adfddf35ff2c4e4f38bd79f02a56e2038",
         "zone": "alg14/nsec3.zone"
       },
       "valid": {
@@ -501,7 +501,7 @@
         "options": {},
         "scenario": "valid",
         "sha256_ds": "111bb19ac1fae9502cfed75dd6aa4577d3f8d49d1fdd7e17d9c47708c5d8ead5",
-        "sha256_zone": "f5baa38f49163ddebba327f96ef059ad718ff222b220dae08d811934a6377e76",
+        "sha256_zone": "4620f390a2863eac572640fe63dc2ba743bf16f3a065dc01b60f54ea0345bd4b",
         "zone": "alg14/valid.zone"
       },
       "wildcard": {
@@ -519,7 +519,7 @@
         },
         "scenario": "wildcard",
         "sha256_ds": "e928281de32587299c19f3d8a661a38fd9f95c55418ff6d85483a75faa71280b",
-        "sha256_zone": "570bb13406164f0b7ea3f8df18ea1f920a03825b04ab0bf6e943e2f90165b71e",
+        "sha256_zone": "ed6e06700bc0cfbab5f69e95e5bd68da2f44c08e3711b7a0e919c2ef266fda21",
         "zone": "alg14/wildcard.zone"
       }
     },
@@ -1562,7 +1562,7 @@
       }
     }
   },
-  "signer_sha256": "5229da927d8954285083fce9f263eec97b2e6b61e8fbaa0cc77a9167dbb19ba0",
+  "signer_sha256": "626424adbdcb6acb052c823d1377cbc8c731f58066c19187b122e10aa7da446e",
   "validity_days": 30,
   "warning": "Test-only RSA, ECDSA P-256/P-384, Ed25519, Ed448 and ML-DSA-44 keys; not for production use."
 }

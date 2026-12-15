@@ -87,6 +87,7 @@ jobs:
 
           mkdir -p "$WORK/assay-tests"
           python3 assay/test-verifier.py --work-dir "$WORK/assay-tests"
+          python3 tests/test-service-auth.py --work-dir "$WORK/service-auth"
 
           cat > "$WORK/ci.zone" <<'EOF'
           $ORIGIN ci.test.

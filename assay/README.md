@@ -6,7 +6,10 @@ cSHAKE128 and the MTL Merkle path are implemented in Python.
 
 - `verify-mtl19.py` — verifies every RRSIG for algorithms 7, 8, 10, 13,
   14, 15, 16, 18 and 19 in a signed zone and checks DS digests (including
-  `DS`/`CDS`/`CDNSKEY` RDATA). Usage:
+  `DS`/`CDS`/`CDNSKEY` RDATA). RDATA parsing and wire encoding cover A, NS,
+  CNAME, SOA, HINFO, PTR, MX, TXT, RP, AAAA, SRV, NAPTR, CERT, DNAME, DS,
+  SSHFP, RRSIG, NSEC, DNSKEY, NSEC3, NSEC3PARAM, TLSA, SMIMEA, CDS, CDNSKEY,
+  OPENPGPKEY, ZONEMD, SVCB, HTTPS, URI and CAA via shared `dns_rdata.py`. Usage:
   `python3 verify-mtl19.py <signed-zone> [expected-ds-sha256]`.
   - Enforces DNSKEY protocol 3, Zone Key flag, revoked-key exclusion,
     RRSIG signer, Labels, covered type and validity window.
@@ -38,5 +41,9 @@ cSHAKE128 and the MTL Merkle path are implemented in Python.
   coverage, CDS/CDNSKEY round-trip and corrupt-signature rejection, new
   algorithm vectors with JSON results, and ZONEMD trailing `$ORIGIN` apex
   handling.
+- `../tests/test-service-auth.py` — service-authentication record signed-zone
+  and wire tests (30 checks). `../tests/differential.py` — differential
+  checks against cryptography, BIND, liboqs and patched ldns (21 checks in
+  `evidence/differential-20261216/`).
 
 Usage examples are in `../README.md` and `../BUILD.md`.

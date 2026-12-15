@@ -43,6 +43,12 @@ world-first, priority or production-readiness claim is made.
   `evidence/alg19-audit-20261214/`.
 - **CDS/CDNSKEY:** Mint and Assay support types 59/60. Evidence:
   `evidence/cds-cdnskey-20261215/`.
+- **Record coverage and differential:** shared `dns_rdata.py` supports TLSA,
+  SMIMEA, SSHFP, OPENPGPKEY, CERT, DNAME, NAPTR, URI, HINFO, RP and
+  HTTPS/SVCB alongside existing types; service-auth signed-zone checks pass
+  30 checks, and differential checks pass 21 checks against cryptography,
+  BIND 9.21.28, liboqs and patched ldns. Evidence:
+  `evidence/differential-20261216/`, `docs/RECORD-COVERAGE.md`.
 - **New algorithms (2026-12-16):** Mint and Assay support 7/10/14/15/16;
   vectors, 90 fixture scenarios and regression checks pass. Evidence:
   `evidence/algorithm-support-20261216/` and `docs/ALGORITHMS.md`.
