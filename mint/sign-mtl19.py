@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Independent DNSSEC algorithm 19 (MTL-ML-DSA-44) zone signer.
+"""Independent DNSSEC algorithm 8/13/18/19 zone signer.
 
 Does not use Verisign's MTL library, patched ldns, patched NSD or patched
-Unbound. It implements the full-signature (MTL-Type 0x01) construction from
-draft-kaizer-dnsop-ml-mtl-dnssec-05 in Python and uses OpenSSL's ML-DSA-44
-implementation for the ladder signature.
+Unbound. Algorithm 19 implements the full-signature (MTL-Type 0x01)
+construction from draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05 in Python and uses
+OpenSSL's ML-DSA-44 implementation for the ladder signature. Algorithm 8 is
+RSA/SHA-256 with RFC 3110 DNSKEY encoding; algorithm 13 is ECDSA P-256;
+algorithm 18 is ML-DSA-44.
 
-Signed zone output uses full RRSIGs only, an NSEC chain, one KSK and one ZSK
-(or a single CSK when --zsk is omitted).
+Signed zone output uses an NSEC chain (or NSEC3 with --nsec3), one KSK and
+one ZSK (or a single CSK when --zsk is omitted).
 
 Dependencies: Python 3, OpenSSL 3.5+ with ML-DSA-44.
 """
@@ -369,7 +371,73 @@ def der_tlv(data, off):
     return tag, data[off:off + l], off + l
 
 
+SUPPORTED_ALGORITHMS = (8, 13, 18, 19)
+ALGORITHM_NAMES = {
+    8: 'RSA/SHA-256',
+    13: 'ECDSA P-256',
+    18: 'ML-DSA-44',
+    19: 'MTL-ML-DSA-44',
+}
+
+
+def der_positive_int(data, off, label):
+    tag, val, off = der_tlv(data, off)
+    if tag != 0x02 or not val:
+        raise ValueError(f'{label} is not a DER INTEGER')
+    if val[0] & 0x80:
+        raise ValueError(f'{label} is negative')
+    val = val.lstrip(b'\x00')
+    if not val:
+        raise ValueError(f'{label} is zero')
+    return val, off
+
+
+def encode_rsa_dnskey(e, n):
+    """Encode RSA public key as RFC 3110 DNSKEY algorithm-specific data."""
+    if e <= 0 or n <= 0:
+        raise ValueError('RSA exponent and modulus must be positive')
+    eb = e.to_bytes((e.bit_length() + 7) // 8, 'big')
+    nb = n.to_bytes((n.bit_length() + 7) // 8, 'big')
+    if len(eb) > 512 or len(nb) > 512:
+        raise ValueError('RSA exponent and modulus are limited to 4096 bits')
+    if len(eb) <= 255:
+        return bytes([len(eb)]) + eb + nb
+    return b'\x00' + struct.pack('>H', len(eb)) + eb + nb
+
+
+def parse_rsa_dnskey(pub):
+    """Parse RFC 3110 RSA DNSKEY data into (e, n, modulus_octet_length)."""
+    if not pub:
+        raise ValueError('empty RSA DNSKEY')
+    if pub[0] == 0:
+        if len(pub) < 3:
+            raise ValueError('truncated RSA exponent length')
+        elen = int.from_bytes(pub[1:3], 'big')
+        off = 3
+        if elen <= 255:
+            raise ValueError('non-minimal RSA exponent length')
+    else:
+        elen = pub[0]
+        off = 1
+    if elen == 0 or off + elen >= len(pub):
+        raise ValueError('truncated RSA DNSKEY')
+    eb = pub[off:off + elen]
+    nb = pub[off + elen:]
+    if eb[0] == 0 or nb[0] == 0:
+        raise ValueError('leading zero in RSA exponent or modulus')
+    e = int.from_bytes(eb, 'big')
+    n = int.from_bytes(nb, 'big')
+    if e.bit_length() > 4096:
+        raise ValueError('RSA exponent exceeds 4096 bits')
+    bits = n.bit_length()
+    if not 512 <= bits <= 4096:
+        raise ValueError(f'RSA modulus size {bits} outside RFC 5702 range 512..4096')
+    return e, n, len(nb)
+
+
 def load_key(path, algorithm=19):
+    if algorithm not in SUPPORTED_ALGORITHMS:
+        raise ValueError(f'unsupported algorithm {algorithm}')
     p = subprocess.run(['openssl', 'pkey', '-in', path, '-pubout', '-outform', 'DER'],
                        capture_output=True)
     if p.returncode != 0:
@@ -384,6 +452,19 @@ def load_key(path, algorithm=19):
         raise ValueError('unexpected SPKI structure')
     if not bitstr or bitstr[0] != 0:
         raise ValueError('unexpected BIT STRING')
+    if algorithm == 8:
+        if bytes.fromhex('06092a864886f70d010101') not in algid:
+            raise ValueError(f'{path}: not an RSA key')
+        seq_der = bitstr[1:]
+        tag, rsa_body, end = der_tlv(seq_der, 0)
+        if tag != 0x30 or end != len(seq_der):
+            raise ValueError(f'{path}: unexpected RSA public key structure')
+        nbytes, off = der_positive_int(rsa_body, 0, 'RSA modulus')
+        ebytes, off = der_positive_int(rsa_body, off, 'RSA exponent')
+        if off != len(rsa_body):
+            raise ValueError(f'{path}: trailing bytes in RSA public key')
+        return encode_rsa_dnskey(int.from_bytes(ebytes, 'big'),
+                                 int.from_bytes(nbytes, 'big'))
     if algorithm == 13:
         if bytes.fromhex('06072a8648ce3d0201') not in algid:
             raise ValueError(f'{path}: not an EC key')
@@ -415,8 +496,8 @@ def der_ecdsa_raw(der):
 
 class SignerKey:
     def __init__(self, path, flags, algorithm):
-        if algorithm not in (13, 18, 19):
-            raise ValueError('algorithm must be 13, 18 or 19')
+        if algorithm not in SUPPORTED_ALGORITHMS:
+            raise ValueError(f'algorithm must be one of {", ".join(str(a) for a in SUPPORTED_ALGORITHMS)}')
         self.path = path
         self.flags = flags
         self.algorithm = algorithm
@@ -436,6 +517,17 @@ class SignerKey:
             sf = os.path.join(td, 'sig.bin')
             with open(mf, 'wb') as f:
                 f.write(msg)
+            if self.algorithm == 8:
+                p = subprocess.run(['openssl', 'dgst', '-sha256', '-sign', self.path,
+                                    '-out', sf, mf], capture_output=True)
+                if p.returncode != 0:
+                    raise RuntimeError(f'OpenSSL RSA sign failed: {p.stderr.decode().strip()}')
+                sig = open(sf, 'rb').read()
+                _, _, modulus_len = parse_rsa_dnskey(self.pub)
+                if len(sig) != modulus_len:
+                    raise RuntimeError(
+                        f'RSA signature length {len(sig)} != modulus length {modulus_len}')
+                return sig
             if self.algorithm == 13:
                 p = subprocess.run(['openssl', 'dgst', '-sha256', '-sign', self.path,
                                     '-out', sf, mf], capture_output=True)
@@ -611,7 +703,7 @@ def parse_faults(values):
         alg = None
         if alg_s:
             alg = int(alg_s)
-            if alg not in (13, 18, 19):
+            if alg not in SUPPORTED_ALGORITHMS:
                 raise ValueError(f'bad fault algorithm {alg}')
         out.append((name, alg))
     return out
@@ -622,12 +714,13 @@ def fault_matches(faults, name, alg):
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Independent DNSSEC algorithms 13/18/19 signer')
+    ap = argparse.ArgumentParser(description='Independent DNSSEC algorithms 8/13/18/19 signer')
     ap.add_argument('zone', help='unsigned input zone file')
     ap.add_argument('--ksk', help='private key PEM for the KSK (single-algorithm mode)')
     ap.add_argument('--zsk', help='private key PEM for the ZSK (default: same as KSK)')
-    ap.add_argument('--algorithm', type=int, choices=(13, 18, 19), default=19,
-                    help='13 = ECDSA P-256, 18 = ML-DSA-44, 19 = MTL-ML-DSA-44 (default: 19)')
+    ap.add_argument('--algorithm', type=int, choices=SUPPORTED_ALGORITHMS, default=19,
+                    help='8 = RSA/SHA-256, 13 = ECDSA P-256, 18 = ML-DSA-44, '
+                         '19 = MTL-ML-DSA-44 (default: 19)')
     ap.add_argument('--alg-key', action='append', metavar='ALG:KSK[:ZSK]',
                     help='add or combine an algorithm key set; repeat for multi-algorithm')
     ap.add_argument('--extra-ksk', action='append', default=[], metavar='ALG:PATH[:sign]',
@@ -669,7 +762,7 @@ def main():
                 alg = int(parts[0])
             except ValueError:
                 ap.error(f'bad --alg-key algorithm {parts[0]!r}')
-            if alg not in (13, 18, 19):
+            if alg not in SUPPORTED_ALGORITHMS:
                 ap.error(f'bad --alg-key algorithm {alg}')
             key_specs.append((alg, parts[1], parts[2] if len(parts) == 3 else parts[1]))
     else:

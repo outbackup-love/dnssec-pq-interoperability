@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate symmetric algorithm 18/19 failure-zone fixtures with sign-mtl19.py."""
+"""Generate symmetric algorithm 8/18/19 failure-zone fixtures with sign-mtl19.py."""
 import argparse
 import hashlib
 import importlib.util
@@ -11,6 +11,8 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SIGNER = os.path.join(HERE, 'sign-mtl19.py')
+
+from test_rsa_keys import RSA_KSK_PEM, RSA_ZSK_PEM
 
 
 def load_signer():
@@ -103,9 +105,15 @@ def main():
         zsk_path = os.path.join(td, 'zsk.pem')
         generate_key(KSK_SEED, ksk_path)
         generate_key(ZSK_SEED, zsk_path)
+        rsa_ksk_path = os.path.join(td, 'rsa-ksk.pem')
+        rsa_zsk_path = os.path.join(td, 'rsa-zsk.pem')
+        with open(rsa_ksk_path, 'w') as f:
+            f.write(RSA_KSK_PEM)
+        with open(rsa_zsk_path, 'w') as f:
+            f.write(RSA_ZSK_PEM)
         manifest = {
-            'description': 'Symmetric DNSSEC algorithm 18/19 failure-zone fixtures',
-            'warning': 'Test-only ML-DSA-44 key seeds; not for production use.',
+            'description': 'Symmetric DNSSEC algorithm 8/18/19 failure-zone fixtures',
+            'warning': 'Test-only RSA private keys and ML-DSA-44 key seeds; not for production use.',
             'base_time': args.base_time,
             'inception': inc,
             'expiration': exp,
@@ -113,9 +121,11 @@ def main():
             'signer_sha256': hashlib.sha256(open(SIGNER, 'rb').read()).hexdigest(),
             'scenarios': {},
         }
-        for alg in (18, 19):
+        for alg in (8, 18, 19):
             alg_dir = os.path.join(args.out_dir, f'alg{alg}')
             os.makedirs(alg_dir, exist_ok=True)
+            key_ksk, key_zsk = ((rsa_ksk_path, rsa_zsk_path) if alg == 8
+                                else (ksk_path, zsk_path))
             alg_entry = {}
             for scenario, opts, description in SCENARIOS:
                 apex = f'alg{alg}-{scenario}.suite.sk8scott.love.'
@@ -125,12 +135,14 @@ def main():
                 signed = os.path.join(alg_dir, f'{scenario}.zone')
                 ds_path = os.path.join(alg_dir, f'{scenario}.ds')
                 cmd = [sys.executable, SIGNER, unsigned, '--algorithm', str(alg),
-                       '--ksk', ksk_path, '--zsk', zsk_path,
+                       '--ksk', key_ksk, '--zsk', key_zsk,
                        '--out', signed, '--ds-out', ds_path,
                        '--inception', inc, '--expiration', exp,
                        '--now', args.base_time,
-                       '--work-dir', td, '--deterministic', '--seed-hex', TREE_SEED,
-                       '--quiet']
+                       '--work-dir', td]
+                if alg != 8:
+                    cmd += ['--deterministic', '--seed-hex', TREE_SEED]
+                cmd += ['--quiet']
                 if 'fault' in opts:
                     cmd += ['--fault', opts['fault']]
                 if opts.get('nsec3'):

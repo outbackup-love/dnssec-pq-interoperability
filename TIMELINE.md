@@ -57,3 +57,9 @@ All dates 2026 UTC unless noted. Commit links point to this public repository.
   tag `33421`, parent DS2 tag `22027`; K1 tag `12597` retired from DNSKEY and
   retained for rollback. Evidence:
   `evidence/alg19-rollover19-cycle-20261215/`.
+- **2026-12-15** — Algorithm support notes and roadmap recorded in
+  `docs/ALGORITHMS.md` (target set 7, 8, 10, 13–19, 23; 17 last).
+  Algorithm 8 (RSA/SHA-256) added to Mint and Assay with RFC 3110 DNSKEY
+  encoding, RFC 5702 signatures, 39-check vectors including the RFC 5702
+  §6.1 example, and a 10-scenario fixture group; combined 8/18/19 fixture
+  run passes 30/30.

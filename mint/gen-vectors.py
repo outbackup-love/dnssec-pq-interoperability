@@ -19,6 +19,8 @@ import tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 SIGNER = os.path.join(HERE, 'sign-mtl19.py')
 
+from test_rsa_keys import RSA_KSK_PEM, RSA_ZSK_PEM
+
 
 def load_signer():
     spec = importlib.util.spec_from_file_location('mtl19_signer', SIGNER)
@@ -239,6 +241,46 @@ def main():
                 }
             keys[role] = entry
 
+        rsa_ksk_path = os.path.join(td, 'rsa-ksk.pem')
+        rsa_zsk_path = os.path.join(td, 'rsa-zsk.pem')
+        with open(rsa_ksk_path, 'w') as f:
+            f.write(RSA_KSK_PEM)
+        with open(rsa_zsk_path, 'w') as f:
+            f.write(RSA_ZSK_PEM)
+        rsa_signed = os.path.join(args.out_dir, 'vector.test.alg8.signed')
+        rsa_ds = os.path.join(args.out_dir, 'vector.test.alg8.ds')
+        run([sys.executable, SIGNER, zone_path, '--algorithm', '8',
+             '--ksk', rsa_ksk_path, '--zsk', rsa_zsk_path,
+             '--out', rsa_signed, '--ds-out', rsa_ds,
+             '--inception', INCEPTION, '--expiration', EXPIRATION,
+             '--work-dir', td, '--quiet'])
+        records8, rrsigs8 = parse_signed_zone(rsa_signed)
+        rsa_keys = {}
+        for role, path, flags in [('ksk', rsa_ksk_path, 257), ('zsk', rsa_zsk_path, 256)]:
+            pub = mod.load_key(path, 8)
+            e, n, modulus_octets = mod.parse_rsa_dnskey(pub)
+            rdata = struct.pack('>HBB', flags, 3, 8) + pub
+            rsa_keys[role] = {
+                'role': role, 'flags': flags,
+                'public_exponent': e,
+                'public_exponent_hex': e.to_bytes((e.bit_length() + 7) // 8, 'big').hex(),
+                'rsa_modulus_bits': n.bit_length(),
+                'rsa_modulus_octets': modulus_octets,
+                'public_key_hex': pub.hex(),
+                'public_key_base64': base64.b64encode(pub).decode('ascii'),
+                'dnskey_rdata_hex': rdata.hex(),
+                'key_tag': mod.key_tag(rdata),
+                'ds_sha256_hex': hashlib.sha256(
+                    mod.wire_name('vector.test.') + rdata).hexdigest().upper(),
+            }
+        rsa_algs = {
+            'signed_zone': os.path.basename(rsa_signed),
+            'ds_file': os.path.basename(rsa_ds),
+            'ds_text': open(rsa_ds).read(),
+            'rrsigs': [make_vector_rrsig(records8, r) for r in rrsigs8 if r['alg'] == 8],
+            'zone_sha256': hashlib.sha256(open(rsa_signed, 'rb').read()).hexdigest(),
+        }
+
     sample = bytes(range(64))
     vectors = {
         'description': 'Deterministic DNSSEC algorithm 18/19 known-answer vectors',
@@ -310,7 +352,60 @@ def main():
     with open(out_json, 'w') as f:
         json.dump(vectors, f, indent=2, sort_keys=True)
         f.write('\n')
+
+    rfc_pub_b64 = ('AwEAAcFcGsaxxdgiuuGmCkVImy4h99CqT7jwY3pexPGcnUFtR2Fh36BponcwtkZ4cAgtvd4Qs8P'
+                   'kxUdp6p/DlUmObdk=')
+    rfc_sig_b64 = ('kRCOH6u7l0QGy9qpC9l1sLncJcOKFLJ7GhiUOibu4teYp5VE9RncriShZNz85mwlMgNEa'
+                   'cFYK/lPtPiVYP4bwg==')
+    rfc_pub = base64.b64decode(rfc_pub_b64)
+    rfc_sig = base64.b64decode(rfc_sig_b64)
+    rfc_rr = {'owner': 'www.example.net.', 'ttl': 3600, 'type': 'A',
+              'rdata': ['192.0.2.91']}
+    rfc_rsig = {
+        'owner': 'www.example.net.', 'ttl': 3600, 'type': 'RRSIG',
+        'covered': 'A', 'alg': 8, 'labels': 3, 'ottl': 3600,
+        'exp': mod.parse_time('20300101000000'),
+        'inc': mod.parse_time('20000101000000'),
+        'tag': 9033, 'signer': 'example.net.',
+    }
+    rfc_msg = mod.signed_message([rfc_rr], rfc_rsig)
+    alg8_vectors = {
+        'format': 'alg8-vectors-v1',
+        'description': 'Deterministic DNSSEC algorithm 8 (RSA/SHA-256) known-answer vectors',
+        'generated': '2026-12-15',
+        'warning': 'Test-only RSA private keys in mint/test_rsa_keys.py; not for production use.',
+        'references': ['RFC 5702', 'RFC 3110'],
+        'openssl': subprocess.run(['openssl', 'version'], capture_output=True,
+                                  text=True).stdout.strip(),
+        'zone': vectors['zone'],
+        'keys': rsa_keys,
+        'algorithm8': rsa_algs,
+        'rfc5702': {
+            'reference': 'RFC 5702 section 6.1',
+            'owner': 'www.example.net.',
+            'type_covered': 'A',
+            'rdata': '192.0.2.91',
+            'original_ttl': 3600,
+            'algorithm': 8,
+            'labels': 3,
+            'inception': mod.parse_time('20000101000000'),
+            'expiration': mod.parse_time('20300101000000'),
+            'key_tag': 9033,
+            'signer': 'example.net.',
+            'rrsig_rdata_wo_sig_hex': mod.make_rrsig_rdata_wo_sig(rfc_rsig).hex(),
+            'signed_message_hex': rfc_msg.hex(),
+            'public_key_base64': rfc_pub_b64,
+            'public_key_hex': rfc_pub.hex(),
+            'signature_base64': rfc_sig_b64,
+            'signature_hex': rfc_sig.hex(),
+        },
+    }
+    out_alg8 = os.path.join(args.out_dir, 'alg8-vectors.json')
+    with open(out_alg8, 'w') as f:
+        json.dump(alg8_vectors, f, indent=2, sort_keys=True)
+        f.write('\n')
     print(out_json)
+    print(out_alg8)
 
 
 if __name__ == '__main__':

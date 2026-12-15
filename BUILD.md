@@ -8,8 +8,10 @@ validation, not for signing.
 
 ```sh
 python3 mint/verify-vectors.py --work-dir ./work
+python3 mint/verify-vectors.py mint/vectors/alg8-vectors.json --work-dir ./work
 python3 mint/gen-vectors.py --out-dir ./vectors-new --work-dir ./work
 python3 mint/verify-vectors.py ./vectors-new/alg19-vectors.json --work-dir ./work
+python3 mint/verify-vectors.py ./vectors-new/alg8-vectors.json --work-dir ./work
 ```
 
 Fixture generation uses the existing deterministic test seeds:

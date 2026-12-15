@@ -5,11 +5,20 @@ the lab snapshots cited. No world-first or priority claim is made.
 
 ## Supported by this repository
 
+- Algorithm 8 (RSA/SHA-256) signing and verification are implemented in
+  `mint/sign-mtl19.py` and `assay/verify-mtl19.py` without Verisign MTL,
+  ldns, NSD or Unbound code: RFC 3110 DNSKEY parsing/encoding, RFC 5702
+  RSASSA-PKCS1-v1_5/SHA-256 signatures, key tags and SHA-256 DS digests.
+  `mint/vectors/alg8-vectors.json` passes 39 checks including the RFC 5702
+  §6.1 published example; `mint/fixtures/alg8/` covers 10 failure
+  scenarios; the combined 8/18/19 fixture run passes 30/30.
+  - Evidence: `mint/vectors/alg8-vectors.json`, `mint/fixtures/alg8/`,
+    `mint/fixtures/validation-report.json`, `docs/ALGORITHMS.md`.
 - An independent algorithm 19 (MTL-ML-DSA-44) signer is implemented in
   `mint/sign-mtl19.py` without Verisign MTL, ldns, NSD or Unbound
   code. It uses Python cSHAKE128 and OpenSSL ML-DSA-44, implements the
-  draft-kaizer-05 full `0x01` format, and also signs algorithms 13 and 18 and
-  mixed-algorithm zones.
+  draft-kaizer-05 full `0x01` format, and also signs algorithms 8, 13 and 18
+  and mixed-algorithm zones.
   - Evidence: `docs/ALG19-INDEPENDENT-SIGNER-2026-12-15.md`,
     `docs/ALG19-MULTI-ALG-2026-12-15.md`,
     `evidence/alg19-independent-signer-20261215/`.
@@ -23,23 +32,23 @@ the lab snapshots cited. No world-first or priority claim is made.
   signatures, DNSKEY and DS. `mint/verify-vectors.py` reports
   `PASS 87 checks`; regeneration is byte-identical.
   - Evidence: `mint/vectors/`, `evidence/alg19-independent-signer-20261215/`.
-- Symmetric algorithm 18/19 failure fixtures cover 10 scenarios per
-  algorithm; patched Unbound validation: 20 scenarios, 0 failed checks.
+- Symmetric algorithm 8/18/19 failure fixtures cover 10 scenarios per
+  algorithm; patched NSD/Unbound validation: 30 scenarios, 0 failed checks.
   - Evidence: `mint/fixtures/`, `mint/fixtures/validation-report.json`.
 - Mixed-algorithm policy fixtures cover 11 scenarios; patched Unbound
   validation: 11 scenarios, 0 failed checks with `harden-algo-downgrade` on
   and off.
   - Evidence: `mint/policy-fixtures/`,
     `mint/policy-fixtures/validation-report.json`.
-- Assay modes: `--verify-present`, `--require-algorithms 13,18,19`,
+- Assay modes: `--verify-present`, `--require-algorithms 8,13,18,19`,
   `--at-time`, `--require-dnskey-signers`, plus strict DS-matched DNSKEY
   signer enforcement in `verify-chain.py`; `verify-vectors.py` refuses `-O`;
   EC key loading checks the P-256 curve OID. Evidence:
   `evidence/verifier-fixes-20261215/`.
 - The Assay (`assay/verify-mtl19.py`, `assay/verify-chain.py`) checks every
-  RRSIG in a zone for algorithms 13, 18 and 19 using OpenSSL and its own
+  RRSIG in a zone for algorithms 8, 13, 18 and 19 using OpenSSL and its own
   cSHAKE128/Merkle path implementation, and `verify-chain.py` verifies the
-  chain from root anchors to the child zone.
+  chain from algorithm-8 root anchors to the child zone.
   - Evidence: `assay/`, `evidence/alg19-audit-20261214/`.
 - Patch audit records the Verisign fork changes: MTL cSHAKE128
   implementation (revised 2026-12-15: bounds-safe streaming sponge,

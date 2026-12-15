@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Independent verifier for DNSSEC algorithms 13, 18 and 19.
+"""Independent verifier for DNSSEC algorithms 8, 13, 18 and 19.
 
 Does not use the Verisign forks, mtllib or unbound: cSHAKE128 is implemented
 from SP 800-185, the Merkle path is walked from draft-kaiser-05 sections 5.1
-and 5.2, and ML-DSA-44 / ECDSA P-256 signatures are checked with OpenSSL.
+and 5.2, and RSA/SHA-256, ECDSA P-256 and ML-DSA-44 signatures are checked
+with OpenSSL.
 """
 import argparse
 import base64
@@ -17,7 +18,8 @@ import subprocess
 import sys
 import time
 
-ap = argparse.ArgumentParser(description='Independent DNSSEC verifier for algorithms 13/18/19')
+ap = argparse.ArgumentParser(description='Independent DNSSEC verifier for algorithms 8/13/18/19')
+SUPPORTED_ALGORITHMS = (8, 13, 18, 19)
 ap.add_argument('zone', nargs='?', default=
                 "/home/drives/agents/scratch/alg19/nineteen/nineteen.polkadot.signed")
 ap.add_argument('expected_ds', nargs='?')
@@ -387,6 +389,59 @@ def ecdsa_verify(msg, pub, sig):
     return p.returncode == 0, p.stdout.strip() + p.stderr.strip()
 
 
+def rsa_dnskey_parts(pub):
+    if not pub:
+        raise ValueError('empty RSA DNSKEY')
+    if pub[0] == 0:
+        if len(pub) < 3:
+            raise ValueError('truncated RSA exponent length')
+        elen = int.from_bytes(pub[1:3], 'big')
+        off = 3
+        if elen <= 255:
+            raise ValueError('non-minimal RSA exponent length')
+    else:
+        elen = pub[0]
+        off = 1
+    if elen == 0 or off + elen >= len(pub):
+        raise ValueError('truncated RSA DNSKEY')
+    eb = pub[off:off + elen]
+    nb = pub[off + elen:]
+    if eb[0] == 0 or nb[0] == 0:
+        raise ValueError('leading zero in RSA exponent or modulus')
+    e = int.from_bytes(eb, 'big')
+    n = int.from_bytes(nb, 'big')
+    if e.bit_length() > 4096:
+        raise ValueError('RSA exponent exceeds 4096 bits')
+    bits = n.bit_length()
+    if not 512 <= bits <= 4096:
+        raise ValueError(f'RSA modulus size {bits} outside RFC 5702 range 512..4096')
+    return e, n, len(nb)
+
+
+def rsa_verify(msg, pub, sig):
+    try:
+        e, n, modulus_len = rsa_dnskey_parts(pub)
+    except ValueError as exc:
+        return False, f'bad RSA DNSKEY: {exc}'
+    if len(sig) != modulus_len:
+        return False, f'RSA signature length {len(sig)} != modulus length {modulus_len}'
+    algid = bytes.fromhex('300d06092a864886f70d0101010500')
+    rsapub = der_int(n) + der_int(e)
+    rsapub_seq = b'\x30' + der_len(len(rsapub)) + rsapub
+    bitstr = b'\x03' + der_len(len(rsapub_seq) + 1) + b'\x00' + rsapub_seq
+    spki = b'\x30' + der_len(len(algid) + len(bitstr)) + algid + bitstr
+    open(f'{WORK}/rsa-pub.der', 'wb').write(spki)
+    open(f'{WORK}/rsa-msg.bin', 'wb').write(msg)
+    open(f'{WORK}/rsa-sig.bin', 'wb').write(sig)
+    subprocess.run(['openssl', 'pkey', '-pubin', '-inform', 'DER',
+                    '-in', f'{WORK}/rsa-pub.der', '-out', f'{WORK}/rsa-pub.pem'],
+                   check=True, capture_output=True)
+    p = subprocess.run(['openssl', 'dgst', '-sha256', '-verify', f'{WORK}/rsa-pub.pem',
+                        '-signature', f'{WORK}/rsa-sig.bin', f'{WORK}/rsa-msg.bin'],
+                       capture_output=True, text=True)
+    return p.returncode == 0, p.stdout.strip() + p.stderr.strip()
+
+
 rrs = parse_zone(ZONE)
 by_type = {}
 rrsigs = []
@@ -432,7 +487,7 @@ print('evaluation_time_utc:', datetime.datetime.fromtimestamp(
     EVAL_TIME, datetime.timezone.utc).strftime('%Y%m%d%H%M%S'))
 
 all_rrsets = set(by_type.keys())
-valid_rrsets_by_alg = {13: set(), 18: set(), 19: set()}
+valid_rrsets_by_alg = {alg: set() for alg in SUPPORTED_ALGORITHMS}
 valid_dnskey_signers = set()
 ok = True
 
@@ -441,7 +496,7 @@ for rsig in rrsigs:
     key_ident = (rsig['covered'], rsig['owner'].lower())
     rrset = by_type.get(key_ident)
     label = f'ALG{alg}'
-    if alg not in (13, 18, 19):
+    if alg not in SUPPORTED_ALGORITHMS:
         print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: unsupported algorithm')
         ok = False
         continue
@@ -469,8 +524,11 @@ for rsig in rrsigs:
             elif alg == 18:
                 sig_ok, out = mldsa_verify(msg, candidate['key'], rsig['sig'])
                 path_ok = True
-            else:
+            elif alg == 13:
                 sig_ok, out = ecdsa_verify(msg, candidate['key'], rsig['sig'])
+                path_ok = True
+            else:
+                sig_ok, out = rsa_verify(msg, candidate['key'], rsig['sig'])
                 path_ok = True
         except Exception as exc:
             path_ok, sig_ok, out = False, False, f'error: {exc}'
@@ -486,12 +544,12 @@ for rsig in rrsigs:
     else:
         ok = False
 
-if not any(rsig['alg'] in (13, 18, 19) for rsig in rrsigs):
+if not any(rsig['alg'] in SUPPORTED_ALGORITHMS for rsig in rrsigs):
     print('no supported RRSIGs found')
     ok = False
 
 for alg in required_algs:
-    if alg not in (13, 18, 19):
+    if alg not in SUPPORTED_ALGORITHMS:
         print(f'FAIL: unsupported required algorithm {alg}')
         ok = False
         continue

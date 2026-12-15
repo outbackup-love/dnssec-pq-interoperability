@@ -1,6 +1,6 @@
 {
   "base_time": "20261215000000",
-  "description": "Symmetric DNSSEC algorithm 18/19 failure-zone fixtures",
+  "description": "Symmetric DNSSEC algorithm 8/18/19 failure-zone fixtures",
   "expiration": "20270114000000",
   "inception": "20261215000000",
   "scenarios": {
@@ -349,9 +349,182 @@
         "sha256_zone": "eca03dac27d64294b33db79e394a84fe8d8c24681e1b2998fcef826695687bf0",
         "zone": "alg19/wildcard.zone"
       }
+    },
+    "alg8": {
+      "bad-a": {
+        "apex": "alg8-bad-a.suite.sk8scott.love.",
+        "correct_ds": null,
+        "description": "apex A RRSIG corrupted",
+        "ds": "alg8/bad-a.ds",
+        "expect": {
+          "apex-a": "bogus",
+          "www": "secure"
+        },
+        "options": {
+          "fault": "bad-a"
+        },
+        "scenario": "bad-a",
+        "sha256_ds": "cd643a47a100fb631269d7e97216a9a443470a8ec9f9cae90ec3e55b9579215e",
+        "sha256_zone": "b3368a18fc9ed8e03bf3cb78f5938a6c09bd50c0b4fc954d6520ad62b6beda51",
+        "zone": "alg8/bad-a.zone"
+      },
+      "bad-dnskey": {
+        "apex": "alg8-bad-dnskey.suite.sk8scott.love.",
+        "correct_ds": null,
+        "description": "DNSKEY RRSIG corrupted",
+        "ds": "alg8/bad-dnskey.ds",
+        "expect": {
+          "apex-a": "bogus",
+          "www": "bogus"
+        },
+        "options": {
+          "fault": "bad-dnskey"
+        },
+        "scenario": "bad-dnskey",
+        "sha256_ds": "8ac26d119ad5782b406a0b6d43e8a46e04fc4a6be0ebdb1b1ef6341918ea998a",
+        "sha256_zone": "2a44f1a5de65cf61d5a22e004075639efc977e4d6ea02cc0b36bc9b8443d44f4",
+        "zone": "alg8/bad-dnskey.zone"
+      },
+      "badds": {
+        "apex": "alg8-badds.suite.sk8scott.love.",
+        "correct_ds": "alg8-badds.suite.sk8scott.love.\tIN\tDS\t32804 8 2 E03AD2C5CFAE08FAFDA911805A7E0EF34E5F9DA8B682A31D6B80D64053EAAE3A",
+        "description": "parent DS digest does not match KSK",
+        "ds": "alg8/badds.ds",
+        "expect": {
+          "apex-a": "bogus",
+          "www": "bogus"
+        },
+        "options": {
+          "badds": true
+        },
+        "scenario": "badds",
+        "sha256_ds": "6ece27639ce64452ebda89c1b05dba587f105079578a87cb532716f093419c5d",
+        "sha256_zone": "2efc3f6d176f3d2d491595c30b5e1663db729fe6f44f12a094276683cf9c2436",
+        "zone": "alg8/badds.zone"
+      },
+      "expired-a": {
+        "apex": "alg8-expired-a.suite.sk8scott.love.",
+        "correct_ds": null,
+        "description": "apex A RRSIG expired",
+        "ds": "alg8/expired-a.ds",
+        "expect": {
+          "apex-a": "bogus",
+          "www": "secure"
+        },
+        "options": {
+          "fault": "expired-a"
+        },
+        "scenario": "expired-a",
+        "sha256_ds": "d2ae5c3f6527c54f255629a8ce2f14218c2366ac8997dd61ab0b8b041cc406db",
+        "sha256_zone": "c5a1cccb34c19c5caf61b157ec2c0d048588cb02f60ff8a456e248711953ef2c",
+        "zone": "alg8/expired-a.zone"
+      },
+      "expired-dnskey": {
+        "apex": "alg8-expired-dnskey.suite.sk8scott.love.",
+        "correct_ds": null,
+        "description": "DNSKEY RRSIG expired",
+        "ds": "alg8/expired-dnskey.ds",
+        "expect": {
+          "apex-a": "bogus",
+          "www": "bogus"
+        },
+        "options": {
+          "fault": "expired-dnskey"
+        },
+        "scenario": "expired-dnskey",
+        "sha256_ds": "c2a12e5589e1b5b8dd201643a3daedba66ddb3fcdbf15894d48e2e741bc9c23d",
+        "sha256_zone": "907cb10d7ef1890ddb9c656217578ad799111ff50f3e50797398334af98c8b02",
+        "zone": "alg8/expired-dnskey.zone"
+      },
+      "future-a": {
+        "apex": "alg8-future-a.suite.sk8scott.love.",
+        "correct_ds": null,
+        "description": "apex A RRSIG inception in future",
+        "ds": "alg8/future-a.ds",
+        "expect": {
+          "apex-a": "bogus",
+          "www": "secure"
+        },
+        "options": {
+          "fault": "future-a"
+        },
+        "scenario": "future-a",
+        "sha256_ds": "542a773d1276872f9b44175ddf566c430465f162a92ed0ba273b9df68f39e2c5",
+        "sha256_zone": "450ae725205ac9d602b273df214253b650d045c27238eeb889b9a6633bf5297d",
+        "zone": "alg8/future-a.zone"
+      },
+      "future-dnskey": {
+        "apex": "alg8-future-dnskey.suite.sk8scott.love.",
+        "correct_ds": null,
+        "description": "DNSKEY RRSIG inception in future",
+        "ds": "alg8/future-dnskey.ds",
+        "expect": {
+          "apex-a": "bogus",
+          "www": "bogus"
+        },
+        "options": {
+          "fault": "future-dnskey"
+        },
+        "scenario": "future-dnskey",
+        "sha256_ds": "4945d3b2a2c72151cd3db8965263b37e22a44eba3d5425ec6042d37a2c81112f",
+        "sha256_zone": "3a53161fc196c1b69719104dc8dd0b138be011b7559a381edeb74efc672e0211",
+        "zone": "alg8/future-dnskey.zone"
+      },
+      "nsec3": {
+        "apex": "alg8-nsec3.suite.sk8scott.love.",
+        "correct_ds": null,
+        "description": "NSEC3 denial of existence",
+        "ds": "alg8/nsec3.ds",
+        "expect": {
+          "denial": "nsec3",
+          "nxdomain": "secure",
+          "www": "secure"
+        },
+        "options": {
+          "nsec3": true
+        },
+        "scenario": "nsec3",
+        "sha256_ds": "bd4e420ba146d293420e0541fa9397c1621b20439a0d2270f6f86c41ae3dc863",
+        "sha256_zone": "dcc71ea7a63bd27768f1fb2eabc01718f6bb82bfdd278af26ccfd0b51bd75bc6",
+        "zone": "alg8/nsec3.zone"
+      },
+      "valid": {
+        "apex": "alg8-valid.suite.sk8scott.love.",
+        "correct_ds": null,
+        "description": "secure NSEC zone",
+        "ds": "alg8/valid.ds",
+        "expect": {
+          "denial": "nsec",
+          "nxdomain": "secure",
+          "www": "secure"
+        },
+        "options": {},
+        "scenario": "valid",
+        "sha256_ds": "b6f1b72ae719c54eef1319813a0814650e23cc096842d3d2f37f6a5572ea0988",
+        "sha256_zone": "1510d4bf1cabc3b476841b205133c20b8e0783629bf11825005a1c18452ce554",
+        "zone": "alg8/valid.zone"
+      },
+      "wildcard": {
+        "apex": "alg8-wildcard.suite.sk8scott.love.",
+        "correct_ds": null,
+        "description": "signed wildcard answer",
+        "ds": "alg8/wildcard.ds",
+        "expect": {
+          "wildcard_name": "anything.alg8-wildcard.suite.sk8scott.love.",
+          "wildcard_query": "secure",
+          "www": "secure"
+        },
+        "options": {
+          "wildcard": true
+        },
+        "scenario": "wildcard",
+        "sha256_ds": "c09ce422a8afd000d711fe7de2f4e13d7c252c857aa507166426b6a4e0b8decd",
+        "sha256_zone": "8a269900b9f30104a2b99eb5961520ec4f192f4603988bc78c3003aa2c323de9",
+        "zone": "alg8/wildcard.zone"
+      }
     }
   },
-  "signer_sha256": "e0d0c7d9f7bb0819eff19f5a393479ffd949de3025cb65fed8474716ab65ef75",
+  "signer_sha256": "8220534a7a1744fadd3df8c1fbea82dd41470e2f0ed99dd866c16cc876702be3",
   "validity_days": 30,
-  "warning": "Test-only ML-DSA-44 key seeds; not for production use."
+  "warning": "Test-only RSA private keys and ML-DSA-44 key seeds; not for production use."
 }

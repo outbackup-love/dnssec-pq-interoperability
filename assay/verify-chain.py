@@ -6,7 +6,7 @@ Verifies:
   love. DS/DNSKEY (alg 13 ECDSA P-256)
   sk8scott.love. DS/DNSKEY (alg 13)
   child DS RRset and child DNSKEY DS digest matches (13/18/19)
-  child zone signatures by verify-mtl19.py (13/18/19)
+  child zone signatures by verify-mtl19.py (8/13/18/19)
 
 Uses live authoritative DNS via `dig`, OpenSSL for RSA/ECDSA, and has no
 Verisign/Mtl/Unbound code.

@@ -1,19 +1,21 @@
-# DNSSEC post-quantum interoperability — algorithms 13, 18 and 19
+# DNSSEC post-quantum interoperability — algorithms 8, 13, 18 and 19
 
 [![CI](https://github.com/outbackup-love/dnssec-pq-interoperability/actions/workflows/ci.yml/badge.svg)](https://github.com/outbackup-love/dnssec-pq-interoperability/actions/workflows/ci.yml)
 
-Lab material for DNSSEC algorithm 18 (ML-DSA-44), algorithm 19
-(MTL-ML-DSA-44), algorithm 13 (ECDSA P-256) baselines, deterministic
-known-answer vectors, failure fixtures and mixed-algorithm policy fixtures.
+Lab material for DNSSEC algorithm 8 (RSA/SHA-256), algorithm 13 (ECDSA
+P-256), algorithm 18 (ML-DSA-44), algorithm 19 (MTL-ML-DSA-44),
+deterministic known-answer vectors, failure fixtures and mixed-algorithm
+policy fixtures. The broader algorithm roadmap is in `docs/ALGORITHMS.md`.
 
 No production keys, credentials or customer data are in this repository.
-Test-only key seeds in the generator scripts are public test material.
+Test-only key seeds and RSA keys in generator material are public test
+material; they are not for production use.
 
 ## Contents
 
-- `mint/` — the Mint: standalone Python signer for algorithms 13/18/19
+- `mint/` — the Mint: standalone Python signer for algorithms 8/13/18/19
   (`sign-mtl19.py`), deterministic vectors (`vectors/`), symmetric algorithm
-  18/19 failure fixtures (`fixtures/`), mixed algorithm policy fixtures
+  8/18/19 failure fixtures (`fixtures/`), mixed algorithm policy fixtures
   (`policy-fixtures/`), rollover staged fixtures (`rollover-lab/`), live/lab
   rollover and recovery scripts (`rollover/`), generators and validators.
   Details in `mint/README.md`, `mint/vectors/README.md`,
@@ -22,24 +24,31 @@ Test-only key seeds in the generator scripts are public test material.
   public test zones: the cSHAKE128 patch for `mtl_hash.c` (draft-05 §5.2),
   algorithm 19 constants, full-only signing/serving, OpenSSL 4 build fix.
 - `assay/` — the Assay: offline verifier `verify-mtl19.py` (checks every
-  RRSIG for 13/18/19 and DS digests) and `verify-chain.py` (root trust anchor
-  through parent zones), plus root anchors.
+  RRSIG for 8/13/18/19 and DS digests) and `verify-chain.py` (root trust
+  anchor through parent zones), plus root anchors.
 - `evidence/` — public-only snapshots: Mint signer evidence,
   stock-NSD wire test, patch and Assay audit, and public test-zone captures.
-- `docs/` — lab notes, claim wording, timeline and build notes.
+- `docs/` — lab notes, claim wording, timeline and build notes; algorithm
+  registry status, target set and roadmap in `docs/ALGORITHMS.md`.
 - `LICENSE`, `LICENSES/` — BSD 3-Clause for original work; upstream licence
   texts and notices for the Verisign-fork patches.
 
 ## Status
 
+- Algorithm 8 (RSA/SHA-256): Mint and Assay support RFC 3110 DNSKEY
+  encoding, RFC 5702 RSASSA-PKCS1-v1_5 signatures, key tags and SHA-256 DS
+  digests. Evidence: `mint/vectors/alg8-vectors.json` (39 checks including
+  the RFC 5702 §6.1 example), `mint/fixtures/alg8/` (10 scenarios) and
+  `docs/ALGORITHMS.md`.
 - The Mint (independent signer) produces algorithm 18 and 19 zones, serves
   them unchanged through stock NSD 4.10.1, and validates at patched Unbound
   1.21.0 with `MTL signature (19) - Full Signature Verification SUCCESS!`.
 - Deterministic vectors: `mint/verify-vectors.py` checks 87 items
   (cSHAKE128, leaf/internal hashes, Merkle paths, signed ladders, full
-  signatures, DNSKEY and DS for algorithms 18 and 19).
-- Symmetric single-algorithm fixtures: 20 scenarios (10 each for 18 and 19),
-  validated with patched NSD/Unbound: 20 scenarios, 0 failed checks.
+  signatures, DNSKEY and DS for algorithms 18 and 19) and 39 items for
+  algorithm 8.
+- Symmetric single-algorithm fixtures: 30 scenarios (10 each for 8, 18 and
+  19), validated with patched NSD/Unbound: 30 scenarios, 0 failed checks.
 - Mixed policy fixtures: 11 scenarios (13+18, 13+19, 18+19, 13+18+19 and
   downgrade/upgrade pairs), validated with patched Unbound in harden on/off
   modes: 11 scenarios, 0 failed checks.
@@ -78,6 +87,8 @@ Test-only key seeds in the generator scripts are public test material.
 
 - Algorithms 18 and 19 are Internet-Drafts; IANA algorithm 19 is referenced
   by draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05, which is an individual draft.
+- Current supported algorithms: 8, 13, 18, 19. Target set: 7, 8, 10,
+  13–19, 23; algorithm 17 is last. See `docs/ALGORITHMS.md`.
 - `patches/alg19-mtl-cshake.patch` revised 2026-12-15: the upstream SHAKE
   placeholder is replaced with SP 800-185 cSHAKE128/256 for `MTLLEAF` and
   `MTLINT`; upstream `mtltest` passes 91 checks with regenerated cSHAKE test
@@ -100,6 +111,9 @@ Test-only key seeds in the generator scripts are public test material.
 
 ```sh
 python3 mint/verify-vectors.py --work-dir ./work
+python3 mint/verify-vectors.py mint/vectors/alg8-vectors.json --work-dir ./work
+python3 assay/verify-mtl19.py mint/vectors/vector.test.alg8.signed \
+  --at-time 20261220000000 --require-algorithms 8
 python3 assay/verify-mtl19.py mint/vectors/vector.test.alg19.signed \
   --at-time 20261220000000 --require-algorithms 19
 python3 mint/gen-vectors.py --out-dir ./vectors-new --work-dir ./work
