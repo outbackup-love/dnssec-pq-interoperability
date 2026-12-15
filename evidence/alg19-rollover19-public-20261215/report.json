@@ -1,0 +1,51 @@
+{
+  "active_ds": "DS1 (K1 tag 12597, digest type 2)",
+  "backups": {
+    "kenzie": "/home/kenzie/alg19/backups-20261215-rollover19/",
+    "porkbun_after": "porkbun-records-after.json",
+    "porkbun_before": "porkbun-records-before.json"
+  },
+  "child_auth": "Kenzie patched NSD 4.10.1, port 53",
+  "credential_path": "valkyrie/credentials/alg19-public-rollover/",
+  "description": "Public baseline S0 for rollover19.sk8scott.love algorithm-19 KSK rollover",
+  "keys": {
+    "k1_ksk": {
+      "ds": "12597 19 2 67903D5479903F0CA0BA5EC4A610638C1EE5C81F8E687457B9196EC810B2E1CE",
+      "file": "Krollover19.sk8scott.love.+019+12597",
+      "tag": 12597
+    },
+    "k2_ksk": {
+      "ds": "22027 19 2 64EAF2B29B9AA30058DB3F6614AA009E68C8375E89666115D1390D7626D26487",
+      "file": "Krollover19.sk8scott.love.+019+22027",
+      "tag": 22027
+    },
+    "z1_zsk": {
+      "file": "Krollover19.sk8scott.love.+019+33421",
+      "tag": 33421
+    }
+  },
+  "parent": "sk8scott.love. (Porkbun-hosted, alg 13)",
+  "records": {
+    "DS1": {
+      "content": "12597 19 2 67903d5479903f0ca0ba5ec4a610638c1ee5c81f8e687457b9196ec810b2e1ce",
+      "id": 611414900
+    },
+    "NS": {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": 611414895
+    }
+  },
+  "resolver_checks": {
+    "cccp19_patched_unbound": "SERVFAIL (expected corrupted RRSIG control)",
+    "cloudflare_1.1.1.1": "NOERROR no ad, EDE 1 Unsupported DNSKEY Algorithm",
+    "google_8.8.8.8": "NOERROR no ad",
+    "patched_unbound_100.104.97.15_5357": "NOERROR ad for www A, DNSKEY and DS",
+    "quad9_9.9.9.9": "NOERROR no ad"
+  },
+  "signed_zone_sha256": "8ede2604cc5df1142bdd2962244a30119baf8a9c8da7cb10b27a5af98d53a40a",
+  "stage": "s0-baseline",
+  "status": "live; staged rollover S1-S5 not started (ready for fleet actions)",
+  "ttl": 300,
+  "verifier": "PASS 8/8 RRSIGs; DNSKEY tags 12597 (KSK), 33421 (ZSK)",
+  "zone": "rollover19.sk8scott.love."
+}

@@ -1,0 +1,133 @@
+[1797304539] unbound[2094517:0] notice: init module 0: validator
+[1797304539] unbound[2094517:0] notice: init module 1: iterator
+[1797304539] unbound[2094517:0] info: start of service (unbound 1.21.0).
+[1797304539] unbound[2094517:0] info: resolving polkadot. SOA IN
+[1797304539] unbound[2094517:0] info: response for polkadot. SOA IN
+[1797304539] unbound[2094517:0] info: reply from <polkadot.> 127.0.0.1#15640
+[1797304539] unbound[2094517:0] info: query response was ANSWER
+[1797304539] unbound[2094517:0] info: prime trust anchor
+[1797304539] unbound[2094517:0] info: generate keytag query _ta-6897.polkadot. NULL IN
+[1797304539] unbound[2094517:0] info: resolving polkadot. DNSKEY IN
+[1797304539] unbound[2094517:0] info: resolving _ta-6897.polkadot. NULL IN
+[1797304539] unbound[2094517:0] info: response for polkadot. DNSKEY IN
+[1797304539] unbound[2094517:0] info: reply from <polkadot.> 127.0.0.1#15640
+[1797304539] unbound[2094517:0] info: query response was ANSWER
+[1797304539] unbound[2094517:0] info: validate keys with anchor(DS): sec_status_secure
+[1797304539] unbound[2094517:0] info: Successfully primed trust anchor polkadot. DNSKEY IN
+[1797304539] unbound[2094517:0] info: validate(positive): sec_status_secure
+[1797304539] unbound[2094517:0] info: validation success polkadot. SOA IN
+[1797304539] unbound[2094517:0] info: response for _ta-6897.polkadot. NULL IN
+[1797304539] unbound[2094517:0] info: reply from <polkadot.> 127.0.0.1#15640
+[1797304539] unbound[2094517:0] info: query response was NXDOMAIN ANSWER
+[1797304539] unbound[2094517:0] info: resolving www.rollover19.polkadot. A IN
+[1797304539] unbound[2094517:0] info: response for www.rollover19.polkadot. A IN
+[1797304539] unbound[2094517:0] info: reply from <rollover19.polkadot.> 127.0.0.1#15640
+[1797304539] unbound[2094517:0] info: query response was ANSWER
+[1797304539] unbound[2094517:0] info: resolving rollover19.polkadot. DS IN
+[1797304539] unbound[2094517:0] info: response for rollover19.polkadot. DS IN
+[1797304539] unbound[2094517:0] info: reply from <polkadot.> 127.0.0.1#15640
+[1797304539] unbound[2094517:0] info: query response was ANSWER
+[1797304539] unbound[2094517:0] info: validated DS rollover19.polkadot. DS IN
+[1797304539] unbound[2094517:0] info: resolving rollover19.polkadot. DNSKEY IN
+[1797304539] unbound[2094517:0] info: response for rollover19.polkadot. DNSKEY IN
+[1797304539] unbound[2094517:0] info: reply from <rollover19.polkadot.> 127.0.0.1#15640
+[1797304539] unbound[2094517:0] info: query response was ANSWER
+[1797304539] unbound[2094517:0] info: resolving rollover19.polkadot. DNSKEY IN
+[1797304539] unbound[2094517:0] info: response for rollover19.polkadot. DNSKEY IN
+[1797304539] unbound[2094517:0] info: reply from <rollover19.polkadot.> 127.0.0.1#15640
+[1797304539] unbound[2094517:0] info: query response was ANSWER
+[1797304539] unbound[2094517:0] info: resolving rollover19.polkadot. DNSKEY IN
+[1797304539] unbound[2094517:0] info: response for rollover19.polkadot. DNSKEY IN
+[1797304539] unbound[2094517:0] info: reply from <rollover19.polkadot.> 127.0.0.1#15640
+[1797304539] unbound[2094517:0] info: query response was ANSWER
+[1797304539] unbound[2094517:0] info: resolving rollover19.polkadot. DNSKEY IN
+[1797304539] unbound[2094517:0] info: response for rollover19.polkadot. DNSKEY IN
+[1797304539] unbound[2094517:0] info: reply from <rollover19.polkadot.> 127.0.0.1#15640
+[1797304539] unbound[2094517:0] info: query response was ANSWER
+[1797304539] unbound[2094517:0] info: resolving rollover19.polkadot. DNSKEY IN
+[1797304539] unbound[2094517:0] info: response for rollover19.polkadot. DNSKEY IN
+[1797304539] unbound[2094517:0] info: reply from <rollover19.polkadot.> 127.0.0.1#15640
+[1797304539] unbound[2094517:0] info: query response was ANSWER
+[1797304539] unbound[2094517:0] info: resolving rollover19.polkadot. DNSKEY IN
+[1797304539] unbound[2094517:0] info: response for rollover19.polkadot. DNSKEY IN
+[1797304539] unbound[2094517:0] info: reply from <rollover19.polkadot.> 127.0.0.1#15640
+[1797304539] unbound[2094517:0] info: query response was ANSWER
+[1797304539] unbound[2094517:0] info: Did not match a DS to a DNSKEY, thus bogus.
+[1797304539] unbound[2094517:0] info: Could not establish a chain of trust to keys for rollover19.polkadot. DNSKEY IN
+[1797304540] unbound[2094517:0] info: control cmd:  flush_bogus
+[1797304540] unbound[2094517:0] info: resolving www.rollover19.polkadot. A IN
+[1797304540] unbound[2094517:0] error: read (in tcp initial): Connection reset by peer for 127.0.0.1 port 15640
+[1797304540] unbound[2094517:0] info: response for www.rollover19.polkadot. A IN
+[1797304540] unbound[2094517:0] info: reply from <rollover19.polkadot.> 127.0.0.1#15640
+[1797304540] unbound[2094517:0] info: query response was ANSWER
+[1797304540] unbound[2094517:0] info: validated DS rollover19.polkadot. DS IN
+[1797304540] unbound[2094517:0] info: resolving rollover19.polkadot. DNSKEY IN
+[1797304540] unbound[2094517:0] info: resolving rollover19.polkadot. DNSKEY IN
+[1797304540] unbound[2094517:0] info: response for rollover19.polkadot. DNSKEY IN
+[1797304540] unbound[2094517:0] info: reply from <rollover19.polkadot.> 127.0.0.1#15640
+[1797304540] unbound[2094517:0] info: query response was ANSWER
+[1797304540] unbound[2094517:0] info: resolving rollover19.polkadot. DNSKEY IN
+[1797304540] unbound[2094517:0] info: response for rollover19.polkadot. DNSKEY IN
+[1797304540] unbound[2094517:0] info: reply from <rollover19.polkadot.> 127.0.0.1#15640
+[1797304540] unbound[2094517:0] info: query response was ANSWER
+[1797304540] unbound[2094517:0] info: resolving rollover19.polkadot. DNSKEY IN
+[1797304540] unbound[2094517:0] info: response for rollover19.polkadot. DNSKEY IN
+[1797304540] unbound[2094517:0] info: reply from <rollover19.polkadot.> 127.0.0.1#15640
+[1797304540] unbound[2094517:0] info: query response was ANSWER
+[1797304540] unbound[2094517:0] info: resolving rollover19.polkadot. DNSKEY IN
+[1797304540] unbound[2094517:0] info: response for rollover19.polkadot. DNSKEY IN
+[1797304540] unbound[2094517:0] info: reply from <rollover19.polkadot.> 127.0.0.1#15640
+[1797304540] unbound[2094517:0] info: query response was ANSWER
+[1797304540] unbound[2094517:0] info: resolving rollover19.polkadot. DNSKEY IN
+[1797304540] unbound[2094517:0] info: response for rollover19.polkadot. DNSKEY IN
+[1797304540] unbound[2094517:0] info: reply from <rollover19.polkadot.> 127.0.0.1#15640
+[1797304540] unbound[2094517:0] info: query response was ANSWER
+[1797304540] unbound[2094517:0] info: Did not match a DS to a DNSKEY, thus bogus.
+[1797304540] unbound[2094517:0] info: Could not establish a chain of trust to keys for rollover19.polkadot. DNSKEY IN
+[1797304547] unbound[2094517:0] info: control cmd:  flush_bogus
+[1797304547] unbound[2094517:0] info: resolving www.rollover19.polkadot. A IN
+[1797304547] unbound[2094517:0] info: response for www.rollover19.polkadot. A IN
+[1797304547] unbound[2094517:0] info: reply from <rollover19.polkadot.> 127.0.0.1#15640
+[1797304547] unbound[2094517:0] info: query response was ANSWER
+[1797304547] unbound[2094517:0] info: prime trust anchor
+[1797304547] unbound[2094517:0] info: generate keytag query _ta-6897.polkadot. NULL IN
+[1797304547] unbound[2094517:0] info: resolving polkadot. DNSKEY IN
+[1797304547] unbound[2094517:0] info: resolving _ta-6897.polkadot. NULL IN
+[1797304547] unbound[2094517:0] info: response for polkadot. DNSKEY IN
+[1797304547] unbound[2094517:0] info: reply from <polkadot.> 127.0.0.1#15640
+[1797304547] unbound[2094517:0] info: query response was ANSWER
+[1797304547] unbound[2094517:0] info: validate keys with anchor(DS): sec_status_secure
+[1797304547] unbound[2094517:0] info: Successfully primed trust anchor polkadot. DNSKEY IN
+[1797304547] unbound[2094517:0] info: resolving rollover19.polkadot. DS IN
+[1797304547] unbound[2094517:0] info: response for _ta-6897.polkadot. NULL IN
+[1797304547] unbound[2094517:0] info: reply from <polkadot.> 127.0.0.1#15640
+[1797304547] unbound[2094517:0] info: query response was NXDOMAIN ANSWER
+[1797304547] unbound[2094517:0] info: response for rollover19.polkadot. DS IN
+[1797304547] unbound[2094517:0] info: reply from <polkadot.> 127.0.0.1#15640
+[1797304547] unbound[2094517:0] info: query response was ANSWER
+[1797304547] unbound[2094517:0] info: validated DS rollover19.polkadot. DS IN
+[1797304547] unbound[2094517:0] info: resolving rollover19.polkadot. DNSKEY IN
+[1797304547] unbound[2094517:0] info: response for rollover19.polkadot. DNSKEY IN
+[1797304547] unbound[2094517:0] info: reply from <rollover19.polkadot.> 127.0.0.1#15640
+[1797304547] unbound[2094517:0] info: query response was ANSWER
+[1797304547] unbound[2094517:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+[1797304547] unbound[2094517:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+[1797304547] unbound[2094517:0] info: validated DNSKEY rollover19.polkadot. DNSKEY IN
+[1797304547] unbound[2094517:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+[1797304547] unbound[2094517:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+[1797304547] unbound[2094517:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+[1797304547] unbound[2094517:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+[1797304547] unbound[2094517:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+[1797304547] unbound[2094517:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+[1797304547] unbound[2094517:0] info: validate(positive): sec_status_secure
+[1797304547] unbound[2094517:0] info: validation success www.rollover19.polkadot. A IN
+[1797304605] unbound[2094517:0] info: service stopped (unbound 1.21.0).
+[1797304605] unbound[2094517:0] info: server stats for thread 0: 5 queries, 1 answers from cache, 4 recursions, 0 prefetch, 0 rejected by ip ratelimiting
+[1797304605] unbound[2094517:0] info: server stats for thread 0: requestlist max 0 avg 0 exceeded 0 jostled 0
+[1797304605] unbound[2094517:0] info: mesh has 0 recursion states (0 with reply, 0 detached), 0 waiting replies, 4 recursion replies sent, 0 replies dropped, 0 states jostled out
+[1797304605] unbound[2094517:0] info: average recursion processing time 0.001027 sec
+[1797304605] unbound[2094517:0] info: histogram of recursion processing times
+[1797304605] unbound[2094517:0] info: [25%]=0.000512 median[50%]=0.00136533 [75%]=0.00170667
+[1797304605] unbound[2094517:0] info: lower(secs) upper(secs) recursions
+[1797304605] unbound[2094517:0] info:    0.000256    0.000512 1
+[1797304605] unbound[2094517:0] info:    0.001024    0.002048 3

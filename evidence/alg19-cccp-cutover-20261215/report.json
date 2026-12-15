@@ -1,0 +1,20 @@
+{
+  "actions": [
+    "Love /algorithm-apostle page updated from cccp to cccp19; backup /opt/imprint/apostle.py.bak-20261215j; live hash 6bb603405275d05bca07e725fbf277cfcf137a34b6cbdfd9759da4aa9349c5b1",
+    "Kenzie weekly sign-zone.sh removed legacy cccp signing block and verifier check; nsd.conf removed cccp zone stanza; old zone/key files archived to /home/kenzie/alg19/backups-20261215-cccp-retire/zone/ and removed from /opt/alg19/zone/",
+    "Porkbun deleted legacy cccp NS id 611213203 and DS id 611213216; readback 107 records with no cccp.sk8scott.love records",
+    "cccp19.sk8scott.love records kept (NS id 611350305, DS id 611350313); patched Unbound still SERVFAIL on corrupted www A RRSIG"
+  ],
+  "backups": {
+    "kenzie": "/home/kenzie/alg19/backups-20261215-cccp-retire/",
+    "love": "/opt/imprint/apostle.py.bak-20261215j"
+  },
+  "description": "Retire legacy cccp.sk8scott.love and cut over public page/records to cccp19.sk8scott.love",
+  "legacy_cccp_authoritative": "no explicit NS/DS; parent wildcard CNAME reply after deletion",
+  "legacy_zone": "cccp.sk8scott.love.",
+  "page_live_sha256": "6bb603405275d05bca07e725fbf277cfcf137a34b6cbdfd9759da4aa9349c5b1",
+  "porkbun_records_after": 107,
+  "porkbun_records_before": 109,
+  "replacement_cccp19_patched_unbound": "SERVFAIL (expected deliberately broken alg-19 control)",
+  "replacement_zone": "cccp19.sk8scott.love."
+}

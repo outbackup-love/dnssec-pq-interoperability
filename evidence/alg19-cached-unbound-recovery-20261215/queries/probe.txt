@@ -1,0 +1,238 @@
+=== authoritative_wrong_ds status=NOERROR ad=False ===
+
+; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15640 rollover19.polkadot. DS +dnssec +tcp +time=2 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 30697
+;; flags: qr aa rd; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+;; WARNING: recursion requested but not available
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;rollover19.polkadot.		IN	DS
+
+;; ANSWER SECTION:
+rollover19.polkadot.	5	IN	DS	59830 19 2 F51916D01AA85E8518B73F2457483BA98CA0319F202B1DBFE5054DBF 15F91620
+rollover19.polkadot.	5	IN	RRSIG	DS 13 2 5 20261215051539 20261215031339 56123 polkadot. mgQWp/PIvqIRfHlXugtGGbkALMSf3LeOepUC9OPMlHiq9Fi1+JJYUTWl 9EWxt+rz6Ln/CfljN6YSWUsbvkzr7w==
+
+;; Query time: 0 msec
+;; SERVER: 127.0.0.1#15640(127.0.0.1) (TCP)
+;; WHEN: Tue Dec 15 13:15:39 AEST 2026
+;; MSG SIZE  rcvd: 200
+=== authoritative_correct_ds status=NOERROR ad=False ===
+
+; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15640 rollover19.polkadot. DS +dnssec +tcp +time=2 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 25485
+;; flags: qr aa rd; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+;; WARNING: recursion requested but not available
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;rollover19.polkadot.		IN	DS
+
+;; ANSWER SECTION:
+rollover19.polkadot.	5	IN	DS	59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E95 6C6CCC58
+rollover19.polkadot.	5	IN	RRSIG	DS 13 2 5 20261215051539 20261215031339 56123 polkadot. jNBEfTkq3n+r31jhAsAvUvV+Z8sl7GvRI1y5mgw5YXx3GsAZ3opG3LHJ NUfQRRGO2Ij6fuMqlxbvvbpWOW+6zg==
+
+;; Query time: 0 msec
+;; SERVER: 127.0.0.1#15640(127.0.0.1) (TCP)
+;; WHEN: Tue Dec 15 13:15:39 AEST 2026
+;; MSG SIZE  rcvd: 200
+=== cached_wait_bogus status=SERVFAIL ad=False ===
+
+; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15641 www.rollover19.polkadot. A +dnssec +tcp +time=2 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 61607
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;www.rollover19.polkadot.	IN	A
+
+;; Query time: 2 msec
+;; SERVER: 127.0.0.1#15641(127.0.0.1) (TCP)
+;; WHEN: Tue Dec 15 13:15:39 AEST 2026
+;; MSG SIZE  rcvd: 52
+=== cached_flush_bogus status=SERVFAIL ad=False ===
+
+; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15643 www.rollover19.polkadot. A +dnssec +tcp +time=2 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 7332
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;www.rollover19.polkadot.	IN	A
+
+;; Query time: 2 msec
+;; SERVER: 127.0.0.1#15643(127.0.0.1) (TCP)
+;; WHEN: Tue Dec 15 13:15:39 AEST 2026
+;; MSG SIZE  rcvd: 52
+=== cached_zone_bogus status=SERVFAIL ad=False ===
+
+; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15644 www.rollover19.polkadot. A +dnssec +tcp +time=2 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 43348
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;www.rollover19.polkadot.	IN	A
+
+;; Query time: 1 msec
+;; SERVER: 127.0.0.1#15644(127.0.0.1) (TCP)
+;; WHEN: Tue Dec 15 13:15:39 AEST 2026
+;; MSG SIZE  rcvd: 52
+=== fresh_secure status=NOERROR ad=True ===
+
+; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15642 www.rollover19.polkadot. A +dnssec +tcp +time=2 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 24687
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;www.rollover19.polkadot.	IN	A
+
+;; ANSWER SECTION:
+www.rollover19.polkadot. 5	IN	A	192.0.2.80
+www.rollover19.polkadot. 5	IN	RRSIG	A 19 3 5 20261215051539 20261215031339 27477 rollover19.polkadot. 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 Iy5B
+
+;; Query time: 3 msec
+;; SERVER: 127.0.0.1#15642(127.0.0.1) (TCP)
+;; WHEN: Tue Dec 15 13:15:39 AEST 2026
+;; MSG SIZE  rcvd: 2768
+=== cached_wait_immediate_after_fix status=SERVFAIL ad=False ===
+
+; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15641 www.rollover19.polkadot. A +dnssec +tcp +time=2 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 54267
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;www.rollover19.polkadot.	IN	A
+
+;; Query time: 0 msec
+;; SERVER: 127.0.0.1#15641(127.0.0.1) (TCP)
+;; WHEN: Tue Dec 15 13:15:39 AEST 2026
+;; MSG SIZE  rcvd: 52
+=== cached_flush_immediate_after_fix status=SERVFAIL ad=False ===
+
+; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15643 www.rollover19.polkadot. A +dnssec +tcp +time=2 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 3437
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;www.rollover19.polkadot.	IN	A
+
+;; Query time: 0 msec
+;; SERVER: 127.0.0.1#15643(127.0.0.1) (TCP)
+;; WHEN: Tue Dec 15 13:15:39 AEST 2026
+;; MSG SIZE  rcvd: 52
+=== cached_zone_immediate_after_fix status=SERVFAIL ad=False ===
+
+; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15644 www.rollover19.polkadot. A +dnssec +tcp +time=2 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 61919
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;www.rollover19.polkadot.	IN	A
+
+;; Query time: 0 msec
+;; SERVER: 127.0.0.1#15644(127.0.0.1) (TCP)
+;; WHEN: Tue Dec 15 13:15:39 AEST 2026
+;; MSG SIZE  rcvd: 52
+=== cached_flush_after_flush_bogus_immediate status=SERVFAIL ad=False ===
+
+; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15643 www.rollover19.polkadot. A +dnssec +tcp +time=2 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 3747
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;www.rollover19.polkadot.	IN	A
+
+;; Query time: 2 msec
+;; SERVER: 127.0.0.1#15643(127.0.0.1) (TCP)
+;; WHEN: Tue Dec 15 13:15:40 AEST 2026
+;; MSG SIZE  rcvd: 52
+=== cached_zone_after_flush_zone status=NOERROR ad=True ===
+
+; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15644 www.rollover19.polkadot. A +dnssec +tcp +time=2 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 18436
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;www.rollover19.polkadot.	IN	A
+
+;; ANSWER SECTION:
+www.rollover19.polkadot. 5	IN	A	192.0.2.80
+www.rollover19.polkadot. 5	IN	RRSIG	A 19 3 5 20261215051539 20261215031339 27477 rollover19.polkadot. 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 Iy5B
+
+;; Query time: 2 msec
+;; SERVER: 127.0.0.1#15644(127.0.0.1) (TCP)
+;; WHEN: Tue Dec 15 13:15:40 AEST 2026
+;; MSG SIZE  rcvd: 2768
+=== cached_flush_after_wait_and_flush_bogus status=NOERROR ad=True ===
+
+; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15643 www.rollover19.polkadot. A +dnssec +tcp +time=2 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 52323
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;www.rollover19.polkadot.	IN	A
+
+;; ANSWER SECTION:
+www.rollover19.polkadot. 5	IN	A	192.0.2.80
+www.rollover19.polkadot. 5	IN	RRSIG	A 19 3 5 20261215051539 20261215031339 27477 rollover19.polkadot. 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 Iy5B
+
+;; Query time: 2 msec
+;; SERVER: 127.0.0.1#15643(127.0.0.1) (TCP)
+;; WHEN: Tue Dec 15 13:15:47 AEST 2026
+;; MSG SIZE  rcvd: 2768

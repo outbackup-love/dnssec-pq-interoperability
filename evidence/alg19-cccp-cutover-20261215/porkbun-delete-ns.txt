@@ -1,0 +1,4 @@
+delete: {
+  "requestId": "01a278d8-b2ab-76bc-88bd-2763ae123de2",
+  "status": "SUCCESS"
+}

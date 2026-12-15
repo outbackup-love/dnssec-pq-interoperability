@@ -1,0 +1,11 @@
+owner: rollover19.sk8scott.love.
+DNSKEY tags: {33421: (256, 19, 1312), 12597: (257, 19, 1312)}
+SOA rollover19.sk8scott.love. RRSIG tag=33421: path=True mldsa=True (Signature Verified Successfully)
+A rollover19.sk8scott.love. RRSIG tag=33421: path=True mldsa=True (Signature Verified Successfully)
+NS rollover19.sk8scott.love. RRSIG tag=33421: path=True mldsa=True (Signature Verified Successfully)
+DNSKEY rollover19.sk8scott.love. RRSIG tag=12597: path=True mldsa=True (Signature Verified Successfully)
+NSEC rollover19.sk8scott.love. RRSIG tag=33421: path=True mldsa=True (Signature Verified Successfully)
+A www.rollover19.sk8scott.love. RRSIG tag=33421: path=True mldsa=True (Signature Verified Successfully)
+NSEC www.rollover19.sk8scott.love. RRSIG tag=33421: path=True mldsa=True (Signature Verified Successfully)
+DS sha256 (tag 12597): 67903D5479903F0CA0BA5EC4A610638C1EE5C81F8E687457B9196EC810B2E1CE
+PASS

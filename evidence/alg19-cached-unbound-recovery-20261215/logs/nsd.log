@@ -1,0 +1,36 @@
+[2026-12-15 13:13:01.483] nsd[2080911]: notice: nsd starting (NSD 4.10.1)
+[2026-12-15 13:13:01.483] nsd[2080911]: info: xfrd: No TLS 1.3 support - XFR-over-TLS not available
+[2026-12-15 13:13:01.484] nsd[2080913]: info: zone polkadot read with success
+[2026-12-15 13:13:01.484] nsd[2080913]: info: zone rollover19.polkadot read with success
+[2026-12-15 13:13:01.486] nsd[2080913]: notice: nsd started (NSD 4.10.1), pid 2080911
+[2026-12-15 13:13:01.688] nsd[2080913]: warning: signal received, shutting down...
+[2026-12-15 13:13:01.691] nsd[2080977]: notice: nsd starting (NSD 4.10.1)
+[2026-12-15 13:13:01.691] nsd[2080977]: info: xfrd: No TLS 1.3 support - XFR-over-TLS not available
+[2026-12-15 13:13:01.691] nsd[2080979]: info: zone polkadot read with success
+[2026-12-15 13:13:01.691] nsd[2080979]: info: zone rollover19.polkadot read with success
+[2026-12-15 13:13:01.694] nsd[2080979]: notice: nsd started (NSD 4.10.1), pid 2080977
+[2026-12-15 13:13:32.275] nsd[2080979]: warning: signal received, shutting down...
+[2026-12-15 13:14:13.447] nsd[2086978]: notice: nsd starting (NSD 4.10.1)
+[2026-12-15 13:14:13.447] nsd[2086978]: info: xfrd: No TLS 1.3 support - XFR-over-TLS not available
+[2026-12-15 13:14:13.448] nsd[2086980]: info: zone polkadot read with success
+[2026-12-15 13:14:13.448] nsd[2086980]: info: zone rollover19.polkadot read with success
+[2026-12-15 13:14:13.450] nsd[2086980]: notice: nsd started (NSD 4.10.1), pid 2086978
+[2026-12-15 13:14:13.666] nsd[2086980]: warning: signal received, shutting down...
+[2026-12-15 13:14:13.668] nsd[2087075]: notice: nsd starting (NSD 4.10.1)
+[2026-12-15 13:14:13.669] nsd[2087075]: info: xfrd: No TLS 1.3 support - XFR-over-TLS not available
+[2026-12-15 13:14:13.669] nsd[2087077]: info: zone polkadot read with success
+[2026-12-15 13:14:13.669] nsd[2087077]: info: zone rollover19.polkadot read with success
+[2026-12-15 13:14:13.671] nsd[2087077]: notice: nsd started (NSD 4.10.1), pid 2087075
+[2026-12-15 13:15:19.329] nsd[2087077]: warning: signal received, shutting down...
+[2026-12-15 13:15:39.540] nsd[2094510]: notice: nsd starting (NSD 4.10.1)
+[2026-12-15 13:15:39.540] nsd[2094510]: info: xfrd: No TLS 1.3 support - XFR-over-TLS not available
+[2026-12-15 13:15:39.541] nsd[2094512]: info: zone polkadot read with success
+[2026-12-15 13:15:39.541] nsd[2094512]: info: zone rollover19.polkadot read with success
+[2026-12-15 13:15:39.543] nsd[2094512]: notice: nsd started (NSD 4.10.1), pid 2094510
+[2026-12-15 13:15:39.776] nsd[2094512]: warning: signal received, shutting down...
+[2026-12-15 13:15:39.779] nsd[2094592]: notice: nsd starting (NSD 4.10.1)
+[2026-12-15 13:15:39.779] nsd[2094592]: info: xfrd: No TLS 1.3 support - XFR-over-TLS not available
+[2026-12-15 13:15:39.779] nsd[2094594]: info: zone polkadot read with success
+[2026-12-15 13:15:39.779] nsd[2094594]: info: zone rollover19.polkadot read with success
+[2026-12-15 13:15:39.782] nsd[2094594]: notice: nsd started (NSD 4.10.1), pid 2094592
+[2026-12-15 13:16:45.434] nsd[2094594]: warning: signal received, shutting down...

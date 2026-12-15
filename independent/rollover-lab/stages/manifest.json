@@ -1,0 +1,127 @@
+{
+  "base_time": "20261215000000",
+  "child_zone": "rollover19.polkadot.",
+  "description": "Local staged algorithm-19 KSK rollover fixtures",
+  "expiration": "20270114000000",
+  "inception": "20261215000000",
+  "parent_zone": "polkadot.",
+  "stages": {
+    "s0-baseline": {
+      "child_key_tags": [
+        27477,
+        59830
+      ],
+      "child_zone": "rollover19.polkadot.",
+      "child_zone_file": "s0-baseline/child.zone",
+      "description": "K1 signs DNSKEY; DS1 only",
+      "dnskey_rrsig_tags": [
+        59830
+      ],
+      "ds_tags": [
+        59830
+      ],
+      "parent_zone": "polkadot.",
+      "parent_zone_file": "s0-baseline/parent.zone",
+      "trust_anchor": "polkadot. IN DNSKEY 257 3 13 bfhr66nXNpAsNsH1Gi//xl0sy+9PPmweLEfsngrUSl1cL4w76CGwxQL60fAjJA0udjBTLGjDr1F1BOUMzLIPBw=="
+    },
+    "s1-prepublish-k2": {
+      "child_key_tags": [
+        27477,
+        53130,
+        59830
+      ],
+      "child_zone": "rollover19.polkadot.",
+      "child_zone_file": "s1-prepublish-k2/child.zone",
+      "description": "K2 published in DNSKEY; K1 still signs; DS1 only",
+      "dnskey_rrsig_tags": [
+        59830
+      ],
+      "ds_tags": [
+        59830
+      ],
+      "parent_zone": "polkadot.",
+      "parent_zone_file": "s1-prepublish-k2/parent.zone",
+      "trust_anchor": "polkadot. IN DNSKEY 257 3 13 bfhr66nXNpAsNsH1Gi//xl0sy+9PPmweLEfsngrUSl1cL4w76CGwxQL60fAjJA0udjBTLGjDr1F1BOUMzLIPBw=="
+    },
+    "s2-double-ds": {
+      "child_key_tags": [
+        27477,
+        53130,
+        59830
+      ],
+      "child_zone": "rollover19.polkadot.",
+      "child_zone_file": "s2-double-ds/child.zone",
+      "description": "DS1 and DS2 published; K1 still signs",
+      "dnskey_rrsig_tags": [
+        59830
+      ],
+      "ds_tags": [
+        59830,
+        53130
+      ],
+      "parent_zone": "polkadot.",
+      "parent_zone_file": "s2-double-ds/parent.zone",
+      "trust_anchor": "polkadot. IN DNSKEY 257 3 13 bfhr66nXNpAsNsH1Gi//xl0sy+9PPmweLEfsngrUSl1cL4w76CGwxQL60fAjJA0udjBTLGjDr1F1BOUMzLIPBw=="
+    },
+    "s3-activate-k2": {
+      "child_key_tags": [
+        27477,
+        53130,
+        59830
+      ],
+      "child_zone": "rollover19.polkadot.",
+      "child_zone_file": "s3-activate-k2/child.zone",
+      "description": "K1 and K2 both sign DNSKEY; DS1 and DS2 published",
+      "dnskey_rrsig_tags": [
+        53130,
+        59830
+      ],
+      "ds_tags": [
+        59830,
+        53130
+      ],
+      "parent_zone": "polkadot.",
+      "parent_zone_file": "s3-activate-k2/parent.zone",
+      "trust_anchor": "polkadot. IN DNSKEY 257 3 13 bfhr66nXNpAsNsH1Gi//xl0sy+9PPmweLEfsngrUSl1cL4w76CGwxQL60fAjJA0udjBTLGjDr1F1BOUMzLIPBw=="
+    },
+    "s4-remove-ds1": {
+      "child_key_tags": [
+        27477,
+        53130,
+        59830
+      ],
+      "child_zone": "rollover19.polkadot.",
+      "child_zone_file": "s4-remove-ds1/child.zone",
+      "description": "K1 and K2 sign DNSKEY; DS2 only",
+      "dnskey_rrsig_tags": [
+        53130,
+        59830
+      ],
+      "ds_tags": [
+        53130
+      ],
+      "parent_zone": "polkadot.",
+      "parent_zone_file": "s4-remove-ds1/parent.zone",
+      "trust_anchor": "polkadot. IN DNSKEY 257 3 13 bfhr66nXNpAsNsH1Gi//xl0sy+9PPmweLEfsngrUSl1cL4w76CGwxQL60fAjJA0udjBTLGjDr1F1BOUMzLIPBw=="
+    },
+    "s5-retire-k1": {
+      "child_key_tags": [
+        27477,
+        53130
+      ],
+      "child_zone": "rollover19.polkadot.",
+      "child_zone_file": "s5-retire-k1/child.zone",
+      "description": "K1 removed; K2 signs DNSKEY; DS2 only",
+      "dnskey_rrsig_tags": [
+        53130
+      ],
+      "ds_tags": [
+        53130
+      ],
+      "parent_zone": "polkadot.",
+      "parent_zone_file": "s5-retire-k1/parent.zone",
+      "trust_anchor": "polkadot. IN DNSKEY 257 3 13 bfhr66nXNpAsNsH1Gi//xl0sy+9PPmweLEfsngrUSl1cL4w76CGwxQL60fAjJA0udjBTLGjDr1F1BOUMzLIPBw=="
+    }
+  },
+  "warning": "Test-only keys; local fixture generation only."
+}

@@ -1,0 +1,18 @@
+$ORIGIN polkadot.
+$TTL 3600
+@ IN SOA ns1.polkadot. hostmaster.polkadot. 1797010009 900 1800 3600000 3600
+polkadot. IN NS ns.sk8scott.love.
+polkadot. IN NS pqpostie.sk8scott.love.
+probe.polkadot. IN NS ns.sk8scott.love.
+probe.polkadot. IN NS pqpostie.sk8scott.love.
+probe.polkadot. IN DS 29031 18 2 53B3B50903922634C751A25B688C20F5D4FB28867CE3755BC3C590559BF45631
+alg18.polkadot. IN NS ns.sk8scott.love.
+alg18.polkadot. IN NS pqpostie.sk8scott.love.
+alg18.polkadot. IN DS 28914 18 2 700707B82262CCFC3BC9FF0B904BA0EEFA4A0AA160A269B17CFE50ED6E793FFE
+nineteen.polkadot. 300 IN NS ns.sk8scott.love.
+nineteen.polkadot. 300 IN NS pqpostie.sk8scott.love.
+nineteen.polkadot. 300 IN DS 65115 19 2 3187EABD932A80A433ED3B421F1B48DA4A7E8C548DAE69F1C4FB7129A681352F
+rollover19.polkadot. 30 IN NS ns.sk8scott.love.
+rollover19.polkadot. 30 IN NS pqpostie.sk8scott.love.
+rollover19.polkadot. 30 IN DS 59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58
+rollover19.polkadot. 30 IN DS 53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314

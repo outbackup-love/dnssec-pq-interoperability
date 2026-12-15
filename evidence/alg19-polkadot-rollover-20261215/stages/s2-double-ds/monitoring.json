@@ -1,0 +1,29 @@
+{
+  "cached_query_ms": {
+    "dnskey": 15.59,
+    "ds": 14.12,
+    "www": 47.97
+  },
+  "cached_unbound_log": {
+    "bogus_lines": 0,
+    "mtl_failure_lines": 0,
+    "mtl_success_lines": 6
+  },
+  "existing_parent_records_preserved": true,
+  "expected_parent_serial": 1797010009,
+  "fresh_query_ms": {
+    "dnskey": 16.03,
+    "ds": 14.32,
+    "www": 38.57
+  },
+  "parent_serial_matches": true,
+  "remote": {
+    "parent_serial": 1797010009,
+    "regression_raw": "auth=active\nvalidator=active\nparent_serial=1797010009\n===alg18.polkadot===\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 61586\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n; EDNS: version: 0, flags: do; udp: 1232\n===probe.polkadot===\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 7365\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n; EDNS: version: 0, flags: do; udp: 1232\n",
+    "services": {
+      "auth": "active",
+      "validator": "active"
+    }
+  },
+  "timestamp_utc": "2026-12-15T03:19:48.074182+00:00"
+}

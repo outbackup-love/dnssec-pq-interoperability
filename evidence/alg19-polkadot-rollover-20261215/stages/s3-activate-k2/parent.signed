@@ -1,0 +1,104 @@
+; File written on Tue Dec 15 03:19:49 2026
+; dnssec-signzone921 version 9.21.28
+polkadot.		3600	IN SOA	ns1.polkadot. hostmaster.polkadot. (
+					1797010019 ; serial
+					900        ; refresh (15 minutes)
+					1800       ; retry (30 minutes)
+					3600000    ; expire (5 weeks 6 days 16 hours)
+					3600       ; minimum (1 hour)
+					)
+			3600	RRSIG	SOA 13 1 3600 (
+					20270114021949 20261215021949 44276 polkadot.
+					pqP7BGZGAs76wFO2jceGAzVs0qPI8DOtCg38
+					FUA7U7SJ3yeIdWMuga+GH84d2XzA7ugqm1nn
+					Tst/A35H9zPaMg== )
+			3600	NS	ns.sk8scott.love.
+			3600	NS	pqpostie.sk8scott.love.
+			3600	RRSIG	NS 13 1 3600 (
+					20270114021949 20261215021949 44276 polkadot.
+					4iktWEnfVdg4czZSq/p8ly+wqI5tzaPWdbCZ
+					8NurcHmm+JnNPYr5OpX7tjhQjzhmiWyl6XWf
+					hP4g6Pn4+PtcNA== )
+			3600	NSEC	alg18.polkadot. NS SOA RRSIG NSEC DNSKEY
+			3600	RRSIG	NSEC 13 1 3600 (
+					20270114021949 20261215021949 44276 polkadot.
+					XhjebDBowMw4r+1Atol2FcSqv0QPCBFQPPRa
+					Blz418qdOHzJ6jeNP1tiPVbT0SlY2ViB0/ev
+					tHN9elztGYSDdA== )
+			3600	DNSKEY	257 3 13 (
+					7Alg4tlGtEuWydZunwoR5EYJnwlBhrkCJDXb
+					/m65CtmAul0PDbXqdfMQa8pJXPLSHZ3wOdMr
+					wrfUtU823m4/yQ==
+					) ; KSK; alg = ECDSAP256SHA256 ; key id = 44276
+			3600	RRSIG	DNSKEY 13 1 3600 (
+					20270114021949 20261215021949 44276 polkadot.
+					53gJ/0utlMMNFUx06k+EBnnNStGmyn2j3s27
+					9Aex9DbXmbBQRextT5O/08+sCE05jG8ROQ38
+					stQhZqBAEJ+wPA== )
+alg18.polkadot.		3600	IN NS	ns.sk8scott.love.
+			3600	IN NS	pqpostie.sk8scott.love.
+			3600	DS	28914 18 2 (
+					700707B82262CCFC3BC9FF0B904BA0EEFA4A
+					0AA160A269B17CFE50ED6E793FFE )
+			3600	RRSIG	DS 13 2 3600 (
+					20270114021949 20261215021949 44276 polkadot.
+					UN7dLDMticjterZmo6MjCXbMgGiz8LbNhn0i
+					IFbP+YLav9ZjsuOcNQCye7rP3uGLmA9gflAz
+					fjNR8PwMSoqruQ== )
+			3600	NSEC	nineteen.polkadot. NS DS RRSIG NSEC
+			3600	RRSIG	NSEC 13 2 3600 (
+					20270114021949 20261215021949 44276 polkadot.
+					PCGugoQGK5J9yKEJ0gPhgWB528VC74ztL7na
+					1zJeUEaieN4pM4wcIkxgHr5SzqAGQy5J+Knc
+					BXD6MhbPgjbVBA== )
+nineteen.polkadot.	300	IN NS	ns.sk8scott.love.
+			300	IN NS	pqpostie.sk8scott.love.
+			300	DS	65115 19 2 (
+					3187EABD932A80A433ED3B421F1B48DA4A7E
+					8C548DAE69F1C4FB7129A681352F )
+			300	RRSIG	DS 13 2 300 (
+					20270114021949 20261215021949 44276 polkadot.
+					XqK0hHloTahVuUDzYL8QcVU40bo9RvYAgFY3
+					pzTt0We5eb4+86HuBsfTTqQWVy4x0YRFJGV/
+					5wuvB7FaY/cydw== )
+			3600	NSEC	probe.polkadot. NS DS RRSIG NSEC
+			3600	RRSIG	NSEC 13 2 3600 (
+					20270114021949 20261215021949 44276 polkadot.
+					AGpSjfz8BgF2Y8ovEzv3UqVK7n+yLChXb9C8
+					OQmRxfoDW/ZVe4xs2iidPMWnxDsas2Tn9VQc
+					+enDo9mEaEhPlA== )
+probe.polkadot.		3600	IN NS	ns.sk8scott.love.
+			3600	IN NS	pqpostie.sk8scott.love.
+			3600	DS	29031 18 2 (
+					53B3B50903922634C751A25B688C20F5D4FB
+					28867CE3755BC3C590559BF45631 )
+			3600	RRSIG	DS 13 2 3600 (
+					20270114021949 20261215021949 44276 polkadot.
+					tuei/sCAdIUsu0r4EOs3HQbOBpS3o0ZWe/sr
+					GggcoePEYWbme7OyMKrbyeM58aeJFw/V4vqW
+					38Y9os2dEIJkpQ== )
+			3600	NSEC	rollover19.polkadot. NS DS RRSIG NSEC
+			3600	RRSIG	NSEC 13 2 3600 (
+					20270114021949 20261215021949 44276 polkadot.
+					RBCS9Qn5fznfpxfIaHVRBG8hZdArAfXShziy
+					q3nqLs1ARgDsRYDm2nbaLo7nm9NL0XZ3/cZT
+					LJmCnS3sbv7nJQ== )
+rollover19.polkadot.	30	IN NS	ns.sk8scott.love.
+			30	IN NS	pqpostie.sk8scott.love.
+			30	DS	53130 19 2 (
+					C14BAC0221A58F0D1678BC7461FEB8C72A06
+					2C8F1F716F52910412AA6067F314 )
+			30	DS	59830 19 2 (
+					66DFD06D15AC153E16D5FBCE19CFD58010C8
+					40B3310B244BC98F4E956C6CCC58 )
+			30	RRSIG	DS 13 2 30 (
+					20270114021949 20261215021949 44276 polkadot.
+					ftSKLbxObyLrxuE2KGGz+tLMaLKdg0ds5meP
+					C0pmGMc/EoGC0UcR5uc/Ttd6ZuPOIU7RXVnt
+					1jHN8lH9+WdKIA== )
+			3600	NSEC	polkadot. NS DS RRSIG NSEC
+			3600	RRSIG	NSEC 13 2 3600 (
+					20270114021949 20261215021949 44276 polkadot.
+					5Bh74qbsyuiovd2jZc45MEF7TS+vWTlT78Bc
+					iHQO0Q9t71N+Tu8DlM5OWAeQWx+ZvEJRdJsc
+					UAGjYyVauv8y4Q== )

@@ -1,0 +1,148 @@
+== Porkbun authoritative old cccp ==
+--- @maceio.ns.porkbun.com cccp.sk8scott.love NS
+
+; <<>> DiG 9.20.30 <<>> @maceio.ns.porkbun.com cccp.sk8scott.love NS +dnssec +tcp +time=3 +tries=1
+; (2 servers found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 25609
+;; flags: qr aa rd; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+;; WARNING: recursion requested but not available
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 65535
+;; QUESTION SECTION:
+;cccp.sk8scott.love.		IN	NS
+
+;; ANSWER SECTION:
+cccp.sk8scott.love.	600	IN	CNAME	pixie.porkbun.com.
+cccp.sk8scott.love.	600	IN	RRSIG	CNAME 13 3 600 20261216094156 20261214074156 34505 sk8scott.love. Fzqt0OIop1oSPeTzUIlyy3sgvgo2xJNxu0/alqsm2GFZlrCsIBdReA9p GVlYI04wtbNfWsRijJ/pS+ODPQOT7Q==
+
+;; Query time: 5 msec
+;; SERVER: 162.159.11.180#53(maceio.ns.porkbun.com) (TCP)
+;; WHEN: Tue Dec 15 18:41:56 AEST 2026
+;; MSG SIZE  rcvd: 187
+
+--- @curitiba.ns.porkbun.com cccp.sk8scott.love NS
+
+; <<>> DiG 9.20.30 <<>> @curitiba.ns.porkbun.com cccp.sk8scott.love NS +dnssec +tcp +time=3 +tries=1
+; (2 servers found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 26103
+;; flags: qr aa rd; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+;; WARNING: recursion requested but not available
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 65535
+;; QUESTION SECTION:
+;cccp.sk8scott.love.		IN	NS
+
+;; ANSWER SECTION:
+cccp.sk8scott.love.	600	IN	CNAME	pixie.porkbun.com.
+cccp.sk8scott.love.	600	IN	RRSIG	CNAME 13 3 600 20261216094156 20261214074156 34505 sk8scott.love. ycW1YinSNA0GiWCyM5Wd8P6wCp5eDTcG389+FcWddHD6vmXn+QDAV+8o 4GRvmdjMqyyP/6npBZNJnLWWQIR80w==
+
+;; Query time: 7 msec
+;; SERVER: 173.245.58.37#53(curitiba.ns.porkbun.com) (TCP)
+;; WHEN: Tue Dec 15 18:41:56 AEST 2026
+;; MSG SIZE  rcvd: 187
+
+== public old cccp ==
+--- @1.1.1.1 www.cccp.sk8scott.love A
+
+; <<>> DiG 9.20.30 <<>> @1.1.1.1 www.cccp.sk8scott.love A +dnssec +tcp +time=3 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 31517
+;; flags: qr rd ra; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;www.cccp.sk8scott.love.		IN	A
+
+;; ANSWER SECTION:
+www.cccp.sk8scott.love.	600	IN	CNAME	pixie.porkbun.com.
+www.cccp.sk8scott.love.	600	IN	RRSIG	CNAME 13 4 600 20261216094156 20261214074156 34505 sk8scott.love. WeQsukiDYl6N4qSglhBphIowkV3ZHSRLliqNQ0r3hVWMvJdBY+hjEX6b hkALemASv08HgG5wHzuflpXbBCgQdQ==
+pixie.porkbun.com.	60	IN	A	207.207.210.107
+pixie.porkbun.com.	60	IN	A	207.207.210.229
+
+;; Query time: 8 msec
+;; SERVER: 1.1.1.1#53(1.1.1.1) (TCP)
+;; WHEN: Tue Dec 15 18:41:56 AEST 2026
+;; MSG SIZE  rcvd: 223
+
+--- @8.8.8.8 www.cccp.sk8scott.love A
+
+; <<>> DiG 9.20.30 <<>> @8.8.8.8 www.cccp.sk8scott.love A +dnssec +tcp +time=3 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 44276
+;; flags: qr rd ra; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 512
+;; QUESTION SECTION:
+;www.cccp.sk8scott.love.		IN	A
+
+;; ANSWER SECTION:
+www.cccp.sk8scott.love.	600	IN	CNAME	pixie.porkbun.com.
+www.cccp.sk8scott.love.	600	IN	RRSIG	CNAME 13 4 600 20261216094156 20261214074156 34505 sk8scott.love. 6s13MAKKfC7RQV35DC/+MFtR0msDpWPlW0BnXtjeWNKZW+J7hMvjhM3v 5+DgYgntupaHHRYHxQUoRspMmzogEQ==
+pixie.porkbun.com.	60	IN	A	207.207.210.229
+pixie.porkbun.com.	60	IN	A	207.207.210.107
+
+;; Query time: 35 msec
+;; SERVER: 8.8.8.8#53(8.8.8.8) (TCP)
+;; WHEN: Tue Dec 15 18:41:56 AEST 2026
+;; MSG SIZE  rcvd: 223
+
+== cccp19 checks ==
+--- @148.113.58.240 www.cccp19
+
+; <<>> DiG 9.20.30 <<>> @148.113.58.240 www.cccp19.sk8scott.love A +dnssec +tcp +time=3 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 3693
+;; flags: qr aa rd; QUERY: 1, ANSWER: 2, AUTHORITY: 2, ADDITIONAL: 1
+;; WARNING: recursion requested but not available
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;www.cccp19.sk8scott.love.	IN	A
+
+;; ANSWER SECTION:
+www.cccp19.sk8scott.love. 300	IN	A	192.0.2.80
+www.cccp19.sk8scott.love. 300	IN	RRSIG	A 19 4 300 20270114013315 20261215013315 60756 cccp19.sk8scott.love. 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 AAAAAAAAAAAACxopQA==
+
+;; AUTHORITY SECTION:
+cccp19.sk8scott.love.	300	IN	NS	ns-mtl.sk8scott.love.
+cccp19.sk8scott.love.	300	IN	RRSIG	NS 19 3 300 20270114013315 20261215013315 60756 cccp19.sk8scott.love. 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 mam2yMnf6ezv/AAAAAAAAAAAAAAAAAAAAAsaKUE=
+
+;; Query time: 468 msec
+;; SERVER: 148.113.58.240#53(148.113.58.240) (TCP)
+;; WHEN: Tue Dec 15 18:41:57 AEST 2026
+;; MSG SIZE  rcvd: 5444
+
+--- @100.104.97.15:5357 www.cccp19
+
+; <<>> DiG 9.20.30 <<>> @100.104.97.15 -p 5357 www.cccp19.sk8scott.love A +dnssec +tcp +time=3 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 22979
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;www.cccp19.sk8scott.love.	IN	A
+
+;; Query time: 466 msec
+;; SERVER: 100.104.97.15#5357(100.104.97.15) (TCP)
+;; WHEN: Tue Dec 15 18:41:58 AEST 2026
+;; MSG SIZE  rcvd: 53
+

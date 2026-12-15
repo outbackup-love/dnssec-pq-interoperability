@@ -1,0 +1,11 @@
+auth=active
+validator=active
+parent_serial=1797009989
+===alg18.polkadot===
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 26422
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+===probe.polkadot===
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 18089
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232

@@ -1,0 +1,748 @@
+{
+  "binary": "/home/drives/agents/scratch/alg19/mtl-mode-unbound/src/unbound",
+  "checks": {
+    "all_warm_validators_bogus_before_fix": true,
+    "authoritative_correct_ds_served": true,
+    "authoritative_wrong_ds_served": true,
+    "flush_bogus_immediate_still_bogus_while_wrong_ds_cached": true,
+    "flush_bogus_recovers_after_wrong_ds_ttl_expiry": true,
+    "flush_zone_recovers_immediately": true,
+    "fresh_validator_secure_after_fix": true,
+    "untouched_warm_validator_recovers_when_bogus_key_ttl_expires": true,
+    "warm_validators_still_bogus_immediately_after_fix": true
+  },
+  "default_evidence": "unbound src/doc/example.conf.in line `# val-bogus-ttl: 60`",
+  "default_val_bogus_ttl_seconds": 60,
+  "description": "Cached bogus SERVFAIL recovery probe for patched Unbound 1.21.0",
+  "ds_correct": "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58",
+  "ds_wrong": "59830 19 2 F51916D01AA85E8518B73F2457483BA98CA0319F202B1DBFE5054DBF15F91620",
+  "flush_command_after_wait": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "ok removed 0 rrsets, 1 messages and 1 key entries\n"
+  },
+  "flush_command_immediate": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "ok removed 0 rrsets, 1 messages and 1 key entries\n"
+  },
+  "key_cache_note": "BOGUS_KEY_TTL is hardcoded 60 s in unbound src/validator/validator.h; val-bogus-ttl covers RRset/message bogus TTL only",
+  "ok": true,
+  "queries": {
+    "authoritative_correct_ds": {
+      "ad": false,
+      "raw": "\n; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15640 rollover19.polkadot. DS +dnssec +tcp +time=2 +tries=1\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 25485\n;; flags: qr aa rd; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n;; WARNING: recursion requested but not available\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags: do; udp: 1232\n;; QUESTION SECTION:\n;rollover19.polkadot.\t\tIN\tDS\n\n;; ANSWER SECTION:\nrollover19.polkadot.\t5\tIN\tDS\t59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E95 6C6CCC58\nrollover19.polkadot.\t5\tIN\tRRSIG\tDS 13 2 5 20261215051539 20261215031339 56123 polkadot. jNBEfTkq3n+r31jhAsAvUvV+Z8sl7GvRI1y5mgw5YXx3GsAZ3opG3LHJ NUfQRRGO2Ij6fuMqlxbvvbpWOW+6zg==\n\n;; Query time: 0 msec\n;; SERVER: 127.0.0.1#15640(127.0.0.1) (TCP)\n;; WHEN: Tue Dec 15 13:15:39 AEST 2026\n;; MSG SIZE  rcvd: 200\n\n",
+      "status": "NOERROR"
+    },
+    "authoritative_wrong_ds": {
+      "ad": false,
+      "raw": "\n; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15640 rollover19.polkadot. DS +dnssec +tcp +time=2 +tries=1\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 30697\n;; flags: qr aa rd; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n;; WARNING: recursion requested but not available\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags: do; udp: 1232\n;; QUESTION SECTION:\n;rollover19.polkadot.\t\tIN\tDS\n\n;; ANSWER SECTION:\nrollover19.polkadot.\t5\tIN\tDS\t59830 19 2 F51916D01AA85E8518B73F2457483BA98CA0319F202B1DBFE5054DBF 15F91620\nrollover19.polkadot.\t5\tIN\tRRSIG\tDS 13 2 5 20261215051539 20261215031339 56123 polkadot. mgQWp/PIvqIRfHlXugtGGbkALMSf3LeOepUC9OPMlHiq9Fi1+JJYUTWl 9EWxt+rz6Ln/CfljN6YSWUsbvkzr7w==\n\n;; Query time: 0 msec\n;; SERVER: 127.0.0.1#15640(127.0.0.1) (TCP)\n;; WHEN: Tue Dec 15 13:15:39 AEST 2026\n;; MSG SIZE  rcvd: 200\n\n",
+      "status": "NOERROR"
+    },
+    "cached_flush_after_flush_bogus_immediate": {
+      "ad": false,
+      "raw": "\n; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15643 www.rollover19.polkadot. A +dnssec +tcp +time=2 +tries=1\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 3747\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags: do; udp: 1232\n;; QUESTION SECTION:\n;www.rollover19.polkadot.\tIN\tA\n\n;; Query time: 2 msec\n;; SERVER: 127.0.0.1#15643(127.0.0.1) (TCP)\n;; WHEN: Tue Dec 15 13:15:40 AEST 2026\n;; MSG SIZE  rcvd: 52\n\n",
+      "status": "SERVFAIL"
+    },
+    "cached_flush_after_wait_and_flush_bogus": {
+      "ad": true,
+      "raw": "\n; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15643 www.rollover19.polkadot. A +dnssec +tcp +time=2 +tries=1\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 52323\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags: do; udp: 1232\n;; QUESTION SECTION:\n;www.rollover19.polkadot.\tIN\tA\n\n;; ANSWER SECTION:\nwww.rollover19.polkadot. 5\tIN\tA\t192.0.2.80\nwww.rollover19.polkadot. 5\tIN\tRRSIG\tA 19 3 5 20261215051539 20261215031339 27477 rollover19.polkadot. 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 Iy5B\n\n;; Query time: 2 msec\n;; SERVER: 127.0.0.1#15643(127.0.0.1) (TCP)\n;; WHEN: Tue Dec 15 13:15:47 AEST 2026\n;; MSG SIZE  rcvd: 2768\n\n",
+      "status": "NOERROR"
+    },
+    "cached_flush_bogus": {
+      "ad": false,
+      "raw": "\n; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15643 www.rollover19.polkadot. A +dnssec +tcp +time=2 +tries=1\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 7332\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags: do; udp: 1232\n;; QUESTION SECTION:\n;www.rollover19.polkadot.\tIN\tA\n\n;; Query time: 2 msec\n;; SERVER: 127.0.0.1#15643(127.0.0.1) (TCP)\n;; WHEN: Tue Dec 15 13:15:39 AEST 2026\n;; MSG SIZE  rcvd: 52\n\n",
+      "status": "SERVFAIL"
+    },
+    "cached_flush_immediate_after_fix": {
+      "ad": false,
+      "raw": "\n; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15643 www.rollover19.polkadot. A +dnssec +tcp +time=2 +tries=1\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 3437\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags: do; udp: 1232\n;; QUESTION SECTION:\n;www.rollover19.polkadot.\tIN\tA\n\n;; Query time: 0 msec\n;; SERVER: 127.0.0.1#15643(127.0.0.1) (TCP)\n;; WHEN: Tue Dec 15 13:15:39 AEST 2026\n;; MSG SIZE  rcvd: 52\n\n",
+      "status": "SERVFAIL"
+    },
+    "cached_wait_bogus": {
+      "ad": false,
+      "raw": "\n; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15641 www.rollover19.polkadot. A +dnssec +tcp +time=2 +tries=1\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 61607\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags: do; udp: 1232\n;; QUESTION SECTION:\n;www.rollover19.polkadot.\tIN\tA\n\n;; Query time: 2 msec\n;; SERVER: 127.0.0.1#15641(127.0.0.1) (TCP)\n;; WHEN: Tue Dec 15 13:15:39 AEST 2026\n;; MSG SIZE  rcvd: 52\n\n",
+      "status": "SERVFAIL"
+    },
+    "cached_wait_immediate_after_fix": {
+      "ad": false,
+      "raw": "\n; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15641 www.rollover19.polkadot. A +dnssec +tcp +time=2 +tries=1\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 54267\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags: do; udp: 1232\n;; QUESTION SECTION:\n;www.rollover19.polkadot.\tIN\tA\n\n;; Query time: 0 msec\n;; SERVER: 127.0.0.1#15641(127.0.0.1) (TCP)\n;; WHEN: Tue Dec 15 13:15:39 AEST 2026\n;; MSG SIZE  rcvd: 52\n\n",
+      "status": "SERVFAIL"
+    },
+    "cached_zone_after_flush_zone": {
+      "ad": true,
+      "raw": "\n; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15644 www.rollover19.polkadot. A +dnssec +tcp +time=2 +tries=1\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 18436\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags: do; udp: 1232\n;; QUESTION SECTION:\n;www.rollover19.polkadot.\tIN\tA\n\n;; ANSWER SECTION:\nwww.rollover19.polkadot. 5\tIN\tA\t192.0.2.80\nwww.rollover19.polkadot. 5\tIN\tRRSIG\tA 19 3 5 20261215051539 20261215031339 27477 rollover19.polkadot. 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 Iy5B\n\n;; Query time: 2 msec\n;; SERVER: 127.0.0.1#15644(127.0.0.1) (TCP)\n;; WHEN: Tue Dec 15 13:15:40 AEST 2026\n;; MSG SIZE  rcvd: 2768\n\n",
+      "status": "NOERROR"
+    },
+    "cached_zone_bogus": {
+      "ad": false,
+      "raw": "\n; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15644 www.rollover19.polkadot. A +dnssec +tcp +time=2 +tries=1\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 43348\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags: do; udp: 1232\n;; QUESTION SECTION:\n;www.rollover19.polkadot.\tIN\tA\n\n;; Query time: 1 msec\n;; SERVER: 127.0.0.1#15644(127.0.0.1) (TCP)\n;; WHEN: Tue Dec 15 13:15:39 AEST 2026\n;; MSG SIZE  rcvd: 52\n\n",
+      "status": "SERVFAIL"
+    },
+    "cached_zone_immediate_after_fix": {
+      "ad": false,
+      "raw": "\n; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15644 www.rollover19.polkadot. A +dnssec +tcp +time=2 +tries=1\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 61919\n;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags: do; udp: 1232\n;; QUESTION SECTION:\n;www.rollover19.polkadot.\tIN\tA\n\n;; Query time: 0 msec\n;; SERVER: 127.0.0.1#15644(127.0.0.1) (TCP)\n;; WHEN: Tue Dec 15 13:15:39 AEST 2026\n;; MSG SIZE  rcvd: 52\n\n",
+      "status": "SERVFAIL"
+    },
+    "fresh_secure": {
+      "ad": true,
+      "raw": "\n; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15642 www.rollover19.polkadot. A +dnssec +tcp +time=2 +tries=1\n; (1 server found)\n;; global options: +cmd\n;; Got answer:\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 24687\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n\n;; OPT PSEUDOSECTION:\n; EDNS: version: 0, flags: do; udp: 1232\n;; QUESTION SECTION:\n;www.rollover19.polkadot.\tIN\tA\n\n;; ANSWER SECTION:\nwww.rollover19.polkadot. 5\tIN\tA\t192.0.2.80\nwww.rollover19.polkadot. 5\tIN\tRRSIG\tA 19 3 5 20261215051539 20261215031339 27477 rollover19.polkadot. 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 Iy5B\n\n;; Query time: 3 msec\n;; SERVER: 127.0.0.1#15642(127.0.0.1) (TCP)\n;; WHEN: Tue Dec 15 13:15:39 AEST 2026\n;; MSG SIZE  rcvd: 2768\n\n",
+      "status": "NOERROR"
+    }
+  },
+  "timestamps": {
+    "bogus_observed_epoch": 1797304539.776,
+    "immediate_query_epoch": 1797304539.994,
+    "parent_fixed_epoch": 1797304539.806,
+    "recovered_epoch": 1797304605.431,
+    "recovery_elapsed_seconds": 65.437
+  },
+  "val_bogus_ttl_seconds": 8,
+  "wait_series": [
+    {
+      "ad": false,
+      "elapsed": 0.077,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 0.592,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 1.106,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 1.62,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 2.134,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 2.649,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 3.163,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 3.677,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 4.193,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 4.707,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 5.222,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 5.736,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 6.25,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 6.764,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 7.311,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 7.825,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 8.339,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 8.853,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 9.368,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 9.882,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 10.396,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 10.91,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 11.425,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 11.939,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 12.453,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 12.967,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 13.482,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 13.997,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 14.511,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 15.025,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 15.539,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 16.054,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 16.568,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 17.083,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 17.597,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 18.112,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 18.626,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 19.141,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 19.655,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 20.171,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 20.685,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 21.199,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 21.714,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 22.228,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 22.743,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 23.257,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 23.771,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 24.286,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 24.8,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 25.315,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 25.83,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 26.344,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 26.859,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 27.373,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 27.888,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 28.402,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 28.916,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 29.431,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 29.945,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 30.459,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 30.973,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 31.487,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 32.002,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 32.516,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 33.031,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 33.545,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 34.059,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 34.574,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 35.088,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 35.603,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 36.118,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 36.632,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 37.146,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 37.661,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 38.176,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 38.69,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 39.205,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 39.719,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 40.233,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 40.747,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 41.262,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 41.776,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 42.29,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 42.804,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 43.319,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 43.833,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 44.348,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 44.862,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 45.376,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 45.891,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 46.405,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 46.919,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 47.434,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 47.948,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 48.462,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 48.977,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 49.492,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 50.006,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 50.521,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 51.035,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 51.549,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 52.063,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 52.577,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 53.092,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 53.606,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 54.12,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 54.634,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 55.148,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 55.662,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 56.176,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 56.691,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 57.205,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 57.719,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 58.233,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 58.748,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 59.263,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 59.776,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 60.291,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 60.805,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 61.319,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 61.834,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 62.348,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 62.862,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 63.376,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 63.891,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 64.405,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": false,
+      "elapsed": 64.92,
+      "status": "SERVFAIL"
+    },
+    {
+      "ad": true,
+      "elapsed": 65.437,
+      "status": "NOERROR"
+    }
+  ],
+  "zone_flush_command": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "ok removed 5 rrsets, 3 messages and 1 key entries\n"
+  }
+}

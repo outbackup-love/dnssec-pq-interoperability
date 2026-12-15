@@ -1,0 +1,58 @@
+=== fresh dnskey status=SERVFAIL ad=False ===
+
+; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15636 rollover19.polkadot. DNSKEY +dnssec +tcp +time=2 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 47911
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;rollover19.polkadot.		IN	DNSKEY
+
+;; Query time: 1 msec
+;; SERVER: 127.0.0.1#15636(127.0.0.1) (TCP)
+;; WHEN: Tue Dec 15 12:43:05 AEST 2026
+;; MSG SIZE  rcvd: 48
+=== fresh ds status=NOERROR ad=True ===
+
+; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15636 rollover19.polkadot. DS +dnssec +tcp +time=2 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 60489
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;rollover19.polkadot.		IN	DS
+
+;; ANSWER SECTION:
+rollover19.polkadot.	5	IN	DS	59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E95 6C6CCC58
+rollover19.polkadot.	5	IN	RRSIG	DS 13 2 5 20261215044110 20261215023910 56123 polkadot. Yie/JRa8qD0g/95Yb6bUXLrJV55tHPmhEQy46SqJPyLkzgXydL5kYJ7u S6ivhSyP7Ro3F6eedjTLjIENNPZGbg==
+
+;; Query time: 0 msec
+;; SERVER: 127.0.0.1#15636(127.0.0.1) (TCP)
+;; WHEN: Tue Dec 15 12:43:05 AEST 2026
+;; MSG SIZE  rcvd: 200
+=== fresh www status=SERVFAIL ad=False ===
+
+; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15636 www.rollover19.polkadot. A +dnssec +tcp +time=2 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 27486
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;www.rollover19.polkadot.	IN	A
+
+;; Query time: 1 msec
+;; SERVER: 127.0.0.1#15636(127.0.0.1) (TCP)
+;; WHEN: Tue Dec 15 12:43:05 AEST 2026
+;; MSG SIZE  rcvd: 52

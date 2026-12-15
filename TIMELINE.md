@@ -44,3 +44,8 @@ All dates 2026 UTC unless noted. Commit links point to this public repository.
   [`v0.1.0`](https://github.com/outbackup-love/dnssec-pq-interoperability/releases/tag/v0.1.0):
   BSD 3-Clause licence for original work with upstream patch licences and
   notices, GitHub Actions CI, and release metadata.
+- **2026-12-15** — Rollover evidence and tooling published: R710 16-stage
+  ZSK/KSK trial, live `.polkadot` 8-stage drill with rollback/restore and
+  old-key retention, cached-Unbound bogus-recovery probe, legacy `cccp`
+  retirement to `cccp19`, and public `rollover19.sk8scott.love` baseline S0
+  (`docs/ALG19-ROLLOVER19-PUBLIC.md`, `docs/ALG19-POLKADOT-ROLLOVER-LIVE.md`).

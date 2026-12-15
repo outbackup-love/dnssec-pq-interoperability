@@ -1,0 +1,1542 @@
+{
+  "failures": 0,
+  "manifest": {
+    "child_zone": "rollover19.polkadot.",
+    "description": "Lab-first algorithm 19 ZSK/KSK rollover trial",
+    "ds": {
+      "k1": "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58",
+      "k2": "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314",
+      "k2_wrong": "53130 19 2 F7AA7AC694513ECDD22B3B50C2FF2B1C9D69004BCF54C3DD54FDBF2B12629186"
+    },
+    "expiration": "20261215044110",
+    "inception": "20261215023910",
+    "keys": {
+      "k1": "valkyrie/credentials/alg19-rollover-lab/k1.pem",
+      "k2": "valkyrie/credentials/alg19-rollover-lab/k2.pem",
+      "parent_ksk": "valkyrie/credentials/alg19-rollover-lab/parent-ksk.pem",
+      "parent_zsk": "valkyrie/credentials/alg19-rollover-lab/parent-zsk.pem",
+      "z1": "valkyrie/credentials/alg19-rollover-lab/z1.pem",
+      "z2": "valkyrie/credentials/alg19-rollover-lab/z2.pem"
+    },
+    "parent_zone": "polkadot.",
+    "stages": [
+      {
+        "description": "baseline K1/Z1, DS1",
+        "expect": "secure",
+        "expected": {
+          "a_rrsig_tags": [
+            27477
+          ],
+          "child_key_tags": [
+            59830,
+            27477
+          ],
+          "dnskey_rrsig_tags": [
+            59830
+          ],
+          "ds_tags": [
+            59830
+          ]
+        },
+        "got": {
+          "a_rrsig_tags": [
+            27477
+          ],
+          "cached_www_ad": true,
+          "cached_www_status": "NOERROR",
+          "child_key_tags": [
+            27477,
+            59830
+          ],
+          "dnskey_rrsig_tags": [
+            59830
+          ],
+          "ds_tags": [
+            59830
+          ],
+          "fresh_www_ad": true,
+          "fresh_www_status": "NOERROR",
+          "www_ad": true,
+          "www_status": "NOERROR"
+        },
+        "name": "z0-baseline",
+        "ok": true,
+        "parent_ds": [
+          "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58"
+        ],
+        "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/z0-baseline",
+        "used_cached": true
+      },
+      {
+        "description": "Z2 published; Z1 still signs",
+        "expect": "secure",
+        "expected": {
+          "a_rrsig_tags": [
+            27477
+          ],
+          "child_key_tags": [
+            59830,
+            27477,
+            20825
+          ],
+          "dnskey_rrsig_tags": [
+            59830
+          ],
+          "ds_tags": [
+            59830
+          ]
+        },
+        "got": {
+          "a_rrsig_tags": [
+            27477
+          ],
+          "cached_www_ad": true,
+          "cached_www_status": "NOERROR",
+          "child_key_tags": [
+            20825,
+            27477,
+            59830
+          ],
+          "dnskey_rrsig_tags": [
+            59830
+          ],
+          "ds_tags": [
+            59830
+          ],
+          "fresh_www_ad": true,
+          "fresh_www_status": "NOERROR",
+          "www_ad": true,
+          "www_status": "NOERROR"
+        },
+        "name": "z1-prepublish-z2",
+        "ok": true,
+        "parent_ds": [
+          "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58"
+        ],
+        "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/z1-prepublish-z2",
+        "used_cached": true
+      },
+      {
+        "description": "Z2 signs; Z1 still published",
+        "expect": "secure",
+        "expected": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "child_key_tags": [
+            59830,
+            27477,
+            20825
+          ],
+          "dnskey_rrsig_tags": [
+            59830
+          ],
+          "ds_tags": [
+            59830
+          ]
+        },
+        "got": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "cached_www_ad": true,
+          "cached_www_status": "NOERROR",
+          "child_key_tags": [
+            20825,
+            27477,
+            59830
+          ],
+          "dnskey_rrsig_tags": [
+            59830
+          ],
+          "ds_tags": [
+            59830
+          ],
+          "fresh_www_ad": true,
+          "fresh_www_status": "NOERROR",
+          "www_ad": true,
+          "www_status": "NOERROR"
+        },
+        "name": "z2-activate-z2",
+        "ok": true,
+        "parent_ds": [
+          "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58"
+        ],
+        "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/z2-activate-z2",
+        "used_cached": true
+      },
+      {
+        "description": "rollback to Z1 signing",
+        "expect": "secure",
+        "expected": {
+          "a_rrsig_tags": [
+            27477
+          ],
+          "child_key_tags": [
+            59830,
+            27477,
+            20825
+          ],
+          "dnskey_rrsig_tags": [
+            59830
+          ],
+          "ds_tags": [
+            59830
+          ]
+        },
+        "got": {
+          "a_rrsig_tags": [
+            27477
+          ],
+          "cached_www_ad": true,
+          "cached_www_status": "NOERROR",
+          "child_key_tags": [
+            20825,
+            27477,
+            59830
+          ],
+          "dnskey_rrsig_tags": [
+            59830
+          ],
+          "ds_tags": [
+            59830
+          ],
+          "fresh_www_ad": true,
+          "fresh_www_status": "NOERROR",
+          "www_ad": true,
+          "www_status": "NOERROR"
+        },
+        "name": "z2-rollback-z1",
+        "ok": true,
+        "parent_ds": [
+          "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58"
+        ],
+        "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/z2-rollback-z1",
+        "used_cached": true
+      },
+      {
+        "description": "Z1 removed; Z2 only",
+        "expect": "secure",
+        "expected": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "child_key_tags": [
+            59830,
+            20825
+          ],
+          "dnskey_rrsig_tags": [
+            59830
+          ],
+          "ds_tags": [
+            59830
+          ]
+        },
+        "got": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "cached_www_ad": true,
+          "cached_www_status": "NOERROR",
+          "child_key_tags": [
+            20825,
+            59830
+          ],
+          "dnskey_rrsig_tags": [
+            59830
+          ],
+          "ds_tags": [
+            59830
+          ],
+          "fresh_www_ad": true,
+          "fresh_www_status": "NOERROR",
+          "www_ad": true,
+          "www_status": "NOERROR"
+        },
+        "name": "z3-retire-z1",
+        "ok": true,
+        "parent_ds": [
+          "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58"
+        ],
+        "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/z3-retire-z1",
+        "used_cached": true
+      },
+      {
+        "description": "K2 published; K1 signs DNSKEY",
+        "expect": "secure",
+        "expected": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "child_key_tags": [
+            20825,
+            53130,
+            59830
+          ],
+          "dnskey_rrsig_tags": [
+            59830
+          ],
+          "ds_tags": [
+            59830
+          ]
+        },
+        "got": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "cached_www_ad": true,
+          "cached_www_status": "NOERROR",
+          "child_key_tags": [
+            20825,
+            53130,
+            59830
+          ],
+          "dnskey_rrsig_tags": [
+            59830
+          ],
+          "ds_tags": [
+            59830
+          ],
+          "fresh_www_ad": true,
+          "fresh_www_status": "NOERROR",
+          "www_ad": true,
+          "www_status": "NOERROR"
+        },
+        "name": "k1-prepublish-k2",
+        "ok": true,
+        "parent_ds": [
+          "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58"
+        ],
+        "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/k1-prepublish-k2",
+        "used_cached": true
+      },
+      {
+        "description": "DS1 and DS2 published; K1 signs DNSKEY",
+        "expect": "secure",
+        "expected": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "child_key_tags": [
+            20825,
+            53130,
+            59830
+          ],
+          "dnskey_rrsig_tags": [
+            59830
+          ],
+          "ds_tags": [
+            53130,
+            59830
+          ]
+        },
+        "got": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "cached_www_ad": true,
+          "cached_www_status": "NOERROR",
+          "child_key_tags": [
+            20825,
+            53130,
+            59830
+          ],
+          "dnskey_rrsig_tags": [
+            59830
+          ],
+          "ds_tags": [
+            53130,
+            59830
+          ],
+          "fresh_www_ad": true,
+          "fresh_www_status": "NOERROR",
+          "www_ad": true,
+          "www_status": "NOERROR"
+        },
+        "name": "k2-double-ds",
+        "ok": true,
+        "parent_ds": [
+          "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58",
+          "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314"
+        ],
+        "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/k2-double-ds",
+        "used_cached": true
+      },
+      {
+        "description": "K1 and K2 sign DNSKEY; double DS",
+        "expect": "secure",
+        "expected": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "child_key_tags": [
+            20825,
+            53130,
+            59830
+          ],
+          "dnskey_rrsig_tags": [
+            53130,
+            59830
+          ],
+          "ds_tags": [
+            53130,
+            59830
+          ]
+        },
+        "got": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "cached_www_ad": true,
+          "cached_www_status": "NOERROR",
+          "child_key_tags": [
+            20825,
+            53130,
+            59830
+          ],
+          "dnskey_rrsig_tags": [
+            53130,
+            59830
+          ],
+          "ds_tags": [
+            53130,
+            59830
+          ],
+          "fresh_www_ad": true,
+          "fresh_www_status": "NOERROR",
+          "www_ad": true,
+          "www_status": "NOERROR"
+        },
+        "name": "k3-activate-k2",
+        "ok": true,
+        "parent_ds": [
+          "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58",
+          "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314"
+        ],
+        "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/k3-activate-k2",
+        "used_cached": true
+      },
+      {
+        "description": "DS1 removed; DS2 only; both KSK sign",
+        "expect": "secure",
+        "expected": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "child_key_tags": [
+            20825,
+            53130,
+            59830
+          ],
+          "dnskey_rrsig_tags": [
+            53130,
+            59830
+          ],
+          "ds_tags": [
+            53130
+          ]
+        },
+        "got": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "cached_www_ad": true,
+          "cached_www_status": "NOERROR",
+          "child_key_tags": [
+            20825,
+            53130,
+            59830
+          ],
+          "dnskey_rrsig_tags": [
+            53130,
+            59830
+          ],
+          "ds_tags": [
+            53130
+          ],
+          "fresh_www_ad": true,
+          "fresh_www_status": "NOERROR",
+          "www_ad": true,
+          "www_status": "NOERROR"
+        },
+        "name": "k4-remove-ds1",
+        "ok": true,
+        "parent_ds": [
+          "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314"
+        ],
+        "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/k4-remove-ds1",
+        "used_cached": true
+      },
+      {
+        "description": "K1 removed; K2 signs DNSKEY; DS2",
+        "expect": "secure",
+        "expected": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "child_key_tags": [
+            20825,
+            53130
+          ],
+          "dnskey_rrsig_tags": [
+            53130
+          ],
+          "ds_tags": [
+            53130
+          ]
+        },
+        "got": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "cached_www_ad": true,
+          "cached_www_status": "NOERROR",
+          "child_key_tags": [
+            20825,
+            53130
+          ],
+          "dnskey_rrsig_tags": [
+            53130
+          ],
+          "ds_tags": [
+            53130
+          ],
+          "fresh_www_ad": true,
+          "fresh_www_status": "NOERROR",
+          "www_ad": true,
+          "www_status": "NOERROR"
+        },
+        "name": "k5-retire-k1",
+        "ok": true,
+        "parent_ds": [
+          "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314"
+        ],
+        "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/k5-retire-k1",
+        "used_cached": true
+      },
+      {
+        "description": "negative: no DS at parent",
+        "expect": "insecure",
+        "expected": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "child_key_tags": [
+            20825,
+            53130
+          ],
+          "dnskey_rrsig_tags": [
+            53130
+          ],
+          "ds_tags": []
+        },
+        "got": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "cached_www_ad": null,
+          "cached_www_status": null,
+          "child_key_tags": [
+            20825,
+            53130
+          ],
+          "dnskey_rrsig_tags": [
+            53130
+          ],
+          "ds_tags": [],
+          "fresh_www_ad": false,
+          "fresh_www_status": "NOERROR",
+          "www_ad": false,
+          "www_status": "NOERROR"
+        },
+        "name": "n1-no-ds",
+        "ok": true,
+        "parent_ds": [],
+        "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/n1-no-ds",
+        "used_cached": false
+      },
+      {
+        "description": "restore DS2; ad returns",
+        "expect": "secure",
+        "expected": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "child_key_tags": [
+            20825,
+            53130
+          ],
+          "dnskey_rrsig_tags": [
+            53130
+          ],
+          "ds_tags": [
+            53130
+          ]
+        },
+        "got": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "cached_www_ad": null,
+          "cached_www_status": null,
+          "child_key_tags": [
+            20825,
+            53130
+          ],
+          "dnskey_rrsig_tags": [
+            53130
+          ],
+          "ds_tags": [
+            53130
+          ],
+          "fresh_www_ad": true,
+          "fresh_www_status": "NOERROR",
+          "www_ad": true,
+          "www_status": "NOERROR"
+        },
+        "name": "n2-restore-ds2",
+        "ok": true,
+        "parent_ds": [
+          "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314"
+        ],
+        "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/n2-restore-ds2",
+        "used_cached": false
+      },
+      {
+        "description": "negative: wrong DS2 digest",
+        "expect": "bogus",
+        "expected": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "child_key_tags": [
+            20825,
+            53130
+          ],
+          "dnskey_rrsig_tags": [
+            53130
+          ],
+          "ds_tags": [
+            53130
+          ]
+        },
+        "got": {
+          "a_rrsig_tags": [],
+          "cached_www_ad": null,
+          "cached_www_status": null,
+          "child_key_tags": [],
+          "dnskey_rrsig_tags": [],
+          "ds_tags": [
+            53130
+          ],
+          "fresh_www_ad": false,
+          "fresh_www_status": "SERVFAIL",
+          "www_ad": false,
+          "www_status": "SERVFAIL"
+        },
+        "name": "n3-wrong-ds2",
+        "ok": true,
+        "parent_ds": [
+          "53130 19 2 F7AA7AC694513ECDD22B3B50C2FF2B1C9D69004BCF54C3DD54FDBF2B12629186"
+        ],
+        "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/n3-wrong-ds2",
+        "used_cached": false
+      },
+      {
+        "description": "restore DS2 after wrong digest",
+        "expect": "secure",
+        "expected": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "child_key_tags": [
+            20825,
+            53130
+          ],
+          "dnskey_rrsig_tags": [
+            53130
+          ],
+          "ds_tags": [
+            53130
+          ]
+        },
+        "got": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "cached_www_ad": null,
+          "cached_www_status": null,
+          "child_key_tags": [
+            20825,
+            53130
+          ],
+          "dnskey_rrsig_tags": [
+            53130
+          ],
+          "ds_tags": [
+            53130
+          ],
+          "fresh_www_ad": true,
+          "fresh_www_status": "NOERROR",
+          "www_ad": true,
+          "www_status": "NOERROR"
+        },
+        "name": "n4-restore-ds2",
+        "ok": true,
+        "parent_ds": [
+          "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314"
+        ],
+        "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/n4-restore-ds2",
+        "used_cached": false
+      },
+      {
+        "description": "negative: old DS1 with K2 only",
+        "expect": "bogus",
+        "expected": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "child_key_tags": [
+            20825,
+            53130
+          ],
+          "dnskey_rrsig_tags": [
+            53130
+          ],
+          "ds_tags": [
+            59830
+          ]
+        },
+        "got": {
+          "a_rrsig_tags": [],
+          "cached_www_ad": null,
+          "cached_www_status": null,
+          "child_key_tags": [],
+          "dnskey_rrsig_tags": [],
+          "ds_tags": [
+            59830
+          ],
+          "fresh_www_ad": false,
+          "fresh_www_status": "SERVFAIL",
+          "www_ad": false,
+          "www_status": "SERVFAIL"
+        },
+        "name": "n5-old-ds-with-k2",
+        "ok": true,
+        "parent_ds": [
+          "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58"
+        ],
+        "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/n5-old-ds-with-k2",
+        "used_cached": false
+      },
+      {
+        "description": "final: K2/Z2 with DS2",
+        "expect": "secure",
+        "expected": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "child_key_tags": [
+            20825,
+            53130
+          ],
+          "dnskey_rrsig_tags": [
+            53130
+          ],
+          "ds_tags": [
+            53130
+          ]
+        },
+        "got": {
+          "a_rrsig_tags": [
+            20825
+          ],
+          "cached_www_ad": null,
+          "cached_www_status": null,
+          "child_key_tags": [
+            20825,
+            53130
+          ],
+          "dnskey_rrsig_tags": [
+            53130
+          ],
+          "ds_tags": [
+            53130
+          ],
+          "fresh_www_ad": true,
+          "fresh_www_status": "NOERROR",
+          "www_ad": true,
+          "www_status": "NOERROR"
+        },
+        "name": "n6-final-ds2-k2",
+        "ok": true,
+        "parent_ds": [
+          "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314"
+        ],
+        "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/n6-final-ds2-k2",
+        "used_cached": false
+      }
+    ],
+    "trust_anchor": "polkadot. IN DNSKEY 257 3 13 0sh5+yGThnijJ09gIUqLGADMV2SnNpqMm5DIVdiSRiJOqNJf4Re8IR6YjebOS57U31fg8vTcpCosMTle6ygyVA==",
+    "ttl": 5
+  },
+  "results": [
+    {
+      "description": "baseline K1/Z1, DS1",
+      "expect": "secure",
+      "expected": {
+        "a_rrsig_tags": [
+          27477
+        ],
+        "child_key_tags": [
+          59830,
+          27477
+        ],
+        "dnskey_rrsig_tags": [
+          59830
+        ],
+        "ds_tags": [
+          59830
+        ]
+      },
+      "got": {
+        "a_rrsig_tags": [
+          27477
+        ],
+        "cached_www_ad": true,
+        "cached_www_status": "NOERROR",
+        "child_key_tags": [
+          27477,
+          59830
+        ],
+        "dnskey_rrsig_tags": [
+          59830
+        ],
+        "ds_tags": [
+          59830
+        ],
+        "fresh_www_ad": true,
+        "fresh_www_status": "NOERROR",
+        "www_ad": true,
+        "www_status": "NOERROR"
+      },
+      "name": "z0-baseline",
+      "ok": true,
+      "parent_ds": [
+        "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58"
+      ],
+      "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/z0-baseline",
+      "used_cached": true
+    },
+    {
+      "description": "Z2 published; Z1 still signs",
+      "expect": "secure",
+      "expected": {
+        "a_rrsig_tags": [
+          27477
+        ],
+        "child_key_tags": [
+          59830,
+          27477,
+          20825
+        ],
+        "dnskey_rrsig_tags": [
+          59830
+        ],
+        "ds_tags": [
+          59830
+        ]
+      },
+      "got": {
+        "a_rrsig_tags": [
+          27477
+        ],
+        "cached_www_ad": true,
+        "cached_www_status": "NOERROR",
+        "child_key_tags": [
+          20825,
+          27477,
+          59830
+        ],
+        "dnskey_rrsig_tags": [
+          59830
+        ],
+        "ds_tags": [
+          59830
+        ],
+        "fresh_www_ad": true,
+        "fresh_www_status": "NOERROR",
+        "www_ad": true,
+        "www_status": "NOERROR"
+      },
+      "name": "z1-prepublish-z2",
+      "ok": true,
+      "parent_ds": [
+        "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58"
+      ],
+      "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/z1-prepublish-z2",
+      "used_cached": true
+    },
+    {
+      "description": "Z2 signs; Z1 still published",
+      "expect": "secure",
+      "expected": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "child_key_tags": [
+          59830,
+          27477,
+          20825
+        ],
+        "dnskey_rrsig_tags": [
+          59830
+        ],
+        "ds_tags": [
+          59830
+        ]
+      },
+      "got": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "cached_www_ad": true,
+        "cached_www_status": "NOERROR",
+        "child_key_tags": [
+          20825,
+          27477,
+          59830
+        ],
+        "dnskey_rrsig_tags": [
+          59830
+        ],
+        "ds_tags": [
+          59830
+        ],
+        "fresh_www_ad": true,
+        "fresh_www_status": "NOERROR",
+        "www_ad": true,
+        "www_status": "NOERROR"
+      },
+      "name": "z2-activate-z2",
+      "ok": true,
+      "parent_ds": [
+        "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58"
+      ],
+      "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/z2-activate-z2",
+      "used_cached": true
+    },
+    {
+      "description": "rollback to Z1 signing",
+      "expect": "secure",
+      "expected": {
+        "a_rrsig_tags": [
+          27477
+        ],
+        "child_key_tags": [
+          59830,
+          27477,
+          20825
+        ],
+        "dnskey_rrsig_tags": [
+          59830
+        ],
+        "ds_tags": [
+          59830
+        ]
+      },
+      "got": {
+        "a_rrsig_tags": [
+          27477
+        ],
+        "cached_www_ad": true,
+        "cached_www_status": "NOERROR",
+        "child_key_tags": [
+          20825,
+          27477,
+          59830
+        ],
+        "dnskey_rrsig_tags": [
+          59830
+        ],
+        "ds_tags": [
+          59830
+        ],
+        "fresh_www_ad": true,
+        "fresh_www_status": "NOERROR",
+        "www_ad": true,
+        "www_status": "NOERROR"
+      },
+      "name": "z2-rollback-z1",
+      "ok": true,
+      "parent_ds": [
+        "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58"
+      ],
+      "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/z2-rollback-z1",
+      "used_cached": true
+    },
+    {
+      "description": "Z1 removed; Z2 only",
+      "expect": "secure",
+      "expected": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "child_key_tags": [
+          59830,
+          20825
+        ],
+        "dnskey_rrsig_tags": [
+          59830
+        ],
+        "ds_tags": [
+          59830
+        ]
+      },
+      "got": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "cached_www_ad": true,
+        "cached_www_status": "NOERROR",
+        "child_key_tags": [
+          20825,
+          59830
+        ],
+        "dnskey_rrsig_tags": [
+          59830
+        ],
+        "ds_tags": [
+          59830
+        ],
+        "fresh_www_ad": true,
+        "fresh_www_status": "NOERROR",
+        "www_ad": true,
+        "www_status": "NOERROR"
+      },
+      "name": "z3-retire-z1",
+      "ok": true,
+      "parent_ds": [
+        "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58"
+      ],
+      "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/z3-retire-z1",
+      "used_cached": true
+    },
+    {
+      "description": "K2 published; K1 signs DNSKEY",
+      "expect": "secure",
+      "expected": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "child_key_tags": [
+          20825,
+          53130,
+          59830
+        ],
+        "dnskey_rrsig_tags": [
+          59830
+        ],
+        "ds_tags": [
+          59830
+        ]
+      },
+      "got": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "cached_www_ad": true,
+        "cached_www_status": "NOERROR",
+        "child_key_tags": [
+          20825,
+          53130,
+          59830
+        ],
+        "dnskey_rrsig_tags": [
+          59830
+        ],
+        "ds_tags": [
+          59830
+        ],
+        "fresh_www_ad": true,
+        "fresh_www_status": "NOERROR",
+        "www_ad": true,
+        "www_status": "NOERROR"
+      },
+      "name": "k1-prepublish-k2",
+      "ok": true,
+      "parent_ds": [
+        "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58"
+      ],
+      "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/k1-prepublish-k2",
+      "used_cached": true
+    },
+    {
+      "description": "DS1 and DS2 published; K1 signs DNSKEY",
+      "expect": "secure",
+      "expected": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "child_key_tags": [
+          20825,
+          53130,
+          59830
+        ],
+        "dnskey_rrsig_tags": [
+          59830
+        ],
+        "ds_tags": [
+          53130,
+          59830
+        ]
+      },
+      "got": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "cached_www_ad": true,
+        "cached_www_status": "NOERROR",
+        "child_key_tags": [
+          20825,
+          53130,
+          59830
+        ],
+        "dnskey_rrsig_tags": [
+          59830
+        ],
+        "ds_tags": [
+          53130,
+          59830
+        ],
+        "fresh_www_ad": true,
+        "fresh_www_status": "NOERROR",
+        "www_ad": true,
+        "www_status": "NOERROR"
+      },
+      "name": "k2-double-ds",
+      "ok": true,
+      "parent_ds": [
+        "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58",
+        "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314"
+      ],
+      "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/k2-double-ds",
+      "used_cached": true
+    },
+    {
+      "description": "K1 and K2 sign DNSKEY; double DS",
+      "expect": "secure",
+      "expected": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "child_key_tags": [
+          20825,
+          53130,
+          59830
+        ],
+        "dnskey_rrsig_tags": [
+          53130,
+          59830
+        ],
+        "ds_tags": [
+          53130,
+          59830
+        ]
+      },
+      "got": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "cached_www_ad": true,
+        "cached_www_status": "NOERROR",
+        "child_key_tags": [
+          20825,
+          53130,
+          59830
+        ],
+        "dnskey_rrsig_tags": [
+          53130,
+          59830
+        ],
+        "ds_tags": [
+          53130,
+          59830
+        ],
+        "fresh_www_ad": true,
+        "fresh_www_status": "NOERROR",
+        "www_ad": true,
+        "www_status": "NOERROR"
+      },
+      "name": "k3-activate-k2",
+      "ok": true,
+      "parent_ds": [
+        "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58",
+        "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314"
+      ],
+      "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/k3-activate-k2",
+      "used_cached": true
+    },
+    {
+      "description": "DS1 removed; DS2 only; both KSK sign",
+      "expect": "secure",
+      "expected": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "child_key_tags": [
+          20825,
+          53130,
+          59830
+        ],
+        "dnskey_rrsig_tags": [
+          53130,
+          59830
+        ],
+        "ds_tags": [
+          53130
+        ]
+      },
+      "got": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "cached_www_ad": true,
+        "cached_www_status": "NOERROR",
+        "child_key_tags": [
+          20825,
+          53130,
+          59830
+        ],
+        "dnskey_rrsig_tags": [
+          53130,
+          59830
+        ],
+        "ds_tags": [
+          53130
+        ],
+        "fresh_www_ad": true,
+        "fresh_www_status": "NOERROR",
+        "www_ad": true,
+        "www_status": "NOERROR"
+      },
+      "name": "k4-remove-ds1",
+      "ok": true,
+      "parent_ds": [
+        "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314"
+      ],
+      "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/k4-remove-ds1",
+      "used_cached": true
+    },
+    {
+      "description": "K1 removed; K2 signs DNSKEY; DS2",
+      "expect": "secure",
+      "expected": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "child_key_tags": [
+          20825,
+          53130
+        ],
+        "dnskey_rrsig_tags": [
+          53130
+        ],
+        "ds_tags": [
+          53130
+        ]
+      },
+      "got": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "cached_www_ad": true,
+        "cached_www_status": "NOERROR",
+        "child_key_tags": [
+          20825,
+          53130
+        ],
+        "dnskey_rrsig_tags": [
+          53130
+        ],
+        "ds_tags": [
+          53130
+        ],
+        "fresh_www_ad": true,
+        "fresh_www_status": "NOERROR",
+        "www_ad": true,
+        "www_status": "NOERROR"
+      },
+      "name": "k5-retire-k1",
+      "ok": true,
+      "parent_ds": [
+        "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314"
+      ],
+      "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/k5-retire-k1",
+      "used_cached": true
+    },
+    {
+      "description": "negative: no DS at parent",
+      "expect": "insecure",
+      "expected": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "child_key_tags": [
+          20825,
+          53130
+        ],
+        "dnskey_rrsig_tags": [
+          53130
+        ],
+        "ds_tags": []
+      },
+      "got": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "cached_www_ad": null,
+        "cached_www_status": null,
+        "child_key_tags": [
+          20825,
+          53130
+        ],
+        "dnskey_rrsig_tags": [
+          53130
+        ],
+        "ds_tags": [],
+        "fresh_www_ad": false,
+        "fresh_www_status": "NOERROR",
+        "www_ad": false,
+        "www_status": "NOERROR"
+      },
+      "name": "n1-no-ds",
+      "ok": true,
+      "parent_ds": [],
+      "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/n1-no-ds",
+      "used_cached": false
+    },
+    {
+      "description": "restore DS2; ad returns",
+      "expect": "secure",
+      "expected": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "child_key_tags": [
+          20825,
+          53130
+        ],
+        "dnskey_rrsig_tags": [
+          53130
+        ],
+        "ds_tags": [
+          53130
+        ]
+      },
+      "got": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "cached_www_ad": null,
+        "cached_www_status": null,
+        "child_key_tags": [
+          20825,
+          53130
+        ],
+        "dnskey_rrsig_tags": [
+          53130
+        ],
+        "ds_tags": [
+          53130
+        ],
+        "fresh_www_ad": true,
+        "fresh_www_status": "NOERROR",
+        "www_ad": true,
+        "www_status": "NOERROR"
+      },
+      "name": "n2-restore-ds2",
+      "ok": true,
+      "parent_ds": [
+        "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314"
+      ],
+      "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/n2-restore-ds2",
+      "used_cached": false
+    },
+    {
+      "description": "negative: wrong DS2 digest",
+      "expect": "bogus",
+      "expected": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "child_key_tags": [
+          20825,
+          53130
+        ],
+        "dnskey_rrsig_tags": [
+          53130
+        ],
+        "ds_tags": [
+          53130
+        ]
+      },
+      "got": {
+        "a_rrsig_tags": [],
+        "cached_www_ad": null,
+        "cached_www_status": null,
+        "child_key_tags": [],
+        "dnskey_rrsig_tags": [],
+        "ds_tags": [
+          53130
+        ],
+        "fresh_www_ad": false,
+        "fresh_www_status": "SERVFAIL",
+        "www_ad": false,
+        "www_status": "SERVFAIL"
+      },
+      "name": "n3-wrong-ds2",
+      "ok": true,
+      "parent_ds": [
+        "53130 19 2 F7AA7AC694513ECDD22B3B50C2FF2B1C9D69004BCF54C3DD54FDBF2B12629186"
+      ],
+      "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/n3-wrong-ds2",
+      "used_cached": false
+    },
+    {
+      "description": "restore DS2 after wrong digest",
+      "expect": "secure",
+      "expected": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "child_key_tags": [
+          20825,
+          53130
+        ],
+        "dnskey_rrsig_tags": [
+          53130
+        ],
+        "ds_tags": [
+          53130
+        ]
+      },
+      "got": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "cached_www_ad": null,
+        "cached_www_status": null,
+        "child_key_tags": [
+          20825,
+          53130
+        ],
+        "dnskey_rrsig_tags": [
+          53130
+        ],
+        "ds_tags": [
+          53130
+        ],
+        "fresh_www_ad": true,
+        "fresh_www_status": "NOERROR",
+        "www_ad": true,
+        "www_status": "NOERROR"
+      },
+      "name": "n4-restore-ds2",
+      "ok": true,
+      "parent_ds": [
+        "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314"
+      ],
+      "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/n4-restore-ds2",
+      "used_cached": false
+    },
+    {
+      "description": "negative: old DS1 with K2 only",
+      "expect": "bogus",
+      "expected": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "child_key_tags": [
+          20825,
+          53130
+        ],
+        "dnskey_rrsig_tags": [
+          53130
+        ],
+        "ds_tags": [
+          59830
+        ]
+      },
+      "got": {
+        "a_rrsig_tags": [],
+        "cached_www_ad": null,
+        "cached_www_status": null,
+        "child_key_tags": [],
+        "dnskey_rrsig_tags": [],
+        "ds_tags": [
+          59830
+        ],
+        "fresh_www_ad": false,
+        "fresh_www_status": "SERVFAIL",
+        "www_ad": false,
+        "www_status": "SERVFAIL"
+      },
+      "name": "n5-old-ds-with-k2",
+      "ok": true,
+      "parent_ds": [
+        "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58"
+      ],
+      "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/n5-old-ds-with-k2",
+      "used_cached": false
+    },
+    {
+      "description": "final: K2/Z2 with DS2",
+      "expect": "secure",
+      "expected": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "child_key_tags": [
+          20825,
+          53130
+        ],
+        "dnskey_rrsig_tags": [
+          53130
+        ],
+        "ds_tags": [
+          53130
+        ]
+      },
+      "got": {
+        "a_rrsig_tags": [
+          20825
+        ],
+        "cached_www_ad": null,
+        "cached_www_status": null,
+        "child_key_tags": [
+          20825,
+          53130
+        ],
+        "dnskey_rrsig_tags": [
+          53130
+        ],
+        "ds_tags": [
+          53130
+        ],
+        "fresh_www_ad": true,
+        "fresh_www_status": "NOERROR",
+        "www_ad": true,
+        "www_status": "NOERROR"
+      },
+      "name": "n6-final-ds2-k2",
+      "ok": true,
+      "parent_ds": [
+        "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314"
+      ],
+      "stage_dir": "evidence/alg19-rollover-lab-20261215/stages/n6-final-ds2-k2",
+      "used_cached": false
+    }
+  ],
+  "stages": 16
+}

@@ -1,0 +1,664 @@
+{
+  "backup_sizes": {
+    "named-test.conf": 420,
+    "polkadot.signed.active": 3217,
+    "polkadot.zone.active": 752,
+    "polkadot.zone.writer": 738,
+    "registry.sql": 176497,
+    "validator.conf": 567
+  },
+  "backups": [
+    "named-test.conf",
+    "polkadot.signed.active",
+    "polkadot.zone.active",
+    "polkadot.zone.writer",
+    "registry.sql",
+    "validator.conf"
+  ],
+  "base_time": "20261215031612",
+  "canary_complete_cycle": true,
+  "child_zone": "rollover19.polkadot.",
+  "description": "Live Namingo/Onesies .polkadot algorithm-19 KSK rollover drill with rollback and restore",
+  "domain": "rollover19.polkadot.",
+  "ds": {
+    "k1": "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58",
+    "k2": "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314"
+  },
+  "expiration": "20261215051812",
+  "failures": 0,
+  "final_state": {
+    "child_key_tags": [
+      27477,
+      53130
+    ],
+    "ds_tags": [
+      53130
+    ],
+    "k1_absent": true,
+    "kept": true,
+    "stage": "s7-restore-s5"
+  },
+  "monitoring": {
+    "all_stages_alg18_probe_regression_ad": true,
+    "all_stages_mtl_validation_logged": true,
+    "all_stages_parent_records_preserved": true,
+    "all_stages_parent_serial_matches": true,
+    "all_stages_services_active": true
+  },
+  "old_key_retention": {
+    "final_dnskey_omits_k1": true,
+    "hashes_after": {
+      "k1.pem": "cc7c31b85621c07d78eafcab49df4ca8209469c4da3cbc1695ab801ac07709d4",
+      "k2.pem": "98ebd3273d428e4726fd4f32943d77f4f9f9c7d8801c5ee6c685ac8c90be7210",
+      "z1.pem": "78e5443587d3330e23683924b2f2c303b3779598f39c50fdb5b644236e5f9289"
+    },
+    "hashes_before": {
+      "k1.pem": "cc7c31b85621c07d78eafcab49df4ca8209469c4da3cbc1695ab801ac07709d4",
+      "k2.pem": "98ebd3273d428e4726fd4f32943d77f4f9f9c7d8801c5ee6c685ac8c90be7210",
+      "z1.pem": "78e5443587d3330e23683924b2f2c303b3779598f39c50fdb5b644236e5f9289"
+    },
+    "k1_present": true,
+    "k2_present": true,
+    "rollback_used_retained_k1": true,
+    "unchanged": true,
+    "z1_present": true
+  },
+  "parent_zone": "polkadot.",
+  "planned_stages": [
+    "s0-baseline",
+    "s1-prepublish-k2",
+    "s2-double-ds",
+    "s3-activate-k2",
+    "s4-remove-ds1",
+    "s5-retire-k1"
+  ],
+  "pre_rollover_backup_excludes_rollover19": true,
+  "rollback_stages": [
+    "s6-rollback-s4",
+    "s7-restore-s5"
+  ],
+  "stages": [
+    {
+      "checks": {
+        "a_rrsig_tags": true,
+        "alg18_probe_regression_ad": true,
+        "cached_secure": true,
+        "child_key_tags": true,
+        "dnskey_rrsig_tags": true,
+        "ds_tags": true,
+        "existing_parent_records_preserved": true,
+        "fresh_secure": true,
+        "monitoring_services_active": true,
+        "mtl_validation_logged": true,
+        "parent_soa_serial_matches": true
+      },
+      "description": "create domain with DS1; baseline K1/Z1",
+      "got": {
+        "a_rrsig_tags": [
+          27477
+        ],
+        "cached_www": "NOERROR",
+        "cached_www_ad": true,
+        "child_key_tags": [
+          27477,
+          59830
+        ],
+        "dnskey_rrsig_tags": [
+          59830
+        ],
+        "ds_tags": [
+          59830
+        ],
+        "fresh_www": "NOERROR",
+        "fresh_www_ad": true
+      },
+      "monitoring": {
+        "cached_query_ms": {
+          "dnskey": 14.52,
+          "ds": 14.2,
+          "www": 32.11
+        },
+        "cached_unbound_log": {
+          "bogus_lines": 0,
+          "mtl_failure_lines": 0,
+          "mtl_success_lines": 6
+        },
+        "existing_parent_records_preserved": true,
+        "expected_parent_serial": 1797009989,
+        "fresh_query_ms": {
+          "dnskey": 14.66,
+          "ds": 14.43,
+          "www": 48.38
+        },
+        "parent_serial_matches": true,
+        "remote": {
+          "parent_serial": 1797009989,
+          "regression_raw": "auth=active\nvalidator=active\nparent_serial=1797009989\n===alg18.polkadot===\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 26422\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n; EDNS: version: 0, flags: do; udp: 1232\n===probe.polkadot===\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 18089\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n; EDNS: version: 0, flags: do; udp: 1232\n",
+          "services": {
+            "auth": "active",
+            "validator": "active"
+          }
+        },
+        "timestamp_utc": "2026-12-15T03:18:24.069632+00:00"
+      },
+      "ok": true,
+      "parent_ds": [
+        "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58"
+      ],
+      "parent_serial": 1797009989,
+      "parent_updated": true,
+      "stage": "s0-baseline"
+    },
+    {
+      "checks": {
+        "a_rrsig_tags": true,
+        "alg18_probe_regression_ad": true,
+        "cached_secure": true,
+        "child_key_tags": true,
+        "dnskey_rrsig_tags": true,
+        "ds_tags": true,
+        "existing_parent_records_preserved": true,
+        "fresh_secure": true,
+        "monitoring_services_active": true,
+        "mtl_validation_logged": true,
+        "parent_soa_serial_matches": true
+      },
+      "description": "publish K2 in DNSKEY; K1 signs DNSKEY; DS1 only",
+      "got": {
+        "a_rrsig_tags": [
+          27477
+        ],
+        "cached_www": "NOERROR",
+        "cached_www_ad": true,
+        "child_key_tags": [
+          27477,
+          53130,
+          59830
+        ],
+        "dnskey_rrsig_tags": [
+          59830
+        ],
+        "ds_tags": [
+          59830
+        ],
+        "fresh_www": "NOERROR",
+        "fresh_www_ad": true
+      },
+      "monitoring": {
+        "cached_query_ms": {
+          "dnskey": 15.6,
+          "ds": 14.63,
+          "www": 77.91
+        },
+        "cached_unbound_log": {
+          "bogus_lines": 0,
+          "mtl_failure_lines": 0,
+          "mtl_success_lines": 6
+        },
+        "existing_parent_records_preserved": true,
+        "expected_parent_serial": 1797009999,
+        "fresh_query_ms": {
+          "dnskey": 15.69,
+          "ds": 14.28,
+          "www": 76.32
+        },
+        "parent_serial_matches": true,
+        "remote": {
+          "parent_serial": 1797009999,
+          "regression_raw": "auth=active\nvalidator=active\nparent_serial=1797009999\n===alg18.polkadot===\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 27321\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n; EDNS: version: 0, flags: do; udp: 1232\n===probe.polkadot===\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 13582\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n; EDNS: version: 0, flags: do; udp: 1232\n",
+          "services": {
+            "auth": "active",
+            "validator": "active"
+          }
+        },
+        "timestamp_utc": "2026-12-15T03:19:05.827102+00:00"
+      },
+      "ok": true,
+      "parent_ds": [
+        "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58"
+      ],
+      "parent_serial": 1797009999,
+      "parent_updated": true,
+      "stage": "s1-prepublish-k2"
+    },
+    {
+      "checks": {
+        "a_rrsig_tags": true,
+        "alg18_probe_regression_ad": true,
+        "cached_secure": true,
+        "child_key_tags": true,
+        "dnskey_rrsig_tags": true,
+        "ds_tags": true,
+        "existing_parent_records_preserved": true,
+        "fresh_secure": true,
+        "monitoring_services_active": true,
+        "mtl_validation_logged": true,
+        "parent_soa_serial_matches": true
+      },
+      "description": "EPP add DS2; parent DS1+DS2; K1 signs DNSKEY",
+      "got": {
+        "a_rrsig_tags": [
+          27477
+        ],
+        "cached_www": "NOERROR",
+        "cached_www_ad": true,
+        "child_key_tags": [
+          27477,
+          53130,
+          59830
+        ],
+        "dnskey_rrsig_tags": [
+          59830
+        ],
+        "ds_tags": [
+          53130,
+          59830
+        ],
+        "fresh_www": "NOERROR",
+        "fresh_www_ad": true
+      },
+      "monitoring": {
+        "cached_query_ms": {
+          "dnskey": 15.59,
+          "ds": 14.12,
+          "www": 47.97
+        },
+        "cached_unbound_log": {
+          "bogus_lines": 0,
+          "mtl_failure_lines": 0,
+          "mtl_success_lines": 6
+        },
+        "existing_parent_records_preserved": true,
+        "expected_parent_serial": 1797010009,
+        "fresh_query_ms": {
+          "dnskey": 16.03,
+          "ds": 14.32,
+          "www": 38.57
+        },
+        "parent_serial_matches": true,
+        "remote": {
+          "parent_serial": 1797010009,
+          "regression_raw": "auth=active\nvalidator=active\nparent_serial=1797010009\n===alg18.polkadot===\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 61586\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n; EDNS: version: 0, flags: do; udp: 1232\n===probe.polkadot===\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 7365\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n; EDNS: version: 0, flags: do; udp: 1232\n",
+          "services": {
+            "auth": "active",
+            "validator": "active"
+          }
+        },
+        "timestamp_utc": "2026-12-15T03:19:48.074182+00:00"
+      },
+      "ok": true,
+      "parent_ds": [
+        "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58",
+        "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314"
+      ],
+      "parent_serial": 1797010009,
+      "parent_updated": true,
+      "stage": "s2-double-ds"
+    },
+    {
+      "checks": {
+        "a_rrsig_tags": true,
+        "alg18_probe_regression_ad": true,
+        "cached_secure": true,
+        "child_key_tags": true,
+        "dnskey_rrsig_tags": true,
+        "ds_tags": true,
+        "existing_parent_records_preserved": true,
+        "fresh_secure": true,
+        "monitoring_services_active": true,
+        "mtl_validation_logged": true,
+        "parent_soa_serial_matches": true
+      },
+      "description": "K1 and K2 sign DNSKEY; double DS",
+      "got": {
+        "a_rrsig_tags": [
+          27477
+        ],
+        "cached_www": "NOERROR",
+        "cached_www_ad": true,
+        "child_key_tags": [
+          27477,
+          53130,
+          59830
+        ],
+        "dnskey_rrsig_tags": [
+          53130,
+          59830
+        ],
+        "ds_tags": [
+          53130,
+          59830
+        ],
+        "fresh_www": "NOERROR",
+        "fresh_www_ad": true
+      },
+      "monitoring": {
+        "cached_query_ms": {
+          "dnskey": 15.01,
+          "ds": 14.17,
+          "www": 50.68
+        },
+        "cached_unbound_log": {
+          "bogus_lines": 0,
+          "mtl_failure_lines": 0,
+          "mtl_success_lines": 6
+        },
+        "existing_parent_records_preserved": true,
+        "expected_parent_serial": 1797010019,
+        "fresh_query_ms": {
+          "dnskey": 15.96,
+          "ds": 13.75,
+          "www": 46.63
+        },
+        "parent_serial_matches": true,
+        "remote": {
+          "parent_serial": 1797010019,
+          "regression_raw": "auth=active\nvalidator=active\nparent_serial=1797010019\n===alg18.polkadot===\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 41116\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n; EDNS: version: 0, flags: do; udp: 1232\n===probe.polkadot===\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 22433\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n; EDNS: version: 0, flags: do; udp: 1232\n",
+          "services": {
+            "auth": "active",
+            "validator": "active"
+          }
+        },
+        "timestamp_utc": "2026-12-15T03:20:29.652300+00:00"
+      },
+      "ok": true,
+      "parent_ds": [
+        "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58",
+        "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314"
+      ],
+      "parent_serial": 1797010019,
+      "parent_updated": true,
+      "stage": "s3-activate-k2"
+    },
+    {
+      "checks": {
+        "a_rrsig_tags": true,
+        "alg18_probe_regression_ad": true,
+        "cached_secure": true,
+        "child_key_tags": true,
+        "dnskey_rrsig_tags": true,
+        "ds_tags": true,
+        "existing_parent_records_preserved": true,
+        "fresh_secure": true,
+        "monitoring_services_active": true,
+        "mtl_validation_logged": true,
+        "parent_soa_serial_matches": true
+      },
+      "description": "EPP remove DS1; parent DS2 only",
+      "got": {
+        "a_rrsig_tags": [
+          27477
+        ],
+        "cached_www": "NOERROR",
+        "cached_www_ad": true,
+        "child_key_tags": [
+          27477,
+          53130,
+          59830
+        ],
+        "dnskey_rrsig_tags": [
+          53130,
+          59830
+        ],
+        "ds_tags": [
+          53130
+        ],
+        "fresh_www": "NOERROR",
+        "fresh_www_ad": true
+      },
+      "monitoring": {
+        "cached_query_ms": {
+          "dnskey": 15.78,
+          "ds": 14.14,
+          "www": 72.27
+        },
+        "cached_unbound_log": {
+          "bogus_lines": 0,
+          "mtl_failure_lines": 0,
+          "mtl_success_lines": 6
+        },
+        "existing_parent_records_preserved": true,
+        "expected_parent_serial": 1797010029,
+        "fresh_query_ms": {
+          "dnskey": 15.7,
+          "ds": 13.85,
+          "www": 31.53
+        },
+        "parent_serial_matches": true,
+        "remote": {
+          "parent_serial": 1797010029,
+          "regression_raw": "auth=active\nvalidator=active\nparent_serial=1797010029\n===alg18.polkadot===\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 64212\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n; EDNS: version: 0, flags: do; udp: 1232\n===probe.polkadot===\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 36161\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n; EDNS: version: 0, flags: do; udp: 1232\n",
+          "services": {
+            "auth": "active",
+            "validator": "active"
+          }
+        },
+        "timestamp_utc": "2026-12-15T03:21:12.433718+00:00"
+      },
+      "ok": true,
+      "parent_ds": [
+        "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314"
+      ],
+      "parent_serial": 1797010029,
+      "parent_updated": true,
+      "stage": "s4-remove-ds1"
+    },
+    {
+      "checks": {
+        "a_rrsig_tags": true,
+        "alg18_probe_regression_ad": true,
+        "cached_secure": true,
+        "child_key_tags": true,
+        "dnskey_rrsig_tags": true,
+        "ds_tags": true,
+        "existing_parent_records_preserved": true,
+        "fresh_secure": true,
+        "monitoring_services_active": true,
+        "mtl_validation_logged": true,
+        "parent_soa_serial_matches": true
+      },
+      "description": "retire K1; K2 signs DNSKEY; DS2 only",
+      "got": {
+        "a_rrsig_tags": [
+          27477
+        ],
+        "cached_www": "NOERROR",
+        "cached_www_ad": true,
+        "child_key_tags": [
+          27477,
+          53130
+        ],
+        "dnskey_rrsig_tags": [
+          53130
+        ],
+        "ds_tags": [
+          53130
+        ],
+        "fresh_www": "NOERROR",
+        "fresh_www_ad": true
+      },
+      "monitoring": {
+        "cached_query_ms": {
+          "dnskey": 15.63,
+          "ds": 13.85,
+          "www": 50.7
+        },
+        "cached_unbound_log": {
+          "bogus_lines": 0,
+          "mtl_failure_lines": 0,
+          "mtl_success_lines": 6
+        },
+        "existing_parent_records_preserved": true,
+        "expected_parent_serial": 1797010039,
+        "fresh_query_ms": {
+          "dnskey": 15.13,
+          "ds": 14.35,
+          "www": 31.85
+        },
+        "parent_serial_matches": true,
+        "remote": {
+          "parent_serial": 1797010039,
+          "regression_raw": "auth=active\nvalidator=active\nparent_serial=1797010039\n===alg18.polkadot===\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 30754\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n; EDNS: version: 0, flags: do; udp: 1232\n===probe.polkadot===\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 21887\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n; EDNS: version: 0, flags: do; udp: 1232\n",
+          "services": {
+            "auth": "active",
+            "validator": "active"
+          }
+        },
+        "timestamp_utc": "2026-12-15T03:21:54.323974+00:00"
+      },
+      "ok": true,
+      "parent_ds": [
+        "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314"
+      ],
+      "parent_serial": 1797010039,
+      "parent_updated": true,
+      "stage": "s5-retire-k1"
+    },
+    {
+      "checks": {
+        "a_rrsig_tags": true,
+        "alg18_probe_regression_ad": true,
+        "cached_secure": true,
+        "child_key_tags": true,
+        "dnskey_rrsig_tags": true,
+        "ds_tags": true,
+        "existing_parent_records_preserved": true,
+        "fresh_secure": true,
+        "monitoring_services_active": true,
+        "mtl_validation_logged": true,
+        "parent_soa_serial_matches": true
+      },
+      "description": "rollback child to S4 K1+K2 signing using retained K1; parent unchanged DS2",
+      "got": {
+        "a_rrsig_tags": [
+          27477
+        ],
+        "cached_www": "NOERROR",
+        "cached_www_ad": true,
+        "child_key_tags": [
+          27477,
+          53130,
+          59830
+        ],
+        "dnskey_rrsig_tags": [
+          53130,
+          59830
+        ],
+        "ds_tags": [
+          53130
+        ],
+        "fresh_www": "NOERROR",
+        "fresh_www_ad": true
+      },
+      "monitoring": {
+        "cached_query_ms": {
+          "dnskey": 15.75,
+          "ds": 14.25,
+          "www": 49.68
+        },
+        "cached_unbound_log": {
+          "bogus_lines": 0,
+          "mtl_failure_lines": 0,
+          "mtl_success_lines": 6
+        },
+        "existing_parent_records_preserved": true,
+        "expected_parent_serial": 1797010039,
+        "fresh_query_ms": {
+          "dnskey": 15.94,
+          "ds": 13.56,
+          "www": 51.45
+        },
+        "parent_serial_matches": true,
+        "remote": {
+          "parent_serial": 1797010039,
+          "regression_raw": "auth=active\nvalidator=active\nparent_serial=1797010039\n===alg18.polkadot===\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 18753\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n; EDNS: version: 0, flags: do; udp: 1232\n===probe.polkadot===\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 28102\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n; EDNS: version: 0, flags: do; udp: 1232\n",
+          "services": {
+            "auth": "active",
+            "validator": "active"
+          }
+        },
+        "timestamp_utc": "2026-12-15T03:22:34.018229+00:00"
+      },
+      "ok": true,
+      "parent_ds": [
+        "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314"
+      ],
+      "parent_serial": 1797010039,
+      "parent_updated": false,
+      "stage": "s6-rollback-s4"
+    },
+    {
+      "checks": {
+        "a_rrsig_tags": true,
+        "alg18_probe_regression_ad": true,
+        "cached_secure": true,
+        "child_key_tags": true,
+        "dnskey_rrsig_tags": true,
+        "ds_tags": true,
+        "existing_parent_records_preserved": true,
+        "fresh_secure": true,
+        "monitoring_services_active": true,
+        "mtl_validation_logged": true,
+        "parent_soa_serial_matches": true
+      },
+      "description": "restore final S5 K2-only child after rollback; parent unchanged DS2",
+      "got": {
+        "a_rrsig_tags": [
+          27477
+        ],
+        "cached_www": "NOERROR",
+        "cached_www_ad": true,
+        "child_key_tags": [
+          27477,
+          53130
+        ],
+        "dnskey_rrsig_tags": [
+          53130
+        ],
+        "ds_tags": [
+          53130
+        ],
+        "fresh_www": "NOERROR",
+        "fresh_www_ad": true
+      },
+      "monitoring": {
+        "cached_query_ms": {
+          "dnskey": 14.93,
+          "ds": 14.5,
+          "www": 61.97
+        },
+        "cached_unbound_log": {
+          "bogus_lines": 0,
+          "mtl_failure_lines": 0,
+          "mtl_success_lines": 6
+        },
+        "existing_parent_records_preserved": true,
+        "expected_parent_serial": 1797010039,
+        "fresh_query_ms": {
+          "dnskey": 15.5,
+          "ds": 14.7,
+          "www": 38.71
+        },
+        "parent_serial_matches": true,
+        "remote": {
+          "parent_serial": 1797010039,
+          "regression_raw": "auth=active\nvalidator=active\nparent_serial=1797010039\n===alg18.polkadot===\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 28427\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n; EDNS: version: 0, flags: do; udp: 1232\n===probe.polkadot===\n;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 43468\n;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1\n; EDNS: version: 0, flags: do; udp: 1232\n",
+          "services": {
+            "auth": "active",
+            "validator": "active"
+          }
+        },
+        "timestamp_utc": "2026-12-15T03:23:13.354325+00:00"
+      },
+      "ok": true,
+      "parent_ds": [
+        "53130 19 2 C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314"
+      ],
+      "parent_serial": 1797010039,
+      "parent_updated": false,
+      "stage": "s7-restore-s5"
+    }
+  ],
+  "trust_anchor_parent_dnskey": "7Alg4tlGtEuWydZunwoR5EYJnwlBhrkCJDXb/m65CtmAul0PDbXqdfMQa8pJXPLSHZ3wOdMrwrfUtU823m4/yQ==",
+  "ttl": 30
+}
