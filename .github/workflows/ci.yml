@@ -1,0 +1,131 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-checks:
+    runs-on: ubuntu-latest
+    env:
+      OPENSSL_VERSION: "3.5.3"
+      OPENSSL_SHA256: "c9489d2abcf943cdc8329a57092331c598a402938054dc3a22218aea8a8ec3bf"
+      OPENSSL_PREFIX: "${{ github.workspace }}/work/openssl"
+      WORK: "${{ github.workspace }}/work/run"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache OpenSSL
+        id: cache-openssl
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.OPENSSL_PREFIX }}
+          key: openssl-${{ runner.os }}-${{ env.OPENSSL_VERSION }}
+
+      - name: Build OpenSSL
+        if: steps.cache-openssl.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$OPENSSL_PREFIX"
+          tarball="$RUNNER_TEMP/openssl-$OPENSSL_VERSION.tar.gz"
+          curl -fsSL -o "$tarball" \
+            "https://github.com/openssl/openssl/releases/download/openssl-$OPENSSL_VERSION/openssl-$OPENSSL_VERSION.tar.gz"
+          echo "$OPENSSL_SHA256  $tarball" | sha256sum -c -
+          tar -xzf "$tarball" -C "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/openssl-$OPENSSL_VERSION"
+          ./Configure --prefix="$OPENSSL_PREFIX" --libdir=lib no-docs no-tests
+          make -j"$(nproc)"
+          make install_sw
+
+      - name: Expose OpenSSL
+        run: |
+          echo "$OPENSSL_PREFIX/bin" >> "$GITHUB_PATH"
+          echo "LD_LIBRARY_PATH=$OPENSSL_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+
+      - name: Vectors and regression checks
+        run: |
+          set -euo pipefail
+          openssl version
+          test "$(openssl version | awk '{print $2}')" = "$OPENSSL_VERSION"
+          mkdir -p "$WORK"
+
+          python3 independent/verify-vectors.py --work-dir "$WORK/vectors"
+          python3 independent/gen-vectors.py --out-dir "$WORK/vectors-new" --work-dir "$WORK/vectors"
+          cmp independent/vectors/alg19-vectors.json "$WORK/vectors-new/alg19-vectors.json"
+          cmp independent/vectors/vector.test.alg19.signed "$WORK/vectors-new/vector.test.alg19.signed"
+          cmp independent/vectors/vector.test.alg18.signed "$WORK/vectors-new/vector.test.alg18.signed"
+
+          if python3 -O independent/verify-vectors.py --work-dir "$WORK/vectors" >"$WORK/opt.out" 2>&1; then
+            echo "verify-vectors.py ran under -O"
+            cat "$WORK/opt.out"
+            exit 1
+          fi
+          grep -q "refuses to run" "$WORK/opt.out"
+
+          ds19=$(awk '{print $7}' independent/vectors/vector.test.alg19.ds)
+          ds18=$(awk '{print $7}' independent/vectors/vector.test.alg18.ds)
+          MTL19_WORK="$WORK/v19" python3 verifier/verify-mtl19.py \
+            independent/vectors/vector.test.alg19.signed "$ds19" \
+            --at-time 20261220000000 --require-algorithms 19
+          MTL19_WORK="$WORK/v18" python3 verifier/verify-mtl19.py \
+            independent/vectors/vector.test.alg18.signed "$ds18" \
+            --at-time 20261220000000 --require-algorithms 18
+
+          cat > "$WORK/ci.zone" <<'EOF'
+          $ORIGIN ci.test.
+          $TTL 300
+          @ IN SOA ns1.ci.test. hostmaster.ci.test. 1 300 60 86400 300
+          @ IN NS ns1.ci.test.
+          @ IN A 192.0.2.10
+          www IN A 192.0.2.80
+          ns1 IN A 192.0.2.53
+          EOF
+
+          openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-384 -out "$WORK/p384.pem" 2>/dev/null
+          if python3 independent/sign-mtl19.py "$WORK/ci.zone" --algorithm 13 --ksk "$WORK/p384.pem" \
+            --out "$WORK/rejected.zone" --work-dir "$WORK/sign-reject" >"$WORK/p384.out" 2>&1; then
+            echo "P-384 key was accepted"
+            cat "$WORK/p384.out"
+            exit 1
+          fi
+          grep -q "EC curve is not P-256" "$WORK/p384.out"
+
+          openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-256 -out "$WORK/p256.pem" 2>/dev/null
+          openssl genpkey -algorithm ML-DSA-44 \
+            -pkeyopt hexseed:000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f \
+            -out "$WORK/ksk18.pem"
+          openssl genpkey -algorithm ML-DSA-44 \
+            -pkeyopt hexseed:202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f \
+            -out "$WORK/ksk19.pem"
+
+          sign() {
+            python3 independent/sign-mtl19.py "$WORK/ci.zone" \
+              --alg-key 13:"$WORK/p256.pem" --alg-key 18:"$WORK/ksk18.pem" --alg-key 19:"$WORK/ksk19.pem" \
+              --inception 20261215000000 --expiration 20270114000000 \
+              --seed-hex 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f \
+              --quiet "$@"
+          }
+          sign --out "$WORK/ci.signed" --ds-out "$WORK/ci.ds" --work-dir "$WORK/sign"
+          ds=$(awk '$5==19 {print $7}' "$WORK/ci.ds")
+          MTL19_WORK="$WORK/vci" python3 verifier/verify-mtl19.py "$WORK/ci.signed" "$ds" \
+            --at-time 20261220000000 --require-algorithms 13,18,19
+
+          sign --fault bad-a:19 --out "$WORK/bad.signed" --work-dir "$WORK/sign-bad"
+          if MTL19_WORK="$WORK/vbad" python3 verifier/verify-mtl19.py "$WORK/bad.signed" \
+            --at-time 20261220000000 --require-algorithms 13,18,19 >"$WORK/bad.out" 2>&1; then
+            echo "corrupted zone passed"
+            exit 1
+          fi
+          grep -q "^FAIL" "$WORK/bad.out"
+
+          sign --fault omit-a:19 --out "$WORK/omit.signed" --work-dir "$WORK/sign-omit"
+          if MTL19_WORK="$WORK/vomit" python3 verifier/verify-mtl19.py "$WORK/omit.signed" \
+            --at-time 20261220000000 --require-algorithms 13,18,19 >"$WORK/omit.out" 2>&1; then
+            echo "omitted signature passed --require-algorithms"
+            exit 1
+          fi
+          grep -q "MISSING required alg19 RRSIG for A ci.test." "$WORK/omit.out"

@@ -1,6 +1,6 @@
 # Timeline
 
-All dates 2026 UTC unless noted.
+All dates 2026 UTC unless noted. Commit links point to this public repository.
 
 - **2026-08-10** — IANA assigns DNSSEC algorithm 18, ML-DSA-44.
 - **2026-11-14** — Verisign MTL stack forks at research commits used in the
@@ -8,16 +8,39 @@ All dates 2026 UTC unless noted.
   `mtl-mode-unbound` 15e5744).
 - **2026-11-19** — draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05 published.
 - **2026-12-03** — IANA assigns algorithm 19, MTL-ML-DSA-44.
+- **2026-12-11** — Level1Techs Forum post by sk8Scott, "ML-DSA-44 everywhere:
+  BIND 9.21.28, OpenSSH 10.6, Stalwart. Dig it yourself o.O check my work",
+  reports BIND 9.21.28 inline-signed child zones using algorithm 18 and
+  13+18 dual signing:
+  <https://forum.level1techs.com/t/ml-dsa-44-everywhere-bind-9-21-28-openssh-10-6-stalwart-dig-it-yourself-o-o-check-my-work/261950>.
 - **2026-12-14** — Lab public test zones built on Kenzie with patched
   Verisign forks; patches, independent verifier, cSHAKE correction, chain
-  verification and negative tests; audit evidence captured.
+  verification and negative tests; audit evidence captured. Initial public
+  evidence bundle (`independent/`, `verifier/`, `patches/`, `docs/`,
+  `evidence/`): commit
+  [`c585e14`](https://github.com/outbackup-love/dnssec-pq-interoperability/commit/c585e14260848772a4cb33c82df5847015966576).
 - **2026-12-15** — Independent algorithm 18/19 signer built and verified;
   deterministic known-answer vectors; symmetric 18/19 failure fixtures;
   multi-algorithm signer and mixed policy fixtures; stock NSD wire test.
-- **2026-12-15** — Public test-zone set names and test matrix work continued
-  in the lab; snapshots in `evidence/` are dated.
+  Published in commit
+  [`c585e14`](https://github.com/outbackup-love/dnssec-pq-interoperability/commit/c585e14260848772a4cb33c82df5847015966576).
+- **2026-12-15** — Public resolver matrix snapshot (20 zones, five resolvers):
+  commit
+  [`3ec0037`](https://github.com/outbackup-love/dnssec-pq-interoperability/commit/3ec0037a9e7097a0c38f2769124b545afbe16bc9).
+- **2026-12-15** — Verifier hardening: signature completeness,
+  `--at-time`, strict DS-matched DNSKEY signers, key-tag collision handling,
+  MTL path bounds, `-O` refusal, P-256 curve check: commit
+  [`c4b9849`](https://github.com/outbackup-love/dnssec-pq-interoperability/commit/c4b9849f7d09c9b014f93fadcac19f21589e801e).
+- **2026-12-15** — `ldns-verify-zone` ladder-cache four-test reproduction and
+  upstream issue draft (not sent): commit
+  [`9a7eed5`](https://github.com/outbackup-love/dnssec-pq-interoperability/commit/9a7eed53dd89545c442c5dfd21891841a89bfebe).
 - **2026-12-15** — `patches/alg19-mtl-cshake.patch` revised: SP 800-185
   cSHAKE128/256 verified independently, bounds-safe streaming prefix,
   multi-block bytepad, empty-customization SHAKE case, cSHAKE KATs and
   regenerated upstream test vectors; upstream `mtltest` 91/91. No message
-  sent to the draft authors.
+  sent to the draft authors. Commit
+  [`792a753`](https://github.com/outbackup-love/dnssec-pq-interoperability/commit/792a753b7b6e3615a9cfd4234906ddc108ea37a8).
+- **2026-12-15** — Public release
+  [`v0.1.0`](https://github.com/outbackup-love/dnssec-pq-interoperability/releases/tag/v0.1.0):
+  BSD 3-Clause licence for original work with upstream patch licences and
+  notices, GitHub Actions CI, and release metadata.

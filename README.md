@@ -1,5 +1,7 @@
 # DNSSEC post-quantum interoperability — algorithms 13, 18 and 19
 
+[![CI](https://github.com/outbackup-love/dnssec-pq-interoperability/actions/workflows/ci.yml/badge.svg)](https://github.com/outbackup-love/dnssec-pq-interoperability/actions/workflows/ci.yml)
+
 Lab material for DNSSEC algorithm 18 (ML-DSA-44), algorithm 19
 (MTL-ML-DSA-44), algorithm 13 (ECDSA P-256) baselines, deterministic
 known-answer vectors, failure fixtures and mixed-algorithm policy fixtures.
@@ -24,6 +26,8 @@ Test-only key seeds in the generator scripts are public test material.
 - `evidence/` — public-only snapshots: independent signer evidence,
   stock-NSD wire test, patch/verifier audit, and public test-zone captures.
 - `docs/` — lab notes, claim wording, timeline and build notes.
+- `LICENSE`, `LICENSES/` — BSD 3-Clause for original work; upstream licence
+  texts and notices for the Verisign-fork patches.
 
 ## Status
 
@@ -45,6 +49,9 @@ Test-only key seeds in the generator scripts are public test material.
   covers authoritative, patched Unbound, Cloudflare 1.1.1.1, Google 8.8.8.8
   and Quad9 9.9.9.9 for 20 public zones. Script:
   `independent/resolver-matrix.py`.
+- Release `v0.1.0` (2026-12-15); `.github/workflows/ci.yml` runs the
+  deterministic vectors, signer and verifier regression checks with OpenSSL
+  3.5.3.
 
 ## Limits
 
@@ -60,7 +67,9 @@ Test-only key seeds in the generator scripts are public test material.
   repository snapshot.
 - No world-first or priority claim is made here. Independent third-party
   verification is pending.
-- No license file is included yet.
+- Original code and evidence are BSD 3-Clause. Patches under `patches/`
+  retain their upstream terms: Verisign MTL Clear BSD and
+  ldns/NSD/Unbound BSD 3-Clause. See `LICENSE` and `LICENSES/`.
 - Raw evidence logs, configs and scripts keep their original lab paths
   (for example `/opt/alg19` or `/home/...`); they are included as captured
   evidence. Use the portable commands under `independent/` for new runs.
