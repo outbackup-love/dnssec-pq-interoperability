@@ -1,0 +1,1 @@
+verify-vectors.py refuses to run with Python optimization (-O)

@@ -11,6 +11,9 @@ import subprocess
 import sys
 import tempfile
 
+if not __debug__:
+    raise SystemExit('verify-vectors.py refuses to run with Python optimization (-O)')
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 

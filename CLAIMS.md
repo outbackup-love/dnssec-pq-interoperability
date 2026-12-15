@@ -31,6 +31,11 @@ the lab snapshots cited. No world-first or priority claim is made.
   and off.
   - Evidence: `independent/policy-fixtures/`,
     `independent/policy-fixtures/validation-report.json`.
+- Verifier modes: `--verify-present`, `--require-algorithms 13,18,19`,
+  `--at-time`, `--require-dnskey-signers`, plus strict DS-matched DNSKEY
+  signer enforcement in `verify-chain.py`; `verify-vectors.py` refuses `-O`;
+  EC key loading checks the P-256 curve OID. Evidence:
+  `evidence/verifier-fixes-20261215/`.
 - Verifier code checks every RRSIG in a zone for algorithms 13, 18 and 19
   using OpenSSL and its own cSHAKE128/Merkle path implementation, and
   `verify-chain.py` verifies the chain from root anchors to the child zone.

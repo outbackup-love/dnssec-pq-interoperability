@@ -107,7 +107,7 @@ TYPE_BY_NAME = {
     'NSEC3': 50, 'NSEC3PARAM': 51, 'TLSA': 52, 'CAA': 257,
 }
 NAME_BY_TYPE = {v: k for k, v in TYPE_BY_NAME.items()}
-SUPPORTED_INPUT = {'A', 'AAAA', 'NS', 'SOA', 'CNAME', 'PTR', 'MX', 'TXT', 'SRV', 'CAA'}
+SUPPORTED_INPUT = {'A', 'AAAA', 'NS', 'SOA', 'CNAME', 'PTR', 'MX', 'TXT', 'SRV', 'CAA', 'DS'}
 
 
 def wire_name(name):
@@ -167,6 +167,8 @@ def rdata_wire(rr):
     if t == 'SOA':
         return (wire_name(r[0]) + wire_name(r[1]) +
                 struct.pack('>IIIII', *[int(x) for x in r[2:7]]))
+    if t == 'DS':
+        return struct.pack('>HBB', int(r[0]), int(r[1]), int(r[2])) + bytes.fromhex(r[3])
     if t == 'MX':
         return struct.pack('>H', int(r[0])) + wire_name(r[1])
     if t == 'TXT':
@@ -385,6 +387,8 @@ def load_key(path, algorithm=19):
     if algorithm == 13:
         if bytes.fromhex('06072a8648ce3d0201') not in algid:
             raise ValueError(f'{path}: not an EC key')
+        if bytes.fromhex('06082a8648ce3d030107') not in algid:
+            raise ValueError(f'{path}: EC curve is not P-256 (prime256v1)')
         raw = bitstr[1:]
         if len(raw) != 65 or raw[0] != 0x04:
             raise ValueError(f'{path}: expected uncompressed P-256 point')
@@ -626,6 +630,10 @@ def main():
                     help='13 = ECDSA P-256, 18 = ML-DSA-44, 19 = MTL-ML-DSA-44 (default: 19)')
     ap.add_argument('--alg-key', action='append', metavar='ALG:KSK[:ZSK]',
                     help='add or combine an algorithm key set; repeat for multi-algorithm')
+    ap.add_argument('--extra-ksk', action='append', default=[], metavar='ALG:PATH[:sign]',
+                    help='additional KSK DNSKEY for rollover states; :sign also signs DNSKEY')
+    ap.add_argument('--extra-zsk', action='append', default=[], metavar='ALG:PATH',
+                    help='additional ZSK published in DNSKEY for rollover states')
     ap.add_argument('-o', '--out', help='output signed zone file (default: stdout)')
     ap.add_argument('--ds-out', help='write DS record(s) here')
     ap.add_argument('--inception', help='RRSIG inception, Unix time or YYYYMMDDHHMMSS')
@@ -682,6 +690,22 @@ def main():
             zsk = ksk
         alg_keys[alg] = (ksk, zsk)
 
+    extra_ksks = {}
+    for spec in args.extra_ksk:
+        parts = spec.split(':')
+        if len(parts) not in (2, 3):
+            ap.error(f'bad --extra-ksk {spec!r}; expected ALG:PATH[:sign]')
+        try:
+            alg = int(parts[0])
+        except ValueError:
+            ap.error(f'bad --extra-ksk algorithm {parts[0]!r}')
+        if alg not in alg_keys:
+            ap.error(f'--extra-ksk algorithm {alg} has no --alg-key')
+        sign = len(parts) == 3 and parts[2] == 'sign'
+        if len(parts) == 3 and not sign:
+            ap.error(f'bad --extra-ksk flag {parts[2]!r}')
+        extra_ksks.setdefault(alg, []).append((SignerKey(parts[1], 257, alg), sign))
+
     records, apex, default_ttl = parse_zone(args.zone)
     dnskey_ttl = default_ttl
     keys = []
@@ -689,10 +713,38 @@ def main():
         for key in alg_keys[alg]:
             if all(key is not existing for existing in keys):
                 keys.append(key)
+    for alg in sorted(extra_ksks):
+        for key, _ in extra_ksks[alg]:
+            if all(key.rdata != existing.rdata for existing in keys):
+                keys.append(key)
+    extra_zsks = {}
+    for spec in args.extra_zsk:
+        parts = spec.split(':')
+        if len(parts) != 2:
+            ap.error(f'bad --extra-zsk {spec!r}; expected ALG:PATH')
+        try:
+            alg = int(parts[0])
+        except ValueError:
+            ap.error(f'bad --extra-zsk algorithm {parts[0]!r}')
+        if alg not in alg_keys:
+            ap.error(f'--extra-zsk algorithm {alg} has no --alg-key')
+        extra_zsks.setdefault(alg, []).append(SignerKey(parts[1], 256, alg))
+    for alg in sorted(extra_zsks):
+        for key in extra_zsks[alg]:
+            if all(key.rdata != existing.rdata for existing in keys):
+                keys.append(key)
     for key in keys:
         key.dnskey['owner'] = apex
         key.dnskey['ttl'] = dnskey_ttl
         records.append(dict(key.dnskey))
+
+    ksk_signers = {}
+    for alg in sorted(alg_keys):
+        signers = [alg_keys[alg][0]]
+        for key, sign in extra_ksks.get(alg, []):
+            if sign and all(key.rdata != s.rdata for s in signers):
+                signers.append(key)
+        ksk_signers[alg] = signers
     if args.nsec3:
         salt = bytes.fromhex(args.nsec3_salt_hex) if args.nsec3_salt_hex else b''
         nsec3s, nsec3param = build_nsec3(records, apex, dnskey_ttl,
@@ -725,25 +777,26 @@ def main():
         is_apex_a = owner == apex and rtype == 'A'
         is_dnskey = rtype == 'DNSKEY'
         for alg in sorted(alg_keys):
-            ksk, zsk = alg_keys[alg]
-            key = ksk if is_dnskey else zsk
-            group_inc, group_exp = inc, exp
-            if fault_matches(faults, 'expired-a', alg) and is_apex_a:
-                group_exp, group_inc = now - 3600, now - 7200
-            elif fault_matches(faults, 'future-a', alg) and is_apex_a:
-                group_inc, group_exp = now + 7 * 86400, now + args.validity_days * 86400
-            elif fault_matches(faults, 'expired-dnskey', alg) and is_dnskey:
-                group_exp, group_inc = now - 3600, now - 7200
-            elif fault_matches(faults, 'future-dnskey', alg) and is_dnskey:
-                group_inc, group_exp = now + 7 * 86400, now + args.validity_days * 86400
-            rrsig = {
-                'owner': owner, 'ttl': ttl, 'type': 'RRSIG', 'covered': rtype,
-                'alg': alg, 'labels': name_labels(owner), 'ottl': ttl,
-                'exp': group_exp, 'inc': group_inc, 'tag': key.tag, 'signer': apex,
-            }
-            msg = signed_message(rrset_sorted, rrsig)
-            pending.append({'key': key, 'rrsig': rrsig, 'msg': msg,
-                            'rrset': rrset_sorted})
+            _, zsk = alg_keys[alg]
+            keys_for_group = ksk_signers[alg] if is_dnskey else [zsk]
+            for key in keys_for_group:
+                group_inc, group_exp = inc, exp
+                if fault_matches(faults, 'expired-a', alg) and is_apex_a:
+                    group_exp, group_inc = now - 3600, now - 7200
+                elif fault_matches(faults, 'future-a', alg) and is_apex_a:
+                    group_inc, group_exp = now + 7 * 86400, now + args.validity_days * 86400
+                elif fault_matches(faults, 'expired-dnskey', alg) and is_dnskey:
+                    group_exp, group_inc = now - 3600, now - 7200
+                elif fault_matches(faults, 'future-dnskey', alg) and is_dnskey:
+                    group_inc, group_exp = now + 7 * 86400, now + args.validity_days * 86400
+                rrsig = {
+                    'owner': owner, 'ttl': ttl, 'type': 'RRSIG', 'covered': rtype,
+                    'alg': alg, 'labels': name_labels(owner), 'ottl': ttl,
+                    'exp': group_exp, 'inc': group_inc, 'tag': key.tag, 'signer': apex,
+                }
+                msg = signed_message(rrset_sorted, rrsig)
+                pending.append({'key': key, 'rrsig': rrsig, 'msg': msg,
+                                'rrset': rrset_sorted})
 
     filtered = []
     for item in pending:

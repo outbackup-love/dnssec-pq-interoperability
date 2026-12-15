@@ -1,0 +1,29 @@
+owner: policy-valid-13-18-19.suite.sk8scott.love.
+DNSKEY tags: {29000: [(257, 13, 64)], 59829: [(257, 18, 1312)], 53128: [(256, 18, 1312)], 27478: [(257, 19, 1312)], 20825: [(256, 19, 1312)]}
+evaluation_time_utc: 20261215023321
+ALG13 A policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=29000: path=True sig=True (Verified OK)
+ALG18 A policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=53128: path=True sig=True (Signature Verified Successfully)
+ALG13 NS policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=29000: path=True sig=True (Verified OK)
+ALG18 NS policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=53128: path=True sig=True (Signature Verified Successfully)
+ALG13 SOA policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=29000: path=True sig=True (Verified OK)
+ALG18 SOA policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=53128: path=True sig=True (Signature Verified Successfully)
+ALG13 TXT policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=29000: path=True sig=True (Verified OK)
+ALG18 TXT policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=53128: path=True sig=True (Signature Verified Successfully)
+ALG13 AAAA policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=29000: path=True sig=True (Verified OK)
+ALG18 AAAA policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=53128: path=True sig=True (Signature Verified Successfully)
+ALG13 NSEC policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=29000: path=True sig=True (Verified OK)
+ALG18 NSEC policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=53128: path=True sig=True (Signature Verified Successfully)
+ALG13 DNSKEY policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=29000: path=True sig=True (Verified OK)
+ALG18 DNSKEY policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=59829: path=True sig=True (Signature Verified Successfully)
+ALG13 A ns1.policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=29000: path=True sig=True (Verified OK)
+ALG18 A ns1.policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=53128: path=True sig=True (Signature Verified Successfully)
+ALG13 NSEC ns1.policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=29000: path=True sig=True (Verified OK)
+ALG18 NSEC ns1.policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=53128: path=True sig=True (Signature Verified Successfully)
+ALG13 A www.policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=29000: path=True sig=True (Verified OK)
+ALG18 A www.policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=53128: path=True sig=True (Signature Verified Successfully)
+ALG13 NSEC www.policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=29000: path=True sig=True (Verified OK)
+ALG18 NSEC www.policy-valid-13-18-19.suite.sk8scott.love. RRSIG tag=53128: path=True sig=True (Signature Verified Successfully)
+DS sha256 (tag 29000, alg 13): 272377F0D2625965C6C757898FAF024BF015DC856EBC39FAAC0365CB497FBE8B
+DS sha256 (tag 59829, alg 18): 68521214A1FD94AB32A88AEB8833D36AB3F31B1535322B57406ECCBBC86A0F10
+DS sha256 (tag 27478): BC6DEEC4A477BB62F279CE42DD84CF4C02B2D292D2FD52F32330A22A7CA12106
+PASS

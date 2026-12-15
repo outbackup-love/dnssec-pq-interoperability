@@ -5,19 +5,46 @@ Does not use the Verisign forks, mtllib or unbound: cSHAKE128 is implemented
 from SP 800-185, the Merkle path is walked from draft-kaiser-05 sections 5.1
 and 5.2, and ML-DSA-44 / ECDSA P-256 signatures are checked with OpenSSL.
 """
+import argparse
 import base64
 import datetime
 import hashlib
 import os
 import re
+import shlex
 import struct
 import subprocess
 import sys
+import time
 
-ZONE = sys.argv[1] if len(sys.argv) > 1 else \
-    "/home/drives/agents/scratch/alg19/nineteen/nineteen.polkadot.signed"
+ap = argparse.ArgumentParser(description='Independent DNSSEC verifier for algorithms 13/18/19')
+ap.add_argument('zone', nargs='?', default=
+                "/home/drives/agents/scratch/alg19/nineteen/nineteen.polkadot.signed")
+ap.add_argument('expected_ds', nargs='?')
+ap.add_argument('--verify-present', action='store_true',
+                help='verify every supplied signature (default mode)')
+ap.add_argument('--require-algorithms', default='',
+                help='comma-separated algorithms that must sign every RRset')
+ap.add_argument('--at-time', default=None,
+                help='evaluation time as YYYYMMDDHHMMSS or Unix time (default: now)')
+ap.add_argument('--require-dnskey-signers', default='',
+                help='ALG:TAG,... list; at least one must validly sign DNSKEY RRset')
+args = ap.parse_args()
+ZONE = args.zone
 WORK = os.environ.get("MTL19_WORK", "/home/drives/agents/scratch/alg19/verify-run")
 os.makedirs(WORK, exist_ok=True)
+
+
+def parse_eval_time(value):
+    if value is None or value == '' or value == 'now':
+        return int(time.time())
+    if value.isdigit() and len(value) == 14:
+        return int(datetime.datetime.strptime(value, '%Y%m%d%H%M%S')
+                   .replace(tzinfo=datetime.timezone.utc).timestamp())
+    return int(value)
+
+
+EVAL_TIME = parse_eval_time(args.at_time)
 
 # ---------- Keccak / cSHAKE128 (SP 800-185) ----------
 MASK = (1 << 64) - 1
@@ -108,15 +135,24 @@ def wire_name(name):
     return out + b'\x00'
 
 
+TYPE_CODES = {
+    'A': 1, 'NS': 2, 'CNAME': 5, 'SOA': 6, 'PTR': 12, 'MX': 15, 'TXT': 16,
+    'AAAA': 28, 'SRV': 33, 'DS': 43, 'RRSIG': 46, 'NSEC': 47, 'DNSKEY': 48,
+    'NSEC3': 50, 'NSEC3PARAM': 51, 'TLSA': 52, 'CAA': 257,
+}
+
+
 def type_code(t):
-    return {'A': 1, 'NS': 2, 'SOA': 6, 'DS': 43, 'DNSKEY': 48, 'NSEC': 47, 'RRSIG': 46}[t]
+    return TYPE_CODES[t]
 
 
 def parse_zone(path):
     rrs = []
     for line in open(path):
-        line = line.split(';', 1)[0]
-        p = line.split()
+        lex = shlex.shlex(line, posix=True)
+        lex.whitespace_split = True
+        lex.commenters = ';'
+        p = list(lex)
         if len(p) < 5 or p[2] != 'IN':
             continue
         owner, ttl, _, rtype = p[0], int(p[1]), p[2], p[3]
@@ -135,36 +171,77 @@ def parse_zone(path):
     return rrs
 
 
+def type_bitmap(type_names):
+    types = sorted(TYPE_CODES[x] for x in type_names)
+    windows = {}
+    for c in types:
+        windows.setdefault(c >> 8, set()).add(c & 0xff)
+    bitmap = b''
+    for win in sorted(windows):
+        bits = bytearray(32)
+        for low in sorted(windows[win]):
+            bits[low >> 3] |= 0x80 >> (low & 7)
+        while bits and bits[-1] == 0:
+            bits.pop()
+        bitmap += bytes([win, len(bits)]) + bytes(bits)
+    return bitmap
+
+
+def b32hex_decode(text):
+    t = text.upper()
+    if len(t) % 8:
+        t += '=' * (8 - len(t) % 8)
+    return base64.b32hexdecode(t)
+
+
 def rdata_wire(rr):
     t = rr['type']
+    r = rr['rdata']
     if t == 'A':
-        return bytes(int(x) for x in rr['rdata'][0].split('.'))
+        return bytes(int(x) for x in r[0].split('.'))
+    if t == 'AAAA':
+        import ipaddress
+        return ipaddress.IPv6Address(r[0]).packed
     if t == 'DNSKEY':
-        flags, proto, alg = int(rr['rdata'][0]), int(rr['rdata'][1]), int(rr['rdata'][2])
-        key = base64.b64decode(''.join(rr['rdata'][3:]))
+        flags, proto, alg = int(r[0]), int(r[1]), int(r[2])
+        key = base64.b64decode(''.join(r[3:]))
         return struct.pack('>HBB', flags, proto, alg) + key
-    if t == 'NS':
-        return wire_name(rr['rdata'][0])
+    if t in ('NS', 'CNAME', 'PTR'):
+        return wire_name(r[0])
     if t == 'SOA':
-        r = rr['rdata']
         return (wire_name(r[0]) + wire_name(r[1]) +
                 struct.pack('>IIIII', *[int(x) for x in r[2:7]]))
+    if t == 'MX':
+        return struct.pack('>H', int(r[0])) + wire_name(r[1])
+    if t == 'TXT':
+        out = b''
+        for token in r:
+            b = token.encode('utf-8')
+            if not b:
+                out += b'\x00'
+                continue
+            while b:
+                chunk, b = b[:255], b[255:]
+                out += bytes([len(chunk)]) + chunk
+        return out
+    if t == 'SRV':
+        return struct.pack('>HHH', int(r[0]), int(r[1]), int(r[2])) + wire_name(r[3])
+    if t == 'DS':
+        return struct.pack('>HBB', int(r[0]), int(r[1]), int(r[2])) + bytes.fromhex(r[3])
+    if t == 'CAA':
+        tag = r[1].encode('ascii')
+        return struct.pack('>B', int(r[0])) + bytes([len(tag)]) + tag + r[2].encode('utf-8')
     if t == 'NSEC':
-        r = rr['rdata']
-        next_name = wire_name(r[0])
-        types = [type_code(x) for x in r[1:]]
-        windows = {}
-        for c in types:
-            windows.setdefault(c >> 8, []).append(c & 0xff)
-        bitmap = b''
-        for win in sorted(windows):
-            bits = bytearray(32)
-            for low in windows[win]:
-                bits[low >> 3] |= 0x80 >> (low & 7)
-            while bits and bits[-1] == 0:
-                bits.pop()
-            bitmap += bytes([win, len(bits)]) + bytes(bits)
-        return next_name + bitmap
+        return wire_name(r[0]) + type_bitmap(r[1:])
+    if t == 'NSEC3PARAM':
+        salt = b'' if r[3] == '-' else bytes.fromhex(r[3])
+        return struct.pack('>BBH', int(r[0]), int(r[1]), int(r[2])) + bytes([len(salt)]) + salt
+    if t == 'NSEC3':
+        salt = b'' if r[3] == '-' else bytes.fromhex(r[3])
+        next_hash = b32hex_decode(r[4])
+        return (struct.pack('>BBH', int(r[0]), int(r[1]), int(r[2])) +
+                bytes([len(salt)]) + salt + bytes([len(next_hash)]) + next_hash +
+                type_bitmap(r[5:]))
     raise ValueError(t)
 
 
@@ -186,21 +263,39 @@ def signed_message(rrset, rrsig):
 
 # ---------- MTL verification per draft-kaiser-05 ----------
 def mtl_verify(msg, sig, pubkey):
-    assert sig[0] == 1, 'not full (0x01)'
+    if not sig or sig[0] != 1:
+        return False, False, 'not full (0x01)'
     b = sig[1:]
+    if len(b) < 76:
+        return False, False, 'signature too short'
     flags, sid = struct.unpack('>H', b[0:2])[0], b[2:34]
-    assert flags == 0, 'condensed flags not zero'
+    if flags != 0:
+        return False, False, 'condensed flags not zero'
     randomizer = b[34:50]
     leaf = struct.unpack('>Q', b[50:58])[0]
     rung_left = struct.unpack('>Q', b[58:66])[0]
     rung_right = struct.unpack('>Q', b[66:74])[0]
     sibs = struct.unpack('>H', b[74:76])[0]
+    if sibs > 64:
+        return False, False, 'sibling hash count too large'
+    expected_size = 1 << sibs
+    if rung_right < rung_left or (rung_right - rung_left + 1) != expected_size:
+        return False, False, 'rung size does not match sibling count'
+    if (leaf & ~(expected_size - 1)) != rung_left:
+        return False, False, 'rung left index does not contain leaf'
     siblings = [b[76 + 16 * i:76 + 16 * (i + 1)] for i in range(sibs)]
     off = 76 + 16 * sibs
+    if len(b) < off + 38:
+        return False, False, 'signature too short for ladder'
     lflags, lsid = struct.unpack('>H', b[off:off + 2])[0], b[off + 2:off + 34]
-    assert lflags == 0 and lsid == sid, 'ladder flags/SID mismatch'
+    if lflags != 0 or lsid != sid:
+        return False, False, 'ladder flags/SID mismatch'
     rcount = struct.unpack('>H', b[off + 34:off + 36])[0]
+    if rcount == 0:
+        return False, False, 'empty ladder'
     roff = off + 36
+    if len(b) < roff + 32 * rcount + 4:
+        return False, False, 'truncated ladder'
     rungs = {}
     for _ in range(rcount):
         l, r = struct.unpack('>QQ', b[roff:roff + 16])
@@ -208,14 +303,17 @@ def mtl_verify(msg, sig, pubkey):
         roff += 32
     signed_ladder = b[off:roff]
     siglen = struct.unpack('>I', b[roff:roff + 4])[0]
+    if roff + 4 + siglen != len(b):
+        return False, False, 'trailing bytes or truncated inner signature'
     inner_sig = b[roff + 4:roff + 4 + siglen]
-    assert roff + 4 + siglen == len(b), 'trailing bytes'
 
     # leaf hash: SID | randomizer | leaf_index | len(ctx=0) | msg
     leaf_data = sid + randomizer + struct.pack('>Q', leaf) + b'\x00' + msg
     h = cshake128(leaf_data, 16, s=b'MTLLEAF')
     matched = False
-    if (leaf, leaf) == (rung_left, rung_right):
+    if sibs == 0:
+        if (leaf, leaf) != (rung_left, rung_right):
+            return False, False, 'zero-sibling path has wrong rung'
         matched = h == rungs.get((rung_left, rung_right))
     else:
         for i in range(1, sibs + 1):
@@ -226,9 +324,10 @@ def mtl_verify(msg, sig, pubkey):
             data = sid + struct.pack('>QQ', li, ri)
             data += (h + sib) if leaf < mid else (sib + h)
             h = cshake128(data, 16, s=b'MTLINT')
-            if (li, ri) == (rung_left, rung_right):
+            if i == sibs:
+                if (li, ri) != (rung_left, rung_right):
+                    return False, False, 'path did not end at target rung'
                 matched = (h == rungs.get((rung_left, rung_right)))
-                break
     if not matched:
         return False, False, 'Merkle path mismatch'
 
@@ -297,8 +396,24 @@ for rr in rrs:
     else:
         by_type.setdefault((rr['type'], rr['owner'].lower()), []).append(rr)
 
-dnskey_rrset = by_type[('DNSKEY', next(iter(k[1] for k in by_type if k[0] == 'DNSKEY')))]
-apex = dnskey_rrset[0]['owner'].lower()
+required_algs = [int(x.strip()) for x in args.require_algorithms.split(',') if x.strip()]
+required_dnskey_signers = set()
+for item in args.require_dnskey_signers.split(','):
+    item = item.strip()
+    if not item:
+        continue
+    alg_s, tag_s = item.split(':', 1)
+    required_dnskey_signers.add((int(alg_s), int(tag_s)))
+
+if not by_type:
+    print('FAIL: empty signed zone')
+    sys.exit(1)
+dnskey_owner = next((k[1] for k in by_type if k[0] == 'DNSKEY'), None)
+if dnskey_owner is None:
+    print('FAIL: no DNSKEY RRset')
+    sys.exit(1)
+dnskey_rrset = by_type[('DNSKEY', dnskey_owner)]
+apex = dnskey_owner
 dnskey_by_tag = {}
 for rr in dnskey_rrset:
     flags, proto, alg = int(rr['rdata'][0]), int(rr['rdata'][1]), int(rr['rdata'][2])
@@ -308,108 +423,107 @@ for rr in dnskey_rrset:
     for i, byte in enumerate(rdata):
         s += byte if (i & 1) else byte << 8
     s += (s >> 16) & 0xffff
-    dnskey_by_tag[s & 0xffff] = (flags, alg, key)
+    tag = s & 0xffff
+    dnskey_by_tag.setdefault(tag, []).append({'flags': flags, 'alg': alg, 'key': key})
 print('owner:', apex)
-print('DNSKEY tags:', {k: (v[0], v[1], len(v[2])) for k, v in dnskey_by_tag.items()})
+print('DNSKEY tags:', {tag: [(k['flags'], k['alg'], len(k['key'])) for k in keys]
+                       for tag, keys in dnskey_by_tag.items()})
+print('evaluation_time_utc:', datetime.datetime.fromtimestamp(
+    EVAL_TIME, datetime.timezone.utc).strftime('%Y%m%d%H%M%S'))
 
+all_rrsets = set(by_type.keys())
+valid_rrsets_by_alg = {13: set(), 18: set(), 19: set()}
+valid_dnskey_signers = set()
 ok = True
-verified = []
-alg19_sigs = [r for r in rrsigs if r['alg'] == 19]
-for rsig in alg19_sigs:
-    key = (rsig['covered'], rsig['owner'].lower())
-    rrset = by_type.get(key)
-    if not rrset or rsig['tag'] not in dnskey_by_tag:
-        print(f'MISSING RRset or key for {rsig["covered"]} {rsig["owner"]} tag={rsig["tag"]}')
-        ok = False
-        continue
-    flags, alg, pub = dnskey_by_tag[rsig['tag']]
-    if alg != 19:
-        print(f'WRONG key algorithm for tag={rsig["tag"]}: {alg}')
-        ok = False
-        continue
-    try:
-        msg = signed_message(rrset, rsig)
-        path_ok, sig_ok, out = mtl_verify(msg, rsig['sig'], pub)
-    except Exception as exc:
-        path_ok, sig_ok, out = False, False, f'error: {exc}'
-    print(f'{rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: path={path_ok} mldsa={sig_ok} ({out})')
-    ok &= path_ok and sig_ok
-    verified.append(key)
 
-if alg19_sigs:
-    for key in [('DNSKEY', apex)] + sorted(k for k in by_type if k[0] == 'A'):
-        if key not in verified:
-            print('MISSING alg19 RRSIG verification for', key)
-            ok = False
-else:
-    print('no alg19 RRSIGs found')
+for rsig in rrsigs:
+    alg = rsig['alg']
+    key_ident = (rsig['covered'], rsig['owner'].lower())
+    rrset = by_type.get(key_ident)
+    label = f'ALG{alg}'
+    if alg not in (13, 18, 19):
+        print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: unsupported algorithm')
+        ok = False
+        continue
+    if not rrset:
+        print(f'MISSING RRset for {label} {rsig["covered"]} {rsig["owner"]} tag={rsig["tag"]}')
+        ok = False
+        continue
+    if not (rsig['inc'] <= EVAL_TIME <= rsig['exp']):
+        state = 'not yet valid' if EVAL_TIME < rsig['inc'] else 'expired'
+        print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: {state} at evaluation time')
+        ok = False
+        continue
+    candidates = [k for k in dnskey_by_tag.get(rsig['tag'], []) if k['alg'] == alg]
+    if not candidates:
+        print(f'MISSING key for {label} {rsig["covered"]} {rsig["owner"]} tag={rsig["tag"]} alg={alg}')
+        ok = False
+        continue
+    good_any = False
+    last_out = ''
+    for candidate in candidates:
+        try:
+            msg = signed_message(rrset, rsig)
+            if alg == 19:
+                path_ok, sig_ok, out = mtl_verify(msg, rsig['sig'], candidate['key'])
+            elif alg == 18:
+                sig_ok, out = mldsa_verify(msg, candidate['key'], rsig['sig'])
+                path_ok = True
+            else:
+                sig_ok, out = ecdsa_verify(msg, candidate['key'], rsig['sig'])
+                path_ok = True
+        except Exception as exc:
+            path_ok, sig_ok, out = False, False, f'error: {exc}'
+        last_out = out
+        if path_ok and sig_ok:
+            good_any = True
+    print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: '
+          f'path={path_ok} sig={sig_ok} ({last_out})')
+    if good_any:
+        valid_rrsets_by_alg[alg].add(key_ident)
+        if rsig['covered'] == 'DNSKEY':
+            valid_dnskey_signers.add((alg, rsig['tag']))
+    else:
+        ok = False
 
-# Also verify every algorithm-18 (ML-DSA-44) RRSIG present, using OpenSSL.
-alg18_sigs = [r for r in rrsigs if r['alg'] == 18]
-for rsig in alg18_sigs:
-    key = (rsig['covered'], rsig['owner'].lower())
-    rrset = by_type.get(key)
-    if not rrset or rsig['tag'] not in dnskey_by_tag:
-        print(f'MISSING RRset or key for ALG18 {rsig["covered"]} {rsig["owner"]} tag={rsig["tag"]}')
-        ok = False
-        continue
-    flags, alg, pub = dnskey_by_tag[rsig['tag']]
-    if alg != 18:
-        print(f'WRONG key algorithm for ALG18 tag={rsig["tag"]}: {alg}')
-        ok = False
-        continue
-    try:
-        msg = signed_message(rrset, rsig)
-        sig_ok, out = mldsa_verify(msg, pub, rsig['sig'])
-    except Exception as exc:
-        sig_ok, out = False, f'error: {exc}'
-    print(f'ALG18 {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: mldsa={sig_ok} ({out})')
-    ok &= sig_ok
-if alg18_sigs:
-    print('alg18 RRSIGs verified:', len(alg18_sigs))
-
-# Also verify every algorithm-13 (ECDSA P-256) RRSIG present, using OpenSSL.
-alg13_sigs = [r for r in rrsigs if r['alg'] == 13]
-for rsig in alg13_sigs:
-    key = (rsig['covered'], rsig['owner'].lower())
-    rrset = by_type.get(key)
-    if not rrset or rsig['tag'] not in dnskey_by_tag:
-        print(f'MISSING RRset or key for ALG13 {rsig["covered"]} {rsig["owner"]} tag={rsig["tag"]}')
-        ok = False
-        continue
-    flags, alg, pub = dnskey_by_tag[rsig['tag']]
-    if alg != 13:
-        print(f'WRONG key algorithm for ALG13 tag={rsig["tag"]}: {alg}')
-        ok = False
-        continue
-    try:
-        msg = signed_message(rrset, rsig)
-        sig_ok, out = ecdsa_verify(msg, pub, rsig['sig'])
-    except Exception as exc:
-        sig_ok, out = False, f'error: {exc}'
-    print(f'ALG13 {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: ecdsa={sig_ok} ({out})')
-    ok &= sig_ok
-if alg13_sigs:
-    print('alg13 RRSIGs verified:', len(alg13_sigs))
-
-# DS digests for all KSKs, and the optional expected DS-19 check
-ksks = {alg: (tag, v) for tag, v in dnskey_by_tag.items() if v[0] == 257 for alg in [v[1]]}
-if not (alg19_sigs or alg18_sigs or alg13_sigs):
+if not any(rsig['alg'] in (13, 18, 19) for rsig in rrsigs):
     print('no supported RRSIGs found')
     ok = False
-if 19 not in ksks:
-    print('no algorithm-19 KSK')
-expected_algs = [alg for alg in (19, 18, 13) if alg in ksks]
-expected_alg = expected_algs[0] if expected_algs else None
-for alg in sorted(ksks):
-    tag, ksk = ksks[alg]
-    rdata = struct.pack('>HBB', ksk[0], 3, ksk[1]) + ksk[2]
+
+for alg in required_algs:
+    if alg not in (13, 18, 19):
+        print(f'FAIL: unsupported required algorithm {alg}')
+        ok = False
+        continue
+    missing = sorted(all_rrsets - valid_rrsets_by_alg.get(alg, set()))
+    for covered, owner in missing:
+        print(f'MISSING required alg{alg} RRSIG for {covered} {owner}')
+    if missing:
+        ok = False
+
+for alg, tag in sorted(required_dnskey_signers):
+    if (alg, tag) not in valid_dnskey_signers:
+        print(f'MISSING required DNSKEY signer alg={alg} tag={tag}')
+        ok = False
+
+# DS digests for every KSK, and optional expected DS digest check.
+ksks = []
+for tag, entries in dnskey_by_tag.items():
+    for k in entries:
+        if k['flags'] == 257:
+            ksks.append((tag, k))
+expected_matched = None if args.expected_ds is None else args.expected_ds.upper()
+for tag, ksk in sorted(ksks, key=lambda x: (x[1]['alg'], x[0])):
+    rdata = struct.pack('>HBB', ksk['flags'], 3, ksk['alg']) + ksk['key']
     ds = hashlib.sha256(wire_name(apex) + rdata).hexdigest().upper()
-    if alg == 19:
+    if ksk['alg'] == 19:
         print(f'DS sha256 (tag {tag}): {ds}')
     else:
-        print(f'DS sha256 (tag {tag}, alg {alg}): {ds}')
-    if alg == expected_alg and len(sys.argv) > 2:
-        ok &= ds == sys.argv[2].upper()
+        print(f'DS sha256 (tag {tag}, alg {ksk["alg"]}): {ds}')
+    if expected_matched is not None and ds == expected_matched:
+        expected_matched = None
+if expected_matched is not None:
+    print('FAIL: expected DS digest did not match any KSK')
+    ok = False
 print('PASS' if ok else 'FAIL')
 sys.exit(0 if ok else 1)

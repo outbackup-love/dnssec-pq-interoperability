@@ -1,0 +1,15 @@
+owner: rollover19.polkadot.
+DNSKEY tags: {59830: [(257, 19, 1312)], 27477: [(256, 19, 1312)], 53130: [(257, 19, 1312)]}
+evaluation_time_utc: 20261215023321
+ALG19 NS rollover19.polkadot. RRSIG tag=27477: path=True sig=True (Signature Verified Successfully)
+ALG19 SOA rollover19.polkadot. RRSIG tag=27477: path=True sig=True (Signature Verified Successfully)
+ALG19 NSEC rollover19.polkadot. RRSIG tag=27477: path=True sig=True (Signature Verified Successfully)
+ALG19 DNSKEY rollover19.polkadot. RRSIG tag=59830: path=True sig=True (Signature Verified Successfully)
+ALG19 DNSKEY rollover19.polkadot. RRSIG tag=53130: path=True sig=True (Signature Verified Successfully)
+ALG19 A ns1.rollover19.polkadot. RRSIG tag=27477: path=True sig=True (Signature Verified Successfully)
+ALG19 NSEC ns1.rollover19.polkadot. RRSIG tag=27477: path=True sig=True (Signature Verified Successfully)
+ALG19 A www.rollover19.polkadot. RRSIG tag=27477: path=True sig=True (Signature Verified Successfully)
+ALG19 NSEC www.rollover19.polkadot. RRSIG tag=27477: path=True sig=True (Signature Verified Successfully)
+DS sha256 (tag 53130): C14BAC0221A58F0D1678BC7461FEB8C72A062C8F1F716F52910412AA6067F314
+DS sha256 (tag 59830): 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58
+PASS

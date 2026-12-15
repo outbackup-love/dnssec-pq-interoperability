@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/home/drives/NomCertAlles/valkyrie/alg19-independent/sign-mtl19.py", line 901, in <module>
+    main()
+    ~~~~^^
+  File "/home/drives/NomCertAlles/valkyrie/alg19-independent/sign-mtl19.py", line 684, in main
+    ksk = SignerKey(ksk_path, 257, alg)
+  File "/home/drives/NomCertAlles/valkyrie/alg19-independent/sign-mtl19.py", line 423, in __init__
+    self.pub = load_key(path, algorithm)
+               ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/drives/NomCertAlles/valkyrie/alg19-independent/sign-mtl19.py", line 391, in load_key
+    raise ValueError(f'{path}: EC curve is not P-256 (prime256v1)')
+ValueError: p384.pem: EC curve is not P-256 (prime256v1)

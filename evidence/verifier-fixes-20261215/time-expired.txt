@@ -1,0 +1,12 @@
+owner: vector.test.
+DNSKEY tags: {59830: [(257, 19, 1312)], 53129: [(256, 19, 1312)]}
+evaluation_time_utc: 20300101000000
+ALG19 A vector.test. RRSIG tag=53129: expired at evaluation time
+ALG19 NS vector.test. RRSIG tag=53129: expired at evaluation time
+ALG19 SOA vector.test. RRSIG tag=53129: expired at evaluation time
+ALG19 NSEC vector.test. RRSIG tag=53129: expired at evaluation time
+ALG19 DNSKEY vector.test. RRSIG tag=59830: expired at evaluation time
+ALG19 A www.vector.test. RRSIG tag=53129: expired at evaluation time
+ALG19 NSEC www.vector.test. RRSIG tag=53129: expired at evaluation time
+DS sha256 (tag 59830): C4AD74C835F0F7E2B73FA61923AEA8B6F1AB529286D8F2A174BB488CABBAF236
+FAIL

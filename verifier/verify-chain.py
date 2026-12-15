@@ -11,6 +11,7 @@ Verifies:
 Uses live authoritative DNS via `dig`, OpenSSL for RSA/ECDSA, and has no
 Verisign/Mtl/Unbound code.
 """
+import argparse
 import base64
 import datetime
 import hashlib
@@ -18,14 +19,35 @@ import os
 import struct
 import subprocess
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ZONE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
-    HERE, "../../../evidence/alg19-testzones-20261214/zone/quanta-classic.sk8scott.love.signed")
-ROOT_ANCHOR = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "root-anchors.txt")
+ap = argparse.ArgumentParser(description='Independent DNSSEC chain verifier')
+ap.add_argument('zone', nargs='?', default=os.path.join(
+    HERE, "../../../evidence/alg19-testzones-20261214/zone/quanta-classic.sk8scott.love.signed"))
+ap.add_argument('root_anchor', nargs='?', default=os.path.join(HERE, "root-anchors.txt"))
+ap.add_argument('--strict-chain', action='store_true', default=True,
+                help='require a DS-matched key to sign the child DNSKEY RRset')
+ap.add_argument('--at-time', default=None,
+                help='evaluation time as YYYYMMDDHHMMSS or Unix time (default: now)')
+args = ap.parse_args()
+ZONE = args.zone
+ROOT_ANCHOR = args.root_anchor
 VERIFY = os.path.join(HERE, "verify-mtl19.py")
 WORK = os.environ.get("CHAIN_WORK", "/home/drives/agents/scratch/alg19/verify-chain-run")
 os.makedirs(WORK, exist_ok=True)
+
+
+def parse_eval_time(value):
+    if value is None or value == '' or value == 'now':
+        return int(time.time())
+    if value.isdigit() and len(value) == 14:
+        return int(datetime.datetime.strptime(value, '%Y%m%d%H%M%S')
+                   .replace(tzinfo=datetime.timezone.utc).timestamp())
+    return int(value)
+
+
+EVAL_TIME = parse_eval_time(args.at_time)
 
 TYPE = {"A": 1, "NS": 2, "SOA": 6, "DS": 43, "RRSIG": 46, "NSEC": 47, "DNSKEY": 48}
 
@@ -230,6 +252,11 @@ def verify_sigs(rrset, sigs, keys, label, expected_signer=None, require_tags=Non
             print(f"  {label}: signer mismatch {rsig['signer']} != {expected_signer}")
             ok = False
             continue
+        if not (rsig["inc"] <= EVAL_TIME <= rsig["exp"]):
+            state = "not yet valid" if EVAL_TIME < rsig["inc"] else "expired"
+            print(f"  {label}: RRSIG tag={rsig['tag']} {state} at evaluation time")
+            ok = False
+            continue
         if rsig["tag"] not in keys:
             print(f"  {label}: no key for RRSIG tag {rsig['tag']}")
             ok = False
@@ -281,7 +308,7 @@ def matching_ds(child_apex, child_keys, ds_rrset):
             print(f"  DS {kt} {alg} {dt} does not match any child KSK")
             return None
         print(f"  DS {kt} {alg} {dt}: matches child KSK tag {hit}")
-        matched.append(hit)
+        matched.append((alg, hit))
     return matched
 
 
@@ -379,13 +406,17 @@ def main():
             matched = matching_ds(apex, local, ds_rr)
             if not matched:
                 return 1
-            p = subprocess.run([sys.executable, VERIFY, ZONE],
-                               capture_output=True, text=True,
+            signer_arg = ",".join(f"{alg}:{tag}" for alg, tag in matched)
+            cmd = [sys.executable, VERIFY, ZONE,
+                   '--require-dnskey-signers', signer_arg]
+            if args.at_time:
+                cmd += ['--at-time', args.at_time]
+            p = subprocess.run(cmd, capture_output=True, text=True,
                                env={**os.environ, "MTL19_WORK": WORK})
-            tail = "\n".join(p.stdout.strip().splitlines()[-4:])
+            tail = "\n".join(p.stdout.strip().splitlines()[-6:])
             print(tail)
             if p.returncode != 0 or "PASS" not in p.stdout:
-                print("FAIL: child zone verifier failed")
+                print("FAIL: child zone verifier failed or no DS-matched KSK signed DNSKEY")
                 return 1
             print("PASS")
             return 0
@@ -402,7 +433,8 @@ def main():
         matched = matching_ds(zone, keys, ds_rr)
         if not matched:
             return 1
-        if not (valid_tags & set(matched)):
+        matched_tags = {tag for _alg, tag in matched}
+        if not (valid_tags & matched_tags):
             print(f"FAIL: no DS-matched KSK signed DNSKEY for {zone}")
             return 1
         prev_keys, prev_servers, prev_name = keys, servers, zone
