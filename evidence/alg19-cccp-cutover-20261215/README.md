@@ -24,9 +24,10 @@ records to `cccp19.sk8scott.love`.
 - `cccp19.sk8scott.love`: authoritative NSD serves the broken zone;
   Cloudflare returns NOERROR without `ad` and EDE 1 (unsupported alg 19);
   patched Unbound returns `SERVFAIL` on the corrupted `www` A RRSIG.
-- `cccp.sk8scott.love`: no explicit NS/DS records at Porkbun; Porkbun
-  authoritative returns the parent wildcard CNAME; public caches clear by
-  TTL. Kenzie authoritative returns REFUSED for the removed zone.
+- `cccp.sk8scott.love`: no explicit NS/DS records at Porkbun; after TTL
+  propagation 1.1.1.1, 8.8.8.8, 9.9.9.9 and Porkbun authoritative return the
+  parent wildcard `CNAME pixie.porkbun.com.`; Kenzie authoritative returns
+  REFUSED for the removed zone. See `queries-final.txt`.
 - Page live response, Porkbun before/after snapshots, delete responses and
   queries are stored in this directory.
 
