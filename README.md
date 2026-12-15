@@ -8,14 +8,15 @@ deterministic known-answer vectors, failure fixtures and mixed-algorithm
 policy fixtures. The broader algorithm roadmap is in `docs/ALGORITHMS.md`.
 
 No production keys, credentials or customer data are in this repository.
-Test-only key seeds and RSA keys in generator material are public test
-material; they are not for production use.
+Test-only key seeds and RSA/P-256 keys in `mint/test_rsa_keys.py` and
+`mint/test_ec_keys.py` are public test material; they are not for production
+use.
 
 ## Contents
 
 - `mint/` — the Mint: standalone Python signer for algorithms 8/13/18/19
   (`sign-mtl19.py`), deterministic vectors (`vectors/`), symmetric algorithm
-  8/18/19 failure fixtures (`fixtures/`), mixed algorithm policy fixtures
+  8/13/18/19 failure fixtures (`fixtures/`), mixed algorithm policy fixtures
   (`policy-fixtures/`), rollover staged fixtures (`rollover-lab/`), live/lab
   rollover and recovery scripts (`rollover/`), generators and validators.
   Details in `mint/README.md`, `mint/vectors/README.md`,
@@ -41,15 +42,26 @@ material; they are not for production use.
   digests. Evidence: `mint/vectors/alg8-vectors.json` (39 checks including
   the RFC 5702 §6.1 example), `mint/fixtures/alg8/` (10 scenarios) and
   `docs/ALGORITHMS.md`.
+- Algorithm 13 (ECDSA P-256/SHA-256): deterministic/RFC 6605 vectors
+  (`mint/vectors/alg13-vectors.json`, 35 checks including the RFC 6605 §6.1
+  example), symmetric failure fixtures (`mint/fixtures/alg13/`, 10
+  scenarios) and mixed-algorithm policy fixtures.
+- Assay trust hardening: exact DS-matched DNSKEY RDATA identity is preserved
+  through `--require-dnskey-signers ALG:TAG:RDATA_SHA256` and the chain
+  verifier; DNSKEY protocol, Zone Key flag, revoked-key, signer-name, label
+  and covered-type checks are enforced; the zone parser rejects malformed or
+  unsupported lines instead of skipping them; chain output separates CHAIN,
+  CRYPTO and COVERAGE results and passes `--require-algorithms` to the child
+  verifier. Evidence: `evidence/verifier-trust-hardening-20261215/`.
 - The Mint (independent signer) produces algorithm 18 and 19 zones, serves
   them unchanged through stock NSD 4.10.1, and validates at patched Unbound
   1.21.0 with `MTL signature (19) - Full Signature Verification SUCCESS!`.
 - Deterministic vectors: `mint/verify-vectors.py` checks 87 items
   (cSHAKE128, leaf/internal hashes, Merkle paths, signed ladders, full
-  signatures, DNSKEY and DS for algorithms 18 and 19) and 39 items for
-  algorithm 8.
-- Symmetric single-algorithm fixtures: 30 scenarios (10 each for 8, 18 and
-  19), validated with patched NSD/Unbound: 30 scenarios, 0 failed checks.
+  signatures, DNSKEY and DS for algorithms 18 and 19), 39 items for
+  algorithm 8 and 35 items for algorithm 13.
+- Symmetric single-algorithm fixtures: 40 scenarios (10 each for 8, 13, 18
+  and 19), validated with patched NSD/Unbound: 40 scenarios, 0 failed checks.
 - Mixed policy fixtures: 11 scenarios (13+18, 13+19, 18+19, 13+18+19 and
   downgrade/upgrade pairs), validated with patched Unbound in harden on/off
   modes: 11 scenarios, 0 failed checks.

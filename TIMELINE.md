@@ -75,3 +75,5 @@ All dates 2026 UTC unless noted. Commit links point to this public repository.
   `assay/verify-zonemd.py`; RFC 8976 Appendix A examples pass. Evidence:
   `evidence/alg19-zonemd-20261215/`,
   `evidence/alg19-public-fixtures-zonemd-20261215/`.
+- **2026-12-15** — Algorithm 13 fixture/vector gap closed: `mint/vectors/alg13-vectors.json` (35 checks including RFC 6605 §6.1) and `mint/fixtures/alg13/` (10 scenarios); combined 40-scenario fixture run with 8/13/18/19 passes with patched NSD/Unbound.
+- **2026-12-15** — Assay trust hardening after external review 3.1–3.4: exact DS-matched DNSKEY RDATA/key-id binding through `verify-mtl19.py` and `verify-chain.py`; chain invokes `--require-algorithms`; separate CHAIN/CRYPTO/COVERAGE and DENIAL/ZONEMD status reporting; DNSKEY protocol/Zone Key/revoked, signer-name, labels and covered-type checks; strict canonical zone parser rejects malformed or unsupported input. Evidence: `evidence/verifier-trust-hardening-20261215/`.

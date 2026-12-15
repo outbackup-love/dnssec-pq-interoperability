@@ -1,0 +1,27 @@
+alg13-wildcard.suite.sk8scott.love.	300	IN	SOA	ns1.alg13-wildcard.suite.sk8scott.love. hostmaster.alg13-wildcard.suite.sk8scott.love. 2026121501 300 60 86400 300
+alg13-wildcard.suite.sk8scott.love.	300	IN	NS	ns1.alg13-wildcard.suite.sk8scott.love.
+alg13-wildcard.suite.sk8scott.love.	300	IN	A	192.0.2.10
+alg13-wildcard.suite.sk8scott.love.	300	IN	AAAA	2001:db8::10
+alg13-wildcard.suite.sk8scott.love.	300	IN	TXT	"suite fixture"
+ns1.alg13-wildcard.suite.sk8scott.love.	300	IN	A	192.0.2.53
+www.alg13-wildcard.suite.sk8scott.love.	300	IN	A	192.0.2.80
+*.alg13-wildcard.suite.sk8scott.love.	300	IN	A	192.0.2.99
+alg13-wildcard.suite.sk8scott.love.	300	IN	DNSKEY	257 3 13 LySfZhrZtQmq6j5VMXJOvPRsHK0bKe0OjdEwPMyC8XInJX8ZLtEdfelv1F78x3E6/8yVTyFAByQjZaemYU/tBQ==
+alg13-wildcard.suite.sk8scott.love.	300	IN	DNSKEY	256 3 13 Aa6UGeHOpJatj4cRDEOZd/OMu2hcTkpklaX2LOImgvQ5S1otdIk2Yp2uDQYN5vCMiL0DiRA1+t/N2AYN6+kI+g==
+alg13-wildcard.suite.sk8scott.love.	300	IN	NSEC	*.alg13-wildcard.suite.sk8scott.love. A NS SOA TXT AAAA RRSIG NSEC DNSKEY
+*.alg13-wildcard.suite.sk8scott.love.	300	IN	NSEC	ns1.alg13-wildcard.suite.sk8scott.love. A RRSIG NSEC
+ns1.alg13-wildcard.suite.sk8scott.love.	300	IN	NSEC	www.alg13-wildcard.suite.sk8scott.love. A RRSIG NSEC
+www.alg13-wildcard.suite.sk8scott.love.	300	IN	NSEC	alg13-wildcard.suite.sk8scott.love. A RRSIG NSEC
+alg13-wildcard.suite.sk8scott.love.	300	IN	RRSIG	A 13 4 300 20270114000000 20261215000000 35037 alg13-wildcard.suite.sk8scott.love. a85RBm9svlsqRae65apZeuRevcRw3MS0Shhz9A8psCA3y7s5bhFHAn/5CRUtWzLY4ARp/1msJ0hJ9Fmm1FXK8g==
+alg13-wildcard.suite.sk8scott.love.	300	IN	RRSIG	NS 13 4 300 20270114000000 20261215000000 35037 alg13-wildcard.suite.sk8scott.love. O1+oRPFQlppsOYWCplbV+xbJ6yWjW+UDaUAaYt7UDLlX9k4YcNFLvozGZHCiYs4I8dGC+VbJzVSOWyRigVaYXA==
+alg13-wildcard.suite.sk8scott.love.	300	IN	RRSIG	SOA 13 4 300 20270114000000 20261215000000 35037 alg13-wildcard.suite.sk8scott.love. RlHjiV4jPh7btKN+qtphCFvyRC5/dNZhoAva5ZJUFD4j/5pEJLF46wJ6ItTAtOQzTdGqxXG0Ig+nSn2ZsvpS+w==
+alg13-wildcard.suite.sk8scott.love.	300	IN	RRSIG	TXT 13 4 300 20270114000000 20261215000000 35037 alg13-wildcard.suite.sk8scott.love. LHzGTbqCAH74ANw6TYbnlACGsUvonjPxoouBBX6lhxzvoc9JMi/8QZSI++geA7hWDDXAIjNaChPfuGRepv4FUg==
+alg13-wildcard.suite.sk8scott.love.	300	IN	RRSIG	AAAA 13 4 300 20270114000000 20261215000000 35037 alg13-wildcard.suite.sk8scott.love. FF+5ry9YnkFLU8tD6cMztJmOf5JNuTmprz46iDYnK5ftXRf1k+DeFCogzWspJpfpwV4Or4X94hPxbXl3hnAFHQ==
+alg13-wildcard.suite.sk8scott.love.	300	IN	RRSIG	NSEC 13 4 300 20270114000000 20261215000000 35037 alg13-wildcard.suite.sk8scott.love. iypI1RN+e0GBIL3Nv2QxtZuUvQMeylNPosOrNLyWRI/xoXhT9QlDsMjfMQFRgHQZzBCY+fqUgGTRd23qnQbyQg==
+alg13-wildcard.suite.sk8scott.love.	300	IN	RRSIG	DNSKEY 13 4 300 20270114000000 20261215000000 38527 alg13-wildcard.suite.sk8scott.love. uWn90J08rnB/OVFxe9DRydMoj6X22w2dRbGj7z0SZJ7JHW9+nFvkCoqpKDtJJk9Q5Yzf3yoX/z7VkFYUnouXXw==
+*.alg13-wildcard.suite.sk8scott.love.	300	IN	RRSIG	A 13 4 300 20270114000000 20261215000000 35037 alg13-wildcard.suite.sk8scott.love. YT7fjuwUn9WYQ/6HQT0cx5fnYl0K377uTLm8RYbLcIkM8qjDIVBXPcxY9s8fOwnD0257Qhyg5aAj54HegoFnIg==
+*.alg13-wildcard.suite.sk8scott.love.	300	IN	RRSIG	NSEC 13 4 300 20270114000000 20261215000000 35037 alg13-wildcard.suite.sk8scott.love. SYFgrhL8CdHuPF8mcvOWR8l+riS+fMLOHtd4u2tfcP4F51fb8Q59XCEa5eV8TZ8hfbzOVxhLMx6ax0LZL52vtg==
+ns1.alg13-wildcard.suite.sk8scott.love.	300	IN	RRSIG	A 13 5 300 20270114000000 20261215000000 35037 alg13-wildcard.suite.sk8scott.love. +84G5YuQzNbXHGVShVkjErbDYeUr4ARr+6dlqIB3aDcVJOExyTaSjYKXIsM1fBBSqgyhMULmZ2vchnZ3EDVH5Q==
+ns1.alg13-wildcard.suite.sk8scott.love.	300	IN	RRSIG	NSEC 13 5 300 20270114000000 20261215000000 35037 alg13-wildcard.suite.sk8scott.love. LOZmMRLmzs584537KfFTN4g2PdQGB+fXMxrBdSXxZjjJbOb20cRCZx3m9zrZheOkI2TPrbc7alCYMclvA3BVGw==
+www.alg13-wildcard.suite.sk8scott.love.	300	IN	RRSIG	A 13 5 300 20270114000000 20261215000000 35037 alg13-wildcard.suite.sk8scott.love. cC9g078W1fmf5M76JoTfTZVfiWPOAQspJJP2zsbgrEIuWSQlXZB36QaShHp1TkGLIBMvT3rPZbdwpehTaeMC5A==
+www.alg13-wildcard.suite.sk8scott.love.	300	IN	RRSIG	NSEC 13 5 300 20270114000000 20261215000000 35037 alg13-wildcard.suite.sk8scott.love. p8QodK9M0S1Esa4BUf8AVfEka0HmPxV6FNdAWZU4d3CLeGJ/Ugak1b5Srlzt8ViunHjmv1P8msc2jnj7nuXBkw==

@@ -55,8 +55,10 @@ jobs:
 
           python3 mint/verify-vectors.py --work-dir "$WORK/vectors"
           python3 mint/verify-vectors.py mint/vectors/alg8-vectors.json --work-dir "$WORK/vectors"
+          python3 mint/verify-vectors.py mint/vectors/alg13-vectors.json --work-dir "$WORK/vectors"
           python3 mint/gen-vectors.py --out-dir "$WORK/vectors-new" --work-dir "$WORK/vectors"
           python3 mint/verify-vectors.py "$WORK/vectors-new/alg8-vectors.json" --work-dir "$WORK/vectors"
+          python3 mint/verify-vectors.py "$WORK/vectors-new/alg13-vectors.json" --work-dir "$WORK/vectors"
           cmp mint/vectors/alg19-vectors.json "$WORK/vectors-new/alg19-vectors.json"
           cmp mint/vectors/alg8-vectors.json "$WORK/vectors-new/alg8-vectors.json"
           cmp mint/vectors/vector.test.alg19.signed "$WORK/vectors-new/vector.test.alg19.signed"
@@ -72,6 +74,7 @@ jobs:
 
           ds19=$(awk '{print $7}' mint/vectors/vector.test.alg19.ds)
           ds18=$(awk '{print $7}' mint/vectors/vector.test.alg18.ds)
+          ds13=$(awk '{print $7}' mint/vectors/vector.test.alg13.ds)
           ds8=$(awk '{print $7}' mint/vectors/vector.test.alg8.ds)
           MTL19_WORK="$WORK/v19" python3 assay/verify-mtl19.py \
             mint/vectors/vector.test.alg19.signed "$ds19" \
@@ -79,9 +82,15 @@ jobs:
           MTL19_WORK="$WORK/v18" python3 assay/verify-mtl19.py \
             mint/vectors/vector.test.alg18.signed "$ds18" \
             --at-time 20261220000000 --require-algorithms 18
+          MTL19_WORK="$WORK/v13" python3 assay/verify-mtl19.py \
+            mint/vectors/vector.test.alg13.signed "$ds13" \
+            --at-time 20261220000000 --require-algorithms 13
           MTL19_WORK="$WORK/v8" python3 assay/verify-mtl19.py \
             mint/vectors/vector.test.alg8.signed "$ds8" \
             --at-time 20261220000000 --require-algorithms 8
+
+          mkdir -p "$WORK/assay-tests"
+          python3 assay/test-verifier.py --work-dir "$WORK/assay-tests"
 
           cat > "$WORK/ci.zone" <<'EOF'
           $ORIGIN ci.test.

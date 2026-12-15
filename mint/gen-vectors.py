@@ -20,6 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SIGNER = os.path.join(HERE, 'sign-mtl19.py')
 
 from test_rsa_keys import RSA_KSK_PEM, RSA_ZSK_PEM
+from test_ec_keys import EC_P256_KSK_PEM, EC_P256_ZSK_PEM
 
 
 def load_signer():
@@ -281,6 +282,40 @@ def main():
             'zone_sha256': hashlib.sha256(open(rsa_signed, 'rb').read()).hexdigest(),
         }
 
+        ec_ksk_path = os.path.join(td, 'ec-ksk.pem')
+        ec_zsk_path = os.path.join(td, 'ec-zsk.pem')
+        with open(ec_ksk_path, 'w') as f:
+            f.write(EC_P256_KSK_PEM)
+        with open(ec_zsk_path, 'w') as f:
+            f.write(EC_P256_ZSK_PEM)
+        ec_signed = os.path.join(args.out_dir, 'vector.test.alg13.signed')
+        ec_ds = os.path.join(args.out_dir, 'vector.test.alg13.ds')
+        run([sys.executable, SIGNER, zone_path, '--algorithm', '13',
+             '--ksk', ec_ksk_path, '--zsk', ec_zsk_path,
+             '--out', ec_signed, '--ds-out', ec_ds,
+             '--inception', INCEPTION, '--expiration', EXPIRATION,
+             '--work-dir', td, '--quiet'])
+        records13, rrsigs13 = parse_signed_zone(ec_signed)
+        ec_keys = {}
+        for role, path, flags in [('ksk', ec_ksk_path, 257), ('zsk', ec_zsk_path, 256)]:
+            pub = mod.load_key(path, 13)
+            rdata = struct.pack('>HBB', flags, 3, 13) + pub
+            ec_keys[role] = {
+                'role': role, 'flags': flags,
+                'public_key_hex': pub.hex(),
+                'public_key_base64': base64.b64encode(pub).decode('ascii'),
+                'dnskey_rdata_hex': rdata.hex(),
+                'key_tag': mod.key_tag(rdata),
+                'ds_sha256_hex': hashlib.sha256(
+                    mod.wire_name('vector.test.') + rdata).hexdigest().upper(),
+            }
+        ec_algs = {
+            'signed_zone': os.path.basename(ec_signed),
+            'ds_file': os.path.basename(ec_ds),
+            'ds_text': open(ec_ds).read(),
+            'rrsigs': [make_vector_rrsig(records13, r) for r in rrsigs13 if r['alg'] == 13],
+        }
+
     sample = bytes(range(64))
     vectors = {
         'description': 'Deterministic DNSSEC algorithm 18/19 known-answer vectors',
@@ -404,8 +439,61 @@ def main():
     with open(out_alg8, 'w') as f:
         json.dump(alg8_vectors, f, indent=2, sort_keys=True)
         f.write('\n')
+
+    rfc13_pub_b64 = ('GojIhhXUN/u4v54ZQqGSnyhWJwaubCvTmeexv7bR6edb'
+                     'krSqQpF64cYbcB7wNcP+e+MAnLr+Wi9xMWyQLc8NAA==')
+    rfc13_sig_b64 = ('qx6wLYqmh+l9oCKTN6qIc+bw6ya+KJ8oMz0YP107epXA'
+                     'yGmt+3SNruPFKG7tZoLBLlUzGGus7ZwmwWep666VCw==')
+    rfc13_pub = base64.b64decode(rfc13_pub_b64)
+    rfc13_sig = base64.b64decode(rfc13_sig_b64)
+    rfc13_rr = {'owner': 'www.example.net.', 'ttl': 3600, 'type': 'A',
+                'rdata': ['192.0.2.1']}
+    rfc13_rsig = {
+        'owner': 'www.example.net.', 'ttl': 3600, 'type': 'RRSIG',
+        'covered': 'A', 'alg': 13, 'labels': 3, 'ottl': 3600,
+        'exp': mod.parse_time('20100909100439'),
+        'inc': mod.parse_time('20100812100439'),
+        'tag': 55648, 'signer': 'example.net.',
+    }
+    rfc13_msg = mod.signed_message([rfc13_rr], rfc13_rsig)
+    alg13_vectors = {
+        'format': 'alg13-vectors-v1',
+        'description': 'DNSSEC algorithm 13 (ECDSA P-256/SHA-256) known-answer vectors',
+        'generated': '2026-12-15',
+        'warning': 'Test-only ECDSA P-256 private keys in mint/test_ec_keys.py; not for production use. Signatures are randomised, so regeneration is not byte-identical.',
+        'references': ['RFC 6605'],
+        'openssl': subprocess.run(['openssl', 'version'], capture_output=True,
+                                  text=True).stdout.strip(),
+        'zone': vectors['zone'],
+        'keys': ec_keys,
+        'algorithm13': ec_algs,
+        'rfc6605': {
+            'reference': 'RFC 6605 section 6.1',
+            'owner': 'www.example.net.',
+            'type_covered': 'A',
+            'rdata': '192.0.2.1',
+            'original_ttl': 3600,
+            'algorithm': 13,
+            'labels': 3,
+            'inception': mod.parse_time('20100812100439'),
+            'expiration': mod.parse_time('20100909100439'),
+            'key_tag': 55648,
+            'signer': 'example.net.',
+            'rrsig_rdata_wo_sig_hex': mod.make_rrsig_rdata_wo_sig(rfc13_rsig).hex(),
+            'signed_message_hex': rfc13_msg.hex(),
+            'public_key_base64': rfc13_pub_b64,
+            'public_key_hex': rfc13_pub.hex(),
+            'signature_base64': rfc13_sig_b64,
+            'signature_hex': rfc13_sig.hex(),
+        },
+    }
+    out_alg13 = os.path.join(args.out_dir, 'alg13-vectors.json')
+    with open(out_alg13, 'w') as f:
+        json.dump(alg13_vectors, f, indent=2, sort_keys=True)
+        f.write('\n')
     print(out_json)
     print(out_alg8)
+    print(out_alg13)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,23 @@
+alg13-future-dnskey.suite.sk8scott.love.	300	IN	SOA	ns1.alg13-future-dnskey.suite.sk8scott.love. hostmaster.alg13-future-dnskey.suite.sk8scott.love. 2026121501 300 60 86400 300
+alg13-future-dnskey.suite.sk8scott.love.	300	IN	NS	ns1.alg13-future-dnskey.suite.sk8scott.love.
+alg13-future-dnskey.suite.sk8scott.love.	300	IN	A	192.0.2.10
+alg13-future-dnskey.suite.sk8scott.love.	300	IN	AAAA	2001:db8::10
+alg13-future-dnskey.suite.sk8scott.love.	300	IN	TXT	"suite fixture"
+ns1.alg13-future-dnskey.suite.sk8scott.love.	300	IN	A	192.0.2.53
+www.alg13-future-dnskey.suite.sk8scott.love.	300	IN	A	192.0.2.80
+alg13-future-dnskey.suite.sk8scott.love.	300	IN	DNSKEY	257 3 13 LySfZhrZtQmq6j5VMXJOvPRsHK0bKe0OjdEwPMyC8XInJX8ZLtEdfelv1F78x3E6/8yVTyFAByQjZaemYU/tBQ==
+alg13-future-dnskey.suite.sk8scott.love.	300	IN	DNSKEY	256 3 13 Aa6UGeHOpJatj4cRDEOZd/OMu2hcTkpklaX2LOImgvQ5S1otdIk2Yp2uDQYN5vCMiL0DiRA1+t/N2AYN6+kI+g==
+alg13-future-dnskey.suite.sk8scott.love.	300	IN	NSEC	ns1.alg13-future-dnskey.suite.sk8scott.love. A NS SOA TXT AAAA RRSIG NSEC DNSKEY
+ns1.alg13-future-dnskey.suite.sk8scott.love.	300	IN	NSEC	www.alg13-future-dnskey.suite.sk8scott.love. A RRSIG NSEC
+www.alg13-future-dnskey.suite.sk8scott.love.	300	IN	NSEC	alg13-future-dnskey.suite.sk8scott.love. A RRSIG NSEC
+alg13-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	A 13 4 300 20270114000000 20261215000000 35037 alg13-future-dnskey.suite.sk8scott.love. BY7WNvKw5m0BFscJ9LpQjotg7gpF86FP3iCpU9aJueUyg8dZuN5fknGqI9J2WiTyhfhgJ7EIge6yYrGP6NOkmw==
+alg13-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	NS 13 4 300 20270114000000 20261215000000 35037 alg13-future-dnskey.suite.sk8scott.love. iWRFCH47ztnat/31/yPYIAbY4amY71Q0wufyGlzFStEA1E6Tq2e3carK8fxUZsxdwwk0BfV/d0WYpMmCKO5tMA==
+alg13-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	SOA 13 4 300 20270114000000 20261215000000 35037 alg13-future-dnskey.suite.sk8scott.love. wO/ToJHUi9KkPO+90EAJR1UG93TrSBpnvtGXoeo6l5/j0MyyEHG1eMrhtVlz0Snp55W5TCVQbNWChWnTgAjTnQ==
+alg13-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	TXT 13 4 300 20270114000000 20261215000000 35037 alg13-future-dnskey.suite.sk8scott.love. 5aLWy+xVbkA9A8tdDFMn462GxhXL3j/Da0lqLPFLj0FblKxd7LJUZ4BbYvN/37MZCUuCV00L11RcePTRdre67w==
+alg13-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	AAAA 13 4 300 20270114000000 20261215000000 35037 alg13-future-dnskey.suite.sk8scott.love. vrlhRWDqpkGJX3hSbr8WaYZiLXsooCyNeF0raTYUDrOfhDCsX8x3dT2nOUNuiBWJcJ1zHEiCkSgdOTeAJedIhA==
+alg13-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	NSEC 13 4 300 20270114000000 20261215000000 35037 alg13-future-dnskey.suite.sk8scott.love. t3hmK0jxjqgY1WaDyxA+f3bdN46cKdqrecq6x1G91l//e3j1pNr3zuKtVsCkLaHpN5kjqxtBYgBIQZXtdu12Gg==
+alg13-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	DNSKEY 13 4 300 20270114000000 20261222000000 38527 alg13-future-dnskey.suite.sk8scott.love. x0S4eykkrrBDzKFzlI/pBHnl5IbLtfYrfeJ6UE4i4ZS9NBeMobm7UN0TtFVnUNnB3pBN6HIPMPhi71DAgQRo1Q==
+ns1.alg13-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	A 13 5 300 20270114000000 20261215000000 35037 alg13-future-dnskey.suite.sk8scott.love. yXYW7wz12DkJHJl1lYE84swjgybe8eoRfSnlCdTTdZJOnleLgOn7AHZRSxkq2sKs656R+BXN20P7p4gzAsRgkg==
+ns1.alg13-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	NSEC 13 5 300 20270114000000 20261215000000 35037 alg13-future-dnskey.suite.sk8scott.love. dYZjbKyE6OLxmULyGst+oMQ/E8yHBvV9dHA2sErGeDfmcKSVLsAfFnOIyWomPVZkssRUHcTceNhfRe8FB1KsAg==
+www.alg13-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	A 13 5 300 20270114000000 20261215000000 35037 alg13-future-dnskey.suite.sk8scott.love. fIKx2P7+683VqyBQCf3jVohZA2O4B64vhjHKbFzbqthVT/RVm9cSjlbnDx6i90MoKLEE1n7LGE9EvX9e82RTTQ==
+www.alg13-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	NSEC 13 5 300 20270114000000 20261215000000 35037 alg13-future-dnskey.suite.sk8scott.love. O1LXGCk379VXTPxnhmi9bAqJcTi9pxdZKlaVl+MlloLb/POxy9rtJe15akvymMJk3aFfvAMREff6Vky6sQ6btw==

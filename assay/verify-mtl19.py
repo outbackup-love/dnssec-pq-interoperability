@@ -10,6 +10,7 @@ import argparse
 import base64
 import datetime
 import hashlib
+import ipaddress
 import os
 import re
 import shlex
@@ -30,7 +31,7 @@ ap.add_argument('--require-algorithms', default='',
 ap.add_argument('--at-time', default=None,
                 help='evaluation time as YYYYMMDDHHMMSS or Unix time (default: now)')
 ap.add_argument('--require-dnskey-signers', default='',
-                help='ALG:TAG,... list; at least one must validly sign DNSKEY RRset')
+                help='ALG:TAG[:RDATA_SHA256],... list; at least one must validly sign DNSKEY RRset')
 args = ap.parse_args()
 ZONE = args.zone
 WORK = os.environ.get("MTL19_WORK", "/home/drives/agents/scratch/alg19/verify-run")
@@ -148,28 +149,178 @@ def type_code(t):
     return TYPE_CODES[t]
 
 
+class ZoneFormatError(Exception):
+    pass
+
+
+RDATA_TYPES = {
+    'A', 'NS', 'CNAME', 'SOA', 'PTR', 'MX', 'TXT', 'AAAA', 'SRV', 'DS',
+    'RRSIG', 'DNSKEY', 'NSEC', 'NSEC3', 'NSEC3PARAM', 'TLSA', 'ZONEMD', 'CAA',
+}
+
+
 def parse_zone(path):
+    """Parse canonical signed-zone presentation emitted by Mint.
+
+    One RR per line: absolute owner, explicit TTL, class IN, supported type,
+    then RDATA.  Blank lines and ';' comments are allowed.  Directives,
+    relative or omitted owners, multiline/parenthesized records, unsupported
+    types and malformed lines are rejected; nothing is silently skipped.
+    """
     rrs = []
-    for line in open(path):
-        lex = shlex.shlex(line, posix=True)
+    with open(path) as f:
+        lines = f.read().splitlines()
+
+    def fail(lineno, message):
+        raise ZoneFormatError(f'{path}:{lineno}: {message}')
+
+    for lineno, raw in enumerate(lines, 1):
+        if not raw.strip() or raw.strip().startswith(';'):
+            continue
+        if raw[0].isspace():
+            fail(lineno, 'omitted owner/leading whitespace is not supported')
+        lex = shlex.shlex(raw, posix=True)
         lex.whitespace_split = True
         lex.commenters = ';'
-        p = list(lex)
-        if len(p) < 5 or p[2] != 'IN':
+        try:
+            p = list(lex)
+        except ValueError as exc:
+            fail(lineno, f'malformed quoting: {exc}')
+        if not p:
             continue
-        owner, ttl, _, rtype = p[0], int(p[1]), p[2], p[3]
-        if rtype == 'RRSIG':
-            covered, alg, labels, ottl = p[4], int(p[5]), int(p[6]), int(p[7])
-            exp, inc, tag = (int(datetime.datetime.strptime(p[8], '%Y%m%d%H%M%S').replace(tzinfo=datetime.timezone.utc).timestamp()),
-                             int(datetime.datetime.strptime(p[9], '%Y%m%d%H%M%S').replace(tzinfo=datetime.timezone.utc).timestamp()),
-                             int(p[10]))
-            signer = p[11]
-            sig = base64.b64decode(p[12])
-            rrs.append({'owner': owner, 'ttl': ttl, 'type': 'RRSIG', 'covered': covered,
-                        'alg': alg, 'labels': labels, 'ottl': ottl, 'exp': exp,
-                        'inc': inc, 'tag': tag, 'signer': signer, 'sig': sig})
-        else:
-            rrs.append({'owner': owner, 'ttl': ttl, 'type': rtype, 'rdata': p[4:]})
+        if p[0].startswith('$'):
+            fail(lineno, f'directive {p[0]} is not supported')
+        if any(tok in ('(', ')') for tok in p):
+            fail(lineno, 'multiline or parenthesized record is not supported')
+        if len(p) < 5:
+            fail(lineno, 'record requires owner TTL IN type RDATA')
+        owner = p[0]
+        if not owner.endswith('.'):
+            fail(lineno, f'owner {owner!r} is not an absolute name')
+        if not p[1].isdigit():
+            fail(lineno, f'TTL {p[1]!r} is not an integer')
+        ttl = int(p[1])
+        if p[2] != 'IN':
+            fail(lineno, f'class {p[2]!r} is not IN')
+        rtype = p[3].upper()
+        if rtype not in TYPE_CODES:
+            fail(lineno, f'unsupported RR type {rtype}')
+        if rtype not in RDATA_TYPES:
+            fail(lineno, f'unsupported RDATA type {rtype}')
+        try:
+            if rtype == 'RRSIG':
+                if len(p) != 13:
+                    fail(lineno, 'RRSIG requires exactly 13 fields')
+                covered = p[4].upper()
+                if covered not in TYPE_CODES or covered == 'RRSIG':
+                    fail(lineno, f'unsupported RRSIG covered type {covered}')
+                alg, labels, ottl = int(p[5]), int(p[6]), int(p[7])
+                exp = int(datetime.datetime.strptime(p[8], '%Y%m%d%H%M%S')
+                          .replace(tzinfo=datetime.timezone.utc).timestamp())
+                inc = int(datetime.datetime.strptime(p[9], '%Y%m%d%H%M%S')
+                          .replace(tzinfo=datetime.timezone.utc).timestamp())
+                tag = int(p[10])
+                signer = p[11]
+                if not signer.endswith('.'):
+                    fail(lineno, f'RRSIG signer {signer!r} is not absolute')
+                sig = base64.b64decode(p[12], validate=True)
+                if not sig:
+                    fail(lineno, 'empty RRSIG signature')
+                rrs.append({'owner': owner, 'ttl': ttl, 'type': 'RRSIG', 'covered': covered,
+                            'alg': alg, 'labels': labels, 'ottl': ottl, 'exp': exp,
+                            'inc': inc, 'tag': tag, 'signer': signer, 'sig': sig})
+                continue
+            r = p[4:]
+            if rtype == 'A':
+                if len(r) != 1:
+                    fail(lineno, 'A requires one address')
+                ipaddress.IPv4Address(r[0])
+            elif rtype == 'AAAA':
+                if len(r) != 1:
+                    fail(lineno, 'AAAA requires one address')
+                ipaddress.IPv6Address(r[0])
+            elif rtype in ('NS', 'CNAME', 'PTR'):
+                if len(r) != 1 or not r[0].endswith('.'):
+                    fail(lineno, f'{rtype} requires one absolute name')
+            elif rtype == 'SOA':
+                if len(r) != 7:
+                    fail(lineno, 'SOA requires seven fields')
+                if not r[0].endswith('.') or not r[1].endswith('.'):
+                    fail(lineno, 'SOA names must be absolute')
+                for token in r[2:]:
+                    int(token)
+            elif rtype == 'MX':
+                if len(r) != 2 or not r[1].endswith('.'):
+                    fail(lineno, 'MX requires preference and absolute exchange')
+                int(r[0])
+            elif rtype == 'TXT':
+                if not r:
+                    fail(lineno, 'TXT requires character-string data')
+            elif rtype == 'SRV':
+                if len(r) != 4 or not r[3].endswith('.'):
+                    fail(lineno, 'SRV requires priority weight port and absolute target')
+                for token in r[:3]:
+                    int(token)
+            elif rtype == 'DS':
+                if len(r) != 4:
+                    fail(lineno, 'DS requires key tag, algorithm, digest type and digest')
+                int(r[0]), int(r[1]), int(r[2])
+                if len(r[3]) % 2 or not re.fullmatch(r'[0-9A-Fa-f]+', r[3]):
+                    fail(lineno, 'DS digest is not hex')
+            elif rtype == 'DNSKEY':
+                if len(r) < 4:
+                    fail(lineno, 'DNSKEY requires flags protocol algorithm and public key')
+                int(r[0]), int(r[1]), int(r[2])
+                if not base64.b64decode(''.join(r[3:]), validate=True):
+                    fail(lineno, 'DNSKEY public key is empty or invalid base64')
+            elif rtype == 'NSEC':
+                if len(r) < 2 or not r[0].endswith('.'):
+                    fail(lineno, 'NSEC requires absolute next name and type list')
+                for token in r[1:]:
+                    if token.upper() not in TYPE_CODES:
+                        fail(lineno, f'unsupported NSEC type {token}')
+            elif rtype == 'NSEC3':
+                if len(r) < 6:
+                    fail(lineno, 'NSEC3 requires hash flags iterations salt next-hash and types')
+                int(r[0]), int(r[1]), int(r[2])
+                if r[3] != '-':
+                    if len(r[3]) % 2 or not re.fullmatch(r'[0-9A-Fa-f]+', r[3]):
+                        fail(lineno, 'NSEC3 salt is not hex')
+                if not re.fullmatch(r'[0-9A-Va-v]+', r[4]):
+                    fail(lineno, 'NSEC3 next hash is not base32hex')
+                for token in r[5:]:
+                    if token.upper() not in TYPE_CODES:
+                        fail(lineno, f'unsupported NSEC3 type {token}')
+            elif rtype == 'NSEC3PARAM':
+                if len(r) != 4:
+                    fail(lineno, 'NSEC3PARAM requires hash flags iterations salt')
+                int(r[0]), int(r[1]), int(r[2])
+                if r[3] != '-':
+                    if len(r[3]) % 2 or not re.fullmatch(r'[0-9A-Fa-f]+', r[3]):
+                        fail(lineno, 'NSEC3PARAM salt is not hex')
+            elif rtype == 'TLSA':
+                if len(r) < 4:
+                    fail(lineno, 'TLSA requires usage selector matching and certificate data')
+                int(r[0]), int(r[1]), int(r[2])
+                cert = ''.join(r[3:])
+                if len(cert) % 2 or not re.fullmatch(r'[0-9A-Fa-f]+', cert):
+                    fail(lineno, 'TLSA certificate association is not hex')
+            elif rtype == 'ZONEMD':
+                if len(r) < 4:
+                    fail(lineno, 'ZONEMD requires serial scheme hash and digest')
+                int(r[0]), int(r[1]), int(r[2])
+                digest = ''.join(r[3:])
+                if not digest or len(digest) % 2 or not re.fullmatch(r'[0-9A-Fa-f]+', digest):
+                    fail(lineno, 'ZONEMD digest is not hex')
+            elif rtype == 'CAA':
+                if len(r) != 3:
+                    fail(lineno, 'CAA requires flags tag value')
+                int(r[0])
+            rrs.append({'owner': owner, 'ttl': ttl, 'type': rtype, 'rdata': r})
+        except ZoneFormatError:
+            raise
+        except Exception as exc:
+            fail(lineno, f'malformed {rtype} record: {exc}')
     return rrs
 
 
@@ -230,6 +381,9 @@ def rdata_wire(rr):
         return struct.pack('>HHH', int(r[0]), int(r[1]), int(r[2])) + wire_name(r[3])
     if t == 'DS':
         return struct.pack('>HBB', int(r[0]), int(r[1]), int(r[2])) + bytes.fromhex(r[3])
+    if t == 'TLSA':
+        return (bytes([int(r[0]), int(r[1]), int(r[2])]) +
+                bytes.fromhex(''.join(r[3:])))
     if t == 'CAA':
         tag = r[1].encode('ascii')
         return struct.pack('>B', int(r[0])) + bytes([len(tag)]) + tag + r[2].encode('utf-8')
@@ -445,7 +599,29 @@ def rsa_verify(msg, pub, sig):
     return p.returncode == 0, p.stdout.strip() + p.stderr.strip()
 
 
-rrs = parse_zone(ZONE)
+def owner_label_count(owner):
+    name = owner.rstrip('.').lower()
+    if not name:
+        return 0
+    labels = name.split('.')
+    if labels and labels[0] == '*':
+        return len(labels) - 1
+    return len(labels)
+
+
+def dnskey_key_tag(rdata):
+    s = 0
+    for i, byte in enumerate(rdata):
+        s += byte if (i & 1) else byte << 8
+    s += (s >> 16) & 0xffff
+    return s & 0xffff
+
+
+try:
+    rrs = parse_zone(ZONE)
+except (OSError, ZoneFormatError) as exc:
+    print(f'FAIL: {exc}')
+    sys.exit(1)
 by_type = {}
 rrsigs = []
 for rr in rrs:
@@ -460,8 +636,21 @@ for item in args.require_dnskey_signers.split(','):
     item = item.strip()
     if not item:
         continue
-    alg_s, tag_s = item.split(':', 1)
-    required_dnskey_signers.add((int(alg_s), int(tag_s)))
+    parts = item.split(':')
+    if len(parts) not in (2, 3):
+        print(f'FAIL: malformed required DNSKEY signer {item!r}')
+        sys.exit(1)
+    try:
+        req_alg = int(parts[0])
+        req_tag = int(parts[1])
+    except ValueError:
+        print(f'FAIL: malformed required DNSKEY signer {item!r}')
+        sys.exit(1)
+    req_keyid = parts[2].lower() if len(parts) == 3 else None
+    if req_keyid is not None and not re.fullmatch(r'[0-9a-f]{64}', req_keyid):
+        print(f'FAIL: malformed DNSKEY key id in {item!r}')
+        sys.exit(1)
+    required_dnskey_signers.add((req_alg, req_tag, req_keyid))
 
 if not by_type:
     print('FAIL: empty signed zone')
@@ -471,28 +660,43 @@ if dnskey_owner is None:
     print('FAIL: no DNSKEY RRset')
     sys.exit(1)
 dnskey_rrset = by_type[('DNSKEY', dnskey_owner)]
-apex = dnskey_owner
+apex = dnskey_owner.lower()
 dnskey_by_tag = {}
+key_errors = []
+dnskey_keyids = set()
 for rr in dnskey_rrset:
     flags, proto, alg = int(rr['rdata'][0]), int(rr['rdata'][1]), int(rr['rdata'][2])
     key = base64.b64decode(''.join(rr['rdata'][3:]))
     rdata = struct.pack('>HBB', flags, proto, alg) + key
-    s = 0
-    for i, byte in enumerate(rdata):
-        s += byte if (i & 1) else byte << 8
-    s += (s >> 16) & 0xffff
-    tag = s & 0xffff
-    dnskey_by_tag.setdefault(tag, []).append({'flags': flags, 'alg': alg, 'key': key})
+    tag = dnskey_key_tag(rdata)
+    keyid = hashlib.sha256(rdata).hexdigest()
+    usable = True
+    if proto != 3:
+        key_errors.append(f'DNSKEY tag={tag} alg={alg} protocol={proto} (must be 3)')
+        usable = False
+    elif not (flags & 0x0100):
+        key_errors.append(f'DNSKEY tag={tag} alg={alg} flags={flags} lacks Zone Key flag')
+        usable = False
+    if flags & 0x0080:
+        usable = False
+    entry = {'flags': flags, 'proto': proto, 'alg': alg, 'key': key,
+             'rdata': rdata, 'tag': tag, 'keyid': keyid,
+             'usable': usable, 'revoked': bool(flags & 0x0080)}
+    dnskey_by_tag.setdefault(tag, []).append(entry)
+    dnskey_keyids.add(keyid)
 print('owner:', apex)
 print('DNSKEY tags:', {tag: [(k['flags'], k['alg'], len(k['key'])) for k in keys]
                        for tag, keys in dnskey_by_tag.items()})
+for err in key_errors:
+    print(f'FAIL: {err}')
 print('evaluation_time_utc:', datetime.datetime.fromtimestamp(
     EVAL_TIME, datetime.timezone.utc).strftime('%Y%m%d%H%M%S'))
 
 all_rrsets = set(by_type.keys())
 valid_rrsets_by_alg = {alg: set() for alg in SUPPORTED_ALGORITHMS}
 valid_dnskey_signers = set()
-ok = True
+crypto_ok = not key_errors
+coverage_ok = True
 
 for rsig in rrsigs:
     alg = rsig['alg']
@@ -501,23 +705,45 @@ for rsig in rrsigs:
     label = f'ALG{alg}'
     if alg not in SUPPORTED_ALGORITHMS:
         print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: unsupported algorithm')
-        ok = False
+        crypto_ok = False
         continue
     if not rrset:
         print(f'MISSING RRset for {label} {rsig["covered"]} {rsig["owner"]} tag={rsig["tag"]}')
-        ok = False
+        crypto_ok = False
+        continue
+    if rsig['covered'] not in TYPE_CODES or rsig['covered'] == 'RRSIG':
+        print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: invalid covered type')
+        crypto_ok = False
+        continue
+    if rsig['signer'].lower() != apex:
+        print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: '
+              f'signer {rsig["signer"]} does not match zone {apex}')
+        crypto_ok = False
+        continue
+    owner_l = rsig['owner'].lower()
+    if not (owner_l == apex or owner_l.endswith('.' + apex) or apex == '.'):
+        print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: owner outside zone')
+        crypto_ok = False
+        continue
+    expected_labels = owner_label_count(rsig['owner'])
+    if rsig['labels'] != expected_labels:
+        print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: '
+              f'labels {rsig["labels"]} != expected {expected_labels}')
+        crypto_ok = False
         continue
     if not (rsig['inc'] <= EVAL_TIME <= rsig['exp']):
         state = 'not yet valid' if EVAL_TIME < rsig['inc'] else 'expired'
         print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: {state} at evaluation time')
-        ok = False
+        crypto_ok = False
         continue
-    candidates = [k for k in dnskey_by_tag.get(rsig['tag'], []) if k['alg'] == alg]
+    candidates = [k for k in dnskey_by_tag.get(rsig['tag'], [])
+                  if k['alg'] == alg and k['usable']]
     if not candidates:
-        print(f'MISSING key for {label} {rsig["covered"]} {rsig["owner"]} tag={rsig["tag"]} alg={alg}')
-        ok = False
+        print(f'MISSING usable key for {label} {rsig["covered"]} {rsig["owner"]} '
+              f'tag={rsig["tag"]} alg={alg}')
+        crypto_ok = False
         continue
-    good_any = False
+    matched_keyids = set()
     last_out = ''
     for candidate in candidates:
         try:
@@ -537,35 +763,41 @@ for rsig in rrsigs:
             path_ok, sig_ok, out = False, False, f'error: {exc}'
         last_out = out
         if path_ok and sig_ok:
-            good_any = True
-    print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: '
-          f'path={path_ok} sig={sig_ok} ({last_out})')
-    if good_any:
+            matched_keyids.add(candidate['keyid'])
+        print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]} '
+              f'keyid={candidate["keyid"][:16]}: path={path_ok} sig={sig_ok} ({out})')
+    if matched_keyids:
         valid_rrsets_by_alg[alg].add(key_ident)
         if rsig['covered'] == 'DNSKEY':
-            valid_dnskey_signers.add((alg, rsig['tag']))
+            for kid in matched_keyids:
+                valid_dnskey_signers.add((alg, rsig['tag'], kid))
     else:
-        ok = False
+        crypto_ok = False
 
 if not any(rsig['alg'] in SUPPORTED_ALGORITHMS for rsig in rrsigs):
     print('no supported RRSIGs found')
-    ok = False
+    crypto_ok = False
 
 for alg in required_algs:
     if alg not in SUPPORTED_ALGORITHMS:
         print(f'FAIL: unsupported required algorithm {alg}')
-        ok = False
+        coverage_ok = False
         continue
     missing = sorted(all_rrsets - valid_rrsets_by_alg.get(alg, set()))
     for covered, owner in missing:
         print(f'MISSING required alg{alg} RRSIG for {covered} {owner}')
     if missing:
-        ok = False
+        coverage_ok = False
 
-for alg, tag in sorted(required_dnskey_signers):
-    if (alg, tag) not in valid_dnskey_signers:
+for alg, tag, keyid in sorted(required_dnskey_signers,
+                              key=lambda x: (x[0], x[1], x[2] or '')):
+    if keyid is not None:
+        if (alg, tag, keyid) not in valid_dnskey_signers:
+            print(f'MISSING required DNSKEY signer alg={alg} tag={tag} keyid={keyid}')
+            coverage_ok = False
+    elif not any(a == alg and t == tag for a, t, _k in valid_dnskey_signers):
         print(f'MISSING required DNSKEY signer alg={alg} tag={tag}')
-        ok = False
+        coverage_ok = False
 
 # DS digests for every KSK, and optional expected DS digest check.
 ksks = []
@@ -574,9 +806,9 @@ for tag, entries in dnskey_by_tag.items():
         if k['flags'] == 257:
             ksks.append((tag, k))
 expected_matched = None if args.expected_ds is None else args.expected_ds.upper()
+ds_ok = True
 for tag, ksk in sorted(ksks, key=lambda x: (x[1]['alg'], x[0])):
-    rdata = struct.pack('>HBB', ksk['flags'], 3, ksk['alg']) + ksk['key']
-    ds = hashlib.sha256(wire_name(apex) + rdata).hexdigest().upper()
+    ds = hashlib.sha256(wire_name(apex) + ksk['rdata']).hexdigest().upper()
     if ksk['alg'] == 19:
         print(f'DS sha256 (tag {tag}): {ds}')
     else:
@@ -585,6 +817,12 @@ for tag, ksk in sorted(ksks, key=lambda x: (x[1]['alg'], x[0])):
         expected_matched = None
 if expected_matched is not None:
     print('FAIL: expected DS digest did not match any KSK')
-    ok = False
+    ds_ok = False
+ok = crypto_ok and coverage_ok and ds_ok
+print(f"CRYPTO {'PASS' if crypto_ok and ds_ok else 'FAIL'}")
+print(f"COVERAGE {'PASS' if coverage_ok else 'FAIL'}")
+print('CHAIN NOT_CHECKED')
+print('DENIAL NOT_CHECKED')
+print('ZONEMD NOT_CHECKED')
 print('PASS' if ok else 'FAIL')
 sys.exit(0 if ok else 1)

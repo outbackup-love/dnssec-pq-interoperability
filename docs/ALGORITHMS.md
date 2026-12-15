@@ -14,8 +14,16 @@ Algorithm **17** (SM2/SM3) is last because of the SM2 distinguishing-ID
 ambiguity and limited DNS software support.
 
 Current Mint and Assay support: **8, 13, 18, 19**.
+Symmetric failure fixtures and algorithm vectors now cover 8, 13, 18 and 19
+(10 scenarios each, 40/40 with patched NSD/Unbound).
 
 Remaining: **7, 10, 14, 15, 16, 23, then 17**.
+
+For the CDS/CDNSKEY lab exercise, use the existing lab domain
+`nineteen.polkadot`; no new lab or public child is to be created. The public
+rollover19 cycle S0-S5 is complete; before exercising CDS/CDNSKEY, add record
+type support in Mint/Assay and a validating resolver/Assay hook to the lab
+scanner (see `records/ALG19-ALGORITHM-PLAN-2026-12-15.md` in NomCertAlles).
 
 ## Registry status
 
@@ -105,7 +113,7 @@ Tests for algorithm 8:
   `expired-a`, `future-a`, `expired-dnskey`, `future-dnskey`, `bad-a`,
   `bad-dnskey`, `badds`, `nsec3`, `wildcard`) using public test-only RSA
   keys in `mint/test_rsa_keys.py`; validated with patched NSD/Unbound.
-- Fixture run 2026-12-15: 30 scenarios (8, 18, 19), 0 failed checks.
+- Fixture run 2026-12-15: 40 scenarios (8, 13, 18, 19), 0 failed checks.
 - CI covers algorithm 8 vector verification and regeneration, zone
   verification with DS digest, mixed 8+13+18+19 signing and verification,
   and corrupted-signature rejection.
@@ -128,7 +136,10 @@ bits per RFC 5702. IANA marks signing `NOT RECOMMENDED` and validation
 ### 13 — ECDSA P-256/SHA-256
 
 Already supported in Mint and Assay. 64-octet uncompressed `x||y` key,
-64-octet fixed-width `r||s` signature, SHA-256, OpenSSL DER↔raw conversion.
+64-octet fixed-width `r||s` signature, SHA-256, OpenSSL DER↔raw
+conversion. `mint/vectors/alg13-vectors.json` (35 checks including the RFC
+6605 §6.1 published example) and `mint/fixtures/alg13/` (10 symmetric
+failure scenarios) close the algorithm 13 fixture/vector gap.
 
 ### 14 — ECDSA P-384/SHA-384, 15 — Ed25519, 16 — Ed448
 

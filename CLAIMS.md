@@ -11,9 +11,14 @@ the lab snapshots cited. No world-first or priority claim is made.
   RSASSA-PKCS1-v1_5/SHA-256 signatures, key tags and SHA-256 DS digests.
   `mint/vectors/alg8-vectors.json` passes 39 checks including the RFC 5702
   §6.1 published example; `mint/fixtures/alg8/` covers 10 failure
-  scenarios; the combined 8/18/19 fixture run passes 30/30.
+  scenarios.
   - Evidence: `mint/vectors/alg8-vectors.json`, `mint/fixtures/alg8/`,
     `mint/fixtures/validation-report.json`, `docs/ALGORITHMS.md`.
+- Algorithm 13 (ECDSA P-256/SHA-256) vectors pass 35 checks including the
+  RFC 6605 §6.1 published example; `mint/fixtures/alg13/` covers 10 failure
+  scenarios; the combined 8/13/18/19 fixture run passes 40/40.
+  - Evidence: `mint/vectors/alg13-vectors.json`, `mint/fixtures/alg13/`,
+    `mint/fixtures/validation-report.json`.
 - An independent algorithm 19 (MTL-ML-DSA-44) signer is implemented in
   `mint/sign-mtl19.py` without Verisign MTL, ldns, NSD or Unbound
   code. It uses Python cSHAKE128 and OpenSSL ML-DSA-44, implements the
@@ -32,8 +37,8 @@ the lab snapshots cited. No world-first or priority claim is made.
   signatures, DNSKEY and DS. `mint/verify-vectors.py` reports
   `PASS 87 checks`; regeneration is byte-identical.
   - Evidence: `mint/vectors/`, `evidence/alg19-independent-signer-20261215/`.
-- Symmetric algorithm 8/18/19 failure fixtures cover 10 scenarios per
-  algorithm; patched NSD/Unbound validation: 30 scenarios, 0 failed checks.
+- Symmetric algorithm 8/13/18/19 failure fixtures cover 10 scenarios per
+  algorithm; patched NSD/Unbound validation: 40 scenarios, 0 failed checks.
   - Evidence: `mint/fixtures/`, `mint/fixtures/validation-report.json`.
 - Mixed-algorithm policy fixtures cover 11 scenarios; patched Unbound
   validation: 11 scenarios, 0 failed checks with `harden-algo-downgrade` on
@@ -41,10 +46,14 @@ the lab snapshots cited. No world-first or priority claim is made.
   - Evidence: `mint/policy-fixtures/`,
     `mint/policy-fixtures/validation-report.json`.
 - Assay modes: `--verify-present`, `--require-algorithms 8,13,18,19`,
-  `--at-time`, `--require-dnskey-signers`, plus strict DS-matched DNSKEY
-  signer enforcement in `verify-chain.py`; `verify-vectors.py` refuses `-O`;
-  EC key loading checks the P-256 curve OID. Evidence:
-  `evidence/verifier-fixes-20261215/`.
+  `--at-time`, `--require-dnskey-signers ALG:TAG[:RDATA_SHA256]`, exact
+  DS-matched DNSKEY RDATA identity through the chain verifier, separate
+  CHAIN/CRYPTO/COVERAGE status lines (DENIAL and ZONEMD marked NOT_CHECKED
+  by the chain verifier), DNSKEY protocol/Zone Key/revoked/signer/label
+  checks, and strict canonical zone input that rejects malformed or
+  unsupported lines; `verify-vectors.py` refuses `-O`; EC key loading checks
+  the P-256 curve OID. Evidence: `evidence/verifier-fixes-20261215/`,
+  `evidence/verifier-trust-hardening-20261215/`.
 - All 25 public `sk8scott.love` test zones publish RFC 8976 ZONEMD for
   SIMPLE SHA-384 (hash 1) and SHA-512 (hash 2), signed by the zone ZSKs;
   Mint, Assay and independent `verify-zonemd.py` support the same records
@@ -81,4 +90,5 @@ the lab snapshots cited. No world-first or priority claim is made.
   registry or global deployment record.
 - No claim of priority or "first". Wording in this repository is limited to
   "no earlier example found in the sources checked on the stated date".
-- No private keys; all key seeds in generators are clearly test-only.
+- No production private keys; all key seeds and RSA/P-256 keys in
+  generator material are clearly labelled test-only public material.
