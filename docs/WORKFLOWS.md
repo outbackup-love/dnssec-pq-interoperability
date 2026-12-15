@@ -192,3 +192,47 @@ python3 mint/resolver-matrix.py \
 ```
 
 Use `--resolvers` to select names from the built-in list or `--resolvers-file` with a JSON list of `[name, server, port, description]`. The archived 25-zone snapshot across seven resolvers is in `evidence/alg19-resolver-matrix-20261215-refresh/`; `docs/TEST-ZONES.md` summarises the observed resolver classes.
+
+## 11. Modern records, compact denial and RFC 9980
+
+Exercise the new record types and wire checks:
+
+```sh
+python3 tests/test-new-records.py --work-dir ./work/new-records
+```
+
+This covers `LOC`, `APL`, `IPSECKEY`, `HIP`, `DHCID`, `CSYNC`, `DSYNC`,
+`DELEG`/`DELEGPARAM`, `RESINFO`, `AMTRELAY`, `EUI48`/`EUI64`, plus RFC 9824
+compact denial with `NXNAME`.
+
+Verify the committed RFC 9824 compact-denial fixtures:
+
+```sh
+python3 assay/verify-mtl19.py mint/compact-fixtures/compact-nsec.signed \
+  --at-time 20261220000000 --require-algorithms 15 \
+  --compact-denial nothere.compact.test.
+python3 assay/verify-mtl19.py mint/compact-fixtures/compact-nsec3.signed \
+  --at-time 20261220000000 --require-algorithms 15 \
+  --compact-denial nothere.compact.test.
+```
+
+Create a new compact-denial fixture from a signed zone input:
+
+```sh
+python3 mint/sign-mtl19.py zonefile \
+  --algorithm 15 --ksk ksk.pem --zsk zsk.pem \
+  --compact-denial nothere.example.test. \
+  --out compact-nsec.signed
+```
+
+Add `--nsec3` to produce the NSEC3 compact form. A normal signed zone refuses
+`NXNAME` as ordinary RDATA because it is a meta-type used only in denial
+bitmaps.
+
+Check the RFC 9980 OpenPGP v6/PQC `OPENPGPKEY` fixture and packet structure:
+
+```sh
+python3 tests/test-openpgp-rfc9980.py --work-dir ./work/openpgp-rfc9980
+```
+
+See `docs/NEW-STANDARDS.md` for record formats, status and limits.

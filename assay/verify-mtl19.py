@@ -42,6 +42,8 @@ ap.add_argument('--at-time', default=None,
                 help='evaluation time as YYYYMMDDHHMMSS or Unix time (default: now)')
 ap.add_argument('--require-dnskey-signers', default='',
                 help='ALG:TAG[:RDATA_SHA256],... list; every listed key must validly sign DNSKEY RRset')
+ap.add_argument('--compact-denial', metavar='QNAME', default=None,
+                help='verify an RFC 9824 compact-denial response fixture for nonexistent QNAME')
 ap.add_argument('--json', action='store_true',
                 help='append a JSON result object as the final stdout line')
 args = ap.parse_args()
@@ -143,11 +145,7 @@ assert cshake128(test, 32) == hashlib.shake_128(test).digest(32), 'Keccak/shake 
 
 # ---------- zone parsing ----------
 def wire_name(name):
-    name = name.rstrip('.').lower()
-    out = b''
-    for label in name.split('.'):
-        out += bytes([len(label)]) + label.encode()
-    return out + b'\x00'
+    return _rdata.wire_name(name)
 
 
 TYPE_CODES = dict(_rdata.TYPE_CODES)
@@ -183,12 +181,9 @@ def parse_zone(path):
             continue
         if raw[0].isspace():
             fail(lineno, 'omitted owner/leading whitespace is not supported')
-        lex = shlex.shlex(raw, posix=True)
-        lex.whitespace_split = True
-        lex.commenters = ';'
         try:
-            p = list(lex)
-        except ValueError as exc:
+            p = _rdata.tokenize_zone_line(raw)
+        except Exception as exc:
             fail(lineno, f'malformed quoting: {exc}')
         if not p:
             continue
@@ -196,11 +191,12 @@ def parse_zone(path):
             fail(lineno, f'directive {p[0]} is not supported')
         if any(tok in ('(', ')') for tok in p):
             fail(lineno, 'multiline or parenthesized record is not supported')
-        if len(p) < 5:
+        if len(p) < 4:
             fail(lineno, 'record requires owner TTL IN type RDATA')
         owner = p[0]
-        if not owner.endswith('.'):
+        if not _rdata.is_absolute_name(owner):
             fail(lineno, f'owner {owner!r} is not an absolute name')
+        owner = _rdata.canonical_name(owner)
         if not p[1].isdigit():
             fail(lineno, f'TTL {p[1]!r} is not an integer')
         ttl = int(p[1])
@@ -360,6 +356,13 @@ def parse_zone(path):
                 if len(r) != 3:
                     fail(lineno, 'CAA requires flags tag value')
                 int(r[0])
+            elif rtype in ('LOC', 'APL', 'IPSECKEY', 'HIP', 'DHCID', 'CSYNC',
+                           'DSYNC', 'DELEG', 'DELEGPARAM', 'RESINFO', 'AMTRELAY',
+                           'EUI48', 'EUI64'):
+                try:
+                    _rdata.rdata_wire(rtype, r)
+                except Exception as exc:
+                    fail(lineno, f'malformed {rtype} record: {exc}')
             rrs.append({'owner': owner, 'ttl': ttl, 'type': rtype, 'rdata': r})
         except ZoneFormatError:
             raise
@@ -612,13 +615,7 @@ def rsa_verify(msg, pub, sig, hash_name='sha256'):
 
 
 def owner_label_count(owner):
-    name = owner.rstrip('.').lower()
-    if not name:
-        return 0
-    labels = name.split('.')
-    if labels and labels[0] == '*':
-        return len(labels) - 1
-    return len(labels)
+    return _rdata.name_labels_count(owner)
 
 
 def dnskey_key_tag(rdata):
@@ -843,8 +840,7 @@ if expected_matched is not None:
     print('FAIL: expected DS digest did not match any KSK')
     ds_ok = False
 def _denial_key(name):
-    return tuple(label.lower().encode('ascii')
-                 for label in name.rstrip('.').split('.'))[::-1]
+    return _rdata.canonical_owner_key(name)
 
 
 def _nsec3_hash(name, salt, iterations):
@@ -852,6 +848,134 @@ def _nsec3_hash(name, salt, iterations):
     for _ in range(iterations):
         h = hashlib.sha1(h + salt).digest()
     return h
+
+
+def verify_compact_denial(by_type, valid_rrsets_by_alg, apex, qname):
+    """Validate an RFC 9824 Compact Denial of Existence fixture."""
+    errors = []
+    signed_rrsets = set().union(*valid_rrsets_by_alg.values())
+    qname = _rdata.abs_name(qname, apex)
+    if not _rdata.is_absolute_name(qname):
+        return False, [f'compact-denial QNAME {qname!r} is not absolute']
+    qname = _rdata.canonical_name(qname)
+    nsec_owners = {o for (t, o) in by_type if t == 'NSEC'}
+    nsec3_owners = {o for (t, o) in by_type if t == 'NSEC3'}
+    if nsec_owners and nsec3_owners:
+        return False, ['compact-denial fixture contains both NSEC and NSEC3 records']
+    if not nsec_owners and not nsec3_owners:
+        return False, ['compact-denial fixture has no NSEC or NSEC3 record']
+    other = sorted(t for (t, o) in by_type
+                   if o == qname and t not in ('NSEC', 'NSEC3', 'RRSIG'))
+    if other:
+        errors.append(f'compact-denial QNAME {qname} exists with types {other}')
+    if nsec_owners:
+        if nsec_owners != {qname}:
+            errors.append(f'compact NSEC owner set {sorted(nsec_owners)} != [{qname}]')
+        rrset = by_type.get(('NSEC', qname), [])
+        if len(rrset) != 1:
+            errors.append(f'compact NSEC at {qname}: expected one record, found {len(rrset)}')
+        elif ('NSEC', qname) not in signed_rrsets:
+            errors.append(f'compact NSEC at {qname}: no valid RRSIG')
+        else:
+            r = rrset[0]['rdata']
+            if len(r) < 2:
+                errors.append(f'compact NSEC at {qname}: malformed RDATA')
+            else:
+                expected_next = b'\x01\x00' + _rdata.wire_name(qname)
+                try:
+                    got_next = _rdata.wire_name(r[0])
+                except Exception as exc:
+                    errors.append(f'compact NSEC at {qname}: bad next name: {exc}')
+                    got_next = None
+                if got_next is not None and got_next != expected_next:
+                    errors.append(f'compact NSEC at {qname}: next name is not the QNAME epsilon successor')
+                types = {x.upper() for x in r[1:]}
+                if types != {'RRSIG', 'NSEC', 'NXNAME'}:
+                    errors.append(f'compact NSEC at {qname}: bitmap must be RRSIG NSEC NXNAME')
+        return not errors, errors
+
+    if len(nsec3_owners) != 1:
+        errors.append(f'compact NSEC3 owner count {len(nsec3_owners)} != 1')
+    suffix = '.' + apex
+    for owner in sorted(nsec3_owners):
+        if not owner.endswith(suffix):
+            errors.append(f'compact NSEC3 owner {owner} outside apex {apex}')
+            continue
+        label = owner[:-len(suffix)]
+        if not label or '.' in label:
+            errors.append(f'compact NSEC3 owner {owner} has malformed hash label')
+            continue
+        try:
+            owner_hash = b32hex_decode(label)
+        except Exception as exc:
+            errors.append(f'compact NSEC3 owner {owner} bad base32hex: {exc}')
+            continue
+        if len(owner_hash) != 20:
+            errors.append(f'compact NSEC3 owner {owner}: hash length {len(owner_hash)} != 20')
+        rrset = by_type.get(('NSEC3', owner), [])
+        if len(rrset) != 1:
+            errors.append(f'compact NSEC3 at {owner}: expected one record, found {len(rrset)}')
+            continue
+        if ('NSEC3', owner) not in signed_rrsets:
+            errors.append(f'compact NSEC3 at {owner}: no valid RRSIG')
+        r = rrset[0]['rdata']
+        if len(r) < 6:
+            errors.append(f'compact NSEC3 at {owner}: malformed RDATA')
+            continue
+        try:
+            e_alg, e_flags, e_iter = int(r[0]), int(r[1]), int(r[2])
+            e_salt = b'' if r[3] == '-' else bytes.fromhex(r[3])
+            next_hash = b32hex_decode(r[4])
+        except Exception as exc:
+            errors.append(f'compact NSEC3 at {owner} malformed: {exc}')
+            continue
+        if e_alg != 1:
+            errors.append(f'compact NSEC3 at {owner}: hash algorithm {e_alg} != 1')
+        if e_flags != 0:
+            errors.append(f'compact NSEC3 at {owner}: flags {e_flags} != 0')
+        if len(next_hash) != 20:
+            errors.append(f'compact NSEC3 at {owner}: next hash length {len(next_hash)} != 20')
+        types = [x.upper() for x in r[5:]]
+        if types != ['NXNAME']:
+            errors.append(f'compact NSEC3 at {owner}: bitmap must be only NXNAME')
+        expected_hash = _nsec3_hash(qname, e_salt, e_iter)
+        if owner_hash != expected_hash:
+            errors.append(f'compact NSEC3 at {owner}: hash is not the QNAME hash')
+        expected_next = ((int.from_bytes(owner_hash, 'big') + 1) % (1 << 160)).to_bytes(20, 'big')
+        if next_hash != expected_next:
+            errors.append(f'compact NSEC3 at {owner}: next hash is not hash + 1')
+    params = by_type.get(('NSEC3PARAM', apex), [])
+    if params:
+        if len(params) != 1:
+            errors.append(f'NSEC3PARAM at apex: expected one record, found {len(params)}')
+        elif ('NSEC3PARAM', apex) not in signed_rrsets:
+            errors.append('NSEC3PARAM at apex: no valid RRSIG')
+        else:
+            pr = params[0]['rdata']
+            if len(pr) != 4:
+                errors.append('NSEC3PARAM malformed')
+            else:
+                try:
+                    p_alg, p_flags, p_iter = int(pr[0]), int(pr[1]), int(pr[2])
+                    p_salt = b'' if pr[3] == '-' else bytes.fromhex(pr[3])
+                except Exception as exc:
+                    errors.append(f'NSEC3PARAM malformed: {exc}')
+                else:
+                    for owner in sorted(nsec3_owners):
+                        rrset = by_type.get(('NSEC3', owner), [])
+                        if len(rrset) != 1:
+                            continue
+                        r = rrset[0]['rdata']
+                        if len(r) < 6:
+                            continue
+                        try:
+                            e_alg, e_flags, e_iter = int(r[0]), int(r[1]), int(r[2])
+                            e_salt = b'' if r[3] == '-' else bytes.fromhex(r[3])
+                        except Exception:
+                            continue
+                        if (e_alg, e_flags, e_iter, e_salt) != (p_alg, p_flags, p_iter, p_salt):
+                            errors.append('compact NSEC3 parameters do not match NSEC3PARAM')
+    return not errors, errors
 
 
 def verify_denial(by_type, valid_rrsets_by_alg, apex):
@@ -992,7 +1116,11 @@ def verify_denial(by_type, valid_rrsets_by_alg, apex):
     return not errors, errors
 
 
-denial_ok, denial_errors = verify_denial(by_type, valid_rrsets_by_alg, apex)
+if args.compact_denial is not None:
+    denial_ok, denial_errors = verify_compact_denial(
+        by_type, valid_rrsets_by_alg, apex, args.compact_denial)
+else:
+    denial_ok, denial_errors = verify_denial(by_type, valid_rrsets_by_alg, apex)
 for err in denial_errors:
     print(f'FAIL: denial: {err}')
 ok = crypto_ok and coverage_ok and ds_ok and denial_ok is not False

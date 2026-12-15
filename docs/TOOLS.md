@@ -8,7 +8,7 @@
 
 A simple master-format zone with `$ORIGIN`, `$TTL`, `@`, relative or absolute owners and supported record types. Existing `DNSKEY`, `RRSIG` and `NSEC` lines are skipped; the signer creates new keys, NSEC or NSEC3 chains, RRSIGs, DS records and optional ZONEMD.
 
-Supported input types: `A`, `AAAA`, `NS`, `CNAME`, `SOA`, `HINFO`, `PTR`, `MX`, `TXT`, `RP`, `SRV`, `NAPTR`, `CERT`, `DNAME`, `DS`, `SSHFP`, `TLSA`, `SMIMEA`, `CDS`, `CDNSKEY`, `OPENPGPKEY`, `SVCB`, `HTTPS`, `URI`, `CAA`. See `docs/RECORD-COVERAGE.md`.
+Supported input types: `A`, `AAAA`, `NS`, `CNAME`, `SOA`, `HINFO`, `PTR`, `MX`, `TXT`, `RP`, `LOC`, `SRV`, `NAPTR`, `CERT`, `DNAME`, `APL`, `DS`, `SSHFP`, `IPSECKEY`, `DHCID`, `TLSA`, `SMIMEA`, `DELEGPARAM`, `HIP`, `CDS`, `CDNSKEY`, `OPENPGPKEY`, `CSYNC`, `SVCB`, `HTTPS`, `DSYNC`, `EUI48`, `EUI64`, `URI`, `CAA`, `AMTRELAY`, `RESINFO`, `DELEG`. `NXNAME` is accepted only in NSEC/NSEC3 type bitmaps. See `docs/RECORD-COVERAGE.md`.
 
 ### Options
 
@@ -21,6 +21,7 @@ Supported input types: `A`, `AAAA`, `NS`, `CNAME`, `SOA`, `HINFO`, `PTR`, `MX`, 
 | `--out PATH`, `--ds-out PATH` | Signed zone and DS output files. |
 | `--inception`, `--expiration`, `--now`, `--validity-days` | Signature times and fault reference time; accepts `YYYYMMDDHHMMSS` or Unix time. |
 | `--nsec3`, `--nsec3-iterations N`, `--nsec3-salt-hex HEX` | Emit NSEC3/NSEC3PARAM instead of NSEC. |
+| `--compact-denial QNAME` | Sign an RFC 9824 compact-denial response fixture for nonexistent `QNAME` (NSEC, or NSEC3 with `--nsec3`) instead of a zone NSEC chain. |
 | `--zonemd sha384`, `--zonemd sha512` | Emit RFC 8976 SIMPLE ZONEMD; repeat for both hashes. |
 | `--fault NAME[:ALG]` | Inject `expired-a`, `future-a`, `expired-dnskey`, `future-dnskey`, `bad-a`, `bad-dnskey`, `omit-a`, `omit-dnskey`, `bad-www-a` or `omit-www-a`; optional algorithm selector. |
 | `--deterministic`, `--seed-hex HEX` | Deterministic test signing / fixed MTL SID and randomizers. |
@@ -64,6 +65,17 @@ python3 mint/sign-mtl19.py zonefile \
   --fault bad-dnskey:18 --out bad.signed --ds-out bad.ds
 ```
 
+RFC 9824 compact-denial response fixture:
+
+```sh
+python3 mint/sign-mtl19.py zonefile \
+  --algorithm 15 --ksk ksk.pem --zsk zsk.pem \
+  --compact-denial nothere.example.test. --out compact-nsec.signed
+python3 mint/sign-mtl19.py zonefile \
+  --algorithm 15 --ksk ksk.pem --zsk zsk.pem --nsec3 \
+  --compact-denial nothere.example.test. --out compact-nsec3.signed
+```
+
 Service-authentication records:
 
 ```dns
@@ -95,6 +107,7 @@ The signed output is one canonical RR per line: absolute owner, TTL, `IN`, type 
 - DNSKEY protocol 3, Zone Key flag, revoked-key exclusion, key tag/RDATA identity.
 - RRSIG signer equals the zone apex, labels match the owner (wildcard aware), covered type matches the RRset, validity window.
 - NSEC circular owner order and type bitmaps; NSEC3PARAM/hash/iteration/salt consistency, name-to-hash coverage, hash-chain order and bitmaps.
+- RFC 9824 compact-denial semantics with `--compact-denial QNAME`: NSEC bitmap `RRSIG NSEC NXNAME` and `\000.qname` successor, or NSEC3 sole `NXNAME` bitmap and hash + 1 next hash.
 - Strict canonical presentation input: one absolute-owner RR per line with explicit TTL, class `IN`, supported type and valid RDATA; directives, relative/omitted owners, multiline records and malformed lines fail explicitly.
 
 ### Usage
@@ -103,6 +116,7 @@ The signed output is one canonical RR per line: absolute owner, TTL, `IN`, type 
 python3 assay/verify-mtl19.py zone.signed [expected-ds-sha256] \
   [--require-algorithms 13,19] \
   [--require-dnskey-signers 19:65115:<sha256-of-dnskey-rdata>] \
+  [--compact-denial QNAME] \
   [--at-time YYYYMMDDHHMMSS] [--json]
 ```
 
@@ -152,4 +166,4 @@ wire = dns_rdata.rdata_wire('TLSA', ['3', '1', '1', 'AABB'])
 text = dns_rdata.rdata_to_text('TLSA', ['3', '1', '1', 'AABB'])
 ```
 
-`TYPE_CODES`, `RDATA_TYPES`, `rdata_wire(type, tokens, origin=None)`, `rdata_to_text(type, tokens)` and `svcb_wire(tokens, origin=None)` are available for test harnesses and tooling. Record coverage is documented in `docs/RECORD-COVERAGE.md`.
+`TYPE_CODES`, `META_TYPES`, `RDATA_TYPES`, `rdata_wire(type, tokens, origin=None)`, `rdata_to_text(type, tokens)` and `svcb_wire(tokens, origin=None)` are available for test harnesses and tooling. Name helpers decode DNS escapes and canonicalise labels; `NXNAME` is in `TYPE_CODES`/`META_TYPES` but not `RDATA_TYPES`. Record coverage is documented in `docs/RECORD-COVERAGE.md`.

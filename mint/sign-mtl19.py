@@ -116,35 +116,15 @@ SUPPORTED_INPUT = set(_rdata.RDATA_TYPES)
 
 
 def wire_name(name):
-    name = name.rstrip('.').lower()
-    if not name:
-        return b'\x00'
-    out = b''
-    for label in name.split('.'):
-        b = label.encode('ascii')
-        if not 1 <= len(b) <= 63:
-            raise ValueError(f'invalid label {label!r}')
-        out += bytes([len(b)]) + b
-    if len(out) + 1 > 255:
-        raise ValueError(f'name too long: {name}')
-    return out + b'\x00'
+    return _rdata.wire_name(name)
 
 
 def canonical_owner_key(name):
-    return tuple(label.encode('ascii') for label in name.rstrip('.').lower().split('.'))[::-1]
+    return _rdata.canonical_owner_key(name)
 
 
 def abs_name(name, origin):
-    name = name.strip().lower()
-    if name == '@':
-        if not origin:
-            raise ValueError('@ used without origin')
-        return origin
-    if name.endswith('.'):
-        return name
-    if not origin:
-        raise ValueError(f'relative name {name!r} without origin')
-    return name + '.' + origin
+    return _rdata.abs_name(name, origin)
 
 
 def txt_wire(tokens):
@@ -226,10 +206,7 @@ def rrsig_rdata_wire(rrsig):
 
 
 def name_labels(name):
-    labels = name.rstrip('.').split('.')
-    if labels and labels[0] == '*':
-        return len(labels) - 1
-    return len(labels)
+    return _rdata.name_labels_count(name)
 
 
 # ---------- zone parsing ----------
@@ -245,10 +222,10 @@ def parse_zone(path):
             if not line:
                 continue
             omitted_owner = bool(raw_line[:1].isspace())
-            lex = shlex.shlex(line, posix=True)
-            lex.whitespace_split = True
-            lex.commenters = ';'
-            tokens = list(lex)
+            try:
+                tokens = _rdata.tokenize_zone_line(line)
+            except Exception as exc:
+                raise ValueError(f'{path}:{lineno}: malformed quoting: {exc}')
             if not tokens:
                 continue
             if tokens[0].startswith('$'):
@@ -313,6 +290,32 @@ def parse_zone(path):
                 if len(tokens) < 2:
                     raise ValueError(f'{path}:{lineno}: bad {rtype} RDATA')
                 tokens[1] = abs_name(tokens[1], origin)
+            elif rtype == 'DSYNC':
+                if len(tokens) != 4:
+                    raise ValueError(f'{path}:{lineno}: bad DSYNC RDATA')
+                tokens[3] = abs_name(tokens[3], origin)
+            elif rtype == 'IPSECKEY':
+                if len(tokens) < 4:
+                    raise ValueError(f'{path}:{lineno}: bad IPSECKEY RDATA')
+                if tokens[1] == '3':
+                    tokens[3] = abs_name(tokens[3], origin)
+            elif rtype == 'HIP':
+                if len(tokens) < 3:
+                    raise ValueError(f'{path}:{lineno}: bad HIP RDATA')
+                tokens[3:] = [abs_name(x, origin) for x in tokens[3:]]
+            elif rtype == 'AMTRELAY':
+                if len(tokens) != 4:
+                    raise ValueError(f'{path}:{lineno}: bad AMTRELAY RDATA')
+                if tokens[2] == '3':
+                    tokens[3] = abs_name(tokens[3], origin)
+            elif rtype in ('DELEG', 'DELEGPARAM'):
+                for idx, tok in enumerate(tokens):
+                    if '=' not in tok:
+                        continue
+                    k, v = tok.split('=', 1)
+                    if k.lower() in ('server-name', 'include-delegparam'):
+                        names = _rdata._split_commas(v)
+                        tokens[idx] = k + '=' + ','.join(abs_name(x, origin) for x in names)
             try:
                 rdata_wire({'type': rtype, 'rdata': tokens})
             except Exception as exc:
@@ -749,6 +752,9 @@ def main():
     ap.add_argument('--nsec3', action='store_true', help='emit NSEC3 and NSEC3PARAM')
     ap.add_argument('--nsec3-iterations', type=int, default=0)
     ap.add_argument('--nsec3-salt-hex', default='')
+    ap.add_argument('--compact-denial', metavar='QNAME',
+                    help='sign an RFC 9824 compact-denial response fixture for nonexistent QNAME '
+                         '(NSEC, or NSEC3 with --nsec3) instead of a zone NSEC chain')
     ap.add_argument('--fault', action='append', default=[],
                     help='test fault: expired-a|future-a|expired-dnskey|future-dnskey|'
                          'bad-a|bad-dnskey|omit-a|omit-dnskey|bad-www-a|omit-www-a, '
@@ -861,7 +867,25 @@ def main():
             if sign and all(key.rdata != s.rdata for s in signers):
                 signers.append(key)
         ksk_signers[alg] = signers
-    if args.nsec3:
+    if args.compact_denial:
+        qname = abs_name(args.compact_denial, apex)
+        if any(r['owner'].lower() == qname.lower() for r in records):
+            raise ValueError(f'compact-denial QNAME {qname} already exists in the input zone')
+        if args.nsec3:
+            salt = bytes.fromhex(args.nsec3_salt_hex) if args.nsec3_salt_hex else b''
+            salt_token = salt.hex() if salt else '-'
+            h = nsec3_hash(qname, salt, args.nsec3_iterations)
+            next_h = ((int.from_bytes(h, 'big') + 1) % (1 << 160)).to_bytes(20, 'big')
+            owner = b32hex_encode(h) + '.' + apex
+            records.append({'owner': owner, 'ttl': dnskey_ttl, 'type': 'NSEC3',
+                            'rdata': ['1', '0', str(args.nsec3_iterations), salt_token,
+                                      b32hex_encode(next_h), 'NXNAME']})
+            records.append({'owner': apex, 'ttl': dnskey_ttl, 'type': 'NSEC3PARAM',
+                            'rdata': ['1', '0', str(args.nsec3_iterations), salt_token]})
+        else:
+            records.append({'owner': qname, 'ttl': dnskey_ttl, 'type': 'NSEC',
+                            'rdata': ['\\000.' + qname, 'RRSIG', 'NSEC', 'NXNAME']})
+    elif args.nsec3:
         salt = bytes.fromhex(args.nsec3_salt_hex) if args.nsec3_salt_hex else b''
         nsec3s, nsec3param = build_nsec3(records, apex, dnskey_ttl,
                                          args.nsec3_iterations, salt)

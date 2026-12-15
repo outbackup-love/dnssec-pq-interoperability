@@ -119,6 +119,9 @@ def main():
             'cds-fields.zone': 'vector.test. 300 IN CDS 1 19 2\n',
             'cds-digest.zone': 'vector.test. 300 IN CDS 1 19 2 XYZ\n',
             'cdnskey-key.zone': 'vector.test. 300 IN CDNSKEY 257 3 19 ***\n',
+            'nxname.zone': 'vector.test. 300 IN NXNAME 1\n',
+            'loc-bad.zone': 'vector.test. 300 IN LOC 91 N 0 E 0m\n',
+            'deleg-bad.zone': 'vector.test. 300 IN DELEG mandatory=server-ipv4 server-ipv6=2001:db8::1\n',
         }
         for name, add in malformed.items():
             path = os.path.join(td, name)
@@ -313,6 +316,40 @@ www IN A 192.0.2.80
         res = run_verify(n3_bad, os.path.join(td, 'v-denial-nsec3-bad'), ds_val,
                          '--at-time', '20261220000000', '--require-algorithms', '8')
         expect_fail(res, ['DENIAL FAIL'], 'tampered NSEC3 chain')
+        checks += 1
+
+        # RFC 9824 compact-denial fixtures: NSEC and NSEC3 pass; tampering fails.
+        compact_dir = os.path.join(REPO, 'mint', 'compact-fixtures')
+        for mode in ('nsec', 'nsec3'):
+            cpath = os.path.join(compact_dir, 'compact-' + mode + '.signed')
+            cds = os.path.join(compact_dir, 'compact-' + mode + '.ds')
+            ds_val = next(line.split()[6] for line in open(cds)
+                          if len(line.split()) >= 7 and line.split()[4] == '15')
+            res = run_verify(cpath, os.path.join(td, 'v-compact-' + mode), ds_val,
+                             '--at-time', '20261220000000', '--require-algorithms', '15',
+                             '--compact-denial', 'nothere.compact.test.', '--json')
+            if res.returncode != 0 or 'DENIAL PASS' not in res.stdout:
+                raise AssertionError(f'compact {mode} fixture should pass\n{res.stdout}')
+            if 'PASS' not in res.stdout or 'DENIAL FAIL' in res.stdout:
+                raise AssertionError(f'compact {mode} fixture result bad\n{res.stdout}')
+            checks += 1
+        bad_compact = os.path.join(td, 'compact-bad.zone')
+        lines = []
+        for line in open(os.path.join(compact_dir, 'compact-nsec.signed')):
+            if 'NXNAME' in line:
+                line = line.replace('NXNAME', 'A')
+            lines.append(line)
+        open(bad_compact, 'w').writelines(lines)
+        res = run_verify(bad_compact, os.path.join(td, 'v-compact-bad'),
+                         '--at-time', '20261220000000', '--require-algorithms', '15',
+                         '--compact-denial', 'nothere.compact.test.')
+        expect_fail(res, ['DENIAL FAIL'], 'compact NSEC tamper')
+        checks += 1
+        res = run_verify(os.path.join(compact_dir, 'compact-nsec.signed'),
+                         os.path.join(td, 'v-compact-wrong-qname'),
+                         '--at-time', '20261220000000', '--require-algorithms', '15',
+                         '--compact-denial', 'other.compact.test.')
+        expect_fail(res, ['DENIAL FAIL'], 'compact NSEC wrong QNAME')
         checks += 1
 
     print(f'PASS {checks} checks')

@@ -17,6 +17,8 @@ done
 python3 mint/gen-vectors.py --out-dir ./vectors-new --work-dir ./work
 python3 assay/test-verifier.py --work-dir ./work/assay-tests
 python3 tests/test-service-auth.py --work-dir ./work/service-auth
+python3 tests/test-new-records.py --work-dir ./work/new-records
+python3 tests/test-openpgp-rfc9980.py --work-dir ./work/openpgp-rfc9980
 ```
 
 Optional independent-verifier checks for the service-auth zone:

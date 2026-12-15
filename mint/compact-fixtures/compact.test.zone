@@ -1,0 +1,7 @@
+$ORIGIN compact.test.
+$TTL 300
+@ IN SOA ns1.compact.test. hostmaster.compact.test. 2026121601 300 60 86400 300
+@ IN NS ns1.compact.test.
+@ IN A 192.0.2.10
+ns1 IN A 192.0.2.53
+www IN A 192.0.2.80

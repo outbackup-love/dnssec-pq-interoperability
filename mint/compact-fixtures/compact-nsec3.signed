@@ -1,0 +1,17 @@
+compact.test.	300	IN	SOA	ns1.compact.test. hostmaster.compact.test. 2026121601 300 60 86400 300
+compact.test.	300	IN	NS	ns1.compact.test.
+compact.test.	300	IN	A	192.0.2.10
+ns1.compact.test.	300	IN	A	192.0.2.53
+www.compact.test.	300	IN	A	192.0.2.80
+compact.test.	300	IN	DNSKEY	257 3 15 fev7I4TVRrgZnzYXc996d1H2w5e6OLefsAexwo1zQ1I=
+compact.test.	300	IN	DNSKEY	256 3 15 KEdNJ34e4sohJz35wbDT5U1ijb2VzzDw08PRC9KenUA=
+numpb1ljenhvj9sh1lqsibfertru1rhc.compact.test.	300	IN	NSEC3	1 0 0 - numpb1ljenhvj9sh1lqsibfertru1rhd NXNAME
+compact.test.	300	IN	NSEC3PARAM	1 0 0 -
+compact.test.	300	IN	RRSIG	A 15 2 300 20270114000000 20261215000000 34220 compact.test. 22Y4Ku/xsuFE25v+8kfee1HNbfawd/aUkR9mu6MJJWxm3cOXjCRARG6PzkT/WpKR39p2Yeo1bxsng08q7c4GAQ==
+compact.test.	300	IN	RRSIG	NS 15 2 300 20270114000000 20261215000000 34220 compact.test. Xz8XUezymwwylKNAy4AKoS93/p28sWCywSBYDVm1epMrY3c1lUSOAHaVG8S+6XsCaUQwcIb5oBUeKE5NQsjXCg==
+compact.test.	300	IN	RRSIG	SOA 15 2 300 20270114000000 20261215000000 34220 compact.test. MhI6xFAF6tnLGh6QImlFTyzrzpxUGKDSo0YEeFZfXprT0cMIM7gTdruak6iYyEzx+izo3U36sSiKyRss+/NDBg==
+compact.test.	300	IN	RRSIG	DNSKEY 15 2 300 20270114000000 20261215000000 16561 compact.test. SswyYZ3/yPFJYGCUh8xrnemHySOJfWgMkFxCCdBcMGSluqMeHZgB2JygeEjbI2Seqn5IQyopk8xO/KYUEqILDA==
+compact.test.	300	IN	RRSIG	NSEC3PARAM 15 2 300 20270114000000 20261215000000 34220 compact.test. GaszwtBClznwizCtl42XnjCF5HBKL6/JhOfsJx6jfxzqYmsS3BQdAU59fkNgc3zzIQGrfP5oo9zDZQ+BFYGuDg==
+ns1.compact.test.	300	IN	RRSIG	A 15 3 300 20270114000000 20261215000000 34220 compact.test. qVV28y7g0DHJMf0zxHe8c9ASxbznWRI+Js4t0EvJ1e+zLhHCEdj8uBxh2LjOrR4zf+ehkWU9UPfion6hZntkAQ==
+numpb1ljenhvj9sh1lqsibfertru1rhc.compact.test.	300	IN	RRSIG	NSEC3 15 3 300 20270114000000 20261215000000 34220 compact.test. EjMOTDUNtRKL79r+0dbVYbfmUKiFshCoNaYHnd9At//CEqIA0tk4kL3iWukjbXcOVEqc0eYsrHaYTYRVxakQBg==
+www.compact.test.	300	IN	RRSIG	A 15 3 300 20270114000000 20261215000000 34220 compact.test. I4Mq6O82zR+xz4Untpo1dHlPq72i7FCoRcH4N/5D77bP4+QBxzb/Q9pIkyKiF45l5P3/iLN9IUo7nsXTtr4QBw==

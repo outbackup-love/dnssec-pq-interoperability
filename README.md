@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/outbackup-love/dnssec-pq-interoperability/actions/workflows/ci.yml/badge.svg)](https://github.com/outbackup-love/dnssec-pq-interoperability/actions/workflows/ci.yml)
 
-An independent DNSSEC signer, offline verifier and interoperability test kit for classical and post-quantum algorithms. It is written in Python and checks cryptographic primitives through OpenSSL without Verisign MTL, ldns, NSD or Unbound code in the Mint or Assay.
+An independent DNSSEC signer, offline verifier and interoperability test kit for classical and post-quantum algorithms. It is written in Python and checks cryptographic primitives through OpenSSL without Verisign MTL, ldns, NSD or Unbound code in the Mint or Assay. Modern coverage includes RFC 9824 compact denial (`NXNAME`), CSYNC/DSYNC delegation synchronisation, experimental DELEG/DELEGPARAM delegation records and RFC 9980 post-quantum OpenPGP keys published through `OPENPGPKEY`.
 
 No production keys, credentials or customer data are in this repository. Test-only keys and seeds under `mint/` are public test material and must not be used for real zones.
 
@@ -11,13 +11,14 @@ No production keys, credentials or customer data are in this repository. Test-on
 | Routine | Entry point | Capability |
 |---|---|---|
 | **Mint** | `mint/sign-mtl19.py` | Sign zones for algorithms 7, 8, 10, 13, 14, 15, 16, 18 and 19; KSK/ZSK or CSK; mixed algorithms; NSEC or NSEC3; DS/CDS/CDNSKEY; ZONEMD; rollover key states; injected test faults. |
-| **Assay** | `assay/verify-mtl19.py` | Verify every RRSIG, DS digest, DNSKEY/RRSIG semantics, strict canonical input and NSEC/NSEC3 denial chains; structured status and `--json` output. |
+| **Assay** | `assay/verify-mtl19.py` | Verify every RRSIG, DS digest, DNSKEY/RRSIG semantics, strict canonical input and NSEC/NSEC3 denial chains; RFC 9824 compact-denial mode with `NXNAME`; structured status and `--json` output. |
 | **Chain verifier** | `assay/verify-chain.py` | Walk live DNS from root trust anchors through parent zones to a child zone; bind DS matches to exact DNSKEY RDATA and verify the child zone. |
 | **ZONEMD verifier** | `assay/verify-zonemd.py` | Recompute RFC 8976 SIMPLE SHA-384 and SHA-512 zone digests and validate apex ZONEMD records. |
-| **RDATA codec** | `dns_rdata.py` | Shared canonical wire encoding for DNSSEC records and service-authentication types including TLSA, SMIMEA, SSHFP, OPENPGPKEY, CERT, NAPTR, HTTPS and SVCB. |
-| **Vectors and fixtures** | `mint/vectors/`, `mint/fixtures/`, `mint/policy-fixtures/`, `mint/rollover-lab/` | Known-answer vectors, symmetric failure fixtures, mixed-algorithm policy fixtures and rollover stages with reproducible generators and validators. |
+| **RDATA codec** | `dns_rdata.py` | Shared canonical wire encoding for 45 record types, including DNSSEC, service-authentication, compact-denial, delegation-synchronisation, experimental DELEG and operational records. |
+| **Vectors and fixtures** | `mint/vectors/`, `mint/fixtures/`, `mint/policy-fixtures/`, `mint/rollover-lab/`, `mint/compact-fixtures/`, `mint/openpgp-rfc9980/` | Known-answer vectors, symmetric failure fixtures, mixed-algorithm policy fixtures, rollover stages, RFC 9824 compact-denial fixtures and an algorithm-19 signed RFC 9980 `OPENPGPKEY` fixture. |
 | **Differential tests** | `tests/differential.py` | Compare Mint and Assay against Python cryptography, liboqs, BIND `dnssec-verify` and patched ldns. |
 | **Service-auth tests** | `tests/test-service-auth.py` | Sign and verify zones carrying TLSA, SMIMEA, SSHFP, OPENPGPKEY, CERT, DNAME, NAPTR, URI, HINFO, RP, HTTPS and SVCB records; check exact wire bytes and malformed input rejection. |
+| **New-record tests** | `tests/test-new-records.py`, `tests/test-openpgp-rfc9980.py` | Exact wire and signing/verification checks for RFC 9824 `NXNAME`, CSYNC, DSYNC, DELEG/DELEGPARAM, LOC, APL, IPSECKEY, HIP, DHCID, EUI48/EUI64, RESINFO and AMTRELAY; RFC 9980 OpenPGP v6 packet and `OPENPGPKEY` fixture checks. |
 
 ## Quick start
 
@@ -82,6 +83,8 @@ for alg in 7 8 10 13 14 15 16 19; do
 done
 python3 assay/test-verifier.py --work-dir ./work/assay-tests
 python3 tests/test-service-auth.py --work-dir ./work/service-auth
+python3 tests/test-new-records.py --work-dir ./work/new-records
+python3 tests/test-openpgp-rfc9980.py --work-dir ./work/openpgp-rfc9980
 ```
 
 See `docs/TESTING.md` for fixture validation, differential checks and the full test matrix.
@@ -104,11 +107,11 @@ Algorithms 17 (SM2/SM3) and 23 (GOST R 34.10-2012) are not implemented. Details,
 
 ## Supported record types
 
-The shared codec and both readers/writers cover:
+The toolkit understands **45 record types**: 38 accepted as zone input, six DNSSEC records generated and verified by the toolkit, and `NXNAME`, a bitmap-only meta-type for RFC 9824 compact denial.
 
-`A`, `AAAA`, `NS`, `CNAME`, `SOA`, `HINFO`, `PTR`, `MX`, `TXT`, `RP`, `SRV`, `NAPTR`, `CERT`, `DNAME`, `DS`, `SSHFP`, `RRSIG`, `NSEC`, `DNSKEY`, `NSEC3`, `NSEC3PARAM`, `TLSA`, `SMIMEA`, `CDS`, `CDNSKEY`, `OPENPGPKEY`, `ZONEMD`, `SVCB`, `HTTPS`, `URI`, `CAA`.
+`A`, `AAAA`, `NS`, `CNAME`, `SOA`, `HINFO`, `PTR`, `MX`, `TXT`, `RP`, `LOC`, `SRV`, `NAPTR`, `CERT`, `DNAME`, `APL`, `DS`, `SSHFP`, `IPSECKEY`, `RRSIG`, `NSEC`, `DNSKEY`, `DHCID`, `NSEC3`, `NSEC3PARAM`, `TLSA`, `SMIMEA`, `DELEGPARAM`, `HIP`, `CDS`, `CDNSKEY`, `OPENPGPKEY`, `CSYNC`, `ZONEMD`, `SVCB`, `HTTPS`, `DSYNC`, `EUI48`, `EUI64`, `NXNAME` (bitmap-only), `URI`, `CAA`, `AMTRELAY`, `RESINFO`, `DELEG`.
 
-See `docs/RECORD-COVERAGE.md` for wire details, validation scope and service-authentication examples.
+See `docs/RECORD-COVERAGE.md` for wire details and validation scope, and `docs/NEW-STANDARDS.md` for RFC 9824, CSYNC/DSYNC, DELEG/DELEGPARAM and RFC 9980 `OPENPGPKEY` support.
 
 ## Repository map
 
@@ -127,13 +130,14 @@ See `docs/RECORD-COVERAGE.md` for wire details, validation scope and service-aut
 | `dns_rdata.py` | Shared canonical RDATA codec. |
 | `tests/` | Service-authentication and differential tests. |
 | `patches/` | Verisign MTL/ldns/NSD/Unbound fork patches for the public lab stack. |
-| `docs/` | Tool reference, algorithms, record coverage, testing, patches, rollover, test zones and ZONEMD. |
+| `docs/` | Workflows, tool reference, algorithms, record coverage, new standards, testing, patches, rollover, test zones and ZONEMD. |
 | `evidence/` | Archived signed-zone captures, queries, logs, reports and SHA-256 manifests. No private keys. |
 | `LICENSE`, `LICENSES/` | BSD 3-Clause for original work plus upstream notices for patches. |
 
 ## Documentation
 
-- [`docs/WORKFLOWS.md`](docs/WORKFLOWS.md) — task-oriented recipes for signing, verification, failure fixtures, policy tests, rollover, CDS/CDNSKEY, denial proofs, ZONEMD and service-auth records.
+- [`docs/WORKFLOWS.md`](docs/WORKFLOWS.md) — task-oriented recipes for signing, verification, failure fixtures, policy tests, rollover, CDS/CDNSKEY, denial proofs, ZONEMD, service-auth records and compact denial.
+- [`docs/NEW-STANDARDS.md`](docs/NEW-STANDARDS.md) — RFC 9824 `NXNAME` compact denial, CSYNC/DSYNC, experimental DELEG/DELEGPARAM, RFC 9980 `OPENPGPKEY` and operational record additions.
 - [`docs/TOOLS.md`](docs/TOOLS.md) — command reference for Mint, Assay, chain verifier, ZONEMD verifier and RDATA codec.
 - [`docs/ALGORITHMS.md`](docs/ALGORITHMS.md) — algorithm formats, references, vectors and limits.
 - [`docs/RECORD-COVERAGE.md`](docs/RECORD-COVERAGE.md) — supported record types and validation scope.
@@ -153,6 +157,9 @@ See `docs/RECORD-COVERAGE.md` for wire details, validation scope and service-aut
 - The Assay verifies record and signature correctness offline; application-layer checks (certificate hash matching, SSH key matching, OpenPGP packet parsing) are separate concerns.
 - No third-party audit or priority claim is made.
 - Evidence directories keep captured lab paths; portable commands live under `mint/`, `assay/` and `tests/`.
+- `DELEG` and `DELEGPARAM` use temporary IANA code points from `draft-ietf-deleg-12` and are marked experimental.
+- RFC 9824 support covers signed offline response fixtures; online authoritative generation and the EDNS Compact Answers OK flag are outside the signer/verifier scope.
+- The RFC 9980 checker validates OpenPGP key packet structure and DNSSEC; OpenPGP cryptographic self-signature verification remains application-layer.
 
 ## License
 

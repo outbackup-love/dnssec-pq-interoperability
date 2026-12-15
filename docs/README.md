@@ -5,6 +5,7 @@ Start with the root [`README.md`](../README.md) for capabilities and quick start
 | Guide | Contents |
 |---|---|
 | [`WORKFLOWS.md`](WORKFLOWS.md) | Task-oriented recipes for the main routines and test loops. |
+| [`NEW-STANDARDS.md`](NEW-STANDARDS.md) | RFC 9824 `NXNAME`, CSYNC/DSYNC, experimental DELEG/DELEGPARAM, RFC 9980 `OPENPGPKEY` and operational records. |
 | [`TOOLS.md`](TOOLS.md) | Command reference for Mint, Assay, chain verifier, ZONEMD verifier and the RDATA codec. |
 | [`ALGORITHMS.md`](ALGORITHMS.md) | Supported algorithms, key/signature formats, references, vectors and unimplemented algorithms. |
 | [`RECORD-COVERAGE.md`](RECORD-COVERAGE.md) | Supported DNS record types, wire validation scope, denial proofs and service-auth records. |

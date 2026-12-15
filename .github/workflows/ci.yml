@@ -88,6 +88,8 @@ jobs:
           mkdir -p "$WORK/assay-tests"
           python3 assay/test-verifier.py --work-dir "$WORK/assay-tests"
           python3 tests/test-service-auth.py --work-dir "$WORK/service-auth"
+          python3 tests/test-new-records.py --work-dir "$WORK/new-records"
+          python3 tests/test-openpgp-rfc9980.py --work-dir "$WORK/openpgp-rfc9980"
 
           cat > "$WORK/ci.zone" <<'EOF'
           $ORIGIN ci.test.
