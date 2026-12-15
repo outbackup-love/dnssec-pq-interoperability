@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Independent DNSSEC algorithm 8/13/18/19 zone signer.
+"""Independent DNSSEC algorithm 7/8/10/13/14/15/16/18/19 zone signer.
 
 Does not use Verisign's MTL library, patched ldns, patched NSD or patched
 Unbound. Algorithm 19 implements the full-signature (MTL-Type 0x01)
 construction from draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05 in Python and uses
 OpenSSL's ML-DSA-44 implementation for the ladder signature. Algorithm 8 is
-RSA/SHA-256 with RFC 3110 DNSKEY encoding; algorithm 13 is ECDSA P-256;
-algorithm 18 is ML-DSA-44.
+RSA algorithms 7/8/10 use RFC 3110 DNSKEY encoding with SHA-1/256/512;
+algorithm 13/14 are ECDSA P-256/P-384; 15/16 are Ed25519/Ed448;
+algorithm 18 is ML-DSA-44; algorithm 19 is MTL-ML-DSA-44.
 
 Signed zone output uses an NSEC chain (or NSEC3 with --nsec3), one KSK and
 one ZSK (or a single CSK when --zsk is omitted).
@@ -380,13 +381,21 @@ def der_tlv(data, off):
     return tag, data[off:off + l], off + l
 
 
-SUPPORTED_ALGORITHMS = (8, 13, 18, 19)
+SUPPORTED_ALGORITHMS = (7, 8, 10, 13, 14, 15, 16, 18, 19)
 ALGORITHM_NAMES = {
+    7: 'RSA/SHA-1 NSEC3-SHA1',
     8: 'RSA/SHA-256',
+    10: 'RSA/SHA-512',
     13: 'ECDSA P-256',
+    14: 'ECDSA P-384',
+    15: 'Ed25519',
+    16: 'Ed448',
     18: 'ML-DSA-44',
     19: 'MTL-ML-DSA-44',
 }
+RSA_SIGN_HASH = {7: 'sha1', 8: 'sha256', 10: 'sha512'}
+ECDSA_SIGN = {13: ('sha256', 32), 14: ('sha384', 48)}
+EDDSA_SIZES = {15: 32, 16: 57}
 
 
 def der_positive_int(data, off, label):
@@ -461,7 +470,7 @@ def load_key(path, algorithm=19):
         raise ValueError('unexpected SPKI structure')
     if not bitstr or bitstr[0] != 0:
         raise ValueError('unexpected BIT STRING')
-    if algorithm == 8:
+    if algorithm in (7, 8, 10):
         if bytes.fromhex('06092a864886f70d010101') not in algid:
             raise ValueError(f'{path}: not an RSA key')
         seq_der = bitstr[1:]
@@ -474,15 +483,28 @@ def load_key(path, algorithm=19):
             raise ValueError(f'{path}: trailing bytes in RSA public key')
         return encode_rsa_dnskey(int.from_bytes(ebytes, 'big'),
                                  int.from_bytes(nbytes, 'big'))
-    if algorithm == 13:
+    if algorithm in (13, 14):
         if bytes.fromhex('06072a8648ce3d0201') not in algid:
             raise ValueError(f'{path}: not an EC key')
-        if bytes.fromhex('06082a8648ce3d030107') not in algid:
-            raise ValueError(f'{path}: EC curve is not P-256 (prime256v1)')
+        curve_oid = ('06082a8648ce3d030107' if algorithm == 13
+                     else '06052b81040022')
+        curve_name = 'P-256 (prime256v1)' if algorithm == 13 else 'P-384 (secp384r1)'
+        if bytes.fromhex(curve_oid) not in algid:
+            raise ValueError(f'{path}: EC curve is not {curve_name}')
+        size = ECDSA_SIGN[algorithm][1]
         raw = bitstr[1:]
-        if len(raw) != 65 or raw[0] != 0x04:
-            raise ValueError(f'{path}: expected uncompressed P-256 point')
+        if len(raw) != 1 + 2 * size or raw[0] != 0x04:
+            raise ValueError(f'{path}: expected uncompressed {curve_name} point')
         return raw[1:]
+    if algorithm in EDDSA_SIZES:
+        oid = bytes.fromhex('06032b6570' if algorithm == 15 else '06032b6571')
+        if oid not in algid:
+            raise ValueError(f'{path}: not an {ALGORITHM_NAMES[algorithm]} key')
+        pub = bitstr[1:]
+        if len(pub) != EDDSA_SIZES[algorithm]:
+            raise ValueError(
+                f'{path}: {ALGORITHM_NAMES[algorithm]} public key length {len(pub)}')
+        return pub
     if bytes.fromhex('0609608648016503040311') not in algid:
         raise ValueError(f'{path}: not an ML-DSA-44 key')
     pub = bitstr[1:]
@@ -491,7 +513,7 @@ def load_key(path, algorithm=19):
     return pub
 
 
-def der_ecdsa_raw(der):
+def der_ecdsa_raw(der, out_size=32):
     tag, body, _ = der_tlv(der, 0)
     if tag != 0x30:
         raise ValueError('ECDSA signature is not a SEQUENCE')
@@ -499,8 +521,8 @@ def der_ecdsa_raw(der):
     ts, s, off2 = der_tlv(body, off)
     if tr != 2 or ts != 2 or off2 != len(body):
         raise ValueError('unexpected ECDSA signature DER')
-    return (int.from_bytes(r, 'big').to_bytes(32, 'big') +
-            int.from_bytes(s, 'big').to_bytes(32, 'big'))
+    return (int.from_bytes(r, 'big').to_bytes(out_size, 'big') +
+            int.from_bytes(s, 'big').to_bytes(out_size, 'big'))
 
 
 class SignerKey:
@@ -526,8 +548,9 @@ class SignerKey:
             sf = os.path.join(td, 'sig.bin')
             with open(mf, 'wb') as f:
                 f.write(msg)
-            if self.algorithm == 8:
-                p = subprocess.run(['openssl', 'dgst', '-sha256', '-sign', self.path,
+            if self.algorithm in RSA_SIGN_HASH:
+                hash_name = RSA_SIGN_HASH[self.algorithm]
+                p = subprocess.run(['openssl', 'dgst', f'-{hash_name}', '-sign', self.path,
                                     '-out', sf, mf], capture_output=True)
                 if p.returncode != 0:
                     raise RuntimeError(f'OpenSSL RSA sign failed: {p.stderr.decode().strip()}')
@@ -537,14 +560,25 @@ class SignerKey:
                     raise RuntimeError(
                         f'RSA signature length {len(sig)} != modulus length {modulus_len}')
                 return sig
-            if self.algorithm == 13:
-                p = subprocess.run(['openssl', 'dgst', '-sha256', '-sign', self.path,
+            if self.algorithm in ECDSA_SIGN:
+                hash_name, size = ECDSA_SIGN[self.algorithm]
+                p = subprocess.run(['openssl', 'dgst', f'-{hash_name}', '-sign', self.path,
                                     '-out', sf, mf], capture_output=True)
                 if p.returncode != 0:
                     raise RuntimeError(f'OpenSSL ECDSA sign failed: {p.stderr.decode().strip()}')
-                sig = der_ecdsa_raw(open(sf, 'rb').read())
-                if len(sig) != 64:
-                    raise RuntimeError(f'ECDSA P-256 signature length {len(sig)}')
+                sig = der_ecdsa_raw(open(sf, 'rb').read(), size)
+                if len(sig) != 2 * size:
+                    raise RuntimeError(f'ECDSA signature length {len(sig)}')
+                return sig
+            if self.algorithm in EDDSA_SIZES:
+                p = subprocess.run(['openssl', 'pkeyutl', '-sign', '-inkey', self.path,
+                                    '-rawin', '-in', mf, '-out', sf], capture_output=True)
+                if p.returncode != 0:
+                    raise RuntimeError(f'OpenSSL EdDSA sign failed: {p.stderr.decode().strip()}')
+                sig = open(sf, 'rb').read()
+                if len(sig) != (64 if self.algorithm == 15 else 114):
+                    raise RuntimeError(
+                        f'{ALGORITHM_NAMES[self.algorithm]} signature length {len(sig)}')
                 return sig
             cmd = ['openssl', 'pkeyutl', '-sign', '-inkey', self.path,
                    '-rawin', '-in', mf, '-out', sf]
@@ -724,13 +758,14 @@ def fault_matches(faults, name, alg):
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Independent DNSSEC algorithms 8/13/18/19 signer')
+    ap = argparse.ArgumentParser(description='Independent DNSSEC algorithms 7/8/10/13/14/15/16/18/19 signer')
     ap.add_argument('zone', help='unsigned input zone file')
     ap.add_argument('--ksk', help='private key PEM for the KSK (single-algorithm mode)')
     ap.add_argument('--zsk', help='private key PEM for the ZSK (default: same as KSK)')
     ap.add_argument('--algorithm', type=int, choices=SUPPORTED_ALGORITHMS, default=19,
-                    help='8 = RSA/SHA-256, 13 = ECDSA P-256, 18 = ML-DSA-44, '
-                         '19 = MTL-ML-DSA-44 (default: 19)')
+                    help='7 = RSA/SHA-1 NSEC3, 8 = RSA/SHA-256, 10 = RSA/SHA-512, '
+                         '13 = ECDSA P-256, 14 = ECDSA P-384, 15 = Ed25519, '
+                         '16 = Ed448, 18 = ML-DSA-44, 19 = MTL-ML-DSA-44 (default: 19)')
     ap.add_argument('--alg-key', action='append', metavar='ALG:KSK[:ZSK]',
                     help='add or combine an algorithm key set; repeat for multi-algorithm')
     ap.add_argument('--extra-ksk', action='append', default=[], metavar='ALG:PATH[:sign]',

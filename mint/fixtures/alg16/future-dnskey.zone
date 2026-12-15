@@ -1,0 +1,23 @@
+alg16-future-dnskey.suite.sk8scott.love.	300	IN	SOA	ns1.alg16-future-dnskey.suite.sk8scott.love. hostmaster.alg16-future-dnskey.suite.sk8scott.love. 2026121501 300 60 86400 300
+alg16-future-dnskey.suite.sk8scott.love.	300	IN	NS	ns1.alg16-future-dnskey.suite.sk8scott.love.
+alg16-future-dnskey.suite.sk8scott.love.	300	IN	A	192.0.2.10
+alg16-future-dnskey.suite.sk8scott.love.	300	IN	AAAA	2001:db8::10
+alg16-future-dnskey.suite.sk8scott.love.	300	IN	TXT	"suite fixture"
+ns1.alg16-future-dnskey.suite.sk8scott.love.	300	IN	A	192.0.2.53
+www.alg16-future-dnskey.suite.sk8scott.love.	300	IN	A	192.0.2.80
+alg16-future-dnskey.suite.sk8scott.love.	300	IN	DNSKEY	257 3 16 f5SQvze3nBSfy/pmTRvhgrnvahdQa/YBhC+7xcjA4CJOoovnYWOWaR3RtfGLFycaSvms5o+w1feA
+alg16-future-dnskey.suite.sk8scott.love.	300	IN	DNSKEY	256 3 16 N1oK+/svlSLWSI5tWRt9BnWLVUgaORC5p97UXuXlCmPMjD6MS1SEG3rddRLNfMLoYuYGLdfuF5UA
+alg16-future-dnskey.suite.sk8scott.love.	300	IN	NSEC	ns1.alg16-future-dnskey.suite.sk8scott.love. A NS SOA TXT AAAA RRSIG NSEC DNSKEY
+ns1.alg16-future-dnskey.suite.sk8scott.love.	300	IN	NSEC	www.alg16-future-dnskey.suite.sk8scott.love. A RRSIG NSEC
+www.alg16-future-dnskey.suite.sk8scott.love.	300	IN	NSEC	alg16-future-dnskey.suite.sk8scott.love. A RRSIG NSEC
+alg16-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	A 16 4 300 20270114000000 20261215000000 10066 alg16-future-dnskey.suite.sk8scott.love. Z41HdD9/C0k5pMXV4cUK6dVfOPzt/Dbx28PgMSJJj72IP1/SM3AMx0wV5J5iqDUxwOATarqp4liAHRP1bC/XhGyNqeMpM5rBvV67r6OYX2WTJUb3jv48Fg+1CF/RhPNXKep33jDXS4lBtwXJ0CWOJQUA
+alg16-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	NS 16 4 300 20270114000000 20261215000000 10066 alg16-future-dnskey.suite.sk8scott.love. dKeynN4/mOKAlC0XC96RaZvWIcGWUXXDDGPfOwEOSOsahfypp70ZYni4bzrFYhXI7Yg94WYQU6wACL8kxpq/hHElcbRJoJUrhhuhRAhProOesyP2uO9VcZWoaKPodT2EYq8Kc67MRcmdinDeDWO80hsA
+alg16-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	SOA 16 4 300 20270114000000 20261215000000 10066 alg16-future-dnskey.suite.sk8scott.love. k/ZiEwEYgidz/zd70qQJssXv4OXQvN1Y/JyfQGf0I/fKlBEsyBFMaZMCLKjeIe9jZC8m0YaR2I+A0qNgsiB5+Oh4jwE8oYl2MIseJfnbAJjc7/Cz1WBi92kg5CiHPvUTWDgUs9uXZDfoFEJ/+kGqHDgA
+alg16-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	TXT 16 4 300 20270114000000 20261215000000 10066 alg16-future-dnskey.suite.sk8scott.love. 4HfISG9LE2X3HdBLXaRicfh1kkhYn90bg1nl7DwmotW40QnXuJx9d9x86Dx9uJlWoRgQolicaIUA5qeYjZZsxegQswGGKTUQj2B2VbirrDzjiKDzp0dtkIPKwXvN2XT5eJKHSup9g8N9pY2ju4lyPxoA
+alg16-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	AAAA 16 4 300 20270114000000 20261215000000 10066 alg16-future-dnskey.suite.sk8scott.love. qQWDlX6LwmbE5+nWnwbChFCEk3ZisZ4MaEktEBg163d/dUOEOuV0sbjzZObuIzgSkV7isYqhQGCA1QgGo4RVbEx9BuvvtSalyTO3j7jsLGB2nqyzwTbfmu2TICai14AWqzJ+vl5wpoU2FvG03fBdKRgA
+alg16-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	NSEC 16 4 300 20270114000000 20261215000000 10066 alg16-future-dnskey.suite.sk8scott.love. AVkzAvde5cY2+uICBK6+DgXqLJA74jq7kXxac1Bgqn8NvMXeZuVHRjcNNOaQGeAuMZ5lQ00F01SASoyXs9L/u8KRXD8jjGgWcJa2wtnfrtXrsQTfMsTqn5LCwg13bXrMsYMLEZPHPN5ykbsRrLLM8g4A
+alg16-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	DNSKEY 16 4 300 20270114000000 20261222000000 14883 alg16-future-dnskey.suite.sk8scott.love. yZUuAk/DhKpSMrtPdcGg3qk5pCd0iXiABbpALxlhm+tJZm8NRMO+Cr9hDQBzrhTCzDpZKyK8TRYArrM7xz6DOoeEe3oJgY70WploMn3LBGe+5Ioybthizih/3uPqj5RDbIq1tr/4CndOvk6PvdrjuyIA
+ns1.alg16-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	A 16 5 300 20270114000000 20261215000000 10066 alg16-future-dnskey.suite.sk8scott.love. XaAnz1dfutxD5loSR0S1GZZzQRbUpfNFjcz3hh5cEvGwTDtEVbqqYT3l+77AiGdcp7LY+RN2StEAriESAzolyBY2BwcbRwtIJ+tulC24ItYpFMQyK6pnypqG8p32O9lbaub+1/8x8QyzeNgL+iLQxjcA
+ns1.alg16-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	NSEC 16 5 300 20270114000000 20261215000000 10066 alg16-future-dnskey.suite.sk8scott.love. wPsA/7Re/ECtkc/tVgcKZKZcdLIKEnaARDx1Cs4GmVaDQR02/2hmk8cWNNj5Sug06uLnFw+zw1qAqs6+TgFukZtLpveywVZwWtuTq5cJpyP3sZF91hTRS/sMSLVDUgOxka9997Pe4zgMC6m2ycrmjiYA
+www.alg16-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	A 16 5 300 20270114000000 20261215000000 10066 alg16-future-dnskey.suite.sk8scott.love. VD1JLNGNsDxRMAL7iPPIwpKKxiC+4Pq8ZqPYOdx8u4vSbMx2PApnqPQIg+OZ9j/RNmu6hRY5JbiAVUIKpOrLisr94OXyOhGCYOvfiGo5kFnl0CpJIHmsRt3he8QD+IsNkHGrZIIVh0yUQy8863drTiEA
+www.alg16-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	NSEC 16 5 300 20270114000000 20261215000000 10066 alg16-future-dnskey.suite.sk8scott.love. dJcEqCK2/dXkqlXbjsftz7acZ0nVN88VJtcpIL172pJaIYIVJ4zLUkrwFjWvOv3sWbQKde0h14yAI/fP6mzeq76YHv/OZ5Rd+IZGBFQbZ+oZIt0ZuvG+9PYPMB8eQ7mBB2iy8q7bNUfbXdI/6dlc0CUA

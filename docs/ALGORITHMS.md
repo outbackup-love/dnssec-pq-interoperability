@@ -5,18 +5,24 @@ IANA DNSSEC Algorithm Numbers registry snapshot: 2026-12-03. RFC 9904
 
 ## Current support
 
-Mint and Assay support **8, 13, 18, 19**:
+Mint and Assay support **7, 8, 10, 13, 14, 15, 16, 18, 19**:
+
+- algorithm 7: 34 vector checks, 10 fixtures; test-only signing, RFC 9904
+  Use Sign is MUST NOT;
 - algorithm 8: 39 vector checks, 10 fixtures;
+- algorithm 10: 37 vector checks including RFC 5702 section 6.2, 10 fixtures;
 - algorithm 13: 35 vector checks, 10 fixtures;
+- algorithm 14: 35 vector checks including RFC 6605 section 6.2, 10 fixtures;
+- algorithm 15/16: 38 vector checks each, 10 fixtures each;
 - algorithm 18/19: 87 shared vector checks, 10 fixtures each;
-- combined fixture validation: 40/40 with patched NSD/Unbound;
+- combined fixture validation: 90/90 with patched NSD/Unbound;
 - mixed-algorithm policy fixtures: 11/11;
 - `CDS` (59) and `CDNSKEY` (60) record support in Mint/Assay
   (`evidence/cds-cdnskey-20261215/`).
 
 Target set: **7, 8, 10, 13, 14, 15, 16, 17, 18, 19, 23**. Remaining work:
-**7, 10, 14, 15, 16, 23, then 17 last** (SM2 distinguishing-ID ambiguity
-and limited DNS software support).
+**17 and 23** (SM2 distinguishing-ID ambiguity and limited DNS software
+support for 17; GOST provider requirement for 23).
 
 ## Registry status
 

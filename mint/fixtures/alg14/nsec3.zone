@@ -1,0 +1,25 @@
+alg14-nsec3.suite.sk8scott.love.	300	IN	SOA	ns1.alg14-nsec3.suite.sk8scott.love. hostmaster.alg14-nsec3.suite.sk8scott.love. 2026121501 300 60 86400 300
+alg14-nsec3.suite.sk8scott.love.	300	IN	NS	ns1.alg14-nsec3.suite.sk8scott.love.
+alg14-nsec3.suite.sk8scott.love.	300	IN	A	192.0.2.10
+alg14-nsec3.suite.sk8scott.love.	300	IN	AAAA	2001:db8::10
+alg14-nsec3.suite.sk8scott.love.	300	IN	TXT	"suite fixture"
+ns1.alg14-nsec3.suite.sk8scott.love.	300	IN	A	192.0.2.53
+www.alg14-nsec3.suite.sk8scott.love.	300	IN	A	192.0.2.80
+alg14-nsec3.suite.sk8scott.love.	300	IN	DNSKEY	257 3 14 sznrYJVuqbpWUW5aV+PUG6K02ch21S13Q/gBXj2s7TZbSqzEfkTwHa4Lqupa0E8b0Bpj1F610d54WlZMegxJ15S+UNh4pakR8QXDqhyv4pFuPGU7i15Fy57ggze9kvnr
+alg14-nsec3.suite.sk8scott.love.	300	IN	DNSKEY	256 3 14 o4AsVZIos/qCqDBfcYAypDztvJpao7H2KGMHY822qaGc/aoBoiQTc/7NA9bXo/5gOHjj5jV7dW3jEXI9N/everBri9/UHxZFF3YdRuuWFDgW4WdiSgXEFPbB875GfYkC
+7t5cgrdgfq8egd4bf5v46dv9vrftddbg.alg14-nsec3.suite.sk8scott.love.	300	IN	NSEC3	1 0 0 - piicranql6scc6ntg3kdc852adepplqr A RRSIG
+piicranql6scc6ntg3kdc852adepplqr.alg14-nsec3.suite.sk8scott.love.	300	IN	NSEC3	1 0 0 - sccsvsttfg05jf3lmmlimpcgetn8gbih A RRSIG
+sccsvsttfg05jf3lmmlimpcgetn8gbih.alg14-nsec3.suite.sk8scott.love.	300	IN	NSEC3	1 0 0 - 7t5cgrdgfq8egd4bf5v46dv9vrftddbg A NS SOA TXT AAAA RRSIG DNSKEY NSEC3PARAM
+alg14-nsec3.suite.sk8scott.love.	300	IN	NSEC3PARAM	1 0 0 -
+alg14-nsec3.suite.sk8scott.love.	300	IN	RRSIG	A 14 4 300 20270114000000 20261215000000 39254 alg14-nsec3.suite.sk8scott.love. QHlH+l1rGbPq4Zy8XIJX8vS8kZF7d8A+Esk+xD/syu6XM70mMg/3+NGClDqoFZeN9i1Yq9VUg9D7P7Vv4Dh3TGrRyGlTMha14fynSpg2NMHQY+uTXOSWoB7GURR4nH7O
+alg14-nsec3.suite.sk8scott.love.	300	IN	RRSIG	NS 14 4 300 20270114000000 20261215000000 39254 alg14-nsec3.suite.sk8scott.love. Yjc/I4D4oTHRXma9JwZ/6WtliXoTrq41Xj7hKnwM5bKvd0WWJamdhX0sKsivwOE9FOeWPqADgs9tw/6IHgMxWRxOQQ+LKfbg5355a0L0H7SVLVLzeVBSH+M12bQ12FFl
+alg14-nsec3.suite.sk8scott.love.	300	IN	RRSIG	SOA 14 4 300 20270114000000 20261215000000 39254 alg14-nsec3.suite.sk8scott.love. mI148D/yYGv0MpUQsJng9Risni9xWqiasiYzy2oXE+Xaqy2WVuf03LTyYheKiqoDXAjonXVYkVyA/I+eYeNhmTJx67Dve6tRY7TGPq28AVJjCRLzgEXrHle2B5x0KH3I
+alg14-nsec3.suite.sk8scott.love.	300	IN	RRSIG	TXT 14 4 300 20270114000000 20261215000000 39254 alg14-nsec3.suite.sk8scott.love. KZK0DwAF9hLTci0NHIVVsqJHDbVexFfOwQg5Nh0XGWSXSn4RnXVUPkxRlTzKFdb3joY3ZHb3Iua/ZhNslwlNpyE+Oyw+FN1aeN44i2g4nqtRBRdBiAG4R6nCatNzjwMU
+alg14-nsec3.suite.sk8scott.love.	300	IN	RRSIG	AAAA 14 4 300 20270114000000 20261215000000 39254 alg14-nsec3.suite.sk8scott.love. 5T0uBDpXvZliTuy8YTCOszSEUK/kIdJYbJ9Q3/v3BOY8jetoZ6+vFeZT5y5TK+BeZSlf6qBok4Zjs/RRLkeKgbCwIh7h9+zRfidP09BeTpePIIrvQqxkJ9iPLJkrMopU
+alg14-nsec3.suite.sk8scott.love.	300	IN	RRSIG	DNSKEY 14 4 300 20270114000000 20261215000000 3419 alg14-nsec3.suite.sk8scott.love. Vin5fn/j9j8G5UHHp9Snj2UYYe/xookWiv/EL/Almx6EtPteRC1Y7K7WFF8CETL+cL3AhbVqGPSPoJR26yWuFbUy1PBW2Z9NcOj+q5F1qnnosn2O84f1xyW0uZIHCfjJ
+alg14-nsec3.suite.sk8scott.love.	300	IN	RRSIG	NSEC3PARAM 14 4 300 20270114000000 20261215000000 39254 alg14-nsec3.suite.sk8scott.love. vA7WGnDnu/XKMfli4oDa+r4fdRAeJoNP5dQSf6CB7c01DoMhcUT/daERnUBSD061QX4lJFNtuE5KJSrWR8n9YErtwCFyZuVZx0p0MYUcS9bF0AzeSB7yePl4vNZG7TGz
+7t5cgrdgfq8egd4bf5v46dv9vrftddbg.alg14-nsec3.suite.sk8scott.love.	300	IN	RRSIG	NSEC3 14 5 300 20270114000000 20261215000000 39254 alg14-nsec3.suite.sk8scott.love. uEHACUqRzzlC7/sLcVv2pH4w4R/4xJfWXppPx01JKSMHgfakCQoRoyEI2oKdEdy5pPymqtdNpf9DakKNk75sIeF/LzocS7Z1qzRiycJgppnurbponykpl+51hJJFCZUd
+ns1.alg14-nsec3.suite.sk8scott.love.	300	IN	RRSIG	A 14 5 300 20270114000000 20261215000000 39254 alg14-nsec3.suite.sk8scott.love. 5gFroQe7rWhJpSz7q4Nxz9EgVCDe3G3Z3a5/wjAHK/MFHmA3wQVCZgPTRuD8+4U94pcqp0KgJnVhuCvspKzFP//nXlC5+2LFDQrvJkCo7zNKRSAfFmMSgBiY33ReyCuz
+piicranql6scc6ntg3kdc852adepplqr.alg14-nsec3.suite.sk8scott.love.	300	IN	RRSIG	NSEC3 14 5 300 20270114000000 20261215000000 39254 alg14-nsec3.suite.sk8scott.love. r2daFDz6kddb0pmZh7O80yeD348YdweA82xqgKJk0x1NXqqfXWuY8B0XWba9yqhhMAJOf8oas/NXc2W5DcCe7QC5OfXsiBiZGDf17KS9Zu/L4NqrKNLQme2ZcRdEXEgy
+sccsvsttfg05jf3lmmlimpcgetn8gbih.alg14-nsec3.suite.sk8scott.love.	300	IN	RRSIG	NSEC3 14 5 300 20270114000000 20261215000000 39254 alg14-nsec3.suite.sk8scott.love. 1VwZiTymyZfovVFAAKH06CVcpwOess4sF34Fpk1nLp4wFMuL/3YHF86T2koCYQehmhrbnUxtkbb9l5kVR41bzNLKnGRU7Zk/7N94F7AbNgutVAZFN4Ph5sB6uvjgUxDD
+www.alg14-nsec3.suite.sk8scott.love.	300	IN	RRSIG	A 14 5 300 20270114000000 20261215000000 39254 alg14-nsec3.suite.sk8scott.love. 1TSQQy+d+QSrIiEq8iw437z0lI1NicCS7zg3TStW9OZjUOJSU77uf3qP+lbzPNuIuuyFICTWFM1AM7JAYW32EjUFsvhZlcz2mGTlFrChPWDm0rLTUGPrxpSHvkD5pz47

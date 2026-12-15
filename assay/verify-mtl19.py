@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Independent verifier for DNSSEC algorithms 8, 13, 18 and 19.
+"""Independent verifier for DNSSEC algorithms 7, 8, 10, 13, 14, 15, 16, 18 and 19.
 
 Does not use the Verisign forks, mtllib or unbound: cSHAKE128 is implemented
 from SP 800-185, the Merkle path is walked from draft-kaiser-05 sections 5.1
-and 5.2, and RSA/SHA-256, ECDSA P-256 and ML-DSA-44 signatures are checked
-with OpenSSL.
+and 5.2, and RSA/SHA-1/256/512, ECDSA P-256/P-384, Ed25519/Ed448 and
+ML-DSA-44 signatures are checked with OpenSSL.
 """
 import argparse
 import base64
 import datetime
 import hashlib
 import ipaddress
+import json
 import os
 import re
 import shlex
@@ -20,8 +21,11 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ap = argparse.ArgumentParser(description='Independent DNSSEC verifier for algorithms 8/13/18/19')
-SUPPORTED_ALGORITHMS = (8, 13, 18, 19)
+ap = argparse.ArgumentParser(description='Independent DNSSEC verifier for algorithms 7/8/10/13/14/15/16/18/19')
+SUPPORTED_ALGORITHMS = (7, 8, 10, 13, 14, 15, 16, 18, 19)
+RSA_VERIFY_HASH = {7: 'sha1', 8: 'sha256', 10: 'sha512'}
+ECDSA_VERIFY = {13: ('sha256', 32), 14: ('sha384', 48)}
+EDDSA_VERIFY = {15: 32, 16: 57}
 ap.add_argument('zone', nargs='?', default=os.path.join(
     HERE, '..', 'mint', 'vectors', 'vector.test.alg19.signed'))
 ap.add_argument('expected_ds', nargs='?')
@@ -32,7 +36,9 @@ ap.add_argument('--require-algorithms', default='',
 ap.add_argument('--at-time', default=None,
                 help='evaluation time as YYYYMMDDHHMMSS or Unix time (default: now)')
 ap.add_argument('--require-dnskey-signers', default='',
-                help='ALG:TAG[:RDATA_SHA256],... list; at least one must validly sign DNSKEY RRset')
+                help='ALG:TAG[:RDATA_SHA256],... list; every listed key must validly sign DNSKEY RRset')
+ap.add_argument('--json', action='store_true',
+                help='append a JSON result object as the final stdout line')
 args = ap.parse_args()
 ZONE = args.zone
 WORK = os.environ.get("MTL19_WORK", os.path.join(os.getcwd(), "mtl19-work"))
@@ -528,14 +534,16 @@ def der_int(x):
     return b'\x02' + der_len(len(b)) + b
 
 
-def ecdsa_verify(msg, pub, sig):
-    if len(pub) != 64 or len(sig) != 64:
+def ecdsa_verify(msg, pub, sig, hash_name='sha256', size=32):
+    if len(pub) != 2 * size or len(sig) != 2 * size:
         return False, f'wrong ECDSA key/signature length {len(pub)}/{len(sig)}'
-    spki_alg = bytes.fromhex('301306072a8648ce3d020106082a8648ce3d030107')
+    spki_alg = (bytes.fromhex('301306072a8648ce3d020106082a8648ce3d030107')
+                if size == 32 else
+                bytes.fromhex('301006072a8648ce3d020106052b81040022'))
     bitstr = b'\x03' + der_len(len(pub) + 2) + b'\x00\x04' + pub
     spki = b'\x30' + der_len(len(spki_alg) + len(bitstr)) + spki_alg + bitstr
-    r = int.from_bytes(sig[:32], 'big')
-    s = int.from_bytes(sig[32:], 'big')
+    r = int.from_bytes(sig[:size], 'big')
+    s = int.from_bytes(sig[size:], 'big')
     body = der_int(r) + der_int(s)
     der = b'\x30' + der_len(len(body)) + body
     open(f'{WORK}/pub.der', 'wb').write(spki)
@@ -543,8 +551,28 @@ def ecdsa_verify(msg, pub, sig):
     open(f'{WORK}/sig.der', 'wb').write(der)
     subprocess.run(['openssl', 'pkey', '-pubin', '-inform', 'DER', '-in', f'{WORK}/pub.der',
                     '-out', f'{WORK}/pub.pem'], check=True, capture_output=True)
-    p = subprocess.run(['openssl', 'dgst', '-sha256', '-verify', f'{WORK}/pub.pem',
+    p = subprocess.run(['openssl', 'dgst', f'-{hash_name}', '-verify', f'{WORK}/pub.pem',
                         '-signature', f'{WORK}/sig.der', f'{WORK}/msg.bin'],
+                       capture_output=True, text=True)
+    return p.returncode == 0, p.stdout.strip() + p.stderr.strip()
+
+
+def eddsa_verify(msg, pub, sig, alg):
+    size = EDDSA_VERIFY[alg]
+    expected_sig = 64 if alg == 15 else 114
+    if len(pub) != size or len(sig) != expected_sig:
+        return False, f'wrong EdDSA key/signature length {len(pub)}/{len(sig)}'
+    oid = bytes.fromhex('06032b6570' if alg == 15 else '06032b6571')
+    algid = b'\x30' + der_len(len(oid)) + oid
+    bitstr = b'\x03' + der_len(len(pub) + 1) + b'\x00' + pub
+    spki = b'\x30' + der_len(len(algid) + len(bitstr)) + algid + bitstr
+    open(f'{WORK}/ed-pub.der', 'wb').write(spki)
+    open(f'{WORK}/ed-msg.bin', 'wb').write(msg)
+    open(f'{WORK}/ed-sig.bin', 'wb').write(sig)
+    subprocess.run(['openssl', 'pkey', '-pubin', '-inform', 'DER', '-in', f'{WORK}/ed-pub.der',
+                    '-out', f'{WORK}/ed-pub.pem'], check=True, capture_output=True)
+    p = subprocess.run(['openssl', 'pkeyutl', '-verify', '-pubin', '-inkey', f'{WORK}/ed-pub.pem',
+                        '-rawin', '-in', f'{WORK}/ed-msg.bin', '-sigfile', f'{WORK}/ed-sig.bin'],
                        capture_output=True, text=True)
     return p.returncode == 0, p.stdout.strip() + p.stderr.strip()
 
@@ -578,7 +606,7 @@ def rsa_dnskey_parts(pub):
     return e, n, len(nb)
 
 
-def rsa_verify(msg, pub, sig):
+def rsa_verify(msg, pub, sig, hash_name='sha256'):
     try:
         e, n, modulus_len = rsa_dnskey_parts(pub)
     except ValueError as exc:
@@ -596,7 +624,7 @@ def rsa_verify(msg, pub, sig):
     subprocess.run(['openssl', 'pkey', '-pubin', '-inform', 'DER',
                     '-in', f'{WORK}/rsa-pub.der', '-out', f'{WORK}/rsa-pub.pem'],
                    check=True, capture_output=True)
-    p = subprocess.run(['openssl', 'dgst', '-sha256', '-verify', f'{WORK}/rsa-pub.pem',
+    p = subprocess.run(['openssl', 'dgst', f'-{hash_name}', '-verify', f'{WORK}/rsa-pub.pem',
                         '-signature', f'{WORK}/rsa-sig.bin', f'{WORK}/rsa-msg.bin'],
                        capture_output=True, text=True)
     return p.returncode == 0, p.stdout.strip() + p.stderr.strip()
@@ -756,12 +784,21 @@ for rsig in rrsigs:
             elif alg == 18:
                 sig_ok, out = mldsa_verify(msg, candidate['key'], rsig['sig'])
                 path_ok = True
-            elif alg == 13:
-                sig_ok, out = ecdsa_verify(msg, candidate['key'], rsig['sig'])
+            elif alg in ECDSA_VERIFY:
+                hash_name, size = ECDSA_VERIFY[alg]
+                sig_ok, out = ecdsa_verify(msg, candidate['key'], rsig['sig'],
+                                           hash_name=hash_name, size=size)
+                path_ok = True
+            elif alg in EDDSA_VERIFY:
+                sig_ok, out = eddsa_verify(msg, candidate['key'], rsig['sig'], alg)
+                path_ok = True
+            elif alg in RSA_VERIFY_HASH:
+                sig_ok, out = rsa_verify(msg, candidate['key'], rsig['sig'],
+                                         hash_name=RSA_VERIFY_HASH[alg])
                 path_ok = True
             else:
-                sig_ok, out = rsa_verify(msg, candidate['key'], rsig['sig'])
-                path_ok = True
+                sig_ok, out = False, f'unsupported algorithm {alg}'
+                path_ok = False
         except Exception as exc:
             path_ok, sig_ok, out = False, False, f'error: {exc}'
         last_out = out
@@ -792,15 +829,18 @@ for alg in required_algs:
     if missing:
         coverage_ok = False
 
+dnskey_signers_ok = True
 for alg, tag, keyid in sorted(required_dnskey_signers,
                               key=lambda x: (x[0], x[1], x[2] or '')):
     if keyid is not None:
         if (alg, tag, keyid) not in valid_dnskey_signers:
             print(f'MISSING required DNSKEY signer alg={alg} tag={tag} keyid={keyid}')
             coverage_ok = False
+            dnskey_signers_ok = False
     elif not any(a == alg and t == tag for a, t, _k in valid_dnskey_signers):
         print(f'MISSING required DNSKEY signer alg={alg} tag={tag}')
         coverage_ok = False
+        dnskey_signers_ok = False
 
 # DS digests for every KSK, and optional expected DS digest check.
 ksks = []
@@ -828,4 +868,12 @@ print('CHAIN NOT_CHECKED')
 print('DENIAL NOT_CHECKED')
 print('ZONEMD NOT_CHECKED')
 print('PASS' if ok else 'FAIL')
+if args.json:
+    print(json.dumps({
+        'crypto_ok': crypto_ok and ds_ok,
+        'coverage_ok': coverage_ok,
+        'ds_ok': ds_ok,
+        'dnskey_signers_ok': dnskey_signers_ok,
+        'ok': ok,
+    }, sort_keys=True))
 sys.exit(0 if ok else 1)

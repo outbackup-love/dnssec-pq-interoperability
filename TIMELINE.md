@@ -11,3 +11,10 @@ Key milestones (2026 UTC). Commit history has the detailed changes.
   rollover tooling and public `rollover19` cycle added; block utilities
   renamed to `mint/` and `assay/` (release `v0.2.0`).
 - **2026-12-15** — CDS/CDNSKEY record support added to Mint and Assay.
+- **2026-12-16** — Mint and Assay add algorithms 7, 10, 14, 15 and 16:
+  RSA/SHA-1 NSEC3 (test-only signing), RSA/SHA-512, ECDSA P-384/SHA-384,
+  Ed25519 and Ed448. New vectors including RFC 5702 §6.2 and RFC 6605 §6.2,
+  90 fixture scenarios pass with patched NSD/Unbound, and Assay adds JSON
+  results plus the external-review fixes (DNSKEY signer help text, DS match
+  without SEP requirement, ZONEMD apex tracking). Evidence:
+  `evidence/algorithm-support-20261216/`.

@@ -1,0 +1,27 @@
+alg15-wildcard.suite.sk8scott.love.	300	IN	SOA	ns1.alg15-wildcard.suite.sk8scott.love. hostmaster.alg15-wildcard.suite.sk8scott.love. 2026121501 300 60 86400 300
+alg15-wildcard.suite.sk8scott.love.	300	IN	NS	ns1.alg15-wildcard.suite.sk8scott.love.
+alg15-wildcard.suite.sk8scott.love.	300	IN	A	192.0.2.10
+alg15-wildcard.suite.sk8scott.love.	300	IN	AAAA	2001:db8::10
+alg15-wildcard.suite.sk8scott.love.	300	IN	TXT	"suite fixture"
+ns1.alg15-wildcard.suite.sk8scott.love.	300	IN	A	192.0.2.53
+www.alg15-wildcard.suite.sk8scott.love.	300	IN	A	192.0.2.80
+*.alg15-wildcard.suite.sk8scott.love.	300	IN	A	192.0.2.99
+alg15-wildcard.suite.sk8scott.love.	300	IN	DNSKEY	257 3 15 fev7I4TVRrgZnzYXc996d1H2w5e6OLefsAexwo1zQ1I=
+alg15-wildcard.suite.sk8scott.love.	300	IN	DNSKEY	256 3 15 KEdNJ34e4sohJz35wbDT5U1ijb2VzzDw08PRC9KenUA=
+alg15-wildcard.suite.sk8scott.love.	300	IN	NSEC	*.alg15-wildcard.suite.sk8scott.love. A NS SOA TXT AAAA RRSIG NSEC DNSKEY
+*.alg15-wildcard.suite.sk8scott.love.	300	IN	NSEC	ns1.alg15-wildcard.suite.sk8scott.love. A RRSIG NSEC
+ns1.alg15-wildcard.suite.sk8scott.love.	300	IN	NSEC	www.alg15-wildcard.suite.sk8scott.love. A RRSIG NSEC
+www.alg15-wildcard.suite.sk8scott.love.	300	IN	NSEC	alg15-wildcard.suite.sk8scott.love. A RRSIG NSEC
+alg15-wildcard.suite.sk8scott.love.	300	IN	RRSIG	A 15 4 300 20270114000000 20261215000000 34220 alg15-wildcard.suite.sk8scott.love. xIJGwsTmV9dC8/dtEvMW2xvfVQSCRs3JHaDvC1iOnGB0yTf9mov7oU0bjJS+gYREkPHA0QxlmkmWHNMu1xEkAQ==
+alg15-wildcard.suite.sk8scott.love.	300	IN	RRSIG	NS 15 4 300 20270114000000 20261215000000 34220 alg15-wildcard.suite.sk8scott.love. u41/GxvsRb+i8SaH+76qSSxZQUn55LoxH4cSaQpN8rnY1aRnNEVS2YSinS6laBMZ4NH9t7jb7XfIZVXFQgVMDw==
+alg15-wildcard.suite.sk8scott.love.	300	IN	RRSIG	SOA 15 4 300 20270114000000 20261215000000 34220 alg15-wildcard.suite.sk8scott.love. oyEowEmFmcs9++1xszUcYZCbGfnWI2NQzbsHs4Xv7GDOPXf0kPiUMb/lBOhPmgb6rjVnfVoqzzM4dZMP9DgQAw==
+alg15-wildcard.suite.sk8scott.love.	300	IN	RRSIG	TXT 15 4 300 20270114000000 20261215000000 34220 alg15-wildcard.suite.sk8scott.love. cgUj/e+gegQwuLHMyWack0qsUxAylAuIjePWggpdryAI5NiGMVID3AKJ/BoViwKJFhn1GFmDW+wGgjByW9laBg==
+alg15-wildcard.suite.sk8scott.love.	300	IN	RRSIG	AAAA 15 4 300 20270114000000 20261215000000 34220 alg15-wildcard.suite.sk8scott.love. /acw2AKfdiADbhnROXUPVYw/LV1NHJAbUShtM2znqcp0pL3VASe/bEApQAepvjMwAL8ZHD9bLRR371V/aTKADA==
+alg15-wildcard.suite.sk8scott.love.	300	IN	RRSIG	NSEC 15 4 300 20270114000000 20261215000000 34220 alg15-wildcard.suite.sk8scott.love. eZm4c/FkCutQGrUIQisj1C/KzuiGQUAJjPB+izrGCs1Ph+SSTQ5SNyrx26tvPK03jj0rbRs84zerYYykb1a0Dw==
+alg15-wildcard.suite.sk8scott.love.	300	IN	RRSIG	DNSKEY 15 4 300 20270114000000 20261215000000 16561 alg15-wildcard.suite.sk8scott.love. gJJ4rbLteBkRY6ydRi+NtfIMjb2T+nJBsmHW7wEOMPyBdmV6DDDSP/EqcUqTNtoB+m2wd8+N+EFRQV/fW2eZBQ==
+*.alg15-wildcard.suite.sk8scott.love.	300	IN	RRSIG	A 15 4 300 20270114000000 20261215000000 34220 alg15-wildcard.suite.sk8scott.love. x8rh92XuIMmge7vVsNAR1b2qQaBRwcqcjMuNIqmaR51VzhZMxfv7ZE/xYPPmSahGVyNFWibWgvK4F2VaBGsQCg==
+*.alg15-wildcard.suite.sk8scott.love.	300	IN	RRSIG	NSEC 15 4 300 20270114000000 20261215000000 34220 alg15-wildcard.suite.sk8scott.love. IbbRXXuY1rQCEmjy26g5Vtl8k1QPxO7du7XFaLiMkN1MS+DGbpfCTJFvDAICFoU5s9Ja9LvbjlsSmIYbuLV2BQ==
+ns1.alg15-wildcard.suite.sk8scott.love.	300	IN	RRSIG	A 15 5 300 20270114000000 20261215000000 34220 alg15-wildcard.suite.sk8scott.love. TaF4KJXl0EdbjvtXYHslcSqv6aixLp2erZ01rxn14mGEgdgwxFHC6gL8E1IRhS0J8Jt78WHM6silhxCrBjMyDw==
+ns1.alg15-wildcard.suite.sk8scott.love.	300	IN	RRSIG	NSEC 15 5 300 20270114000000 20261215000000 34220 alg15-wildcard.suite.sk8scott.love. 1yC9r1PijCoJP5SzEx6+j+8uHZZPntxDF1ra9dTJbhC6XWMjari2OynHpF7/l0QmHGNkB3A2Odz6cPHzsMY1DA==
+www.alg15-wildcard.suite.sk8scott.love.	300	IN	RRSIG	A 15 5 300 20270114000000 20261215000000 34220 alg15-wildcard.suite.sk8scott.love. 8beLkpIpPLGl9nqPNz3J5d6fTBhVgFZIYO6OeCS4X+KduIw2mQ9Y5gFduwcwFXAS5FIOp23F2ixgZHY2qqmyDA==
+www.alg15-wildcard.suite.sk8scott.love.	300	IN	RRSIG	NSEC 15 5 300 20270114000000 20261215000000 34220 alg15-wildcard.suite.sk8scott.love. i+ve0qF9++9XXbD8i66Ddj8w2jzwOJbWYFLVGz5ZGi6l7HDPpHdb0yVQekNq4qemzRKQLGLlevHGJONvBQPKAQ==

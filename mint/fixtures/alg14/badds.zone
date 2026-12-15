@@ -1,0 +1,23 @@
+alg14-badds.suite.sk8scott.love.	300	IN	SOA	ns1.alg14-badds.suite.sk8scott.love. hostmaster.alg14-badds.suite.sk8scott.love. 2026121501 300 60 86400 300
+alg14-badds.suite.sk8scott.love.	300	IN	NS	ns1.alg14-badds.suite.sk8scott.love.
+alg14-badds.suite.sk8scott.love.	300	IN	A	192.0.2.10
+alg14-badds.suite.sk8scott.love.	300	IN	AAAA	2001:db8::10
+alg14-badds.suite.sk8scott.love.	300	IN	TXT	"suite fixture"
+ns1.alg14-badds.suite.sk8scott.love.	300	IN	A	192.0.2.53
+www.alg14-badds.suite.sk8scott.love.	300	IN	A	192.0.2.80
+alg14-badds.suite.sk8scott.love.	300	IN	DNSKEY	257 3 14 sznrYJVuqbpWUW5aV+PUG6K02ch21S13Q/gBXj2s7TZbSqzEfkTwHa4Lqupa0E8b0Bpj1F610d54WlZMegxJ15S+UNh4pakR8QXDqhyv4pFuPGU7i15Fy57ggze9kvnr
+alg14-badds.suite.sk8scott.love.	300	IN	DNSKEY	256 3 14 o4AsVZIos/qCqDBfcYAypDztvJpao7H2KGMHY822qaGc/aoBoiQTc/7NA9bXo/5gOHjj5jV7dW3jEXI9N/everBri9/UHxZFF3YdRuuWFDgW4WdiSgXEFPbB875GfYkC
+alg14-badds.suite.sk8scott.love.	300	IN	NSEC	ns1.alg14-badds.suite.sk8scott.love. A NS SOA TXT AAAA RRSIG NSEC DNSKEY
+ns1.alg14-badds.suite.sk8scott.love.	300	IN	NSEC	www.alg14-badds.suite.sk8scott.love. A RRSIG NSEC
+www.alg14-badds.suite.sk8scott.love.	300	IN	NSEC	alg14-badds.suite.sk8scott.love. A RRSIG NSEC
+alg14-badds.suite.sk8scott.love.	300	IN	RRSIG	A 14 4 300 20270114000000 20261215000000 39254 alg14-badds.suite.sk8scott.love. tBBnnE4Q1F8fkhTHT5nXV67cvgJEcyPhpgX5lKTFOCah3MQn7iQ8IhuDZe4npM54KyPLV2VcEk2ccGlg/9XYnXmfNWMzwlxNw9PssVZlK9sZhA5YwYQfBfx2S7D7j2oa
+alg14-badds.suite.sk8scott.love.	300	IN	RRSIG	NS 14 4 300 20270114000000 20261215000000 39254 alg14-badds.suite.sk8scott.love. 8qljUratGD9hQtrtv5rirEaV1cZxPk9VhWbQ9hqHbsohBIud3ecNMwHn+M6OHk6sVgZNudxoFW7v8cPHLmim5bRGbw7kDu7ZKSBVpbklj3cOHCTujCCWY2C5sU8jQ7KF
+alg14-badds.suite.sk8scott.love.	300	IN	RRSIG	SOA 14 4 300 20270114000000 20261215000000 39254 alg14-badds.suite.sk8scott.love. eY4wxy5zjB8Z+uJHXGADLKyPx4z8h3RSBM/1rTIPXPW0h3z1nwBxQuugvE/06abwvIJZZOB+nMrH8q26Xkk/OWe3/nbB0PtStHN9wsYkgOo4WX1REoiwM1+jEPIQ2zP1
+alg14-badds.suite.sk8scott.love.	300	IN	RRSIG	TXT 14 4 300 20270114000000 20261215000000 39254 alg14-badds.suite.sk8scott.love. KCaTtCRoc0nHtOSm30O0YPNY6chFhBZrkYANK9xdM8tsznUf0FhQO3xHwMgkTfDn174be0CgW0p45umh86O1eCTnE/z4HX2TAtAc8VvPso8q19NmnVPbAMNhfgRd9447
+alg14-badds.suite.sk8scott.love.	300	IN	RRSIG	AAAA 14 4 300 20270114000000 20261215000000 39254 alg14-badds.suite.sk8scott.love. 0UpLhYdJPWPW7fryKvnyKAMD8k4a9o1wzRPf7SydJW4Tzn4M898CU8s7rnCn+HXR2LA6DCSGE9q/uDuEfygNRjX9mI38GfkEey3S1SlQNSNttINHdDU7QW/ru7dWjkq4
+alg14-badds.suite.sk8scott.love.	300	IN	RRSIG	NSEC 14 4 300 20270114000000 20261215000000 39254 alg14-badds.suite.sk8scott.love. KhrZiJF2G9iwRRqZTK/XBlFa/OxOy0SsQ/ZsP4I65UGIt/XPoti0Z+gjXfPMLnlr17LRU09/7S/trPhLk0U16LggN3ASXj19JeWuvwfUvuVjhkqGOY9Klynw4j7Rf8dl
+alg14-badds.suite.sk8scott.love.	300	IN	RRSIG	DNSKEY 14 4 300 20270114000000 20261215000000 3419 alg14-badds.suite.sk8scott.love. Fo1/iwvREKGR8uvkfcm9HlF7uWpzrxCesKEbU/2re3AfWVHNMhj50vzFcESJLI8S4H7+/3iFGoYfVrwf0vAE4AQSMfdpQwbH2MzDy9Twr3sv4GqjMSjauGxlaA3egops
+ns1.alg14-badds.suite.sk8scott.love.	300	IN	RRSIG	A 14 5 300 20270114000000 20261215000000 39254 alg14-badds.suite.sk8scott.love. uFFx4Gly7BXDL/NFj/qkuOXLoJU51o0RGO7x6wpKhIL4qRCwuub951FastMbkSGtsCR9M0zTjlpbY0RTEZv5MtrDHo7r+uztQrGiFdK0mueIFCQ3RplI1A20kkKUgJ/F
+ns1.alg14-badds.suite.sk8scott.love.	300	IN	RRSIG	NSEC 14 5 300 20270114000000 20261215000000 39254 alg14-badds.suite.sk8scott.love. sSv2RqcWTvmImvzBnmHrkOUXN8BJSuDiQioPOwKni/UreCJekS389MNXWol6nzfiO/KSvmGOU08yGQHm4EhoNiskx4sgbXgtfz4JTUaxmX9n003iA5KLqNifBm3w+pGi
+www.alg14-badds.suite.sk8scott.love.	300	IN	RRSIG	A 14 5 300 20270114000000 20261215000000 39254 alg14-badds.suite.sk8scott.love. EkwiG7BaL11RSIHOpQ8TPcaYyEV8CwP2x4Jm+07UuBgmhZF+Wn4oE68GC+quk9zomk0rImIy7dpYYj56aT1TS5Zbe507w/U/aQ69aswntyIJgDX5N8QJs+2Vu9caUTHk
+www.alg14-badds.suite.sk8scott.love.	300	IN	RRSIG	NSEC 14 5 300 20270114000000 20261215000000 39254 alg14-badds.suite.sk8scott.love. 6kiplfcUIq2q/r+s+3PIbxSTJFErfq+SeTJ91+JeiWOTqFGiXTocowln4M8x1ApM0oGQE1e9G+FuBgfwAs1V6XHZ9WHc+VxlXpRofWYqt/IDkuElPZ8ruCCw1bCQ5+XN

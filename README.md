@@ -1,11 +1,12 @@
-# DNSSEC post-quantum interoperability — algorithms 8, 13, 18 and 19
+# DNSSEC post-quantum interoperability — algorithms 7, 8, 10, 13–16, 18 and 19
 
 [![CI](https://github.com/outbackup-love/dnssec-pq-interoperability/actions/workflows/ci.yml/badge.svg)](https://github.com/outbackup-love/dnssec-pq-interoperability/actions/workflows/ci.yml)
 
-Lab material for DNSSEC algorithms 8 (RSA/SHA-256), 13 (ECDSA P-256),
-18 (ML-DSA-44) and 19 (MTL-ML-DSA-44): independent signer, offline
-verifiers, deterministic vectors, failure/policy fixtures, rollover tooling
-and public test-zone evidence.
+Lab material for DNSSEC algorithms 7 (RSA/SHA-1 NSEC3), 8 (RSA/SHA-256),
+10 (RSA/SHA-512), 13 (ECDSA P-256), 14 (ECDSA P-384), 15 (Ed25519),
+16 (Ed448), 18 (ML-DSA-44) and 19 (MTL-ML-DSA-44): independent signer,
+offline verifiers, deterministic vectors, failure/policy fixtures, rollover
+tooling and public test-zone evidence.
 
 No production keys, credentials or customer data are in this repository.
 Test-only seeds and keys in `mint/test_rsa_keys.py` and
@@ -31,16 +32,20 @@ zones.
 
 ## Status
 
-- **Mint and Assay:** algorithms 8, 13, 18 and 19; `DS` (43), `CDS` (59)
-  and `CDNSKEY` (60) RRsets; NSEC/NSEC3; ZONEMD SHA-384/SHA-512; mixed
-  algorithm zones; rollover states.
-- **Tests:** 87 vector checks for algorithms 18/19, 39 for algorithm 8 and
-  35 for algorithm 13; 40 symmetric fixture scenarios (10 each for
-  8/13/18/19); 11 mixed policy scenarios; `assay/test-verifier.py` runs
-  17 checks including CDS/CDNSKEY round-trip and parser rejection.
-- **Assay:** verifies every RRSIG for 8/13/18/19, DS digests and the chain
-  from root anchors; enforces DNSKEY/RRSIG semantics; strict canonical zone
-  parsing; separate `CHAIN`, `CRYPTO` and `COVERAGE` status lines.
+- **Mint and Assay:** algorithms 7, 8, 10, 13, 14, 15, 16, 18 and 19;
+  `DS` (43), `CDS` (59) and `CDNSKEY` (60) RRsets; NSEC/NSEC3; ZONEMD
+  SHA-384/SHA-512; mixed algorithm zones; rollover states. Algorithm 7
+  signing is test-only (RFC 9904 Use Sign MUST NOT).
+- **Tests:** vector checks 87 for algorithms 18/19, 34 for 7, 39 for 8,
+  37 for 10, 35 for 13, 35 for 14 and 38 each for 15/16; 90 symmetric
+  fixture scenarios (10 each for 7/8/10/13/14/15/16/18/19); 11 mixed policy
+  scenarios; `assay/test-verifier.py` runs 23 checks including CDS/CDNSKEY
+  round-trip, new algorithms, JSON result and ZONEMD apex handling.
+- **Assay:** verifies every RRSIG for 7/8/10/13/14/15/16/18/19, DS
+  digests and the chain from root anchors; enforces DNSKEY/RRSIG semantics;
+  strict canonical zone parsing; separate `CHAIN`, `CRYPTO` and `COVERAGE`
+  status lines; `--json` structured results; DS matching without SEP flag
+  requirement.
 - **Wire validation:** Mint zones are served by stock NSD 4.10.1 and
   validated by patched Unbound 1.21.0 with
   `MTL signature (19) - Full Signature Verification SUCCESS!`.
@@ -63,8 +68,9 @@ zones.
   in the IANA registry); algorithm 19 follows
   `draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05`.
 - Public test zones use the patched Verisign fork; the Mint is the
-  independent signer. Current supported set: 8, 13, 18, 19. Target set:
-  7, 8, 10, 13–19, 23; algorithm 17 last. See `docs/ALGORITHMS.md`.
+  independent signer. Current supported set: 7, 8, 10, 13, 14, 15, 16,
+  18, 19. Target set: 7, 8, 10, 13–19, 23; remaining 17 and 23. See
+  `docs/ALGORITHMS.md`.
 - The Mint is a lab signer, not an HSM or production signer. Patched
   Verisign forks are POC code.
 - No priority or third-party audit claim is made; see `CLAIMS.md`.
@@ -75,8 +81,9 @@ zones.
 
 ```sh
 python3 mint/verify-vectors.py --work-dir ./work
-python3 mint/verify-vectors.py mint/vectors/alg8-vectors.json --work-dir ./work
-python3 mint/verify-vectors.py mint/vectors/alg13-vectors.json --work-dir ./work
+for alg in 7 8 10 13 14 15 16; do
+  python3 mint/verify-vectors.py "mint/vectors/alg${alg}-vectors.json" --work-dir ./work
+done
 python3 assay/test-verifier.py --work-dir ./work/assay-tests
 python3 assay/verify-mtl19.py mint/vectors/vector.test.alg8.signed \
   --at-time 20261220000000 --require-algorithms 8

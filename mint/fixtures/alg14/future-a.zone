@@ -1,0 +1,23 @@
+alg14-future-a.suite.sk8scott.love.	300	IN	SOA	ns1.alg14-future-a.suite.sk8scott.love. hostmaster.alg14-future-a.suite.sk8scott.love. 2026121501 300 60 86400 300
+alg14-future-a.suite.sk8scott.love.	300	IN	NS	ns1.alg14-future-a.suite.sk8scott.love.
+alg14-future-a.suite.sk8scott.love.	300	IN	A	192.0.2.10
+alg14-future-a.suite.sk8scott.love.	300	IN	AAAA	2001:db8::10
+alg14-future-a.suite.sk8scott.love.	300	IN	TXT	"suite fixture"
+ns1.alg14-future-a.suite.sk8scott.love.	300	IN	A	192.0.2.53
+www.alg14-future-a.suite.sk8scott.love.	300	IN	A	192.0.2.80
+alg14-future-a.suite.sk8scott.love.	300	IN	DNSKEY	257 3 14 sznrYJVuqbpWUW5aV+PUG6K02ch21S13Q/gBXj2s7TZbSqzEfkTwHa4Lqupa0E8b0Bpj1F610d54WlZMegxJ15S+UNh4pakR8QXDqhyv4pFuPGU7i15Fy57ggze9kvnr
+alg14-future-a.suite.sk8scott.love.	300	IN	DNSKEY	256 3 14 o4AsVZIos/qCqDBfcYAypDztvJpao7H2KGMHY822qaGc/aoBoiQTc/7NA9bXo/5gOHjj5jV7dW3jEXI9N/everBri9/UHxZFF3YdRuuWFDgW4WdiSgXEFPbB875GfYkC
+alg14-future-a.suite.sk8scott.love.	300	IN	NSEC	ns1.alg14-future-a.suite.sk8scott.love. A NS SOA TXT AAAA RRSIG NSEC DNSKEY
+ns1.alg14-future-a.suite.sk8scott.love.	300	IN	NSEC	www.alg14-future-a.suite.sk8scott.love. A RRSIG NSEC
+www.alg14-future-a.suite.sk8scott.love.	300	IN	NSEC	alg14-future-a.suite.sk8scott.love. A RRSIG NSEC
+alg14-future-a.suite.sk8scott.love.	300	IN	RRSIG	A 14 4 300 20270114000000 20261222000000 39254 alg14-future-a.suite.sk8scott.love. iFo2BbNIXCY34DgmF5iFkZ+tNqekVZnOd8XFPIkiMLGhHHKE/rY38A/Hh9r1UWjueHAg2L6cScy/ZQMulPEnpH+rCPHg/oIKTrLNG8VFh1E+Y3pdJXMzZdllE07D2v2v
+alg14-future-a.suite.sk8scott.love.	300	IN	RRSIG	NS 14 4 300 20270114000000 20261215000000 39254 alg14-future-a.suite.sk8scott.love. auGeJjGVfF5ISrQGCAj5sHKobVOzUxbs7vVY0Hlt8XLvn2eOcWuszDQuWRpeoDgP2wmJeRCg5VZWuvOIAo5ruE19YkSKPocTijyF01izIrVjmTTsMa5h1FG2ZoXW3vIL
+alg14-future-a.suite.sk8scott.love.	300	IN	RRSIG	SOA 14 4 300 20270114000000 20261215000000 39254 alg14-future-a.suite.sk8scott.love. U/S2UCQD1lAmh0gaeDX68SS19sqfFo7JOYUhSBSu/HS4k9cB3m89LrTpPHmA7h3liQ+07HKGx+CQk/QcqRWaHmXVsWvlRd8X8kJyuIV6Y1akZPF1Y7F5I6QQmrfUGOeD
+alg14-future-a.suite.sk8scott.love.	300	IN	RRSIG	TXT 14 4 300 20270114000000 20261215000000 39254 alg14-future-a.suite.sk8scott.love. DOgXrece3aQ22b6IAOKzNDZHou4d4gnRrBWDkUOKSsOD3LO2LMjf5Gh6lhTLEG9ONm/uB8MQp5/oYo9xbJPRSfcr73ZtsZR0ktN0mnyW+8bkFU5zPAL05A3IBfC+AuJ9
+alg14-future-a.suite.sk8scott.love.	300	IN	RRSIG	AAAA 14 4 300 20270114000000 20261215000000 39254 alg14-future-a.suite.sk8scott.love. yQCWqpjqVfSF61VBEb7GW+9lAfa4+g9SncRmY0NaKfOdqEGnAGC7Stq8D8VtgwQvczATeQYDbd/BV+OIngs463wL3nUQs0YxmI575GBHyXB4JD/1Ad8El/s0TR/2UZCr
+alg14-future-a.suite.sk8scott.love.	300	IN	RRSIG	NSEC 14 4 300 20270114000000 20261215000000 39254 alg14-future-a.suite.sk8scott.love. 0CWRsG0tJRUo5u6aF0RWYiTTTvQnfv/DwEvx4xNdXUjOpc3pQzz2aR9iJ88sfV60DeRY5daSvQVRpZAEJ4LYQzRZZlqzoDRDrJfCH38GQAh4fiu/FPViEn5ShMbjemah
+alg14-future-a.suite.sk8scott.love.	300	IN	RRSIG	DNSKEY 14 4 300 20270114000000 20261215000000 3419 alg14-future-a.suite.sk8scott.love. nSJHfGcLkOMWJPai5aTHwJe2o7Ttf0xxKnaihmZJZCcBOmoqnsXJivaTLSaXxnVBsSPLLxuBydIVuU+B7zVPFPqtMT7E2NhTSeES1mt4WMoIue92qxR4MeVVJ7HYLM4t
+ns1.alg14-future-a.suite.sk8scott.love.	300	IN	RRSIG	A 14 5 300 20270114000000 20261215000000 39254 alg14-future-a.suite.sk8scott.love. lrrZn15IL7paBYUvKPHMrnos5HoXyFxdQrNDOR5TTAKiOL0TlwyDQ6ydZ5QP4P/6K5C7FCof3r0p8+EhEybBBFzOmZ1eHv2wNIBagfe6QbRkZqPS9a6+P5c1C//jBitu
+ns1.alg14-future-a.suite.sk8scott.love.	300	IN	RRSIG	NSEC 14 5 300 20270114000000 20261215000000 39254 alg14-future-a.suite.sk8scott.love. zBL3BJ5HLRiI9s1R8UT3abJkpVzhT/SAVZQN/fe2hiLMG1RpkKKo6UqmKiAKqhqTZlS3hQ0tlii6vVNmTAhpnMs4pvOPxktGksJCE8xcMuvZA3pw32hAE8P8miJibSxF
+www.alg14-future-a.suite.sk8scott.love.	300	IN	RRSIG	A 14 5 300 20270114000000 20261215000000 39254 alg14-future-a.suite.sk8scott.love. YHZdpKqNj48nENLz4Qh19BQNzlQr8TBnYsg08q5b6sMgQSfJzWBeskolrejH1JNK13a3yIs59yjboRA2j79kvhFRZNQJLfG8b8TnvSX77BhSBVtB9bNV4BrQAoXOl12S
+www.alg14-future-a.suite.sk8scott.love.	300	IN	RRSIG	NSEC 14 5 300 20270114000000 20261215000000 39254 alg14-future-a.suite.sk8scott.love. HKzUv7rtYxaQRPqwnBf3nXk6JIc0tfapx/eak4aalk5k3+Yb15UIiIeTshA9NWk3JQdBIhZrhEJ25pRVQmH3XKKSZQzWleWF+VxCZMN0pFV7oeYsvSOinkh/gwc+h5LJ

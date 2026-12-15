@@ -234,6 +234,7 @@ def parse_zone(path):
     if not default_origin:
         raise ValueError('no SOA or $ORIGIN found')
     origin = default_origin
+    apex = None
     default_ttl = 300
     last_owner = None
     records = []
@@ -281,8 +282,12 @@ def parse_zone(path):
             raise ValueError(f'unsupported RR type {rtype}: {line}')
         if rtype == 'RRSIG' and len(tokens) >= 9:
             tokens[7] = abs_name(tokens[7], origin)
+        if rtype == 'SOA' and apex is None:
+            apex = owner
         records.append({'owner': owner, 'ttl': ttl, 'type': rtype, 'rdata': tokens})
-    return records, origin
+    if apex is None:
+        raise ValueError('no SOA found')
+    return records, apex
 
 
 def is_in_zone(owner, apex):

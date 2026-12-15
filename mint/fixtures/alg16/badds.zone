@@ -1,0 +1,23 @@
+alg16-badds.suite.sk8scott.love.	300	IN	SOA	ns1.alg16-badds.suite.sk8scott.love. hostmaster.alg16-badds.suite.sk8scott.love. 2026121501 300 60 86400 300
+alg16-badds.suite.sk8scott.love.	300	IN	NS	ns1.alg16-badds.suite.sk8scott.love.
+alg16-badds.suite.sk8scott.love.	300	IN	A	192.0.2.10
+alg16-badds.suite.sk8scott.love.	300	IN	AAAA	2001:db8::10
+alg16-badds.suite.sk8scott.love.	300	IN	TXT	"suite fixture"
+ns1.alg16-badds.suite.sk8scott.love.	300	IN	A	192.0.2.53
+www.alg16-badds.suite.sk8scott.love.	300	IN	A	192.0.2.80
+alg16-badds.suite.sk8scott.love.	300	IN	DNSKEY	257 3 16 f5SQvze3nBSfy/pmTRvhgrnvahdQa/YBhC+7xcjA4CJOoovnYWOWaR3RtfGLFycaSvms5o+w1feA
+alg16-badds.suite.sk8scott.love.	300	IN	DNSKEY	256 3 16 N1oK+/svlSLWSI5tWRt9BnWLVUgaORC5p97UXuXlCmPMjD6MS1SEG3rddRLNfMLoYuYGLdfuF5UA
+alg16-badds.suite.sk8scott.love.	300	IN	NSEC	ns1.alg16-badds.suite.sk8scott.love. A NS SOA TXT AAAA RRSIG NSEC DNSKEY
+ns1.alg16-badds.suite.sk8scott.love.	300	IN	NSEC	www.alg16-badds.suite.sk8scott.love. A RRSIG NSEC
+www.alg16-badds.suite.sk8scott.love.	300	IN	NSEC	alg16-badds.suite.sk8scott.love. A RRSIG NSEC
+alg16-badds.suite.sk8scott.love.	300	IN	RRSIG	A 16 4 300 20270114000000 20261215000000 10066 alg16-badds.suite.sk8scott.love. WehU4LxTAPhYkRHnO5U4ypqDeG+yyq/aUpAAqK7q9ah/Oq6vuyGSEjMH5UUmp0f5GZrb4pFlQNiAXRbjiJ/JGWCSgoOKxEHLTxGgdtkaisT/AtO4j/5l8F8p/dqPdT4bfqpcHhwhEDn61vzzeNcTRxIA
+alg16-badds.suite.sk8scott.love.	300	IN	RRSIG	NS 16 4 300 20270114000000 20261215000000 10066 alg16-badds.suite.sk8scott.love. tLudvdSFqB2InBzMkELqAdgLcDVbsZt/npqdr8sHm2BMn+DNKFnBLrHM3c0Z5WJiFMx91bjRnLWA6TjpB0p8PnRxGyOfOeqkzfyB+4Chb73c952j82FtiZDZ+SttcQSkxKVEWz/j/9sTzKg6l8G1TwwA
+alg16-badds.suite.sk8scott.love.	300	IN	RRSIG	SOA 16 4 300 20270114000000 20261215000000 10066 alg16-badds.suite.sk8scott.love. bZLPts4QQMVb1EXEvwFBI05YUj4iAXRxPEX+9jG+bcstMzcTJi7smOGkRbdHqPjjd4LEeW34SXiAat+JuyadLIlw8xK+cl+px4hz5nEvzXxT4FON8RPQ2jETEVXf8FLnXQ7gXtYNjevEf7HAVtIqzwsA
+alg16-badds.suite.sk8scott.love.	300	IN	RRSIG	TXT 16 4 300 20270114000000 20261215000000 10066 alg16-badds.suite.sk8scott.love. AjJrkSz/A0j/3i5UYtLyWHaYTH4kiWgKmpKWY3fvRdU50bPc56qYmctkEuPoS2Jy8PpSqSIwE2GAy29nOYlJbMhyysv7qQw5/cM2AiwTgPBmoF2ADpK8CHfei0w+eVHmmhMYAqAXwrHDLBArwbjy4hsA
+alg16-badds.suite.sk8scott.love.	300	IN	RRSIG	AAAA 16 4 300 20270114000000 20261215000000 10066 alg16-badds.suite.sk8scott.love. q/M5Z/48UpZ5uWH51ehvFebIK9c6CmbXQIUr0x6p5As7QwV2Ae8Z2FwFgYlvDd6ki2zaKatn1pIAoGrszBgqQPYwgjqnKZzDnHUqaNcsvjG2ln0E+XaouXZCUlNDGo0CHLHVbCRhhUZxkpdooS2V7xsA
+alg16-badds.suite.sk8scott.love.	300	IN	RRSIG	NSEC 16 4 300 20270114000000 20261215000000 10066 alg16-badds.suite.sk8scott.love. lOD9PVxf8R2dht0sa3HmUtanTW7u5p24O6Nw9HJwTU6bW1pST4KmKqNNDQUuJV9kguYsgok337iAhUg0/SxrCAnWMYtS6ivHLzWtuiO62h8kZ9AEWtOzPDAnkXYVMwLLHk9qwqhuuBrS6eLnl0P98BMA
+alg16-badds.suite.sk8scott.love.	300	IN	RRSIG	DNSKEY 16 4 300 20270114000000 20261215000000 14883 alg16-badds.suite.sk8scott.love. CtBRwysMtQjSgcwyTRrvk3bIS9zsmhqOUdb/ic1CgJNTz/W3ylkoZDdrFt3RHyXWi+1aIHPL/FOAxhRGDk6nZCJc0JoB2eJNOKw+EP++dM84MeDaob3LZI3L9Yy6gZ+rOsPBuu6bLwmCqx9uOiu62B8A
+ns1.alg16-badds.suite.sk8scott.love.	300	IN	RRSIG	A 16 5 300 20270114000000 20261215000000 10066 alg16-badds.suite.sk8scott.love. 9R2zz5VwQjXj3Qmv6DDgkUfOPUTSpqR5KMQGpDoLZpx0Ydnbx4VMT30cD0O6KpX6jS7/5XCSxuQA8llHV+bz5TAX62b3fDnTv+3EG86/+gfuz4HMdLJYoithNSBfPJKH1nrzq24rlqqmOYnuOu5wSisA
+ns1.alg16-badds.suite.sk8scott.love.	300	IN	RRSIG	NSEC 16 5 300 20270114000000 20261215000000 10066 alg16-badds.suite.sk8scott.love. vodFiYohMn7X9PsQszWT4QrEKzgU73Ajm7MHXKTt0n3+miz+JES3/jIPAE1dNJ+IC4elQg1cYCeAU0cUDLaA3AbIjEcaqp5HnckyzyNRDU/jBp2aPqKDOvwyD36NLdkM3driY4vTk9X5EzHMwCwPcxMA
+www.alg16-badds.suite.sk8scott.love.	300	IN	RRSIG	A 16 5 300 20270114000000 20261215000000 10066 alg16-badds.suite.sk8scott.love. yVzi9vsTTvgKXHFSNqKg74NDnDVMi76L8jvF8pbBEMy29Btyx1ZneSFo47Ts2OrFslaSXIy7EEsAP/fEvW8KOSNA5YUg3DYx+39tqdt77OoLBQcUS+1qBMWo9PBLZBRZH+RThgfQUb0b95JgQ2Y/rgIA
+www.alg16-badds.suite.sk8scott.love.	300	IN	RRSIG	NSEC 16 5 300 20270114000000 20261215000000 10066 alg16-badds.suite.sk8scott.love. Ju7LwnVy0zMZ3klmri+3AE6Hie+ihbat5hI51vEAdciYgdHm16cr/zL3Lzi4IzJ1nsisYqhjjAgA5/bR6msn6momNu9TjCmlXvoQqH22E/EWfyPFFD5c3mDcc9F08zB0StGugps5E5fKqFB+DF0V3AoA

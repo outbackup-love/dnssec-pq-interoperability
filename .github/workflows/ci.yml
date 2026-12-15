@@ -54,13 +54,19 @@ jobs:
           mkdir -p "$WORK"
 
           python3 mint/verify-vectors.py --work-dir "$WORK/vectors"
-          python3 mint/verify-vectors.py mint/vectors/alg8-vectors.json --work-dir "$WORK/vectors"
-          python3 mint/verify-vectors.py mint/vectors/alg13-vectors.json --work-dir "$WORK/vectors"
+          for alg in 7 8 10 13 14 15 16; do
+            python3 mint/verify-vectors.py "mint/vectors/alg${alg}-vectors.json" --work-dir "$WORK/vectors"
+          done
           python3 mint/gen-vectors.py --out-dir "$WORK/vectors-new" --work-dir "$WORK/vectors"
-          python3 mint/verify-vectors.py "$WORK/vectors-new/alg8-vectors.json" --work-dir "$WORK/vectors"
-          python3 mint/verify-vectors.py "$WORK/vectors-new/alg13-vectors.json" --work-dir "$WORK/vectors"
+          for alg in 7 8 10 14 15 16; do
+            python3 mint/verify-vectors.py "$WORK/vectors-new/alg${alg}-vectors.json" --work-dir "$WORK/vectors"
+          done
           cmp mint/vectors/alg19-vectors.json "$WORK/vectors-new/alg19-vectors.json"
           cmp mint/vectors/alg8-vectors.json "$WORK/vectors-new/alg8-vectors.json"
+          for alg in 7 10 15 16; do
+            cmp "mint/vectors/alg${alg}-vectors.json" "$WORK/vectors-new/alg${alg}-vectors.json"
+            cmp "mint/vectors/vector.test.alg${alg}.signed" "$WORK/vectors-new/vector.test.alg${alg}.signed"
+          done
           cmp mint/vectors/vector.test.alg19.signed "$WORK/vectors-new/vector.test.alg19.signed"
           cmp mint/vectors/vector.test.alg18.signed "$WORK/vectors-new/vector.test.alg18.signed"
           cmp mint/vectors/vector.test.alg8.signed "$WORK/vectors-new/vector.test.alg8.signed"
@@ -72,22 +78,12 @@ jobs:
           fi
           grep -q "refuses to run" "$WORK/opt.out"
 
-          ds19=$(awk '{print $7}' mint/vectors/vector.test.alg19.ds)
-          ds18=$(awk '{print $7}' mint/vectors/vector.test.alg18.ds)
-          ds13=$(awk '{print $7}' mint/vectors/vector.test.alg13.ds)
-          ds8=$(awk '{print $7}' mint/vectors/vector.test.alg8.ds)
-          MTL19_WORK="$WORK/v19" python3 assay/verify-mtl19.py \
-            mint/vectors/vector.test.alg19.signed "$ds19" \
-            --at-time 20261220000000 --require-algorithms 19
-          MTL19_WORK="$WORK/v18" python3 assay/verify-mtl19.py \
-            mint/vectors/vector.test.alg18.signed "$ds18" \
-            --at-time 20261220000000 --require-algorithms 18
-          MTL19_WORK="$WORK/v13" python3 assay/verify-mtl19.py \
-            mint/vectors/vector.test.alg13.signed "$ds13" \
-            --at-time 20261220000000 --require-algorithms 13
-          MTL19_WORK="$WORK/v8" python3 assay/verify-mtl19.py \
-            mint/vectors/vector.test.alg8.signed "$ds8" \
-            --at-time 20261220000000 --require-algorithms 8
+          for alg in 7 8 10 13 14 15 16 18 19; do
+            ds=$(awk '{print $7}' "mint/vectors/vector.test.alg${alg}.ds")
+            MTL19_WORK="$WORK/v${alg}" python3 assay/verify-mtl19.py \
+              "mint/vectors/vector.test.alg${alg}.signed" "$ds" \
+              --at-time 20261220000000 --require-algorithms "$alg" --json >/dev/null
+          done
 
           mkdir -p "$WORK/assay-tests"
           python3 assay/test-verifier.py --work-dir "$WORK/assay-tests"
@@ -121,11 +117,16 @@ jobs:
           openssl genpkey -algorithm ML-DSA-44 \
             -pkeyopt hexseed:202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f \
             -out "$WORK/ksk19.pem"
+          openssl genpkey -algorithm ED25519 -out "$WORK/ed25519.pem"
+          openssl genpkey -algorithm ED448 -out "$WORK/ed448.pem"
 
           sign() {
             python3 mint/sign-mtl19.py "$WORK/ci.zone" \
-              --alg-key 8:"$WORK/rsa.pem" --alg-key 13:"$WORK/p256.pem" \
-              --alg-key 18:"$WORK/ksk18.pem" --alg-key 19:"$WORK/ksk19.pem" \
+              --alg-key 7:"$WORK/rsa.pem" --alg-key 8:"$WORK/rsa.pem" \
+              --alg-key 10:"$WORK/rsa.pem" --alg-key 13:"$WORK/p256.pem" \
+              --alg-key 14:"$WORK/p384.pem" --alg-key 15:"$WORK/ed25519.pem" \
+              --alg-key 16:"$WORK/ed448.pem" --alg-key 18:"$WORK/ksk18.pem" \
+              --alg-key 19:"$WORK/ksk19.pem" \
               --inception 20261215000000 --expiration 20270114000000 \
               --seed-hex 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f \
               --quiet "$@"
@@ -133,11 +134,11 @@ jobs:
           sign --out "$WORK/ci.signed" --ds-out "$WORK/ci.ds" --work-dir "$WORK/sign"
           ds=$(awk '$5==19 {print $7}' "$WORK/ci.ds")
           MTL19_WORK="$WORK/vci" python3 assay/verify-mtl19.py "$WORK/ci.signed" "$ds" \
-            --at-time 20261220000000 --require-algorithms 8,13,18,19
+            --at-time 20261220000000 --require-algorithms 7,8,10,13,14,15,16,18,19 --json >/dev/null
 
           sign --fault bad-a:19 --out "$WORK/bad.signed" --work-dir "$WORK/sign-bad"
           if MTL19_WORK="$WORK/vbad" python3 assay/verify-mtl19.py "$WORK/bad.signed" \
-            --at-time 20261220000000 --require-algorithms 8,13,18,19 >"$WORK/bad.out" 2>&1; then
+            --at-time 20261220000000 --require-algorithms 7,8,10,13,14,15,16,18,19 >"$WORK/bad.out" 2>&1; then
             echo "corrupted zone passed"
             exit 1
           fi
@@ -145,7 +146,7 @@ jobs:
 
           sign --fault bad-a:8 --out "$WORK/bad8.signed" --work-dir "$WORK/sign-bad8"
           if MTL19_WORK="$WORK/vbad8" python3 assay/verify-mtl19.py "$WORK/bad8.signed" \
-            --at-time 20261220000000 --require-algorithms 8,13,18,19 >"$WORK/bad8.out" 2>&1; then
+            --at-time 20261220000000 --require-algorithms 7,8,10,13,14,15,16,18,19 >"$WORK/bad8.out" 2>&1; then
             echo "corrupted RSA signature passed"
             exit 1
           fi
@@ -153,7 +154,7 @@ jobs:
 
           sign --fault omit-a:19 --out "$WORK/omit.signed" --work-dir "$WORK/sign-omit"
           if MTL19_WORK="$WORK/vomit" python3 assay/verify-mtl19.py "$WORK/omit.signed" \
-            --at-time 20261220000000 --require-algorithms 8,13,18,19 >"$WORK/omit.out" 2>&1; then
+            --at-time 20261220000000 --require-algorithms 7,8,10,13,14,15,16,18,19 >"$WORK/omit.out" 2>&1; then
             echo "omitted signature passed --require-algorithms"
             exit 1
           fi

@@ -1,0 +1,27 @@
+alg16-wildcard.suite.sk8scott.love.	300	IN	SOA	ns1.alg16-wildcard.suite.sk8scott.love. hostmaster.alg16-wildcard.suite.sk8scott.love. 2026121501 300 60 86400 300
+alg16-wildcard.suite.sk8scott.love.	300	IN	NS	ns1.alg16-wildcard.suite.sk8scott.love.
+alg16-wildcard.suite.sk8scott.love.	300	IN	A	192.0.2.10
+alg16-wildcard.suite.sk8scott.love.	300	IN	AAAA	2001:db8::10
+alg16-wildcard.suite.sk8scott.love.	300	IN	TXT	"suite fixture"
+ns1.alg16-wildcard.suite.sk8scott.love.	300	IN	A	192.0.2.53
+www.alg16-wildcard.suite.sk8scott.love.	300	IN	A	192.0.2.80
+*.alg16-wildcard.suite.sk8scott.love.	300	IN	A	192.0.2.99
+alg16-wildcard.suite.sk8scott.love.	300	IN	DNSKEY	257 3 16 f5SQvze3nBSfy/pmTRvhgrnvahdQa/YBhC+7xcjA4CJOoovnYWOWaR3RtfGLFycaSvms5o+w1feA
+alg16-wildcard.suite.sk8scott.love.	300	IN	DNSKEY	256 3 16 N1oK+/svlSLWSI5tWRt9BnWLVUgaORC5p97UXuXlCmPMjD6MS1SEG3rddRLNfMLoYuYGLdfuF5UA
+alg16-wildcard.suite.sk8scott.love.	300	IN	NSEC	*.alg16-wildcard.suite.sk8scott.love. A NS SOA TXT AAAA RRSIG NSEC DNSKEY
+*.alg16-wildcard.suite.sk8scott.love.	300	IN	NSEC	ns1.alg16-wildcard.suite.sk8scott.love. A RRSIG NSEC
+ns1.alg16-wildcard.suite.sk8scott.love.	300	IN	NSEC	www.alg16-wildcard.suite.sk8scott.love. A RRSIG NSEC
+www.alg16-wildcard.suite.sk8scott.love.	300	IN	NSEC	alg16-wildcard.suite.sk8scott.love. A RRSIG NSEC
+alg16-wildcard.suite.sk8scott.love.	300	IN	RRSIG	A 16 4 300 20270114000000 20261215000000 10066 alg16-wildcard.suite.sk8scott.love. QH7N26RbASyJdgaWxLNIG/g8OR6y+ZKzWNIBBLqHpz/ProzkRRK+1RUqi8+ndqAzd5N2dh7iYsWAsHjuHNngQcWpubkUkvhxYPDsLZO9voaS73sA5E32SFQxqx+KupR9P2cmqNQAszTmiKT+U5oTnQIA
+alg16-wildcard.suite.sk8scott.love.	300	IN	RRSIG	NS 16 4 300 20270114000000 20261215000000 10066 alg16-wildcard.suite.sk8scott.love. 5N8Drj1XQ3fw7sG/KZeHkIpxoths0abBNNz1xNcygxpKrG4dFXKoutT1xI+5DIyK0JsPGlt5NUWAQoLxN2fVMAcdNFc0L8VedGyv+eBX4eVPIlQvBdiqkhPEapGBXnN4/wcOWelA+0xaO5HE+u6cXyIA
+alg16-wildcard.suite.sk8scott.love.	300	IN	RRSIG	SOA 16 4 300 20270114000000 20261215000000 10066 alg16-wildcard.suite.sk8scott.love. mbH5bXM3TfN9q6KAh+QPiyjdT/jCZAsE79zhUPdX8442iCVOzl/DQsnHXo4JR9aucDIO09bzlA4AtI1MFc8LFXGPEpU9WApopoVHOI0R6LY7w2VMnnKyDhgHJFOKonGLxtRF5DxkZEBeV+s4BaEFGgAA
+alg16-wildcard.suite.sk8scott.love.	300	IN	RRSIG	TXT 16 4 300 20270114000000 20261215000000 10066 alg16-wildcard.suite.sk8scott.love. 4JrfkuAEqj8mU6X2h8HMvrppbb2d/dGkqjN0c4Zmph9gHowQmoUP5xuUkcAyWiWdRaigR2LZCnuAMJOMSkO1PBByK0nvqWAj7VZMp/+vRORVPzxWzyw2oSGZdJfVA1nRiO3XBgNhopwmoCpJqvFxkzgA
+alg16-wildcard.suite.sk8scott.love.	300	IN	RRSIG	AAAA 16 4 300 20270114000000 20261215000000 10066 alg16-wildcard.suite.sk8scott.love. TGObmmcYsen75ysruO1NVecBsddGGk5lrB0YST4A/3ciHjfiAtygqvTHuFVoBfLiYoGkGw89uBoAwS6wwfKn0r1JEx0EzD+KxscxvThYgw0+rqRmdREJamk8S+MBQVkmfjv7sQqMq/VaUQsl5EL60DwA
+alg16-wildcard.suite.sk8scott.love.	300	IN	RRSIG	NSEC 16 4 300 20270114000000 20261215000000 10066 alg16-wildcard.suite.sk8scott.love. 4jGNJk1yGkQwE7J7w8txzSje0JAepSGXMKTjqS3aM6/sOUn7RaQyBHDCuAukJkn/fahC9KGhu7uAJxd13EfE5QR6WHU3kzYSSBZJe+4Y1M4UIsLLUB6sS9O0dVZuJvHp+7iUnvgdS76ySZI+nfWSLwQA
+alg16-wildcard.suite.sk8scott.love.	300	IN	RRSIG	DNSKEY 16 4 300 20270114000000 20261215000000 14883 alg16-wildcard.suite.sk8scott.love. tE0OX6yvtq3e2VM3V5OaBs5yuSPw9GpuFWxgX+JOVV7GmCD4NjFOa/bfEw3AdJnT6+vWNiK1QyAAmcWiwmNj4dh6mrwwxzNYBBHwxSgusBidgo2fgrVlqoZ2OeujYRHU8xKsUT7GE3dHnPD3K23c/hYA
+*.alg16-wildcard.suite.sk8scott.love.	300	IN	RRSIG	A 16 4 300 20270114000000 20261215000000 10066 alg16-wildcard.suite.sk8scott.love. 7JYMubGbICSEC7mgjM1SVcJ2EKQ3IQoSCV6FY/frLo1dTXoN1KeUNRb99Q7n4kJOZEWDnraw89YAC0+jHkdFMTYMgEryJPGc7924W8Lw11xXyhTG8Ox/HCSo4TBJCa7wMPxLpom6Gc63gMi5KMoQmjUA
+*.alg16-wildcard.suite.sk8scott.love.	300	IN	RRSIG	NSEC 16 4 300 20270114000000 20261215000000 10066 alg16-wildcard.suite.sk8scott.love. rb2uBYyZt6nE8U+1E3hRlUvx11Ll05u1CAq93pY63nmbIwjrkJpPex5xCHMi5fvyL2t5qJHfKUmAQca0Wv3Lp/ZnKMpmrxH7UUeTKG2/auflEKTyY80hew32J32kke2XD667uCdGOiKDxWqTDGM70x4A
+ns1.alg16-wildcard.suite.sk8scott.love.	300	IN	RRSIG	A 16 5 300 20270114000000 20261215000000 10066 alg16-wildcard.suite.sk8scott.love. HGWsjH5l9JNv2n0/dv2hD8vPI61Tdqoy3Pse+1pcQBbwrVJ8B/wfUrneXqMdDeikYJ6O+TPSRGWAS4iyvJ/eB7jSYrRgKP2foluLkWwDsGjH7Qde13V/YbjnBQkJhkkeDbEWmcLeqO/vOceb2eIkMwwA
+ns1.alg16-wildcard.suite.sk8scott.love.	300	IN	RRSIG	NSEC 16 5 300 20270114000000 20261215000000 10066 alg16-wildcard.suite.sk8scott.love. VLTRvLSfAm+y991WipOvN0N58h8bYtdhTulqRqQNKTwiv7hcD2jFDsoqfa/HQhSY5TAdea8ucqkApE+2UfGSdaB+PxHdBLoersvVEOBoEopZiiNQrNw0sd3VVPb/GslLwuXhlEvDHpoqDgLUtGpuQQEA
+www.alg16-wildcard.suite.sk8scott.love.	300	IN	RRSIG	A 16 5 300 20270114000000 20261215000000 10066 alg16-wildcard.suite.sk8scott.love. bliw/Kw2lB7X+qhIvNv1CTP5ZfwaNzbWW+TQjsnAAz94njfR+EHfqe/An53bsOSIUeOenHg9Ds6APE0jiBYymksQJuwoUHOHBZI04sIYeF22X5APSV+ZolLc8sR0whPcBZBHcExp4K58AIbOD+G2agwA
+www.alg16-wildcard.suite.sk8scott.love.	300	IN	RRSIG	NSEC 16 5 300 20270114000000 20261215000000 10066 alg16-wildcard.suite.sk8scott.love. AVQOPEH63Ku3N9sPA8Ljth1HmHr+XjMkFiW/LxKjDJ+KlmQx3oSDrPO3g1zuAK1U3O76OwTfBI2AnuAkV/xyzQR4jXrmZ//rf0Zg1aOiKAetmTPZ115yn1L9iEvXj9gLxVnpiCQcR3pZl1EArc3U+gEA

@@ -1,0 +1,25 @@
+alg15-nsec3.suite.sk8scott.love.	300	IN	SOA	ns1.alg15-nsec3.suite.sk8scott.love. hostmaster.alg15-nsec3.suite.sk8scott.love. 2026121501 300 60 86400 300
+alg15-nsec3.suite.sk8scott.love.	300	IN	NS	ns1.alg15-nsec3.suite.sk8scott.love.
+alg15-nsec3.suite.sk8scott.love.	300	IN	A	192.0.2.10
+alg15-nsec3.suite.sk8scott.love.	300	IN	AAAA	2001:db8::10
+alg15-nsec3.suite.sk8scott.love.	300	IN	TXT	"suite fixture"
+ns1.alg15-nsec3.suite.sk8scott.love.	300	IN	A	192.0.2.53
+www.alg15-nsec3.suite.sk8scott.love.	300	IN	A	192.0.2.80
+alg15-nsec3.suite.sk8scott.love.	300	IN	DNSKEY	257 3 15 fev7I4TVRrgZnzYXc996d1H2w5e6OLefsAexwo1zQ1I=
+alg15-nsec3.suite.sk8scott.love.	300	IN	DNSKEY	256 3 15 KEdNJ34e4sohJz35wbDT5U1ijb2VzzDw08PRC9KenUA=
+5ms2a19bk3f5fh0grdlutn9vdiunallu.alg15-nsec3.suite.sk8scott.love.	300	IN	NSEC3	1 0 0 - 974kntaeir68sg4md7n47jqqsljt2len A NS SOA TXT AAAA RRSIG DNSKEY NSEC3PARAM
+974kntaeir68sg4md7n47jqqsljt2len.alg15-nsec3.suite.sk8scott.love.	300	IN	NSEC3	1 0 0 - olhrfdc1uv9obj0r0nnpokptafa906ic A RRSIG
+olhrfdc1uv9obj0r0nnpokptafa906ic.alg15-nsec3.suite.sk8scott.love.	300	IN	NSEC3	1 0 0 - 5ms2a19bk3f5fh0grdlutn9vdiunallu A RRSIG
+alg15-nsec3.suite.sk8scott.love.	300	IN	NSEC3PARAM	1 0 0 -
+alg15-nsec3.suite.sk8scott.love.	300	IN	RRSIG	A 15 4 300 20270114000000 20261215000000 34220 alg15-nsec3.suite.sk8scott.love. Oexf2S8kOlkpvbdt+E99G/7VW04ODZcwo5ijHVIq3FUOFnIOjePICaLD8mG8O46rNn8heLTddhw+11f+G0rfAw==
+alg15-nsec3.suite.sk8scott.love.	300	IN	RRSIG	NS 15 4 300 20270114000000 20261215000000 34220 alg15-nsec3.suite.sk8scott.love. ldrrynZCChgHuHo0BXqgKnaHUitcUKegjVVB1/+1l8Bt380xCUQAdfFDs+D+7VZ9A/0khKXoDM2HHsSqBx9zAA==
+alg15-nsec3.suite.sk8scott.love.	300	IN	RRSIG	SOA 15 4 300 20270114000000 20261215000000 34220 alg15-nsec3.suite.sk8scott.love. r69/Y9jmlFrOHuBDFtGz3SeJFbz+dBfb/0agUO4eFZQkvRfYy6pUEcm7ct0EUYr3LSQcbTZowd2l6DtKG95ICg==
+alg15-nsec3.suite.sk8scott.love.	300	IN	RRSIG	TXT 15 4 300 20270114000000 20261215000000 34220 alg15-nsec3.suite.sk8scott.love. mhyaX57ITlis/K87ic481DBXVnDqM4/tI1N31d+dVg6rehfQJQBZufEyXf/4cgRLqgOfWWQMCa/J/5+So5igCA==
+alg15-nsec3.suite.sk8scott.love.	300	IN	RRSIG	AAAA 15 4 300 20270114000000 20261215000000 34220 alg15-nsec3.suite.sk8scott.love. 14infLmTloMQQkNkne/E4ezrPn/wJbrqyDksQi/U+5hFaTjx5d6NiDz3d6vzKgxoa4q2vgTkA+2e8O650NlVCA==
+alg15-nsec3.suite.sk8scott.love.	300	IN	RRSIG	DNSKEY 15 4 300 20270114000000 20261215000000 16561 alg15-nsec3.suite.sk8scott.love. TprsUxn89hMz+fBVgxkqFcLoA9NPFuQWKXM5PhOJB4zksqV5BirAAoNmZgwLbIp8yOto6NItqdErZJRXRRwLDw==
+alg15-nsec3.suite.sk8scott.love.	300	IN	RRSIG	NSEC3PARAM 15 4 300 20270114000000 20261215000000 34220 alg15-nsec3.suite.sk8scott.love. BnWwZRxNwSrHMY7cVCkg/cnE7TDcC4UM01N2YLpqtldJZmb/QZaiXCKmtdaOFOgLRLOthP/FgRvzoDkrvXq0AA==
+5ms2a19bk3f5fh0grdlutn9vdiunallu.alg15-nsec3.suite.sk8scott.love.	300	IN	RRSIG	NSEC3 15 5 300 20270114000000 20261215000000 34220 alg15-nsec3.suite.sk8scott.love. S9MwfSP6CApoJbNKIgoxbSTEJPuFNZIvUX54UyHYPdR2JtHmaNe+DZyIxvhKGd227y/0kslmlye0Tf3OJ4lxDQ==
+974kntaeir68sg4md7n47jqqsljt2len.alg15-nsec3.suite.sk8scott.love.	300	IN	RRSIG	NSEC3 15 5 300 20270114000000 20261215000000 34220 alg15-nsec3.suite.sk8scott.love. P5LB5JYF3znhW4znbS5pT9AK2avgUl1xq6m+zMP3SwCecakU00txXobktHc8STW1xC5tFymzQOXOWvR+IujuDw==
+ns1.alg15-nsec3.suite.sk8scott.love.	300	IN	RRSIG	A 15 5 300 20270114000000 20261215000000 34220 alg15-nsec3.suite.sk8scott.love. uImCrk4MkgIS9s4ParSw72CRGHHoUwq6jvXYQytogIGnH2yiKEDpr3n+dHo1E6JKuiwH3AW9R8Rv2K+FeP9ICQ==
+olhrfdc1uv9obj0r0nnpokptafa906ic.alg15-nsec3.suite.sk8scott.love.	300	IN	RRSIG	NSEC3 15 5 300 20270114000000 20261215000000 34220 alg15-nsec3.suite.sk8scott.love. LgfUtEkxsD15GR2GDgNoZMY8fK8dI6xnNKUViTX6MM3qYOTdvUtTKMp+HkljsYqM4AIZ05TAJ9VDlABySLCqDA==
+www.alg15-nsec3.suite.sk8scott.love.	300	IN	RRSIG	A 15 5 300 20270114000000 20261215000000 34220 alg15-nsec3.suite.sk8scott.love. v8ftCzn7KiF4F1SH2hdWv82n7V+f40pL5w0SNhgCHKzfUy+pUIkFJDktg6eKPDA41jLZ+JNuJ4sUw/vwAlUPCA==

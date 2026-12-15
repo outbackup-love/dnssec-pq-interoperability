@@ -41,7 +41,7 @@ def der_int(x):
     return b'\x02' + der_len(len(b)) + b
 
 
-def rsa_verify(pub, msg, sig, td):
+def rsa_verify(pub, msg, sig, td, hash_name='sha256'):
     e, n, modulus_len = mod.parse_rsa_dnskey(pub)
     if len(sig) != modulus_len:
         return False
@@ -59,19 +59,21 @@ def rsa_verify(pub, msg, sig, td):
     open(sf, 'wb').write(sig)
     subprocess.run(['openssl', 'pkey', '-pubin', '-inform', 'DER', '-in', pd, '-out', pp],
                    check=True, capture_output=True)
-    p = subprocess.run(['openssl', 'dgst', '-sha256', '-verify', pp,
+    p = subprocess.run(['openssl', 'dgst', f'-{hash_name}', '-verify', pp,
                         '-signature', sf, mf], capture_output=True)
     return p.returncode == 0
 
 
-def ecdsa_verify(pub, msg, sig, td):
-    if len(pub) != 64 or len(sig) != 64:
+def ecdsa_verify(pub, msg, sig, td, hash_name='sha256', size=32):
+    if len(pub) != 2 * size or len(sig) != 2 * size:
         return False
-    spki_alg = bytes.fromhex('301306072a8648ce3d020106082a8648ce3d030107')
+    spki_alg = (bytes.fromhex('301306072a8648ce3d020106082a8648ce3d030107')
+                if size == 32 else
+                bytes.fromhex('301006072a8648ce3d020106052b81040022'))
     bitstr = b'\x03' + der_len(len(pub) + 2) + b'\x00\x04' + pub
     spki = b'\x30' + der_len(len(spki_alg) + len(bitstr)) + spki_alg + bitstr
-    r = int.from_bytes(sig[:32], 'big')
-    s = int.from_bytes(sig[32:], 'big')
+    r = int.from_bytes(sig[:size], 'big')
+    s = int.from_bytes(sig[size:], 'big')
     body = der_int(r) + der_int(s)
     der = b'\x30' + der_len(len(body)) + body
     pd = os.path.join(td, 'ec-pub.der')
@@ -83,8 +85,31 @@ def ecdsa_verify(pub, msg, sig, td):
     open(sf, 'wb').write(der)
     subprocess.run(['openssl', 'pkey', '-pubin', '-inform', 'DER', '-in', pd, '-out', pp],
                    check=True, capture_output=True)
-    p = subprocess.run(['openssl', 'dgst', '-sha256', '-verify', pp,
+    p = subprocess.run(['openssl', 'dgst', f'-{hash_name}', '-verify', pp,
                         '-signature', sf, mf], capture_output=True)
+    return p.returncode == 0
+
+
+def eddsa_verify(pub, msg, sig, td, alg):
+    size = 32 if alg == 15 else 57
+    want = 64 if alg == 15 else 114
+    if len(pub) != size or len(sig) != want:
+        return False
+    oid = bytes.fromhex('06032b6570' if alg == 15 else '06032b6571')
+    algid = b'\x30' + der_len(len(oid)) + oid
+    bitstr = b'\x03' + der_len(len(pub) + 1) + b'\x00' + pub
+    spki = b'\x30' + der_len(len(algid) + len(bitstr)) + algid + bitstr
+    pd = os.path.join(td, f'ed{alg}-pub.der')
+    pp = os.path.join(td, f'ed{alg}-pub.pem')
+    mf = os.path.join(td, f'ed{alg}-msg.bin')
+    sf = os.path.join(td, f'ed{alg}-sig.bin')
+    open(pd, 'wb').write(spki)
+    open(mf, 'wb').write(msg)
+    open(sf, 'wb').write(sig)
+    subprocess.run(['openssl', 'pkey', '-pubin', '-inform', 'DER', '-in', pd, '-out', pp],
+                   check=True, capture_output=True)
+    p = subprocess.run(['openssl', 'pkeyutl', '-verify', '-pubin', '-inkey', pp,
+                        '-rawin', '-in', mf, '-sigfile', sf], capture_output=True)
     return p.returncode == 0
 
 
@@ -195,6 +220,136 @@ def verify_alg8(d, args, td):
     return 0
 
 
+def verify_rsa_alg(d, args, td):
+    fmt = d['format']
+    alg = 7 if fmt == 'alg7-vectors-v1' else 10
+    hash_name = 'sha1' if alg == 7 else 'sha512'
+    checks = 0
+    for role, k in d['keys'].items():
+        pub = bytes.fromhex(k['public_key_hex'])
+        assert base64.b64decode(k['public_key_base64']) == pub
+        e, n, modulus_octets = mod.parse_rsa_dnskey(pub)
+        rdata = struct.pack('>HBB', k['flags'], 3, alg) + pub
+        assert rdata.hex() == k['dnskey_rdata_hex']
+        assert mod.key_tag(rdata) == k['key_tag']
+        ds = hashlib.sha256(mod.wire_name(d['zone']['apex']) + rdata).hexdigest().upper()
+        assert ds == k['ds_sha256_hex']
+        checks += 5
+    if alg == 10:
+        rfc = d['rfc5702_6_2']
+        pub = bytes.fromhex(rfc['public_key_hex'])
+        sig = bytes.fromhex(rfc['signature_hex'])
+        assert base64.b64decode(rfc['public_key_base64']) == pub
+        assert base64.b64decode(rfc['signature_base64']) == sig
+        assert mod.key_tag(struct.pack('>HBB', 256, 3, 10) + pub) == rfc['key_tag']
+        rr = {'owner': rfc['owner'], 'ttl': rfc['original_ttl'], 'type': 'A',
+              'rdata': [rfc['rdata']]}
+        rsig = {'owner': rfc['owner'], 'ttl': rfc['original_ttl'], 'type': 'RRSIG',
+                'covered': rfc['type_covered'], 'alg': rfc['algorithm'],
+                'labels': rfc['labels'], 'ottl': rfc['original_ttl'],
+                'exp': rfc['expiration'], 'inc': rfc['inception'],
+                'tag': rfc['key_tag'], 'signer': rfc['signer']}
+        msg = mod.signed_message([rr], rsig)
+        assert mod.make_rrsig_rdata_wo_sig(rsig).hex() == rfc['rrsig_rdata_wo_sig_hex']
+        assert msg.hex() == rfc['signed_message_hex']
+        assert rsa_verify(pub, msg, sig, td, hash_name='sha512'), 'RFC 5702 6.2 signature failed'
+        checks += 6
+    pub_by_role = {role: bytes.fromhex(k['public_key_hex']) for role, k in d['keys'].items()}
+    for r in d[f'algorithm{alg}']['rrsigs']:
+        role = 'ksk' if r['type_covered'] == 'DNSKEY' else 'zsk'
+        pub = pub_by_role[role]
+        msg = bytes.fromhex(r['signed_message_hex'])
+        rrsig_rdata = bytes.fromhex(r['rrsig_rdata_wo_sig_hex'])
+        assert msg.startswith(rrsig_rdata)
+        sig = base64.b64decode(r['signature_base64'])
+        assert r['algorithm'] == alg
+        assert sig.hex() == r['signature_hex']
+        assert rsa_verify(pub, msg, sig, td, hash_name=hash_name), \
+            f"alg{alg} signature failed: {r['owner']} {r['type_covered']}"
+        checks += 3
+    print(f'PASS {checks} checks: {args.vectors}')
+    return 0
+
+
+def verify_alg14(d, args, td):
+    checks = 0
+    for role, k in d['keys'].items():
+        pub = bytes.fromhex(k['public_key_hex'])
+        assert len(pub) == 96
+        assert base64.b64decode(k['public_key_base64']) == pub
+        rdata = struct.pack('>HBB', k['flags'], 3, 14) + pub
+        assert rdata.hex() == k['dnskey_rdata_hex']
+        assert mod.key_tag(rdata) == k['key_tag']
+        ds = hashlib.sha256(mod.wire_name(d['zone']['apex']) + rdata).hexdigest().upper()
+        assert ds == k['ds_sha256_hex']
+        checks += 5
+    rfc = d['rfc6605_6_2']
+    pub = bytes.fromhex(rfc['public_key_hex'])
+    sig = bytes.fromhex(rfc['signature_hex'])
+    assert base64.b64decode(rfc['public_key_base64']) == pub
+    assert base64.b64decode(rfc['signature_base64']) == sig
+    assert mod.key_tag(struct.pack('>HBB', 257, 3, 14) + pub) == rfc['key_tag']
+    rr = {'owner': rfc['owner'], 'ttl': rfc['original_ttl'], 'type': 'A',
+          'rdata': [rfc['rdata']]}
+    rsig = {'owner': rfc['owner'], 'ttl': rfc['original_ttl'], 'type': 'RRSIG',
+            'covered': rfc['type_covered'], 'alg': rfc['algorithm'],
+            'labels': rfc['labels'], 'ottl': rfc['original_ttl'],
+            'exp': rfc['expiration'], 'inc': rfc['inception'],
+            'tag': rfc['key_tag'], 'signer': rfc['signer']}
+    msg = mod.signed_message([rr], rsig)
+    assert mod.make_rrsig_rdata_wo_sig(rsig).hex() == rfc['rrsig_rdata_wo_sig_hex']
+    assert msg.hex() == rfc['signed_message_hex']
+    assert ecdsa_verify(pub, msg, sig, td, hash_name='sha384', size=48), 'RFC 6605 6.2 signature failed'
+    checks += 4
+    pub_by_role = {role: bytes.fromhex(k['public_key_hex']) for role, k in d['keys'].items()}
+    for r in d['algorithm14']['rrsigs']:
+        role = 'ksk' if r['type_covered'] == 'DNSKEY' else 'zsk'
+        pub = pub_by_role[role]
+        msg = bytes.fromhex(r['signed_message_hex'])
+        rrsig_rdata = bytes.fromhex(r['rrsig_rdata_wo_sig_hex'])
+        assert msg.startswith(rrsig_rdata)
+        sig = base64.b64decode(r['signature_base64'])
+        assert r['algorithm'] == 14
+        assert sig.hex() == r['signature_hex']
+        assert ecdsa_verify(pub, msg, sig, td, hash_name='sha384', size=48), \
+            f"alg14 signature failed: {r['owner']} {r['type_covered']}"
+        checks += 3
+    print(f'PASS {checks} checks: {args.vectors}')
+    return 0
+
+
+def verify_eddsa_alg(d, args, td):
+    fmt = d['format']
+    alg = 15 if fmt == 'alg15-vectors-v1' else 16
+    checks = 0
+    for role, k in d['keys'].items():
+        pub = bytes.fromhex(k['public_key_hex'])
+        assert len(pub) == (32 if alg == 15 else 57)
+        assert base64.b64decode(k['public_key_base64']) == pub
+        rdata = struct.pack('>HBB', k['flags'], 3, alg) + pub
+        assert rdata.hex() == k['dnskey_rdata_hex']
+        assert mod.key_tag(rdata) == k['key_tag']
+        ds = hashlib.sha256(mod.wire_name(d['zone']['apex']) + rdata).hexdigest().upper()
+        assert ds == k['ds_sha256_hex']
+        checks += 5
+    pub_by_role = {role: bytes.fromhex(k['public_key_hex']) for role, k in d['keys'].items()}
+    for r in d[f'algorithm{alg}']['rrsigs']:
+        role = 'ksk' if r['type_covered'] == 'DNSKEY' else 'zsk'
+        pub = pub_by_role[role]
+        msg = bytes.fromhex(r['signed_message_hex'])
+        rrsig_rdata = bytes.fromhex(r['rrsig_rdata_wo_sig_hex'])
+        assert msg.startswith(rrsig_rdata)
+        sig = base64.b64decode(r['signature_base64'])
+        assert r['algorithm'] == alg
+        assert sig.hex() == r['signature_hex']
+        assert len(sig) == (64 if alg == 15 else 114)
+        assert eddsa_verify(pub, msg, sig, td, alg), \
+            f"alg{alg} signature failed: {r['owner']} {r['type_covered']}"
+        checks += 4
+    print(f'PASS {checks} checks: {args.vectors}')
+    return 0
+
+
 def mldsa_verify(pub, msg, sig, td):
     oid = bytes.fromhex('0609608648016503040311')
     algid = bytes.fromhex('300b') + oid
@@ -261,6 +416,18 @@ def main():
         td_obj = tempfile.TemporaryDirectory(prefix='alg13-verify-', dir=args.work_dir)
         with td_obj as td:
             return verify_alg13(d, args, td)
+    if d.get('format') in ('alg7-vectors-v1', 'alg10-vectors-v1'):
+        td_obj = tempfile.TemporaryDirectory(prefix='alg-rsa-verify-', dir=args.work_dir)
+        with td_obj as td:
+            return verify_rsa_alg(d, args, td)
+    if d.get('format') == 'alg14-vectors-v1':
+        td_obj = tempfile.TemporaryDirectory(prefix='alg14-verify-', dir=args.work_dir)
+        with td_obj as td:
+            return verify_alg14(d, args, td)
+    if d.get('format') in ('alg15-vectors-v1', 'alg16-vectors-v1'):
+        td_obj = tempfile.TemporaryDirectory(prefix='alg-ed-verify-', dir=args.work_dir)
+        with td_obj as td:
+            return verify_eddsa_alg(d, args, td)
     checks = 0
 
     for v in d['cshake128']:

@@ -11,12 +11,15 @@ import os
 import shutil
 import struct
 import subprocess
+import json
 import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
+sys.path.insert(0, os.path.join(REPO, 'mint'))
 VERIFY = os.path.join(HERE, 'verify-mtl19.py')
+VERIFY_ZONEMD = os.path.join(HERE, 'verify-zonemd.py')
 SIGNER = os.path.join(REPO, 'mint', 'sign-mtl19.py')
 VECTORS = os.path.join(REPO, 'mint', 'vectors')
 
@@ -211,6 +214,55 @@ ns1 IN A 192.0.2.53
         res = run_verify(os.path.join(td, 'cds-bad.zone'), os.path.join(td, 'v-cds-bad'),
                          ds_value, '--at-time', '20261220000000', '--require-algorithms', '19')
         expect_fail(res, ['CRYPTO FAIL'], 'corrupt CDNSKEY RRSIG')
+        checks += 1
+
+        # New algorithm vectors: 7, 10, 14, 15, 16 verify and return JSON.
+        for alg in (7, 10, 14, 15, 16):
+            zpath = os.path.join(VECTORS, f'vector.test.alg{alg}.signed')
+            dspath = os.path.join(VECTORS, f'vector.test.alg{alg}.ds')
+            ds_val = next(line.split()[6] for line in open(dspath)
+                          if len(line.split()) >= 7 and line.split()[4] == str(alg))
+            res = run_verify(zpath, os.path.join(td, f'v-alg{alg}'), ds_val,
+                             '--at-time', '20261220000000', '--require-algorithms', str(alg),
+                             '--json')
+            if res.returncode != 0:
+                raise AssertionError(f'alg{alg} vector failed\n{res.stdout}\n{res.stderr}')
+            obj = json.loads(res.stdout.strip().splitlines()[-1])
+            if not (obj.get('ok') and obj.get('crypto_ok') and obj.get('coverage_ok')
+                    and obj.get('ds_ok') and obj.get('dnskey_signers_ok')):
+                raise AssertionError(f'alg{alg} JSON result bad: {obj}')
+            checks += 1
+
+        # ZONEMD verifier: a trailing $ORIGIN change must not replace the SOA apex.
+        zmd_zone = os.path.join(td, 'zonemd-origin.zone')
+        with open(zmd_zone, 'w') as f:
+            f.write('''$ORIGIN zmd.test.
+$TTL 300
+@ IN SOA ns1.zmd.test. hostmaster.zmd.test. 2026121501 300 60 86400 300
+@ IN NS ns1.zmd.test.
+@ IN A 192.0.2.10
+www IN A 192.0.2.80
+''')
+        zmd_signed = os.path.join(td, 'zonemd-origin.signed')
+        import test_rsa_keys
+        open(os.path.join(td, 'zmd-ksk.pem'), 'w').write(test_rsa_keys.RSA_KSK_PEM)
+        open(os.path.join(td, 'zmd-zsk.pem'), 'w').write(test_rsa_keys.RSA_ZSK_PEM)
+        p = subprocess.run([sys.executable, SIGNER, zmd_zone, '--algorithm', '8',
+                            '--ksk', os.path.join(td, 'zmd-ksk.pem'),
+                            '--zsk', os.path.join(td, 'zmd-zsk.pem'),
+                            '--zonemd', 'sha384', '--zonemd', 'sha512',
+                            '--out', zmd_signed, '--inception', '20261215000000',
+                            '--expiration', '20270114000000', '--work-dir',
+                            os.path.join(td, 'zmd-sign'), '--quiet'],
+                           capture_output=True, text=True)
+        if p.returncode != 0:
+            raise AssertionError(f'ZONEMD test signing failed\n{p.stdout}\n{p.stderr}')
+        with open(zmd_signed, 'a') as f:
+            f.write('$ORIGIN subordinate.zmd.test.\n')
+        res = subprocess.run([sys.executable, VERIFY_ZONEMD, '--require-all', zmd_signed],
+                             capture_output=True, text=True)
+        if res.returncode != 0 or 'valid=2' not in res.stdout:
+            raise AssertionError(f'ZONEMD trailing $ORIGIN test failed\n{res.stdout}\n{res.stderr}')
         checks += 1
 
     print(f'PASS {checks} checks')

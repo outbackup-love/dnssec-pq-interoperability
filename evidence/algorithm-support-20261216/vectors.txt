@@ -1,0 +1,9 @@
+Mint vector verification — 2026-12-16
+PASS 34 checks: mint/vectors/alg7-vectors.json
+PASS 39 checks: mint/vectors/alg8-vectors.json
+PASS 37 checks: mint/vectors/alg10-vectors.json
+PASS 35 checks: mint/vectors/alg13-vectors.json
+PASS 35 checks: mint/vectors/alg14-vectors.json
+PASS 38 checks: mint/vectors/alg15-vectors.json
+PASS 38 checks: mint/vectors/alg16-vectors.json
+PASS 87 checks: mint/vectors/alg19-vectors.json

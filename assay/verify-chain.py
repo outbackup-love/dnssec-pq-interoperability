@@ -5,8 +5,8 @@ Verifies:
   root DNSKEY (RSA/SHA-256, alg 8) against root-anchors.txt trust anchors
   love. DS/DNSKEY (alg 13 ECDSA P-256)
   sk8scott.love. DS/DNSKEY (alg 13)
-  child DS RRset and child DNSKEY DS digest matches (13/18/19)
-  child zone signatures by verify-mtl19.py (8/13/18/19)
+  child DS RRset and child DNSKEY DS digest matches (7/8/10/13/14/15/16/18/19)
+  child zone signatures by verify-mtl19.py (7/8/10/13/14/15/16/18/19)
 
 Uses live authoritative DNS via `dig`, OpenSSL for RSA/ECDSA, and has no
 Verisign/Mtl/Unbound code.
@@ -15,6 +15,7 @@ import argparse
 import base64
 import datetime
 import hashlib
+import json
 import os
 import struct
 import subprocess
@@ -33,6 +34,8 @@ ap.add_argument('--require-algorithms', default='',
                 help='optional comma-separated child algorithms for coverage; default from child DNSKEYs')
 ap.add_argument('--at-time', default=None,
                 help='evaluation time as YYYYMMDDHHMMSS or Unix time (default: now)')
+ap.add_argument('--json', action='store_true',
+                help='append a JSON result object as the final stdout line')
 args = ap.parse_args()
 ZONE = args.zone
 ROOT_ANCHOR = args.root_anchor
@@ -53,6 +56,9 @@ def parse_eval_time(value):
 EVAL_TIME = parse_eval_time(args.at_time)
 
 TYPE = {"A": 1, "NS": 2, "SOA": 6, "DS": 43, "RRSIG": 46, "NSEC": 47, "DNSKEY": 48}
+RSA_VERIFY_HASH = {7: "sha1", 8: "sha256", 10: "sha512"}
+ECDSA_VERIFY = {13: ("sha256", 32), 14: ("sha384", 48)}
+EDDSA_VERIFY = {15: 32, 16: 57}
 
 
 def wire_name(name):
@@ -115,6 +121,13 @@ def finish(code, chain_ok, crypto_ok, coverage_ok):
     print('DENIAL NOT_CHECKED')
     print('ZONEMD NOT_CHECKED')
     print('PASS' if code == 0 else 'FAIL')
+    if args.json:
+        print(json.dumps({
+            'chain_ok': bool(chain_ok),
+            'crypto_ok': bool(crypto_ok),
+            'coverage_ok': bool(coverage_ok),
+            'ok': code == 0,
+        }, sort_keys=True))
     return code
 
 
@@ -140,14 +153,17 @@ def signed_message(rrset, rsig):
     return data
 
 
-def ecdsa_verify(msg, pub, sig):
-    if len(pub) != 64 or len(sig) != 64:
+def ecdsa_verify(msg, pub, sig, hash_name="sha256", size=32):
+    if len(pub) != 2 * size or len(sig) != 2 * size:
         return False, f"bad ECDSA lengths {len(pub)}/{len(sig)}"
-    algid = bytes.fromhex("301306072a8648ce3d020106082a8648ce3d030107")
+    if size == 32:
+        algid = bytes.fromhex("301306072a8648ce3d020106082a8648ce3d030107")
+    else:
+        algid = bytes.fromhex("301006072a8648ce3d020106052b81040022")
     bitstr = b"\x03" + der_len(len(pub) + 2) + b"\x00\x04" + pub
     spki = b"\x30" + der_len(len(algid) + len(bitstr)) + algid + bitstr
-    r = int.from_bytes(sig[:32], "big")
-    s = int.from_bytes(sig[32:], "big")
+    r = int.from_bytes(sig[:size], "big")
+    s = int.from_bytes(sig[size:], "big")
     body = der_int(r) + der_int(s)
     der = b"\x30" + der_len(len(body)) + body
     open(f"{WORK}/ec-pub.der", "wb").write(spki)
@@ -156,13 +172,35 @@ def ecdsa_verify(msg, pub, sig):
     subprocess.run(["openssl", "pkey", "-pubin", "-inform", "DER",
                     "-in", f"{WORK}/ec-pub.der", "-out", f"{WORK}/ec-pub.pem"],
                    check=True, capture_output=True)
-    p = subprocess.run(["openssl", "dgst", "-sha256", "-verify", f"{WORK}/ec-pub.pem",
+    p = subprocess.run(["openssl", "dgst", f"-{hash_name}", "-verify", f"{WORK}/ec-pub.pem",
                         "-signature", f"{WORK}/ec-sig.der", f"{WORK}/ec-msg.bin"],
                        capture_output=True, text=True)
     return p.returncode == 0, p.stdout.strip() + p.stderr.strip()
 
 
-def rsa_verify(msg, pub, sig):
+def eddsa_verify(msg, pub, sig, alg):
+    size = EDDSA_VERIFY[alg]
+    expected_sig = 64 if alg == 15 else 114
+    if len(pub) != size or len(sig) != expected_sig:
+        return False, f"bad EdDSA lengths {len(pub)}/{len(sig)}"
+    oid = bytes.fromhex("06032b6570" if alg == 15 else "06032b6571")
+    algid = b"\x30" + der_len(len(oid)) + oid
+    bitstr = b"\x03" + der_len(len(pub) + 1) + b"\x00" + pub
+    spki = b"\x30" + der_len(len(algid) + len(bitstr)) + algid + bitstr
+    open(f"{WORK}/ed-pub.der", "wb").write(spki)
+    open(f"{WORK}/ed-msg.bin", "wb").write(msg)
+    open(f"{WORK}/ed-sig.bin", "wb").write(sig)
+    subprocess.run(["openssl", "pkey", "-pubin", "-inform", "DER",
+                    "-in", f"{WORK}/ed-pub.der", "-out", f"{WORK}/ed-pub.pem"],
+                   check=True, capture_output=True)
+    p = subprocess.run(["openssl", "pkeyutl", "-verify", "-pubin", "-inkey",
+                        f"{WORK}/ed-pub.pem", "-rawin", "-in", f"{WORK}/ed-msg.bin",
+                        "-sigfile", f"{WORK}/ed-sig.bin"],
+                       capture_output=True, text=True)
+    return p.returncode == 0, p.stdout.strip() + p.stderr.strip()
+
+
+def rsa_verify(msg, pub, sig, hash_name="sha256"):
     if not pub:
         return False, "empty RSA key"
     if pub[0] == 0:
@@ -186,7 +224,7 @@ def rsa_verify(msg, pub, sig):
     subprocess.run(["openssl", "pkey", "-pubin", "-inform", "DER",
                     "-in", f"{WORK}/rsa-pub.der", "-out", f"{WORK}/rsa-pub.pem"],
                    check=True, capture_output=True)
-    p = subprocess.run(["openssl", "dgst", "-sha256", "-verify", f"{WORK}/rsa-pub.pem",
+    p = subprocess.run(["openssl", "dgst", f"-{hash_name}", "-verify", f"{WORK}/rsa-pub.pem",
                         "-signature", f"{WORK}/rsa-sig.bin", f"{WORK}/rsa-msg.bin"],
                        capture_output=True, text=True)
     return p.returncode == 0, p.stdout.strip() + p.stderr.strip()
@@ -330,10 +368,15 @@ def verify_sigs(rrset, sigs, keys, label, expected_signer=None,
         msg = signed_message(rrset, rsig)
         matched = set()
         for k in candidates:
-            if k["alg"] == 13:
-                good, out = ecdsa_verify(msg, k["key"], rsig["sig"])
-            elif k["alg"] == 8:
-                good, out = rsa_verify(msg, k["key"], rsig["sig"])
+            if k["alg"] in ECDSA_VERIFY:
+                hash_name, size = ECDSA_VERIFY[k["alg"]]
+                good, out = ecdsa_verify(msg, k["key"], rsig["sig"],
+                                         hash_name=hash_name, size=size)
+            elif k["alg"] in EDDSA_VERIFY:
+                good, out = eddsa_verify(msg, k["key"], rsig["sig"], k["alg"])
+            elif k["alg"] in RSA_VERIFY_HASH:
+                good, out = rsa_verify(msg, k["key"], rsig["sig"],
+                                       hash_name=RSA_VERIFY_HASH[k["alg"]])
             else:
                 good, out = False, f"unsupported algorithm {k['alg']}"
             print(f"  {label}: RRSIG tag={rsig['tag']} alg={k['alg']} "
@@ -371,7 +414,7 @@ def matching_ds(child_apex, child_keys, ds_rrset):
         for k in child_keys:
             if not key_is_usable(k):
                 continue
-            if not ((k["flags"] & 0x0101) == 0x0101):
+            if not (k["flags"] & 0x0100):
                 continue
             if k["tag"] != kt or k["alg"] != alg:
                 continue
@@ -392,7 +435,7 @@ def matching_ds(child_apex, child_keys, ds_rrset):
         if hit["keyid"] not in seen:
             seen.add(hit["keyid"])
             matched.append(hit)
-        print(f"  DS {kt} {alg} {dt}: matches child KSK tag {hit['tag']} "
+        print(f"  DS {kt} {alg} {dt}: matches child DNSKEY tag {hit['tag']} "
               f"keyid={hit['keyid'][:16]}")
     if not matched:
         print("  DS RRset matched no child KSK")
@@ -529,22 +572,37 @@ def main():
             req_algs = args.require_algorithms.strip() or ",".join(str(a) for a in child_algs)
             cmd = [sys.executable, VERIFY, ZONE,
                    '--require-dnskey-signers', signer_arg,
-                   '--require-algorithms', req_algs]
+                   '--require-algorithms', req_algs, '--json']
             if args.at_time:
                 cmd += ['--at-time', args.at_time]
             p = subprocess.run(cmd, capture_output=True, text=True,
                                env={**os.environ, "MTL19_WORK": WORK})
-            tail = "\n".join(p.stdout.strip().splitlines()[-10:])
+            child_result = None
+            for line in reversed(p.stdout.strip().splitlines()):
+                try:
+                    candidate = json.loads(line)
+                except (ValueError, TypeError):
+                    continue
+                if isinstance(candidate, dict) and 'ok' in candidate:
+                    child_result = candidate
+                    break
+            tail = "\n".join(p.stdout.strip().splitlines()[-12:])
             print(tail)
-            if 'CRYPTO PASS' not in p.stdout:
+            if child_result is None:
                 crypto_ok = False
-            if 'COVERAGE PASS' not in p.stdout:
                 coverage_ok = False
-            if 'required DNSKEY signer' in p.stdout:
                 chain_ok = False
-            if p.returncode != 0 and 'CRYPTO' not in p.stdout and 'COVERAGE' not in p.stdout:
-                crypto_ok = False
-                coverage_ok = False
+            else:
+                if not child_result.get('crypto_ok'):
+                    crypto_ok = False
+                if not child_result.get('coverage_ok'):
+                    coverage_ok = False
+                if not child_result.get('dnskey_signers_ok'):
+                    chain_ok = False
+                if not child_result.get('ok'):
+                    chain_ok = False
+                    crypto_ok = crypto_ok and bool(child_result.get('crypto_ok'))
+                    coverage_ok = coverage_ok and bool(child_result.get('coverage_ok'))
             ok = p.returncode == 0 and chain_ok and crypto_ok and coverage_ok
             return finish(0 if ok else 1, chain_ok, crypto_ok, coverage_ok)
 

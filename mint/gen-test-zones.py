@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate symmetric algorithm 8/13/18/19 failure-zone fixtures with sign-mtl19.py."""
+"""Generate symmetric algorithm 7/8/10/13/14/15/16/18/19 failure-zone fixtures with sign-mtl19.py."""
 import argparse
 import hashlib
 import importlib.util
@@ -13,7 +13,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SIGNER = os.path.join(HERE, 'sign-mtl19.py')
 
 from test_rsa_keys import RSA_KSK_PEM, RSA_ZSK_PEM
-from test_ec_keys import EC_P256_KSK_PEM, EC_P256_ZSK_PEM
+from test_ec_keys import (
+    EC_P256_KSK_PEM, EC_P256_ZSK_PEM, EC_P384_KSK_PEM, EC_P384_ZSK_PEM,
+    ED25519_KSK_PEM, ED25519_ZSK_PEM, ED448_KSK_PEM, ED448_ZSK_PEM,
+)
 
 
 def load_signer():
@@ -118,9 +121,21 @@ def main():
             f.write(EC_P256_KSK_PEM)
         with open(ec_zsk_path, 'w') as f:
             f.write(EC_P256_ZSK_PEM)
+        extra_keys = {}
+        for alg, ksk_pem, zsk_pem in (
+                (14, EC_P384_KSK_PEM, EC_P384_ZSK_PEM),
+                (15, ED25519_KSK_PEM, ED25519_ZSK_PEM),
+                (16, ED448_KSK_PEM, ED448_ZSK_PEM)):
+            kp = os.path.join(td, f'alg{alg}-ksk.pem')
+            zp = os.path.join(td, f'alg{alg}-zsk.pem')
+            with open(kp, 'w') as f:
+                f.write(ksk_pem)
+            with open(zp, 'w') as f:
+                f.write(zsk_pem)
+            extra_keys[alg] = (kp, zp)
         manifest = {
-            'description': 'Symmetric DNSSEC algorithm 8/13/18/19 failure-zone fixtures',
-            'warning': 'Test-only RSA, ECDSA P-256 and ML-DSA-44 keys; not for production use.',
+            'description': 'Symmetric DNSSEC algorithm 7/8/10/13/14/15/16/18/19 failure-zone fixtures',
+            'warning': 'Test-only RSA, ECDSA P-256/P-384, Ed25519, Ed448 and ML-DSA-44 keys; not for production use.',
             'base_time': args.base_time,
             'inception': inc,
             'expiration': exp,
@@ -128,13 +143,15 @@ def main():
             'signer_sha256': hashlib.sha256(open(SIGNER, 'rb').read()).hexdigest(),
             'scenarios': {},
         }
-        for alg in (8, 13, 18, 19):
+        for alg in (7, 8, 10, 13, 14, 15, 16, 18, 19):
             alg_dir = os.path.join(args.out_dir, f'alg{alg}')
             os.makedirs(alg_dir, exist_ok=True)
-            if alg == 8:
+            if alg in (7, 8, 10):
                 key_ksk, key_zsk = rsa_ksk_path, rsa_zsk_path
             elif alg == 13:
                 key_ksk, key_zsk = ec_ksk_path, ec_zsk_path
+            elif alg in extra_keys:
+                key_ksk, key_zsk = extra_keys[alg]
             else:
                 key_ksk, key_zsk = ksk_path, zsk_path
             alg_entry = {}
@@ -151,7 +168,7 @@ def main():
                        '--inception', inc, '--expiration', exp,
                        '--now', args.base_time,
                        '--work-dir', td]
-                if alg not in (8, 13):
+                if alg in (18, 19):
                     cmd += ['--deterministic', '--seed-hex', TREE_SEED]
                 cmd += ['--quiet']
                 if 'fault' in opts:

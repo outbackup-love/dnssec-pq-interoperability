@@ -1,0 +1,23 @@
+alg16-valid.suite.sk8scott.love.	300	IN	SOA	ns1.alg16-valid.suite.sk8scott.love. hostmaster.alg16-valid.suite.sk8scott.love. 2026121501 300 60 86400 300
+alg16-valid.suite.sk8scott.love.	300	IN	NS	ns1.alg16-valid.suite.sk8scott.love.
+alg16-valid.suite.sk8scott.love.	300	IN	A	192.0.2.10
+alg16-valid.suite.sk8scott.love.	300	IN	AAAA	2001:db8::10
+alg16-valid.suite.sk8scott.love.	300	IN	TXT	"suite fixture"
+ns1.alg16-valid.suite.sk8scott.love.	300	IN	A	192.0.2.53
+www.alg16-valid.suite.sk8scott.love.	300	IN	A	192.0.2.80
+alg16-valid.suite.sk8scott.love.	300	IN	DNSKEY	257 3 16 f5SQvze3nBSfy/pmTRvhgrnvahdQa/YBhC+7xcjA4CJOoovnYWOWaR3RtfGLFycaSvms5o+w1feA
+alg16-valid.suite.sk8scott.love.	300	IN	DNSKEY	256 3 16 N1oK+/svlSLWSI5tWRt9BnWLVUgaORC5p97UXuXlCmPMjD6MS1SEG3rddRLNfMLoYuYGLdfuF5UA
+alg16-valid.suite.sk8scott.love.	300	IN	NSEC	ns1.alg16-valid.suite.sk8scott.love. A NS SOA TXT AAAA RRSIG NSEC DNSKEY
+ns1.alg16-valid.suite.sk8scott.love.	300	IN	NSEC	www.alg16-valid.suite.sk8scott.love. A RRSIG NSEC
+www.alg16-valid.suite.sk8scott.love.	300	IN	NSEC	alg16-valid.suite.sk8scott.love. A RRSIG NSEC
+alg16-valid.suite.sk8scott.love.	300	IN	RRSIG	A 16 4 300 20270114000000 20261215000000 10066 alg16-valid.suite.sk8scott.love. iK+DXpx2/uljSdg3asLBdcZihiyq2MA3sdaXZyYja+pm+DkrGpUSOuDsRJtLpeBTZoagn3ql55eACaPkFBP4UwUxZeQs1miVScJU879V9BVts04xSzLhTuVTcuN4xsAN3UKA31WTRDCQzIjO/BrpnzwA
+alg16-valid.suite.sk8scott.love.	300	IN	RRSIG	NS 16 4 300 20270114000000 20261215000000 10066 alg16-valid.suite.sk8scott.love. wmoE047mNGN5kJ+n4z2fTGSuJo3K3YK/AtJD4bWhvc4CUBRX/KXt/svRLNox+CBgcmsN+ZlbC4MAlpKZzufh9tujtJWhhUB3aubN8IEU/jNEnljct9T/jf8S4iVXWGBKcpr/C09fq4oiHoe7IOmCaQUA
+alg16-valid.suite.sk8scott.love.	300	IN	RRSIG	SOA 16 4 300 20270114000000 20261215000000 10066 alg16-valid.suite.sk8scott.love. XxFKqHdjhhqiUwuaR05kWm/Jcm7Ih9lqJY8CR+3wltVP3CAEQR/nuqFhsk53iWZLned5Cac7LauAPp6gGbMOhdX14OBrSTny0aC9u/Za6E07YNAu8e12NnwAURFaExFZgXJxdWhrAxNrjCwtFGk4ThMA
+alg16-valid.suite.sk8scott.love.	300	IN	RRSIG	TXT 16 4 300 20270114000000 20261215000000 10066 alg16-valid.suite.sk8scott.love. 3nDDGK9XdgTHPbQFu8iUT3710Zpho69pQn3SUQJ5rGlLbloOAf0+L2XbN8IHjISSQQ4iwbRxMdEAugyfAo/B8bPsfBeKAR4foXGiMdsJIrWjo0vHIQsSLvTIG28Ona11pvwYvFD7wrREGIn94I4cLzYA
+alg16-valid.suite.sk8scott.love.	300	IN	RRSIG	AAAA 16 4 300 20270114000000 20261215000000 10066 alg16-valid.suite.sk8scott.love. bbW2/eFtWmQHIL56NzFWgPFEsOcB+Id62KDx6oOmpYb2w/gpgtia6QImPd1n+llxm+l8469tHZOAwhW5Rg6N2mPDF7zFq16nN6XWXdlTIe4lHzH6BIR53ZTzEWKZILro5460tAtQ1IHmqd6KzGY2NRcA
+alg16-valid.suite.sk8scott.love.	300	IN	RRSIG	NSEC 16 4 300 20270114000000 20261215000000 10066 alg16-valid.suite.sk8scott.love. lRzwbnyyLM8y7ZIvz8aYfByA1sSmn//LaCOkdYumkySpn+n3C4jrcH2zwL9WtVWmaR0VRvaECWGAozJ1UekCq582FkS3la1o58tmTEGV9JEhq+FTQVj9RiqW67Lx0LPfm8KZIHqZaJ+yZ4PJdcK/gA8A
+alg16-valid.suite.sk8scott.love.	300	IN	RRSIG	DNSKEY 16 4 300 20270114000000 20261215000000 14883 alg16-valid.suite.sk8scott.love. wONxu4apynrkgtIqJ8NRXHZLyc2JD44AsY3uriJyzKEX6FxINQsJVTIeGM+Cu27Xci26rMA91owAvbhxQ4PTPruBZrrHIPaMCnRxQCTB1syfN7lH+bSk4VCclAAlzPmlBrZp4iPtlNgoyW9pR7hFxhAA
+ns1.alg16-valid.suite.sk8scott.love.	300	IN	RRSIG	A 16 5 300 20270114000000 20261215000000 10066 alg16-valid.suite.sk8scott.love. 7/nNUojhl2N6W0GE6udxEY1BUQNGgNXiOqJubNLEelc9Smthbv9eB1C2g044fByfKo6cQ7MgeaGAI2NkVt3K1cnrir8HCPR79KNWoiAjh33V7fw+ltk8/IAaQKAabNMxQrc77cQXpt2o6+qsokufeTQA
+ns1.alg16-valid.suite.sk8scott.love.	300	IN	RRSIG	NSEC 16 5 300 20270114000000 20261215000000 10066 alg16-valid.suite.sk8scott.love. LPrYjJFxmWW/+5ukA52a3cWK1euo9onQgfYov0A9sWuoUll4eO5H5aioFRzd9J8k4j9XzHff4TSA3A3zDqxzIUQkA2ksE6T2ckaSTVA4dEsspXOqIdxmF5yCDRTU+rzngOk29ktapV5J19L9TLDUsxsA
+www.alg16-valid.suite.sk8scott.love.	300	IN	RRSIG	A 16 5 300 20270114000000 20261215000000 10066 alg16-valid.suite.sk8scott.love. MiG4ppi3gbDn2ljM9u3PU9Awx/B4o8tsH4QwcoQDlBrde/wpO8rCx5oeXEFNOss/w2TrHil8ug0AK5ZSj6LsAMPgbutSQ2w4yrQhgovEkKldNDTfvaw+iSdk4aF6z2i0vuA156U5OYFj8Jjmhw0Lyi8A
+www.alg16-valid.suite.sk8scott.love.	300	IN	RRSIG	NSEC 16 5 300 20270114000000 20261215000000 10066 alg16-valid.suite.sk8scott.love. +f9jlbIpCL3g/qM1g6Zfows7U1VCYPJXJMg40U117RVfxtFKUUhAu29/Slc0FEvpy292O3DAXU2AGTrgTT56u938+x7eKwjs53bY7BMCEREYZkt6/7Dv6xB2YbZaezg13rK5J23aLdVppoeeDMTFiwgA

@@ -1,0 +1,23 @@
+alg15-expired-a.suite.sk8scott.love.	300	IN	SOA	ns1.alg15-expired-a.suite.sk8scott.love. hostmaster.alg15-expired-a.suite.sk8scott.love. 2026121501 300 60 86400 300
+alg15-expired-a.suite.sk8scott.love.	300	IN	NS	ns1.alg15-expired-a.suite.sk8scott.love.
+alg15-expired-a.suite.sk8scott.love.	300	IN	A	192.0.2.10
+alg15-expired-a.suite.sk8scott.love.	300	IN	AAAA	2001:db8::10
+alg15-expired-a.suite.sk8scott.love.	300	IN	TXT	"suite fixture"
+ns1.alg15-expired-a.suite.sk8scott.love.	300	IN	A	192.0.2.53
+www.alg15-expired-a.suite.sk8scott.love.	300	IN	A	192.0.2.80
+alg15-expired-a.suite.sk8scott.love.	300	IN	DNSKEY	257 3 15 fev7I4TVRrgZnzYXc996d1H2w5e6OLefsAexwo1zQ1I=
+alg15-expired-a.suite.sk8scott.love.	300	IN	DNSKEY	256 3 15 KEdNJ34e4sohJz35wbDT5U1ijb2VzzDw08PRC9KenUA=
+alg15-expired-a.suite.sk8scott.love.	300	IN	NSEC	ns1.alg15-expired-a.suite.sk8scott.love. A NS SOA TXT AAAA RRSIG NSEC DNSKEY
+ns1.alg15-expired-a.suite.sk8scott.love.	300	IN	NSEC	www.alg15-expired-a.suite.sk8scott.love. A RRSIG NSEC
+www.alg15-expired-a.suite.sk8scott.love.	300	IN	NSEC	alg15-expired-a.suite.sk8scott.love. A RRSIG NSEC
+alg15-expired-a.suite.sk8scott.love.	300	IN	RRSIG	A 15 4 300 20261214230000 20261214220000 34220 alg15-expired-a.suite.sk8scott.love. uAJ4D8sZIwb+KKGOPZY5Z0uD9I7YzY1XiNpr+YLO8smUyEpAcHYsTL3p8pm1GS4WF9Mb8gEzqBj6iiGL7JUpBA==
+alg15-expired-a.suite.sk8scott.love.	300	IN	RRSIG	NS 15 4 300 20270114000000 20261215000000 34220 alg15-expired-a.suite.sk8scott.love. kM4PwY6I+CBldv1h3i80pQUKF8WQAyPiyyV4QJxdP/iWUB6BPttlR970p0wjkNjB1Y/ujbP+5fVTRAmVOyqlBg==
+alg15-expired-a.suite.sk8scott.love.	300	IN	RRSIG	SOA 15 4 300 20270114000000 20261215000000 34220 alg15-expired-a.suite.sk8scott.love. lJxcJQwVSLeEN4YFRkPr/V+exZiCwKYnQqRPkmjGbsqYMqXTvrtgrohl7IYFEX3eEK6EMntUm5quMwZHXhtcAg==
+alg15-expired-a.suite.sk8scott.love.	300	IN	RRSIG	TXT 15 4 300 20270114000000 20261215000000 34220 alg15-expired-a.suite.sk8scott.love. A5tb9ReQFDsISKpMQTg0UoncFwFw/BHoywmtfQNrO/U2eLbU5i6i42TeLT592sanY+s1ZRAkinssvAgC/W3zBQ==
+alg15-expired-a.suite.sk8scott.love.	300	IN	RRSIG	AAAA 15 4 300 20270114000000 20261215000000 34220 alg15-expired-a.suite.sk8scott.love. ZWu22LKtqVfCTXRLz256mD1Aj+8flESGqNDxcc+pWkVRjoiCCFQaV/AyeFxIkngNXIwTeVaKZTriEPwhupL+DQ==
+alg15-expired-a.suite.sk8scott.love.	300	IN	RRSIG	NSEC 15 4 300 20270114000000 20261215000000 34220 alg15-expired-a.suite.sk8scott.love. h0vGyfz+vm6ksSbJ7LqdBxtPcCBkbjIfJ+z1Cld/obTEilOlH49O8gDWdTX2SgTZHQ666vWqyBVmyT3eSH2tAA==
+alg15-expired-a.suite.sk8scott.love.	300	IN	RRSIG	DNSKEY 15 4 300 20270114000000 20261215000000 16561 alg15-expired-a.suite.sk8scott.love. EKTX1dZ06JPYVz4My9A1gUdmzXDMP0KBfc+cL6+ISAU27GEdukwwApQnXwPWf0VqEFqRSVBtvozQvtVIIjgpDA==
+ns1.alg15-expired-a.suite.sk8scott.love.	300	IN	RRSIG	A 15 5 300 20270114000000 20261215000000 34220 alg15-expired-a.suite.sk8scott.love. DcAye71+3t0DKY8643SebwbOCvYetgzc2ORSgG35O7YKxLANt87cE3tDsDFVhr8DkIuBeaNa+TU+bs/PekThCg==
+ns1.alg15-expired-a.suite.sk8scott.love.	300	IN	RRSIG	NSEC 15 5 300 20270114000000 20261215000000 34220 alg15-expired-a.suite.sk8scott.love. mqn4lQBu3nd2VpGVVPF0Of17oZgFt2j839e7P9kmu3nCbHj9/hrQa1MOKpIVxoTuAaGEzzRVxQKlDsXcwLx/AA==
+www.alg15-expired-a.suite.sk8scott.love.	300	IN	RRSIG	A 15 5 300 20270114000000 20261215000000 34220 alg15-expired-a.suite.sk8scott.love. Ov1rqWZqLtZUkVAQ41Z0sTbIoP4gGyCIbYuw1IPCcsmm9DjfM+gGkUTygMGf5IpcbT975OAOaKDWeC4q70WIBw==
+www.alg15-expired-a.suite.sk8scott.love.	300	IN	RRSIG	NSEC 15 5 300 20270114000000 20261215000000 34220 alg15-expired-a.suite.sk8scott.love. adqj1liBumMEYSW5am5wAxSeP3tpAdNtGnJQ6DcZbgsumvJZnRo9BfXdf6BMbiH1W8uCVf+t0+HCd5MB0L/VCQ==

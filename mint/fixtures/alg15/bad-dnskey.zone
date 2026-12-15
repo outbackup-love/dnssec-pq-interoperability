@@ -1,0 +1,23 @@
+alg15-bad-dnskey.suite.sk8scott.love.	300	IN	SOA	ns1.alg15-bad-dnskey.suite.sk8scott.love. hostmaster.alg15-bad-dnskey.suite.sk8scott.love. 2026121501 300 60 86400 300
+alg15-bad-dnskey.suite.sk8scott.love.	300	IN	NS	ns1.alg15-bad-dnskey.suite.sk8scott.love.
+alg15-bad-dnskey.suite.sk8scott.love.	300	IN	A	192.0.2.10
+alg15-bad-dnskey.suite.sk8scott.love.	300	IN	AAAA	2001:db8::10
+alg15-bad-dnskey.suite.sk8scott.love.	300	IN	TXT	"suite fixture"
+ns1.alg15-bad-dnskey.suite.sk8scott.love.	300	IN	A	192.0.2.53
+www.alg15-bad-dnskey.suite.sk8scott.love.	300	IN	A	192.0.2.80
+alg15-bad-dnskey.suite.sk8scott.love.	300	IN	DNSKEY	257 3 15 fev7I4TVRrgZnzYXc996d1H2w5e6OLefsAexwo1zQ1I=
+alg15-bad-dnskey.suite.sk8scott.love.	300	IN	DNSKEY	256 3 15 KEdNJ34e4sohJz35wbDT5U1ijb2VzzDw08PRC9KenUA=
+alg15-bad-dnskey.suite.sk8scott.love.	300	IN	NSEC	ns1.alg15-bad-dnskey.suite.sk8scott.love. A NS SOA TXT AAAA RRSIG NSEC DNSKEY
+ns1.alg15-bad-dnskey.suite.sk8scott.love.	300	IN	NSEC	www.alg15-bad-dnskey.suite.sk8scott.love. A RRSIG NSEC
+www.alg15-bad-dnskey.suite.sk8scott.love.	300	IN	NSEC	alg15-bad-dnskey.suite.sk8scott.love. A RRSIG NSEC
+alg15-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	A 15 4 300 20270114000000 20261215000000 34220 alg15-bad-dnskey.suite.sk8scott.love. UsRmyNuNrUx36M3l51/gbAXFuwHU06C5e1QXjk+PkdViW3MHetaB+NCtULBI2ePnsF2fGlU1Fu6Hid+LfX7mCQ==
+alg15-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	NS 15 4 300 20270114000000 20261215000000 34220 alg15-bad-dnskey.suite.sk8scott.love. cw30KHazu0OFt3RzUg+jOkfGtt19t/Yl2VicxPiXB0uMGYe7tEyvcsh90N9dmylp3j06XJzuvIwXOUzh7gjFCw==
+alg15-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	SOA 15 4 300 20270114000000 20261215000000 34220 alg15-bad-dnskey.suite.sk8scott.love. y0SYHgSaLYZgePNim4D37B7ctZbIlUjckByg3SGVzt09DY3chKj1t5jF5RH6E6Nmba3ee4AxKijDdqY7EkONDA==
+alg15-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	TXT 15 4 300 20270114000000 20261215000000 34220 alg15-bad-dnskey.suite.sk8scott.love. sHfguyNfi/oKF7hFqmjhtKWAuavXu7BOeMa6XV1I5CKqRFlXFwbdCUS9jTSHFL7ta0/HesCS5V9ptYUcOQwuCA==
+alg15-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	AAAA 15 4 300 20270114000000 20261215000000 34220 alg15-bad-dnskey.suite.sk8scott.love. NvwEIA1+q5uepaRNNzmW++ISlBni3sRBf1nBpcfB1V/3sX0iUKB7T0zBPUM8wNBxrLAMFgCVTM/AYOhKGBWGDA==
+alg15-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	NSEC 15 4 300 20270114000000 20261215000000 34220 alg15-bad-dnskey.suite.sk8scott.love. oHi45dgMARH9eHLi3eptOvSupxWSAFqFKfCdfqpyUSgYfXOjdI4I7XL0A5e08YWMAvv3LcF5LDQApBLsZ9uLBg==
+alg15-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	DNSKEY 15 4 300 20270114000000 20261215000000 16561 alg15-bad-dnskey.suite.sk8scott.love. Ca+m++1SOq8TnP8KzTPPOzmSHGFmSQJKOVOb2ep8RswQYZoZhwQdy7XOtuJH78eQD6fjUZg86mdsQv5pGRm4BA==
+ns1.alg15-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	A 15 5 300 20270114000000 20261215000000 34220 alg15-bad-dnskey.suite.sk8scott.love. hSc9heHmu0kGO5iQIyY00+TrK4TWNuA2SiQT/ssj0AOvQeGMERjHMY9gFECw1TCvQSbIzarOg8zoQzUzAIPYAQ==
+ns1.alg15-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	NSEC 15 5 300 20270114000000 20261215000000 34220 alg15-bad-dnskey.suite.sk8scott.love. +M8rn2IVyNJ9xl/2CQve+jEwRUJpN1Flf3DbGiVuLdljORBBBQ0O3TUuRIhePbIw/WXov9RRQp1H8RzSamVQAw==
+www.alg15-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	A 15 5 300 20270114000000 20261215000000 34220 alg15-bad-dnskey.suite.sk8scott.love. xsDc5tTh21Fo8IjIrGv3jZNFeK5ium2ScsrAKTPg3yXs1ltx/1ydpbFLhBVwmtcvzCdsrSExnfC4c42Cmf/4Cw==
+www.alg15-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	NSEC 15 5 300 20270114000000 20261215000000 34220 alg15-bad-dnskey.suite.sk8scott.love. ZM9G5y9XFe4HQlGIb8JakJRCCQOsJQxuoXd8QfSQyyU8CtUCJ8fzLe/sM/fCN5qaNNR33c8ySa6fshwUd67yAQ==

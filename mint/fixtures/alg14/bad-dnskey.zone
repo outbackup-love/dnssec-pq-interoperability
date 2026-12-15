@@ -1,0 +1,23 @@
+alg14-bad-dnskey.suite.sk8scott.love.	300	IN	SOA	ns1.alg14-bad-dnskey.suite.sk8scott.love. hostmaster.alg14-bad-dnskey.suite.sk8scott.love. 2026121501 300 60 86400 300
+alg14-bad-dnskey.suite.sk8scott.love.	300	IN	NS	ns1.alg14-bad-dnskey.suite.sk8scott.love.
+alg14-bad-dnskey.suite.sk8scott.love.	300	IN	A	192.0.2.10
+alg14-bad-dnskey.suite.sk8scott.love.	300	IN	AAAA	2001:db8::10
+alg14-bad-dnskey.suite.sk8scott.love.	300	IN	TXT	"suite fixture"
+ns1.alg14-bad-dnskey.suite.sk8scott.love.	300	IN	A	192.0.2.53
+www.alg14-bad-dnskey.suite.sk8scott.love.	300	IN	A	192.0.2.80
+alg14-bad-dnskey.suite.sk8scott.love.	300	IN	DNSKEY	257 3 14 sznrYJVuqbpWUW5aV+PUG6K02ch21S13Q/gBXj2s7TZbSqzEfkTwHa4Lqupa0E8b0Bpj1F610d54WlZMegxJ15S+UNh4pakR8QXDqhyv4pFuPGU7i15Fy57ggze9kvnr
+alg14-bad-dnskey.suite.sk8scott.love.	300	IN	DNSKEY	256 3 14 o4AsVZIos/qCqDBfcYAypDztvJpao7H2KGMHY822qaGc/aoBoiQTc/7NA9bXo/5gOHjj5jV7dW3jEXI9N/everBri9/UHxZFF3YdRuuWFDgW4WdiSgXEFPbB875GfYkC
+alg14-bad-dnskey.suite.sk8scott.love.	300	IN	NSEC	ns1.alg14-bad-dnskey.suite.sk8scott.love. A NS SOA TXT AAAA RRSIG NSEC DNSKEY
+ns1.alg14-bad-dnskey.suite.sk8scott.love.	300	IN	NSEC	www.alg14-bad-dnskey.suite.sk8scott.love. A RRSIG NSEC
+www.alg14-bad-dnskey.suite.sk8scott.love.	300	IN	NSEC	alg14-bad-dnskey.suite.sk8scott.love. A RRSIG NSEC
+alg14-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	A 14 4 300 20270114000000 20261215000000 39254 alg14-bad-dnskey.suite.sk8scott.love. x4wBD/WwvCTwFaYFcJcaH0qIj3NaopWUlpaNJkhw8RkKW5ZGD7oCLbTTHsDJpqN6KacxAQRBZ7W/9sDAdFe9lq2g6Kx3e4eMTxL8RrWT8ur2AlBKOaxaFfrAsaj+lw0D
+alg14-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	NS 14 4 300 20270114000000 20261215000000 39254 alg14-bad-dnskey.suite.sk8scott.love. coFXEzN+DoUUQyNmyDwdMSAAKGCL+l425WVgSsitcvDyIgCAUL/aK2Q25OENcx9o3WtrHuWG2y1wPA/DG9MICC4FegkN+XReLPBTwrmuAm+xi7ZsXYIDPk4M56cI5RmU
+alg14-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	SOA 14 4 300 20270114000000 20261215000000 39254 alg14-bad-dnskey.suite.sk8scott.love. FCxEaMEv0z+7vowADqcoi6Zj75c6l+iLjPVYThsKcRghGCPgFtG1CmS2UQbnI32GFDoXUQh4rI0v7VnvlDNLAx8uab0poADOVzMlv3SpoTW5fhc9aCHpeOW5FfTN5Fe5
+alg14-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	TXT 14 4 300 20270114000000 20261215000000 39254 alg14-bad-dnskey.suite.sk8scott.love. Fqfb0zC+x+0mK1++r3lnQiT740ZmVfuNuFHMjV5Pu5gJ2yAeM21isznGD7w4Exqfx0VwQ8TC8ctO8ZWSqWn+UpHTd+lyhTT1ufnLHGwctwYtxwmdq6Xh1QTwp0ppBrOj
+alg14-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	AAAA 14 4 300 20270114000000 20261215000000 39254 alg14-bad-dnskey.suite.sk8scott.love. irgvozPiP+skXn8hXAkBGm+imm3TCyW19YWA8e64rbf/TAdzJq8UpBsbG+OE9YpXcMsDsXKxPA8Cy0+tHQKP1b+fLfFeNvQgHUs1vHZKBP2Axq8okZ0V9uulgAvIP8Q3
+alg14-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	NSEC 14 4 300 20270114000000 20261215000000 39254 alg14-bad-dnskey.suite.sk8scott.love. qKc8fufegGFS35yMwB5E70WWxesSNkvvFXF7fGJZMlYD24lr6f0hRKI6+m1XWLozZW9RURLGnu+iXMtd1C7qZolCUB5yQ1boclxylTwcb83rh5w8bsIkPAM1M6qMmkaU
+alg14-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	DNSKEY 14 4 300 20270114000000 20261215000000 3419 alg14-bad-dnskey.suite.sk8scott.love. MWCVYa05M4p7WNbbj6p0E5q9Cfrrk8x3haoiH/rlhb4qmxavYbSDowj+E+wD9UzDmnJN3xYQaRNnnLWHPeCAWENo1XdpT1XEwbG+IOZFApTK63U+v0ox8XGxRS4hPVY8
+ns1.alg14-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	A 14 5 300 20270114000000 20261215000000 39254 alg14-bad-dnskey.suite.sk8scott.love. e/oGVD8sexIVLGNYTs4fKh5LLp++CTJzKW8yHsMBtW9zcJUujMoze4MR0q5ZPQOhkM7Yg2amN9I1s6bRqm/vF3uGcCXiTgOtnmlm85jnehvmE5Q+jhJo9WV7ZD938ikI
+ns1.alg14-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	NSEC 14 5 300 20270114000000 20261215000000 39254 alg14-bad-dnskey.suite.sk8scott.love. uGmiaLzllkjcfXbiYNBN11LdZET3o3uw1cpGE9tWAEC49SSHPiJA8+lW05bpc6bEL4TXr82lfKHkY2Zj79BeptX05z4t+YPZ7l1/b9s78iBqqip0g+iGvHsN+NwwX04w
+www.alg14-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	A 14 5 300 20270114000000 20261215000000 39254 alg14-bad-dnskey.suite.sk8scott.love. 7nk+kTVBbX0Quw+ZbRomtaeRGUfDvDAVaKtxdYrdXn03KOS9I3kXnXWD1adXhouI2d+52az+gHNH/q2Q+0m/w2EuuHYns4px7Fp+/7+vWTuriRS3wI201Jdez1UE1Du+
+www.alg14-bad-dnskey.suite.sk8scott.love.	300	IN	RRSIG	NSEC 14 5 300 20270114000000 20261215000000 39254 alg14-bad-dnskey.suite.sk8scott.love. X+kivZw1NvqlPLmqymj+m91J4GOPunAUJi3IHGgqM4VTjp8BB4AM/o6ZVwlAeJ8yvUVwpXUEvVYFpcovQE6zfacyChY/2vuRO4LAhGUND8TRBsf8C0VeGSfdziUI0Jqj

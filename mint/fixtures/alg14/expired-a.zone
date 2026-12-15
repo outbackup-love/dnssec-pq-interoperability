@@ -1,0 +1,23 @@
+alg14-expired-a.suite.sk8scott.love.	300	IN	SOA	ns1.alg14-expired-a.suite.sk8scott.love. hostmaster.alg14-expired-a.suite.sk8scott.love. 2026121501 300 60 86400 300
+alg14-expired-a.suite.sk8scott.love.	300	IN	NS	ns1.alg14-expired-a.suite.sk8scott.love.
+alg14-expired-a.suite.sk8scott.love.	300	IN	A	192.0.2.10
+alg14-expired-a.suite.sk8scott.love.	300	IN	AAAA	2001:db8::10
+alg14-expired-a.suite.sk8scott.love.	300	IN	TXT	"suite fixture"
+ns1.alg14-expired-a.suite.sk8scott.love.	300	IN	A	192.0.2.53
+www.alg14-expired-a.suite.sk8scott.love.	300	IN	A	192.0.2.80
+alg14-expired-a.suite.sk8scott.love.	300	IN	DNSKEY	257 3 14 sznrYJVuqbpWUW5aV+PUG6K02ch21S13Q/gBXj2s7TZbSqzEfkTwHa4Lqupa0E8b0Bpj1F610d54WlZMegxJ15S+UNh4pakR8QXDqhyv4pFuPGU7i15Fy57ggze9kvnr
+alg14-expired-a.suite.sk8scott.love.	300	IN	DNSKEY	256 3 14 o4AsVZIos/qCqDBfcYAypDztvJpao7H2KGMHY822qaGc/aoBoiQTc/7NA9bXo/5gOHjj5jV7dW3jEXI9N/everBri9/UHxZFF3YdRuuWFDgW4WdiSgXEFPbB875GfYkC
+alg14-expired-a.suite.sk8scott.love.	300	IN	NSEC	ns1.alg14-expired-a.suite.sk8scott.love. A NS SOA TXT AAAA RRSIG NSEC DNSKEY
+ns1.alg14-expired-a.suite.sk8scott.love.	300	IN	NSEC	www.alg14-expired-a.suite.sk8scott.love. A RRSIG NSEC
+www.alg14-expired-a.suite.sk8scott.love.	300	IN	NSEC	alg14-expired-a.suite.sk8scott.love. A RRSIG NSEC
+alg14-expired-a.suite.sk8scott.love.	300	IN	RRSIG	A 14 4 300 20261214230000 20261214220000 39254 alg14-expired-a.suite.sk8scott.love. l4Wi7p074+7Lj4w8mZsPMWeNGMc2rt7VYWvwnTWu/VTM6+ixbVI3U+KkX8ngrsKII4oA1gJgCstdfa05UesPt8g/rcDdYLgLFUhiiZTlSvpJWOIEfR/VGR4WDnZseycj
+alg14-expired-a.suite.sk8scott.love.	300	IN	RRSIG	NS 14 4 300 20270114000000 20261215000000 39254 alg14-expired-a.suite.sk8scott.love. WiWnZ5wF9uCLeEMtxr+Ak6cXHTG9Es+IWIRRObPbWI3YsrRQMeX7XebCm2Ku3y3AnIlVaiDmnWpxbjic7CM8nPawIv2bpboDIKnshOCXHYyMNNIbzJ9Igl6Is6dq3VEZ
+alg14-expired-a.suite.sk8scott.love.	300	IN	RRSIG	SOA 14 4 300 20270114000000 20261215000000 39254 alg14-expired-a.suite.sk8scott.love. g1OAb5ycv2/qo7eq5lDUB1XH4d9/G7gieU1T6eFRFwda6/ZYpbgO8m1ge2Lbg6QLQ5TFdz4UQ+zS8dSgJLfn7zH7Kx6Ooh3dhyF7xaKZsIYHw5Sz91D/JJWmWGiPCxVW
+alg14-expired-a.suite.sk8scott.love.	300	IN	RRSIG	TXT 14 4 300 20270114000000 20261215000000 39254 alg14-expired-a.suite.sk8scott.love. /CGODM6SN8IqAt7V4jYgtWP1g7DGirfxbLjshMEXwmef6J5ouGiE1+c5WajTTjlLI2Rr586jCYLmlIp7gkUn2eiJxWA4ar+m2vCGmGAOxXFtFAEQnH22WMpp8z1kknbR
+alg14-expired-a.suite.sk8scott.love.	300	IN	RRSIG	AAAA 14 4 300 20270114000000 20261215000000 39254 alg14-expired-a.suite.sk8scott.love. epqhHJL29Z5urh6MZPy1cQRNXvH1GXh90muwasrkz5fIuTM0BfCChRWl6TsYGnkkYuUhef7xeTeL/VvFeO8peZC/kig4kp0jzGuLDpizPAzgnyyi4PWoluJb8lJ/2nZg
+alg14-expired-a.suite.sk8scott.love.	300	IN	RRSIG	NSEC 14 4 300 20270114000000 20261215000000 39254 alg14-expired-a.suite.sk8scott.love. WCvXkH86x8A0bphbPmid5bo1f/6huOxpDsiSuXO22WEgIO0NTpmHMGvvLsy8w0tyVIkEUWxIfh0TOtvPPAzIffTTcAyvm/XMF+0Rj/EllJyHt7tVlcRUh0F8t2/ugu9P
+alg14-expired-a.suite.sk8scott.love.	300	IN	RRSIG	DNSKEY 14 4 300 20270114000000 20261215000000 3419 alg14-expired-a.suite.sk8scott.love. HYBc54+YkbdCzMS9ToKSgdJNivmyMcYVmm90+EcHUL4sRp5olLlkzDqIS1r4ROiJ0C9FcudZaSaH0pdnJKFA9CDRVfijDmC0VWqAUKegfjWvi3Xo+cphsvo2hVcONkmB
+ns1.alg14-expired-a.suite.sk8scott.love.	300	IN	RRSIG	A 14 5 300 20270114000000 20261215000000 39254 alg14-expired-a.suite.sk8scott.love. H8qHzIX67oz9DAnZgFvS2wP4MNn4Qh+1R+zP20N/tXORya1Tq8xSoiQInGyeRzR0d5lD2Oes51kZQbcxdOQFVAUCRP9+hme7EBRrQtMeI082Qyxzm0KVv0iwaw/6rgI9
+ns1.alg14-expired-a.suite.sk8scott.love.	300	IN	RRSIG	NSEC 14 5 300 20270114000000 20261215000000 39254 alg14-expired-a.suite.sk8scott.love. OEtiA7pCmkFF1WSjv+4PhSL97eD0YyUoYtSjp+y8vlGIWeJfDvfNzsbNQT7p33P5UTtfYasx/Nhd4p/72vtbbcidvTzM+avrOt5fnudLm394f8fdnKV7KwpnNN3ln4Fr
+www.alg14-expired-a.suite.sk8scott.love.	300	IN	RRSIG	A 14 5 300 20270114000000 20261215000000 39254 alg14-expired-a.suite.sk8scott.love. iPcMr3oYOE1VXixziSTCsWQrDTaYaxJFGks3fVIteFcZUntUwKkzLu5rp/z2m8pOpP2eoKUJ4Jitbjr64G1pJtQrYnwkPPlGYnrd7VjiTe/ZdPoDc2BBk3EQqudnHzf9
+www.alg14-expired-a.suite.sk8scott.love.	300	IN	RRSIG	NSEC 14 5 300 20270114000000 20261215000000 39254 alg14-expired-a.suite.sk8scott.love. fozv0JN7gPZjL0L9cnuOHQdW2FmFlX+POXlT31ZWpAe2qmkQWTBLIopzB8rvhF1xDU610R6MV47BAwz+VJu+8tnrbFP5wObPG+wmmyhTJH3ALjYBMsSNGK41SiuXdHsO

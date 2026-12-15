@@ -1,0 +1,23 @@
+alg14-future-dnskey.suite.sk8scott.love.	300	IN	SOA	ns1.alg14-future-dnskey.suite.sk8scott.love. hostmaster.alg14-future-dnskey.suite.sk8scott.love. 2026121501 300 60 86400 300
+alg14-future-dnskey.suite.sk8scott.love.	300	IN	NS	ns1.alg14-future-dnskey.suite.sk8scott.love.
+alg14-future-dnskey.suite.sk8scott.love.	300	IN	A	192.0.2.10
+alg14-future-dnskey.suite.sk8scott.love.	300	IN	AAAA	2001:db8::10
+alg14-future-dnskey.suite.sk8scott.love.	300	IN	TXT	"suite fixture"
+ns1.alg14-future-dnskey.suite.sk8scott.love.	300	IN	A	192.0.2.53
+www.alg14-future-dnskey.suite.sk8scott.love.	300	IN	A	192.0.2.80
+alg14-future-dnskey.suite.sk8scott.love.	300	IN	DNSKEY	257 3 14 sznrYJVuqbpWUW5aV+PUG6K02ch21S13Q/gBXj2s7TZbSqzEfkTwHa4Lqupa0E8b0Bpj1F610d54WlZMegxJ15S+UNh4pakR8QXDqhyv4pFuPGU7i15Fy57ggze9kvnr
+alg14-future-dnskey.suite.sk8scott.love.	300	IN	DNSKEY	256 3 14 o4AsVZIos/qCqDBfcYAypDztvJpao7H2KGMHY822qaGc/aoBoiQTc/7NA9bXo/5gOHjj5jV7dW3jEXI9N/everBri9/UHxZFF3YdRuuWFDgW4WdiSgXEFPbB875GfYkC
+alg14-future-dnskey.suite.sk8scott.love.	300	IN	NSEC	ns1.alg14-future-dnskey.suite.sk8scott.love. A NS SOA TXT AAAA RRSIG NSEC DNSKEY
+ns1.alg14-future-dnskey.suite.sk8scott.love.	300	IN	NSEC	www.alg14-future-dnskey.suite.sk8scott.love. A RRSIG NSEC
+www.alg14-future-dnskey.suite.sk8scott.love.	300	IN	NSEC	alg14-future-dnskey.suite.sk8scott.love. A RRSIG NSEC
+alg14-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	A 14 4 300 20270114000000 20261215000000 39254 alg14-future-dnskey.suite.sk8scott.love. bhFzbY/Rhoo4RjrOm6T37GoJRTm34klWX4PHRcfEHDn9JqyTpPwBVKB7qx1yyNCpeVce9SrZ0CidBSCgPPDawrKpw8fGdhg8D0sYpDMX9cDn91wrTntV//XqewlhASkd
+alg14-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	NS 14 4 300 20270114000000 20261215000000 39254 alg14-future-dnskey.suite.sk8scott.love. bIObQXVLzz/phFpFnJKNa1sdAD71co45lkI03fKOUhV5tz6NGUJN7iXL41gQgy8JWl+hn7AabBNjkCuDS7v2K/1ru2gqVx0JNteN2UOgBXF4yxZ8WGCgZ5ZyEU9BcZuh
+alg14-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	SOA 14 4 300 20270114000000 20261215000000 39254 alg14-future-dnskey.suite.sk8scott.love. W0rgOC0yKzS6os1TGgNC4Td+2AtE6e7GoG0rK5siine/kL1K4Nicl+IA/86ibZ3WUwVdjpm1l2Mfhiey/8WNNhtvoxg7kG3siluF38JjBetnXIbHd+Q8q4uG63cr5UCS
+alg14-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	TXT 14 4 300 20270114000000 20261215000000 39254 alg14-future-dnskey.suite.sk8scott.love. Wjr6ska36p2/sItHxZgU56IO2LoyR1pNgWbHm3BH6Gu5bYUdL+AF9/eMQ2vhV1VqAo0aZNepnBiokXrHqrjgGX7oi4gFOfCAOgjl361RNfOx3S1fWlrjqrKQ5KVx+2J2
+alg14-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	AAAA 14 4 300 20270114000000 20261215000000 39254 alg14-future-dnskey.suite.sk8scott.love. oK6Hj+4HP6i7ZRzpaIPkj2neEAbpPqVFiLr8fGmdxNL3nUb+RwrZ6iH5voAdFaEjSmYc88ee55YOAz2GJh1orZ+LOm6WA8feZS3jAkz+MuFyXwnoMgpqJ3fBv2thS0Dy
+alg14-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	NSEC 14 4 300 20270114000000 20261215000000 39254 alg14-future-dnskey.suite.sk8scott.love. BdFHrMYz/nq800DalCrhdxw7Of8AGzh3O+gPYCzdwul1NRnFLA+PSssHrALWUKiVgziQOCrrXwh5TNHUF9LVsU8zaKMiQfPvveHWzut6or0sFU1uT6tCpiLv4t6s6cwb
+alg14-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	DNSKEY 14 4 300 20270114000000 20261222000000 3419 alg14-future-dnskey.suite.sk8scott.love. BR5CKVHcsugHywW6VD7AJRkumI1S9o9egPsB8WgyiIbfQGL8OxoqWc0OEFFQvG4Avkg7Ta4vgsJNl8YS5MblmLeJyGPSv1Q546PG37S1g2xrNoRQx/Nt4NX1W8CYUWuA
+ns1.alg14-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	A 14 5 300 20270114000000 20261215000000 39254 alg14-future-dnskey.suite.sk8scott.love. KPnSo3c15msbZRus4mpSdyu4tmKKE5BVllP1pmuTBPPvfjpd0K6GRel12GYWk5vQn7dW3JIaq1xeMJghffHi3KXFepbcY0YA8e9e1KY9oDfxUrkCnKuvXYmhticuSJFi
+ns1.alg14-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	NSEC 14 5 300 20270114000000 20261215000000 39254 alg14-future-dnskey.suite.sk8scott.love. HuCc4efeVRP3EszWGmW27hryoBkIUEfqmnk85JoxtVwn2A0TUwoSC6w8Bdm9veQyL/Y7h220TMeSNjQ+SMrFF0ZcgQAliUFkoj1vyBYxlv+cRmzH3Guy+o3vmxfg8x9Z
+www.alg14-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	A 14 5 300 20270114000000 20261215000000 39254 alg14-future-dnskey.suite.sk8scott.love. 4NtV8RuoXC2lHc2c95zkg6mybAq/R76W+szbUOqm854YAXNbfllC8d8Pg1la6C9pi+rnAylrUM2yt06cNDZxO835h8gHfDpNiCjdPwDuyQDX5T4V/d+dxmiMWFPMbrS4
+www.alg14-future-dnskey.suite.sk8scott.love.	300	IN	RRSIG	NSEC 14 5 300 20270114000000 20261215000000 39254 alg14-future-dnskey.suite.sk8scott.love. evFvQWFNx3KKxR72pgkREv2oQ5ODjs4agHijCoDzB1q+ZgHep6L7RJ5EKTMdiPlxrmETiNnFjHi/BSj6p1xMJyOx6AZ3lll/1oWlKWSyazaInq30eWMbWWCgFeQbIx4D

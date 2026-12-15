@@ -20,7 +20,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SIGNER = os.path.join(HERE, 'sign-mtl19.py')
 
 from test_rsa_keys import RSA_KSK_PEM, RSA_ZSK_PEM
-from test_ec_keys import EC_P256_KSK_PEM, EC_P256_ZSK_PEM
+from test_ec_keys import (
+    EC_P256_KSK_PEM, EC_P256_ZSK_PEM, EC_P384_KSK_PEM, EC_P384_ZSK_PEM,
+    ED25519_KSK_PEM, ED25519_ZSK_PEM, ED448_KSK_PEM, ED448_ZSK_PEM,
+)
 
 
 def load_signer():
@@ -494,6 +497,147 @@ def main():
     print(out_json)
     print(out_alg8)
     print(out_alg13)
+
+    # Algorithms 7, 10, 14, 15 and 16 vectors.
+    with tempfile.TemporaryDirectory(prefix='alg-vectors-', dir=temp_parent) as td2:
+        def write_vectors(alg, fmt, desc, warning, refs, ksk_pem, zsk_pem,
+                          sign_extra=(), rfc=None):
+            kp = os.path.join(td2, f'alg{alg}-ksk.pem')
+            zp = os.path.join(td2, f'alg{alg}-zsk.pem')
+            open(kp, 'w').write(ksk_pem)
+            open(zp, 'w').write(zsk_pem)
+            signed = os.path.join(args.out_dir, f'vector.test.alg{alg}.signed')
+            ds = os.path.join(args.out_dir, f'vector.test.alg{alg}.ds')
+            cmd = [sys.executable, SIGNER, zone_path, '--algorithm', str(alg),
+                   '--ksk', kp, '--zsk', zp, '--out', signed, '--ds-out', ds,
+                   '--inception', INCEPTION, '--expiration', EXPIRATION,
+                   '--work-dir', td2, '--quiet'] + list(sign_extra)
+            run(cmd)
+            recs, sigs = parse_signed_zone(signed)
+            key_entries = {}
+            for role, path, flags in [('ksk', kp, 257), ('zsk', zp, 256)]:
+                pub = mod.load_key(path, alg)
+                rdata = struct.pack('>HBB', flags, 3, alg) + pub
+                key_entries[role] = {
+                    'role': role, 'flags': flags,
+                    'public_key_hex': pub.hex(),
+                    'public_key_base64': base64.b64encode(pub).decode('ascii'),
+                    'dnskey_rdata_hex': rdata.hex(),
+                    'key_tag': mod.key_tag(rdata),
+                    'ds_sha256_hex': hashlib.sha256(
+                        mod.wire_name('vector.test.') + rdata).hexdigest().upper(),
+                }
+            payload = {
+                'format': fmt,
+                'description': desc,
+                'generated': '2026-12-16',
+                'warning': warning,
+                'references': refs,
+                'openssl': subprocess.run(['openssl', 'version'], capture_output=True,
+                                          text=True).stdout.strip(),
+                'zone': vectors['zone'],
+                'keys': key_entries,
+                f'algorithm{alg}': {
+                    'signed_zone': os.path.basename(signed),
+                    'ds_file': os.path.basename(ds),
+                    'ds_text': open(ds).read(),
+                    'rrsigs': [make_vector_rrsig(recs, r) for r in sigs if r['alg'] == alg],
+                },
+            }
+            if rfc is not None:
+                payload[rfc[0]] = rfc[1]
+            out_path = os.path.join(args.out_dir, f'alg{alg}-vectors.json')
+            with open(out_path, 'w') as f:
+                json.dump(payload, f, indent=2, sort_keys=True)
+                f.write('\n')
+            print(out_path)
+
+        write_vectors(7, 'alg7-vectors-v1',
+                      'DNSSEC algorithm 7 (RSA/SHA-1 NSEC3-SHA1) test vectors',
+                      'Test-only RSA keys in mint/test_rsa_keys.py; not for production use. Algorithm 7 Use Sign is MUST NOT in RFC 9904; test-only signing.',
+                      ['RFC 5155', 'RFC 3110'], RSA_KSK_PEM, RSA_ZSK_PEM,
+                      sign_extra=['--nsec3', '--nsec3-iterations', '0'])
+        # RFC 5702 section 6.2 example (algorithm 10 RSA/SHA-512).
+        rfc10_pub_b64 = (
+            'AwEAAdHoNTOW+et86KuJOWRDp1pndvwb6Y83nSVXXyLA3DLroROUkN6X0O6pnWnjJQuj'
+            'X/AyhqFDxj13tOnD9u/1kTg7cV6rklMrZDtJCQ5PCl/D7QNPsgVsMu1J2Q8gpMpztN'
+            'FLpPBz1bWXjDtaR7ZQBlZ3PFY12ZTSncorffcGmhOL')
+        rfc10_sig_b64 = (
+            'tsb4wnjRUDnB1BUi+t6TMTXThjVnG+eCkWqjvvjhzQL1d0YRoOe0CbxrVDYd0xDtsuJRa'
+            'eUw1ep94PzEWzr0iGYgZBWm/zpq+9fOuagYJRfDqfReKBzMweOLDiNa8iP5g9vMhpuv'
+            '6OPlvpXwm9Sa9ZXIbNl1MBGk0fthPgxdDLw=')
+        rfc10_rr = {'owner': 'www.example.net.', 'ttl': 3600, 'type': 'A',
+                    'rdata': ['192.0.2.91']}
+        rfc10_rsig = {
+            'owner': 'www.example.net.', 'ttl': 3600, 'type': 'RRSIG',
+            'covered': 'A', 'alg': 10, 'labels': 3, 'ottl': 3600,
+            'exp': mod.parse_time('20300101000000'),
+            'inc': mod.parse_time('20000101000000'),
+            'tag': 3740, 'signer': 'example.net.',
+        }
+        rfc10_msg = mod.signed_message([rfc10_rr], rfc10_rsig)
+        write_vectors(10, 'alg10-vectors-v1',
+                      'DNSSEC algorithm 10 (RSA/SHA-512) known-answer vectors',
+                      'Test-only RSA keys in mint/test_rsa_keys.py; not for production use.',
+                      ['RFC 5702', 'RFC 3110'], RSA_KSK_PEM, RSA_ZSK_PEM,
+                      rfc=('rfc5702_6_2', {
+                          'reference': 'RFC 5702 section 6.2',
+                          'owner': 'www.example.net.', 'type_covered': 'A',
+                          'rdata': '192.0.2.91', 'original_ttl': 3600,
+                          'algorithm': 10, 'labels': 3,
+                          'inception': mod.parse_time('20000101000000'),
+                          'expiration': mod.parse_time('20300101000000'),
+                          'key_tag': 3740, 'signer': 'example.net.',
+                          'rrsig_rdata_wo_sig_hex': mod.make_rrsig_rdata_wo_sig(rfc10_rsig).hex(),
+                          'signed_message_hex': rfc10_msg.hex(),
+                          'public_key_base64': rfc10_pub_b64,
+                          'public_key_hex': base64.b64decode(rfc10_pub_b64).hex(),
+                          'signature_base64': rfc10_sig_b64,
+                          'signature_hex': base64.b64decode(rfc10_sig_b64).hex(),
+                      }))
+        rfc14_pub_b64 = (
+            'xKYaNhWdGOfJ+nPrL8/arkwf2EY3MDJ+SErKivBVSum1w/egsXvSADtNJhyem5RCOpgQ'
+            '6K8X1DRSEkrbYQ+OB+v8/uX45NBwY8rp65F6Glur8I/mlVNgF6W/qTI37m40')
+        rfc14_sig_b64 = (
+            '/L5hDKIvGDyI1fcARX3z65qrmPsVz73QD1Mr5CEqOiLP95hxQouuroGCeZOvzFaxsT8'
+            'Glr74hbavRKayJNuydCuzWTSSPdz7wnqXL5bdcJzusdnI0RSMROxxwGipWcJm')
+        rfc14_rr = {'owner': 'www.example.net.', 'ttl': 3600, 'type': 'A',
+                    'rdata': ['192.0.2.1']}
+        rfc14_rsig = {
+            'owner': 'www.example.net.', 'ttl': 3600, 'type': 'RRSIG',
+            'covered': 'A', 'alg': 14, 'labels': 3, 'ottl': 3600,
+            'exp': mod.parse_time('20100909102025'),
+            'inc': mod.parse_time('20100812102025'),
+            'tag': 10771, 'signer': 'example.net.',
+        }
+        rfc14_msg = mod.signed_message([rfc14_rr], rfc14_rsig)
+        write_vectors(14, 'alg14-vectors-v1',
+                      'DNSSEC algorithm 14 (ECDSA P-384/SHA-384) known-answer vectors',
+                      'Test-only ECDSA P-384 private keys in mint/test_ec_keys.py; not for production use. Signatures are randomised, so regeneration is not byte-identical.',
+                      ['RFC 6605'], EC_P384_KSK_PEM, EC_P384_ZSK_PEM,
+                      rfc=('rfc6605_6_2', {
+                          'reference': 'RFC 6605 section 6.2',
+                          'owner': 'www.example.net.', 'type_covered': 'A',
+                          'rdata': '192.0.2.1', 'original_ttl': 3600,
+                          'algorithm': 14, 'labels': 3,
+                          'inception': mod.parse_time('20100812102025'),
+                          'expiration': mod.parse_time('20100909102025'),
+                          'key_tag': 10771, 'signer': 'example.net.',
+                          'rrsig_rdata_wo_sig_hex': mod.make_rrsig_rdata_wo_sig(rfc14_rsig).hex(),
+                          'signed_message_hex': rfc14_msg.hex(),
+                          'public_key_base64': rfc14_pub_b64,
+                          'public_key_hex': base64.b64decode(rfc14_pub_b64).hex(),
+                          'signature_base64': rfc14_sig_b64,
+                          'signature_hex': base64.b64decode(rfc14_sig_b64).hex(),
+                      }))
+        write_vectors(15, 'alg15-vectors-v1',
+                      'DNSSEC algorithm 15 (Ed25519) known-answer vectors',
+                      'Test-only Ed25519 private keys in mint/test_ec_keys.py; not for production use.',
+                      ['RFC 8080', 'RFC 8032'], ED25519_KSK_PEM, ED25519_ZSK_PEM)
+        write_vectors(16, 'alg16-vectors-v1',
+                      'DNSSEC algorithm 16 (Ed448) known-answer vectors',
+                      'Test-only Ed448 private keys in mint/test_ec_keys.py; not for production use.',
+                      ['RFC 8080', 'RFC 8032'], ED448_KSK_PEM, ED448_ZSK_PEM)
 
 
 if __name__ == '__main__':
