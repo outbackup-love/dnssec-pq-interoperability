@@ -1,0 +1,68 @@
+# Public test zones
+
+The `sk8scott.love` test family is served by patched NSD on Kenzie (IPv4, IPv6 and tailnet) and delegated through Porkbun to `ns-mtl.sk8scott.love.` with TTL 300. Every zone publishes RFC 8976 ZONEMD SIMPLE SHA-384 and SHA-512 records signed by its ZSKs. Baseline zones are re-signed by the weekly signer except `rollover19`, which is held for its stage contract; feature and failure zones are static fixtures.
+
+## Baseline zones
+
+| Zone | Algorithms | Role | Keys / notes |
+|---|---|---|---|
+| `quanta-classic.sk8scott.love` | 13+18+19 | Triple-algorithm baseline | Three KSK/ZSK pairs; all three resolver paths. |
+| `quantum-jewels.sk8scott.love` | 18+19 | Dual post-quantum baseline | DS 18 and DS 19; Cloudflare uses alg 18. |
+| `nineteen.sk8scott.love` | 19 | Algorithm-19-only baseline | KSK `52625`, ZSK `46255`. |
+| `eighteen.sk8scott.love` | 18 | Algorithm-18-only baseline | KSK `8449`, ZSK `31530`. |
+| `3teen-9teen.sk8scott.love` | 13+19 | Classical + post-quantum baseline | KSK/ZSK `22257`/`61585`, `64905`/`38278`. |
+| `rollover19.sk8scott.love` | 19 | KSK rollover zone | Active KSK `22027`, ZSK `33421`; DS2 `22027`; rollback key retained. |
+
+## Feature zones
+
+All are static fixtures signed with the Mint signer; these zones are valid.
+
+| Zone | Algorithms | Feature | Expected at patched Unbound |
+|---|---|---|---|
+| `nsec3-18.sk8scott.love` | 18 | NSEC3 denial of existence | Secure, NSEC3 proof |
+| `nsec3-19.sk8scott.love` | 19 | NSEC3 denial of existence | Secure, NSEC3 proof |
+| `wildcard18.sk8scott.love` | 18 | Signed `*` A record | `anything.<zone>` secure |
+| `wildcard19.sk8scott.love` | 19 | Signed `*` A record | `anything.<zone>` secure |
+
+## Failure and policy zones
+
+All are static fixtures signed with the Mint signer.
+
+| Zone | Algorithms | Fault | Expected at patched Unbound |
+|---|---|---|---|
+| `bad-ds18.sk8scott.love` | 18 | Wrong published DS digest | `www` bogus |
+| `bad-ds19.sk8scott.love` | 19 | Wrong published DS digest | `www` bogus |
+| `bad-key18.sk8scott.love` | 18 | DNSKEY RRSIG 18 corrupted | `www` bogus |
+| `bad-key19.sk8scott.love` | 19 | DNSKEY RRSIG 19 corrupted | `www` bogus |
+| `cccp18.sk8scott.love` | 18 | `www` A RRSIG 18 corrupted | `www` bogus |
+| `cccp19.sk8scott.love` | 19 | `www` A RRSIG 19 corrupted | `www` SERVFAIL |
+| `cccp13-19.sk8scott.love` | 13+19 | `www` A RRSIG 19 corrupted; 13 valid | `www` bogus under harden |
+| `downgrade-pq.sk8scott.love` | 18+19 | `www` A RRSIG 19 corrupted; 18 valid | `www` bogus under harden |
+| `downgrade19.sk8scott.love` | 13+19 | `www` A RRSIG 19 omitted; 13 valid | `www` bogus under harden |
+| `upgrade19.sk8scott.love` | 13+19 | `www` A RRSIG 13 corrupted; 19 valid | `www` bogus under harden |
+| `reverse-pq.sk8scott.love` | 18+19 | `www` A RRSIG 18 corrupted; 19 valid | `www` bogus under harden |
+| `expired18.sk8scott.love` | 18 | Apex A RRSIG expired | Apex A bogus; `www` secure |
+| `expired19.sk8scott.love` | 19 | Apex A RRSIG expired | Apex A bogus; `www` secure |
+| `future18.sk8scott.love` | 18 | Apex A RRSIG inception +7 days | Apex A bogus; `www` secure |
+| `future19.sk8scott.love` | 19 | Apex A RRSIG inception +7 days | Apex A bogus; `www` secure |
+
+## Resolver matrix
+
+`mint/resolver-matrix.py` queries a zone list through all configured resolvers and writes `matrix.json` and `matrix.md`. The repository includes a 25-zone snapshot across:
+
+- authoritative Kenzie NSD;
+- patched Unbound 1.21.0 with `harden-algo-downgrade: yes`;
+- Cloudflare 1.1.1.1, Google 8.8.8.8 and Quad9 9.9.9.9;
+- stock BIND 9.21.28 and stock Unbound 1.21.0.
+
+Observed resolver classes:
+
+| Resolver | Observed validation | Behavior summary |
+|---|---|---|
+| Patched Unbound 1.21.0 | 13, 18, 19 | Returns `ad` on all 10 valid zones; `SERVFAIL` on all 15 failure/policy zones with harden on. |
+| Cloudflare 1.1.1.1 | 13, 18 | Validates alg 13 and 18 paths; alg-19-only zones return insecure or EDE 1. |
+| Google 8.8.8.8, Quad9 9.9.9.9 | 13 | Return `ad` only where a valid alg-13 path exists. |
+| Stock BIND 9.21.28 | 13, 18 | Validates alg 18 and 13 paths; no alg 19. |
+| Stock Unbound 1.21.0 | 13 | Validates alg 13 path; treats alg 18/19 as unsupported. |
+
+Record-type and ZONEMD results are captured in `evidence/alg19-resolver-matrix-20261215-refresh/` and `evidence/alg19-zonemd-20261215/`.

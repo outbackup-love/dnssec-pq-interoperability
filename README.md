@@ -1,108 +1,159 @@
-# DNSSEC post-quantum interoperability — algorithms 7, 8, 10, 13–16, 18 and 19
+# DNSSEC toolkit — algorithms 7, 8, 10, 13–16, 18 and 19
 
 [![CI](https://github.com/outbackup-love/dnssec-pq-interoperability/actions/workflows/ci.yml/badge.svg)](https://github.com/outbackup-love/dnssec-pq-interoperability/actions/workflows/ci.yml)
 
-Lab material for DNSSEC algorithms 7 (RSA/SHA-1 NSEC3), 8 (RSA/SHA-256),
-10 (RSA/SHA-512), 13 (ECDSA P-256), 14 (ECDSA P-384), 15 (Ed25519),
-16 (Ed448), 18 (ML-DSA-44) and 19 (MTL-ML-DSA-44): independent signer,
-offline verifiers, deterministic vectors, failure/policy fixtures, rollover
-tooling and public test-zone evidence.
+An independent DNSSEC signer, offline verifier and interoperability test kit for classical and post-quantum algorithms. It is written in Python and checks cryptographic primitives through OpenSSL without Verisign MTL, ldns, NSD or Unbound code in the Mint or Assay.
 
-No production keys, credentials or customer data are in this repository.
-Test-only seeds and keys in `mint/test_rsa_keys.py` and
-`mint/test_ec_keys.py` are public test material; do not use them for real
-zones.
+No production keys, credentials or customer data are in this repository. Test-only keys and seeds under `mint/` are public test material and must not be used for real zones.
 
-## Contents
+## What the toolkit does
 
-- `mint/` — standalone Python signer (`sign-mtl19.py`), vectors, symmetric
-  failure fixtures, mixed-algorithm policy fixtures, rollover fixtures and
-  live/lab controllers. See `mint/README.md`.
-- `dns_rdata.py` — shared canonical RDATA wire codec for Mint, Assay and
-  ZONEMD, covering DNSSEC and service-authentication records.
-- `assay/` — offline verifiers `verify-mtl19.py`, `verify-chain.py` and
-  `verify-zonemd.py`, plus regression tests and root anchors.
-- `tests/` — service-authentication record tests and `differential.py`
-  comparisons against cryptography, BIND, liboqs and patched ldns.
-- `patches/` — Verisign MTL/ldns/NSD/Unbound patches used for the public
-  lab zones: cSHAKE128 for draft-05, algorithm 19 constants, full-only
-  signing/serving and the OpenSSL 4 build fix.
-- `docs/` — algorithm roadmap, patch audit, public test zones, ZONEMD and
-  rollover notes.
-- `evidence/` — public snapshots with signed zones, queries, logs, reports
-  and SHA-256 manifests. No private keys.
-- `LICENSE`, `LICENSES/` — BSD 3-Clause for original work; upstream licences
-  and notices for patched projects.
+| Routine | Entry point | Capability |
+|---|---|---|
+| **Mint** | `mint/sign-mtl19.py` | Sign zones for algorithms 7, 8, 10, 13, 14, 15, 16, 18 and 19; KSK/ZSK or CSK; mixed algorithms; NSEC or NSEC3; DS/CDS/CDNSKEY; ZONEMD; rollover key states; injected test faults. |
+| **Assay** | `assay/verify-mtl19.py` | Verify every RRSIG, DS digest, DNSKEY/RRSIG semantics, strict canonical input and NSEC/NSEC3 denial chains; structured status and `--json` output. |
+| **Chain verifier** | `assay/verify-chain.py` | Walk live DNS from root trust anchors through parent zones to a child zone; bind DS matches to exact DNSKEY RDATA and verify the child zone. |
+| **ZONEMD verifier** | `assay/verify-zonemd.py` | Recompute RFC 8976 SIMPLE SHA-384 and SHA-512 zone digests and validate apex ZONEMD records. |
+| **RDATA codec** | `dns_rdata.py` | Shared canonical wire encoding for DNSSEC records and service-authentication types including TLSA, SMIMEA, SSHFP, OPENPGPKEY, CERT, NAPTR, HTTPS and SVCB. |
+| **Vectors and fixtures** | `mint/vectors/`, `mint/fixtures/`, `mint/policy-fixtures/`, `mint/rollover-lab/` | Known-answer vectors, symmetric failure fixtures, mixed-algorithm policy fixtures and rollover stages with reproducible generators and validators. |
+| **Differential tests** | `tests/differential.py` | Compare Mint and Assay against Python cryptography, liboqs, BIND `dnssec-verify` and patched ldns. |
+| **Service-auth tests** | `tests/test-service-auth.py` | Sign and verify zones carrying TLSA, SMIMEA, SSHFP, OPENPGPKEY, CERT, DNAME, NAPTR, URI, HINFO, RP, HTTPS and SVCB records; check exact wire bytes and malformed input rejection. |
 
-## Status
+## Quick start
 
-- **Mint and Assay:** algorithms 7, 8, 10, 13, 14, 15, 16, 18 and 19;
-  `DS` (43), `CDS` (59) and `CDNSKEY` (60) RRsets; NSEC/NSEC3; ZONEMD
-  SHA-384/SHA-512; mixed algorithm zones; rollover states. Algorithm 7
-  signing is test-only (RFC 9904 Use Sign MUST NOT).
-- **Tests:** vector checks 87 for algorithms 18/19, 34 for 7, 39 for 8,
-  37 for 10, 35 for 13, 35 for 14 and 38 each for 15/16; 90 symmetric
-  fixture scenarios (10 each for 7/8/10/13/14/15/16/18/19); 11 mixed policy
-  scenarios; `assay/test-verifier.py` runs 28 checks including CDS/CDNSKEY
-  round-trip, new algorithms, JSON result, ZONEMD apex handling and denial
-  chains; `tests/test-service-auth.py` passes 30 checks.
-- **Assay:** verifies every RRSIG for 7/8/10/13/14/15/16/18/19, DS
-  digests and the chain from root anchors; verifies NSEC/NSEC3 denial chains
-  and bitmaps; enforces DNSKEY/RRSIG semantics; strict canonical zone parsing;
-  separate `CHAIN`, `CRYPTO`, `COVERAGE` and `DENIAL` status lines; `--json`
-  structured results; DS matching without SEP flag requirement.
-- **Wire validation:** Mint zones are served by stock NSD 4.10.1 and
-  validated by patched Unbound 1.21.0 with
-  `MTL signature (19) - Full Signature Verification SUCCESS!`.
-- **Rollover:** 16/16 loopback lab stages, 8/8 live `.polkadot` stages with
-  rollback/restore, 9/9 cached-Unbound recovery checks, and public
-  `rollover19.sk8scott.love` cycle S0–S5 (5/5 stages PASS). Final public
-  tags: K2 `22027`, Z1 `33421`; DS2 `22027`; K1 `12597` retired and
-  retained for rollback.
-- **Public zones:** 25 `sk8scott.love` test zones (10 valid, 15
-  failure/policy) with RFC 8976 ZONEMD SHA-384/SHA-512; `cccp19` is the
-  corrupted-RRSIG control. Resolver matrix covers seven resolvers.
-  Details: `docs/ALG19-TEST-ZONES.md` and
-  `evidence/alg19-resolver-matrix-20261215-refresh/`.
-- **CDS/CDNSKEY:** public offline evidence in
-  `evidence/cds-cdnskey-20261215/`.
-- **Record coverage and differential testing:** shared `dns_rdata.py` covers
-  TLSA, SMIMEA, SSHFP, OPENPGPKEY, CERT, DNAME, NAPTR, URI, HINFO, RP,
-  HTTPS/SVCB and existing DNSSEC records. `tests/test-service-auth.py` passes
-  30 checks; `tests/differential.py` passes 21 checks against cryptography,
-  BIND 9.21.28, liboqs and patched ldns. Evidence:
-  `evidence/differential-20261216/`; coverage: `docs/RECORD-COVERAGE.md`.
+### 1. Sign a zone
 
-## Limits
+Minimal unsigned zone:
 
-- Algorithms 18 and 19 are Internet-Draft code points (`MAY` sign/validate
-  in the IANA registry); algorithm 19 follows
-  `draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05`.
-- Public test zones use the patched Verisign fork; the Mint is the
-  independent signer. Current supported set: 7, 8, 10, 13, 14, 15, 16,
-  18, 19. Target set: 7, 8, 10, 13–19, 23; remaining 17 and 23. See
-  `docs/ALGORITHMS.md`.
-- The Mint is a lab signer, not an HSM or production signer. Patched
-  Verisign forks are POC code.
-- No priority or third-party audit claim is made; see `CLAIMS.md`.
-- Raw evidence logs and configs keep their captured lab paths; portable
-  commands live under `mint/` and `assay/`.
+```dns
+$ORIGIN example.test.
+$TTL 300
+@ IN SOA ns1.example.test. hostmaster.example.test. 2026121501 300 60 86400 300
+@ IN NS ns1.example.test.
+@ IN A 192.0.2.10
+ns1 IN A 192.0.2.53
+www IN A 192.0.2.80
+```
 
-## Quick checks
+Generate test keys and sign with algorithm 19, NSEC or NSEC3, and both ZONEMD hashes:
 
 ```sh
-python3 mint/verify-vectors.py --work-dir ./work
-for alg in 7 8 10 13 14 15 16; do
+openssl genpkey -algorithm ML-DSA-44 -out ksk.pem
+openssl genpkey -algorithm ML-DSA-44 -out zsk.pem
+python3 mint/sign-mtl19.py example.zone \
+  --algorithm 19 --ksk ksk.pem --zsk zsk.pem \
+  --out example.signed --ds-out example.ds \
+  --zonemd sha384 --zonemd sha512
+```
+
+Mixed algorithms use repeatable `--alg-key ALG:KSK[:ZSK]`:
+
+```sh
+python3 mint/sign-mtl19.py example.zone \
+  --alg-key 13:p256.pem --alg-key 18:ksk18.pem:zsk18.pem \
+  --alg-key 19:ksk19.pem:zsk19.pem \
+  --nsec3 --zonemd sha384 --zonemd sha512 \
+  --out example.signed --ds-out example.ds
+```
+
+### 2. Verify the signed zone
+
+```sh
+python3 assay/verify-mtl19.py example.signed \
+  --require-algorithms 19 --json
+python3 assay/verify-zonemd.py --require-all example.signed
+```
+
+Assay checks every RRSIG, the DS digest, DNSKEY/RRSIG semantics, the strict canonical input format and the NSEC/NSEC3 denial chain. Its status lines are `CRYPTO`, `COVERAGE`, `DENIAL`, `CHAIN` (or `CHAIN NOT_CHECKED`), `ZONEMD` (or `ZONEMD NOT_CHECKED`) and `PASS`/`FAIL`; `--json` appends explicit boolean fields.
+
+### 3. Verify a live chain
+
+```sh
+python3 assay/verify-chain.py path/to/child.signed --json
+```
+
+The chain verifier starts from `assay/root-anchors.txt`, validates parent DS and DNSKEY RRsets, matches DS records to exact child DNSKEY RDATA and passes the child zone to the Assay.
+
+### 4. Try fixtures and regression checks
+
+```sh
+for alg in 7 8 10 13 14 15 16 19; do
   python3 mint/verify-vectors.py "mint/vectors/alg${alg}-vectors.json" --work-dir ./work
 done
 python3 assay/test-verifier.py --work-dir ./work/assay-tests
 python3 tests/test-service-auth.py --work-dir ./work/service-auth
-python3 assay/verify-mtl19.py mint/vectors/vector.test.alg8.signed \
-  --at-time 20261220000000 --require-algorithms 8
-python3 assay/verify-mtl19.py mint/vectors/vector.test.alg19.signed \
-  --at-time 20261220000000 --require-algorithms 19
-python3 mint/gen-vectors.py --out-dir ./vectors-new --work-dir ./work
 ```
 
-Fixture validation needs patched NSD/Unbound builds; see `BUILD.md`.
-See also `CLAIMS.md`, `docs/ALGORITHMS.md` and `docs/ALG19-AUDIT.md`.
+See `docs/TESTING.md` for fixture validation, differential checks and the full test matrix.
+
+## Supported algorithms
+
+| Alg | Name | Reference | Signing/verification notes |
+|---:|---|---|---|
+| 7 | RSA/SHA-1 NSEC3-SHA1 | RFC 5155 | Test-only signing; RFC 9904 Use Sign is MUST NOT. |
+| 8 | RSA/SHA-256 | RFC 5702 | RFC 3110 DNSKEY encoding; SHA-256 DS. |
+| 10 | RSA/SHA-512 | RFC 5702 | Same RSA key format as alg 8. |
+| 13 | ECDSA P-256/SHA-256 | RFC 6605 | 64-octet key and signature. |
+| 14 | ECDSA P-384/SHA-384 | RFC 6605 | 96-octet key and signature. |
+| 15 | Ed25519 | RFC 8080 | 32-octet key, 64-octet signature. |
+| 16 | Ed448 | RFC 8080 | 57-octet key, 114-octet signature. |
+| 18 | ML-DSA-44 | `draft-westerbaan-dnssec-mldsa` | 1,312-octet key, 2,420-octet signature. |
+| 19 | MTL-ML-DSA-44 | `draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05` | Full `0x01` MTL signatures with cSHAKE128 Merkle ladders. |
+
+Algorithms 17 (SM2/SM3) and 23 (GOST R 34.10-2012) are not implemented. Details, vector sizes and test commands: `docs/ALGORITHMS.md`.
+
+## Supported record types
+
+The shared codec and both readers/writers cover:
+
+`A`, `AAAA`, `NS`, `CNAME`, `SOA`, `HINFO`, `PTR`, `MX`, `TXT`, `RP`, `SRV`, `NAPTR`, `CERT`, `DNAME`, `DS`, `SSHFP`, `RRSIG`, `NSEC`, `DNSKEY`, `NSEC3`, `NSEC3PARAM`, `TLSA`, `SMIMEA`, `CDS`, `CDNSKEY`, `OPENPGPKEY`, `ZONEMD`, `SVCB`, `HTTPS`, `URI`, `CAA`.
+
+See `docs/RECORD-COVERAGE.md` for wire details, validation scope and service-authentication examples.
+
+## Repository map
+
+| Path | Purpose |
+|---|---|
+| `mint/sign-mtl19.py` | Independent DNSSEC signer. |
+| `mint/vectors/` | Known-answer vectors and signed vector zones. |
+| `mint/fixtures/` | Symmetric per-algorithm failure fixtures and reports. |
+| `mint/policy-fixtures/` | Mixed-algorithm policy fixtures. |
+| `mint/rollover-lab/` | Local KSK rollover stages. |
+| `mint/rollover/` | Rollover controllers, stage validator and cached-recovery probe. |
+| `mint/gen-*.py`, `mint/validate-*.py`, `mint/verify-vectors.py` | Generators and validators. |
+| `assay/verify-mtl19.py` | Offline zone/RRSIG/denial verifier. |
+| `assay/verify-chain.py` | Live root-to-child chain verifier. |
+| `assay/verify-zonemd.py` | RFC 8976 ZONEMD verifier. |
+| `dns_rdata.py` | Shared canonical RDATA codec. |
+| `tests/` | Service-authentication and differential tests. |
+| `patches/` | Verisign MTL/ldns/NSD/Unbound fork patches for the public lab stack. |
+| `docs/` | Tool reference, algorithms, record coverage, testing, patches, rollover, test zones and ZONEMD. |
+| `evidence/` | Archived signed-zone captures, queries, logs, reports and SHA-256 manifests. No private keys. |
+| `LICENSE`, `LICENSES/` | BSD 3-Clause for original work plus upstream notices for patches. |
+
+## Documentation
+
+- [`docs/WORKFLOWS.md`](docs/WORKFLOWS.md) — task-oriented recipes for signing, verification, failure fixtures, policy tests, rollover, CDS/CDNSKEY, denial proofs, ZONEMD and service-auth records.
+- [`docs/TOOLS.md`](docs/TOOLS.md) — command reference for Mint, Assay, chain verifier, ZONEMD verifier and RDATA codec.
+- [`docs/ALGORITHMS.md`](docs/ALGORITHMS.md) — algorithm formats, references, vectors and limits.
+- [`docs/RECORD-COVERAGE.md`](docs/RECORD-COVERAGE.md) — supported record types and validation scope.
+- [`docs/TESTING.md`](docs/TESTING.md) — vectors, fixtures, policy tests, differential checks and evidence guide.
+- [`docs/TEST-ZONES.md`](docs/TEST-ZONES.md) — public `sk8scott.love` test-zone roles and failure fixtures.
+- [`docs/PATCHES.md`](docs/PATCHES.md) — Verisign fork patch details and verification.
+- [`docs/ROLLOVER.md`](docs/ROLLOVER.md) — rollover tools, stage model, cache behavior and public rollover zone.
+- [`docs/ZONEMD.md`](docs/ZONEMD.md) — RFC 8976 support and commands.
+- [`BUILD.md`](BUILD.md) — build, validation and patched-stack instructions.
+- [`CLAIMS.md`](CLAIMS.md) — what the toolkit demonstrates and what it does not claim.
+
+## Limits
+
+- Algorithms 18 and 19 are Internet-Draft code points; algorithm 19 follows `draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05`.
+- Algorithm 7 signing is for test fixtures only.
+- The Mint is a lab signer, not an HSM or production signer. The patched Verisign forks are proof-of-concept code used for public lab zones.
+- The Assay verifies record and signature correctness offline; application-layer checks (certificate hash matching, SSH key matching, OpenPGP packet parsing) are separate concerns.
+- No third-party audit or priority claim is made.
+- Evidence directories keep captured lab paths; portable commands live under `mint/`, `assay/` and `tests/`.
+
+## License
+
+BSD 3-Clause for original work; upstream licence texts and notices for patches are in `LICENSES/`.

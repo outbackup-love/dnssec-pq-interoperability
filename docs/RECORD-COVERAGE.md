@@ -1,74 +1,63 @@
-# DNS record-type coverage — 2026-12-16
+# DNS record coverage
 
-The shared RDATA codec is `dns_rdata.py`, used by `mint/sign-mtl19.py`,
-`assay/verify-mtl19.py` and `assay/verify-zonemd.py`. Mint parses
-presentation records, Assay validates presentation and signature coverage,
-and `verify-zonemd.py` uses the same wire encoding for ZONEMD digests.
+The shared canonical RDATA codec is `dns_rdata.py`, imported by `mint/sign-mtl19.py`, `assay/verify-mtl19.py` and `assay/verify-zonemd.py`. Mint parses input records and emits canonical wire RDATA; Assay validates presentation, wire structure and signature coverage; `verify-zonemd.py` hashes the same canonical records.
 
-## Supported input and verification types
+## Supported record types
 
-| Type | Code | Mint sign | Assay verify | Service use |
-|---|---:|---|---|---|
-| A | 1 | yes | yes | IPv4 |
-| NS | 2 | yes | yes | delegation |
-| CNAME | 5 | yes | yes | alias |
-| SOA | 6 | yes | yes | zone apex |
-| HINFO | 13 | yes | yes | host metadata |
-| PTR | 12 | yes | yes | reverse |
-| MX | 15 | yes | yes | mail |
-| TXT | 16 | yes | yes | policy/records |
-| RP | 17 | yes | yes | responsible person |
-| AAAA | 28 | yes | yes | IPv6 |
-| SRV | 33 | yes | yes | service location |
-| NAPTR | 35 | yes | yes | service discovery |
-| CERT | 37 | yes | yes | certificate/key record |
-| DNAME | 39 | yes | yes | subtree redirect |
-| DS | 43 | yes | yes | parent trust |
-| SSHFP | 44 | yes | yes | SSH host fingerprints |
-| RRSIG | 46 | emitted | verified | DNSSEC signatures |
-| NSEC | 47 | emitted | verified | denial |
-| DNSKEY | 48 | emitted | verified | zone keys |
-| NSEC3 | 50 | emitted | verified | denial |
-| NSEC3PARAM | 51 | emitted | verified | NSEC3 params |
-| TLSA | 52 | yes | yes | DANE TLS |
-| SMIMEA | 53 | yes | yes | DANE S/MIME |
-| CDS | 59 | yes | yes | child DS signal |
-| CDNSKEY | 60 | yes | yes | child key signal |
-| OPENPGPKEY | 61 | yes | yes | OpenPGP key |
-| ZONEMD | 63 | emitted | digest | zone digest |
-| SVCB | 64 | yes | yes | service binding |
-| HTTPS | 65 | yes | yes | HTTPS service binding |
-| URI | 256 | yes | yes | URI discovery |
-| CAA | 257 | yes | yes | CA authorization |
-
-## Denial proofs
-
-`assay/verify-mtl19.py` validates NSEC circular owner order and type
-bitmaps, and NSEC3PARAM/hash/iteration/salt consistency, name-to-hash
-coverage, hash chain order and bitmaps. `DENIAL` reports `PASS`/`FAIL`;
-`verify-chain.py` consumes `denial_ok` from child JSON. Tampered NSEC next
-names and NSEC3 next hashes fail denial checks in `assay/test-verifier.py`.
+| Type | Code | Mint input | Assay verify | ZONEMD wire | Notes |
+|---|---:|---|---|---|---|
+| A | 1 | yes | yes | yes | IPv4 |
+| NS | 2 | yes | yes | yes | Delegation |
+| CNAME | 5 | yes | yes | yes | Alias |
+| SOA | 6 | yes | yes | yes | Zone apex |
+| HINFO | 13 | yes | yes | yes | CPU / OS strings |
+| PTR | 12 | yes | yes | yes | Reverse name |
+| MX | 15 | yes | yes | yes | Mail exchange |
+| TXT | 16 | yes | yes | yes | Character strings |
+| RP | 17 | yes | yes | yes | Responsible person |
+| AAAA | 28 | yes | yes | yes | IPv6 |
+| SRV | 33 | yes | yes | yes | Service location |
+| NAPTR | 35 | yes | yes | yes | Service discovery |
+| CERT | 37 | yes | yes | yes | Certificate/key record |
+| DNAME | 39 | yes | yes | yes | Subtree redirect |
+| DS | 43 | yes | yes | yes | Parent trust |
+| SSHFP | 44 | yes | yes | yes | SSH host fingerprint |
+| RRSIG | 46 | emitted | verified | yes | Signature RR |
+| NSEC | 47 | emitted | verified | yes | Denial chain |
+| DNSKEY | 48 | emitted | verified | yes | Zone keys |
+| NSEC3 | 50 | emitted | verified | yes | Hashed denial chain |
+| NSEC3PARAM | 51 | emitted | verified | yes | NSEC3 parameters |
+| TLSA | 52 | yes | yes | yes | DANE TLS association |
+| SMIMEA | 53 | yes | yes | yes | DANE S/MIME association |
+| CDS | 59 | yes | yes | yes | Child DS signal |
+| CDNSKEY | 60 | yes | yes | yes | Child DNSKEY signal |
+| OPENPGPKEY | 61 | yes | yes | yes | OpenPGP key blob |
+| ZONEMD | 63 | emitted | digest | excluded at apex | RFC 8976 zone digest |
+| SVCB | 64 | yes | yes | yes | Service binding |
+| HTTPS | 65 | yes | yes | yes | HTTPS service binding |
+| URI | 256 | yes | yes | yes | URI discovery |
+| CAA | 257 | yes | yes | yes | CA authorization |
 
 ## Validation scope
 
-- Mint validates each presentation record while parsing and emits canonical
-  wire RDATA.
-- Assay `verify-mtl19.py` strictly parses record fields, verifies every RRSIG
-  over the canonical RRset and checks DNSKEY/DS/chain semantics.
-- `verify-zonemd.py` computes RFC 8976 SIMPLE SHA-384/SHA-512 digests over the
-  same canonical wire records, excluding apex ZONEMD and its RRSIG.
-- Application-layer payload checks (for example matching a TLSA hash to a
-  specific certificate, an SSHFP to an SSH host key, or an OPENPGPKEY to a
-  parsed OpenPGP key) remain separate from DNSSEC verification. The
-  service-auth test checks exact wire bytes for these types and signs/verifies
-  them through Mint, Assay, BIND and patched ldns.
+- **Mint** parses and validates presentation records, resolves relative names for name-bearing types, emits canonical wire RDATA and builds NSEC/NSEC3 bitmaps from all types present.
+- **Assay** `verify-mtl19.py` strictly parses one canonical RR per line, rejects malformed or unsupported input with file and line, verifies every RRSIG and DS digest, validates DNSKEY/RRSIG fields and verifies NSEC/NSEC3 denial chains and bitmaps.
+- **Denial proofs:** NSEC checks circular canonical owner order, next-name pointers, one NSEC per owner, exact type bitmaps and valid NSEC RRSIGs. NSEC3 checks NSEC3PARAM/hash/iteration/salt consistency, name-to-hash coverage, circular hash order, next-hash pointers, type bitmaps and valid NSEC3 RRSIGs. `DENIAL` reports `PASS`, `FAIL` or `NOT_CHECKED`; JSON adds `denial_ok`.
+- **`verify-zonemd.py`** computes RFC 8976 SIMPLE SHA-384/SHA-512 digests over the same canonical wire records, excluding apex ZONEMD and its RRSIG, and tracks the SOA apex across `$ORIGIN` changes.
 
-## Tests
+## Service-authentication records
 
-```sh
-python3 tests/test-service-auth.py --work-dir <scratch>
-LD_LIBRARY_PATH=<...> python3 tests/differential.py --work-dir <scratch> \
-  --bind-bin <bind root> --liboqs <liboqs.so> --ldns-verify <ldns-verify-zone>
-```
+- **TLSA / SMIMEA:** `usage selector matching-type` followed by hex certificate association data; wire is three octets plus decoded data.
+- **SSHFP:** algorithm, fingerprint type and hex fingerprint; wire is two octets plus decoded fingerprint.
+- **OPENPGPKEY:** base64 key material concatenated across tokens; wire is decoded bytes.
+- **CERT:** certificate type, key tag, algorithm and base64 certificate data; wire is `uint16 uint16 uint8` plus decoded cert.
+- **DNAME:** single domain name; wire is the canonical name.
+- **NAPTR:** order, preference, three character-strings and replacement name.
+- **URI:** priority, weight and target bytes.
+- **HINFO:** CPU and OS character-strings.
+- **RP:** two domain names.
+- **HTTPS / SVCB:** priority, target name and RFC 9460 SvcParams (`mandatory`, `alpn`, `no-default-alpn`, `port`, `ipv4hint`, `ech`, `ipv6hint`, `dohpath`, `ohttp`, numeric `keyNNN`), sorted by numeric key.
 
-Evidence: `evidence/differential-20261216/`.
+`tests/test-service-auth.py` signs a zone containing all of the above with Mint, verifies it with Assay and `verify-zonemd.py`, compares exact wire bytes with independently constructed expectations, rejects malformed presentations, and runs BIND 9.21.28 `dnssec-verify` and patched `ldns-verify-zone -ZZ` when provided.
+
+Application-layer payload checks — matching a TLSA digest to an X.509 certificate, matching SSHFP to an SSH host key, parsing OpenPGP packets — remain separate from DNSSEC verification. The toolkit validates DNS encoding, RRset signing and DNSSEC validation; it does not claim certificate, key or OpenPGP semantic validation.
