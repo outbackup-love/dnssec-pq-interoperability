@@ -1,0 +1,10 @@
+captured_utc=2026-12-14T14:32:20Z
+verifier_sha256=81c57255491c2af8ba30648ca541cae3ad298365c4a4c15456b154505fc66d91 openssl=OpenSSL 3.5.3 16 Sep 2025 (Library: OpenSSL 3.5.3 16 Sep 2025)
+
+owner: nineteen.sk8scott.love.
+DNSKEY tags: {7430: (256, 13, 64), 40040: (256, 18, 1312), 46255: (256, 19, 1312), 39323: (257, 13, 64), 11923: (257, 18, 1312), 52625: (257, 19, 1312)}
+A nineteen.sk8scott.love. RRSIG tag=46255: path=True mldsa=True (Signature Verified Successfully)
+DNSKEY nineteen.sk8scott.love. RRSIG tag=52625: path=True mldsa=True (Signature Verified Successfully)
+A www.nineteen.sk8scott.love. RRSIG tag=46255: path=True mldsa=True (Signature Verified Successfully)
+DS sha256 (tag 52625): F88A93C427C7CDCD79430999FFBBC90D1F357C6C5CE0D201E57264E9043567A8
+PASS

@@ -1,0 +1,29 @@
+captured_utc=2026-12-14T15:01:54Z
+kenzie.outbackup.love
+utc=2026-12-14T15:02:00Z
+host=kenzie
+PRETTY_NAME="Fedora Linux 45 (Cloud Edition)"
+OpenSSL 4.0.4 1 Dec 2026 (Library: OpenSSL 4.0.4 1 Dec 2026)
+gcc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)
+== units ==
+active
+active
+active
+Sun 2026-12-20 04:07:34 +12 5 days Tue 2026-12-15 02:16:49 +12      - alg19-sign.timer alg19-sign.service
+== serials and counts ==
+quanta-classic serial=2026121502
+  algs {13: 7, 18: 7, 19: 7} alg19_nonfull 0
+nineteen serial=2026121504
+  algs {19: 7} alg19_nonfull 0
+quantum-jewels serial=2026121502
+  algs {18: 7, 19: 7} alg19_nonfull 0
+cccp serial=2026121502
+  algs {19: 7} alg19_nonfull 0
+== nft counters ==
+		tcp dport 22 counter packets 307 bytes 111420
+		tcp dport 80 counter packets 17 bytes 1766
+		tcp dport 443 counter packets 5 bytes 392
+		udp dport 53 counter packets 33 bytes 3008
+		tcp dport 53 counter packets 133 bytes 10388
+		udp dport 5357 counter packets 4 bytes 388
+		tcp dport 5357 counter packets 18 bytes 1179

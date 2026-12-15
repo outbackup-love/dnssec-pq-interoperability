@@ -1,0 +1,244 @@
+diff --git a/src/mtl_hash.c b/src/mtl_hash.c
+index 54c4f99..070bb4a 100644
+--- a/src/mtl_hash.c
++++ b/src/mtl_hash.c
+@@ -137,50 +137,169 @@ MTLSTATUS mtl_hash_sha2(uint8_t * out, const uint8_t * in, size_t in_len, size_t
+  * @param hash_len: Desired output size. Also interpreted as security parameter
+  * @return MTL_OK on success
+  */
+-MTLSTATUS mtl_hash_shake(uint8_t * out, const uint8_t * in, size_t in_len, size_t out_len)
+-{
+-	EVP_MD *hash_func = NULL;
+-	EVP_MD_CTX *mdctx = NULL;
++static const uint64_t MTL_RC[24] = {
++    0x0000000000000001ULL, 0x0000000000008082ULL, 0x800000000000808aULL, 0x8000000080008000ULL,
++    0x000000000000808bULL, 0x0000000080000001ULL, 0x8000000080008081ULL, 0x8000000000008009ULL,
++    0x000000000000008aULL, 0x0000000000000088ULL, 0x0000000080008009ULL, 0x000000008000000aULL,
++    0x000000008000808bULL, 0x800000000000008bULL, 0x8000000000008089ULL, 0x8000000000008003ULL,
++    0x8000000000008002ULL, 0x8000000000000080ULL, 0x000000000000800aULL, 0x800000008000000aULL,
++    0x8000000080008081ULL, 0x8000000000008080ULL, 0x0000000080000001ULL, 0x8000000080008008ULL };
++static const int MTL_ROT[5][5] = {
++    {0, 36, 3, 41, 18}, {1, 44, 10, 45, 2}, {62, 6, 43, 15, 61},
++    {28, 55, 25, 21, 56}, {27, 20, 39, 8, 14} };
++
++static uint64_t mtl_rol64(uint64_t x, int n) {
++    n &= 63;
++    return n ? ((x << n) | (x >> (64 - n))) : x;
++}
+ 
+-	if ((out == NULL) || (in == NULL) || (in_len == 0) || (out_len == 0)) {
+-		return MTL_NULL_PTR;
+-	}
++static void mtl_keccakf(uint64_t a[25]) {
++    int rnd, x, y;
++    for (rnd = 0; rnd < 24; rnd++) {
++        uint64_t c[5], d[5], b[25];
++        for (x = 0; x < 5; x++)
++            c[x] = a[x] ^ a[x+5] ^ a[x+10] ^ a[x+15] ^ a[x+20];
++        for (x = 0; x < 5; x++)
++            d[x] = c[(x+4)%5] ^ mtl_rol64(c[(x+1)%5], 1);
++        for (x = 0; x < 5; x++)
++            for (y = 0; y < 5; y++)
++                a[x+5*y] ^= d[x];
++        for (x = 0; x < 5; x++)
++            for (y = 0; y < 5; y++)
++                b[y + 5*((2*x + 3*y) % 5)] = mtl_rol64(a[x+5*y], MTL_ROT[x][y]);
++        for (x = 0; x < 5; x++)
++            for (y = 0; y < 5; y++)
++                a[x+5*y] = b[x+5*y] ^ ((~b[(x+1)%5 + 5*y]) & b[(x+2)%5 + 5*y]);
++        a[0] ^= MTL_RC[rnd];
++    }
++}
+ 
+-	// Create the SHAKE instantiation
+-	switch(out_len) {
+-		case 16:
+-			hash_func = (EVP_MD *) EVP_shake128();
+-			break;
+-		case 24:
+-		case 32:
+-			hash_func = (EVP_MD *) EVP_shake256();
+-			break;
+-		default:
+-			LOG_ERROR("Invalid security parameter");
+-			return MTL_BAD_PARAM;
+-	}
+-	mdctx = EVP_MD_CTX_new();
++static void mtl_keccak_block(uint64_t st[25], const uint8_t *blk, size_t rate) {
++    size_t i;
++    for (i = 0; i < rate / 8; i++) {
++        uint64_t v = 0;
++        int j;
++        for (j = 0; j < 8; j++)
++            v |= ((uint64_t)blk[8*i + j]) << (8*j);
++        st[i] ^= v;
++    }
++    mtl_keccakf(st);
++}
+ 
+-	// Initalize the digest
+-	if (1 != EVP_DigestInit_ex(mdctx, hash_func, NULL)) {
+-		EVP_MD_CTX_free(mdctx);
+-		LOG_ERROR("Unable to allocate hash function");
+-		return MTL_ERROR;
+-	}
+-	// Add the data buffer
+-	if (1 != EVP_DigestUpdate(mdctx, in, in_len)) {
+-		EVP_MD_CTX_free(mdctx);
+-		LOG_ERROR("Unable to add message to digest");
+-		return MTL_ERROR;
+-	}
+-	// Finalize the digest
+-	if (1 != EVP_DigestFinalXOF(mdctx, out, out_len)) {
+-		LOG_ERROR("Unable to compute digest");
+-		return MTL_ERROR;
+-	}
++static size_t mtl_left_encode(uint8_t *out, uint64_t x) {
++    uint8_t buf[8];
++    size_t n = 0, i;
++    do { buf[n++] = (uint8_t)(x & 0xff); x >>= 8; } while (x);
++    out[0] = (uint8_t)n;
++    for (i = 0; i < n; i++)
++        out[1+i] = buf[n-1-i];
++    return n + 1;
++}
+ 
+-	EVP_MD_CTX_free(mdctx);
+-	return MTL_OK;
++/* cSHAKE128/256 per NIST SP 800-185 with N="" and the given S. */
++static MTLSTATUS mtl_cshake(uint8_t *out, size_t out_len, const uint8_t *in, size_t in_len, const char *custom) {
++    size_t rate = (out_len == 16) ? 168 : 136;
++    size_t slen = strlen(custom);
++    uint8_t prefix[200];
++    size_t plen = 0, off;
++    uint64_t st[25];
++    uint8_t block[200];
++
++    memset(prefix, 0, sizeof(prefix));
++    plen += mtl_left_encode(prefix + plen, rate);
++    prefix[plen++] = 0x01; prefix[plen++] = 0x00; /* encode_string("") */
++    plen += mtl_left_encode(prefix + plen, (uint64_t)slen * 8);
++    memcpy(prefix + plen, custom, slen); plen += slen;
++    if (plen > rate) { LOG_ERROR("cSHAKE prefix too long"); return MTL_BAD_PARAM; }
++
++    memset(st, 0, sizeof(st));
++    memset(block, 0, rate);
++    memcpy(block, prefix, plen);
++    mtl_keccak_block(st, block, rate);
++
++    off = 0;
++    while (in_len - off >= rate) {
++        mtl_keccak_block(st, in + off, rate);
++        off += rate;
++    }
++    memset(block, 0, rate);
++    memcpy(block, in + off, in_len - off);
++    block[in_len - off] ^= 0x04;
++    block[rate - 1] ^= 0x80;
++    mtl_keccak_block(st, block, rate);
++
++    off = 0;
++    while (off < out_len) {
++        size_t take = (out_len - off < rate) ? (out_len - off) : rate;
++        size_t i;
++        for (i = 0; i < take; i++)
++            out[off + i] = (uint8_t)((st[i/8] >> (8*(i%8))) & 0xff);
++        off += take;
++        if (off < out_len) mtl_keccakf(st);
++    }
++    return MTL_OK;
++}
++
++/*
++ * MTL hash function: cSHAKE128/256 with the draft customization string
++ * (MTLLEAF or MTLINT). Replaces the earlier SHAKE placeholder.
++ */
++MTLSTATUS mtl_hash_cshake(uint8_t * out, const uint8_t * in, size_t in_len, size_t out_len, const char *custom)
++{
++    if ((out == NULL) || (in == NULL) || (in_len == 0) || (out_len == 0) || (custom == NULL)) {
++        return MTL_NULL_PTR;
++    }
++    if ((out_len != 16) && (out_len != 24) && (out_len != 32)) {
++        LOG_ERROR("Invalid security parameter");
++        return MTL_BAD_PARAM;
++    }
++    return mtl_cshake(out, out_len, in, in_len, custom);
++}
++
++/*
++ * Plain SHAKE128/256 kept for the original public API and test vectors.
++ */
++MTLSTATUS mtl_hash_shake(uint8_t * out, const uint8_t * in, size_t in_len, size_t out_len)
++{
++    const EVP_MD *hash_func = NULL;
++    EVP_MD_CTX *mdctx = NULL;
++
++    if ((out == NULL) || (in == NULL) || (in_len == 0) || (out_len == 0)) {
++        return MTL_NULL_PTR;
++    }
++    switch (out_len) {
++        case 16:
++            hash_func = EVP_shake128();
++            break;
++        case 24:
++        case 32:
++            hash_func = EVP_shake256();
++            break;
++        default:
++            LOG_ERROR("Invalid security parameter");
++            return MTL_BAD_PARAM;
++    }
++    mdctx = EVP_MD_CTX_new();
++    if (mdctx == NULL) {
++        return MTL_ERROR;
++    }
++    if (1 != EVP_DigestInit_ex(mdctx, hash_func, NULL)) {
++        EVP_MD_CTX_free(mdctx);
++        LOG_ERROR("Unable to allocate hash function");
++        return MTL_ERROR;
++    }
++    if (1 != EVP_DigestUpdate(mdctx, in, in_len)) {
++        EVP_MD_CTX_free(mdctx);
++        LOG_ERROR("Unable to add message to digest");
++        return MTL_ERROR;
++    }
++    if (1 != EVP_DigestFinalXOF(mdctx, out, out_len)) {
++        EVP_MD_CTX_free(mdctx);
++        LOG_ERROR("Unable to compute digest");
++        return MTL_ERROR;
++    }
++    EVP_MD_CTX_free(mdctx);
++    return MTL_OK;
+ }
+ 
+ /*****************************************************************
+@@ -250,7 +369,7 @@ MTLSTATUS mtl_node_set_hash_leaf(
+ 		result = mtl_hash_sha2(hash_out, buffer, buffer_len, hash_len);
+ 		break;
+ 	case MTL_HASH_SHAKE:
+-		result = mtl_hash_shake(hash_out, buffer, buffer_len, hash_len);
++		result = mtl_hash_cshake(hash_out, buffer, buffer_len, hash_len, "MTLLEAF");
+ 		break;
+ 	default:
+ 		LOG_ERROR("Invalid hashing algorithm");
+@@ -377,7 +496,7 @@ MTLSTATUS mtl_node_set_hash_int(
+ 		result = mtl_hash_sha2(hash_out, buffer, buffer_len, hash_len);
+ 		break;
+ 	case MTL_HASH_SHAKE:
+-		result = mtl_hash_shake(hash_out, buffer, buffer_len, hash_len);
++		result = mtl_hash_cshake(hash_out, buffer, buffer_len, hash_len, "MTLINT");
+ 		break;
+ 	default:
+ 		LOG_ERROR("Invalid hashing algorithm");
+diff --git a/src/mtl_hash.h b/src/mtl_hash.h
+index 0499070..b32ff51 100644
+--- a/src/mtl_hash.h
++++ b/src/mtl_hash.h
+@@ -98,6 +98,7 @@ MTLSTATUS mtl_hash_sha2(uint8_t * out, const uint8_t * in, size_t in_len, size_t
+  * @return MTL_OK on success
+  */
+ MTLSTATUS mtl_hash_shake(uint8_t * out, const uint8_t * in, size_t in_len, size_t out_len);
++MTLSTATUS mtl_hash_cshake(uint8_t * out, const uint8_t * in, size_t in_len, size_t out_len, const char *custom);
+ 
+ 
+ /*****************************************************************

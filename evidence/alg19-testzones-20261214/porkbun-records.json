@@ -1,0 +1,123 @@
+{
+  "captured_utc": "2026-12-14T14:54:43Z",
+  "status": "SUCCESS",
+  "records": [
+    {
+      "content": "148.113.58.240",
+      "id": "611206719",
+      "name": "ns-mtl.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "A"
+    },
+    {
+      "content": "2402:1f00:8303::7ae",
+      "id": "611206729",
+      "name": "ns-mtl.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "AAAA"
+    },
+    {
+      "content": "1868 13 2 de990f6c8d9e283ba2b02092ceb46627cae166f08b495e0f0b0a7f25c50d467d",
+      "id": "611213170",
+      "name": "quanta-classic.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "52625 19 2 f88a93c427c7cdcd79430999ffbbc90d1f357c6c5ce0d201e57264e9043567a8",
+      "id": "611206763",
+      "name": "nineteen.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "45800 19 2 cb205cedb25c8202595c3619afed6a6a3b2d1c2c8077eb2def5121cb5f998375",
+      "id": "611213254",
+      "name": "quantum-jewels.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "53106 18 2 845ea2cd9dc51eea41e6cf150cffa16d9b0d22e6f3a97e54c29bb873ea44e93a",
+      "id": "611213174",
+      "name": "quanta-classic.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "35584 19 2 5914e986c3bd994c60cca8ef3a2b711d837797675e071b39bb2b4a30a0cd87d4",
+      "id": "611213195",
+      "name": "quanta-classic.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "8078 19 2 e50816ea5aff37e5c5eda13b6324851edc3ebb512e232788ae9e905be2b96bd4",
+      "id": "611213216",
+      "name": "cccp.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "62773 18 2 8ad0ec48fe1bd78df05016e910f5bad6e9500f3a4e10406273399811955099ad",
+      "id": "611213241",
+      "name": "quantum-jewels.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611213221",
+      "name": "quantum-jewels.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611213203",
+      "name": "cccp.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611213166",
+      "name": "quanta-classic.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611206740",
+      "name": "nineteen.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    }
+  ]
+}

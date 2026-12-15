@@ -1,0 +1,224 @@
+{
+  "base_time": "20261215000000",
+  "description": "Mixed-algorithm DNSSEC policy fixtures",
+  "expiration": "20270114000000",
+  "inception": "20261215000000",
+  "scenarios": {
+    "downgrade-13-18": {
+      "algorithms": [
+        13,
+        18
+      ],
+      "apex": "policy-downgrade-13-18.suite.sk8scott.love.",
+      "description": "valid 13, invalid 18 A path",
+      "ds": "downgrade-13-18.ds",
+      "expect": {
+        "harden_no": "secure",
+        "harden_yes": "bogus"
+      },
+      "faults": [
+        "bad-a:18"
+      ],
+      "query": "policy-downgrade-13-18.suite.sk8scott.love.",
+      "sha256_ds": "72dd955d19899333835232b1b37012bc85ef501a136bf07a7e2c11fc3050b964",
+      "sha256_zone": "1f470c3c3321a24ab6819e5725d9ed67bb47938cf7d0d83d49d2756cac7587f7",
+      "zone": "downgrade-13-18.zone"
+    },
+    "downgrade-13-19": {
+      "algorithms": [
+        13,
+        19
+      ],
+      "apex": "policy-downgrade-13-19.suite.sk8scott.love.",
+      "description": "valid 13, invalid 19 A path",
+      "ds": "downgrade-13-19.ds",
+      "expect": {
+        "harden_no": "secure",
+        "harden_yes": "bogus"
+      },
+      "faults": [
+        "bad-a:19"
+      ],
+      "query": "policy-downgrade-13-19.suite.sk8scott.love.",
+      "sha256_ds": "5723d122236412bc968d25808aaed3fe2a8ddbd9a7825731e9d20a6d3b311789",
+      "sha256_zone": "affcc8b5ac9687fe24e03f642b98d4c0aa8540d1655a25acb2a7b2ab7e6e49c2",
+      "zone": "downgrade-13-19.zone"
+    },
+    "downgrade-13-19-missing": {
+      "algorithms": [
+        13,
+        19
+      ],
+      "apex": "policy-downgrade-13-19-missing.suite.sk8scott.love.",
+      "description": "valid 13, missing 19 A RRSIG",
+      "ds": "downgrade-13-19-missing.ds",
+      "expect": {
+        "harden_no": "secure",
+        "harden_yes": "bogus"
+      },
+      "faults": [
+        "omit-a:19"
+      ],
+      "query": "policy-downgrade-13-19-missing.suite.sk8scott.love.",
+      "sha256_ds": "d413b8c3f44e3649bb6770027a1b78060c7ef9cc179f7a130d690329c20ebefe",
+      "sha256_zone": "a3311d6b8d432883183e73c20f0af177158decdc5296dc8f472d8386e35e9dd6",
+      "zone": "downgrade-13-19-missing.zone"
+    },
+    "downgrade-pq": {
+      "algorithms": [
+        18,
+        19
+      ],
+      "apex": "policy-downgrade-pq.suite.sk8scott.love.",
+      "description": "valid 18, invalid 19 A path",
+      "ds": "downgrade-pq.ds",
+      "expect": {
+        "harden_no": "secure",
+        "harden_yes": "bogus"
+      },
+      "faults": [
+        "bad-a:19"
+      ],
+      "query": "policy-downgrade-pq.suite.sk8scott.love.",
+      "sha256_ds": "8f1700b653e3d8de1c463c733a250d8bf21710bcfadfb33d6d558444b91ab1a6",
+      "sha256_zone": "8a85fae5a0265905b8f1933e594ecf8aa796cd6f4023d1df4cdca6fd82a9fe09",
+      "zone": "downgrade-pq.zone"
+    },
+    "reverse-pq": {
+      "algorithms": [
+        18,
+        19
+      ],
+      "apex": "policy-reverse-pq.suite.sk8scott.love.",
+      "description": "invalid 18, valid 19 A path",
+      "ds": "reverse-pq.ds",
+      "expect": {
+        "harden_no": "secure",
+        "harden_yes": "bogus"
+      },
+      "faults": [
+        "bad-a:18"
+      ],
+      "query": "policy-reverse-pq.suite.sk8scott.love.",
+      "sha256_ds": "885d328a0663407cfe4aa305655c00f0c4d69cf8508e0f2a605fd02dc313cffb",
+      "sha256_zone": "86004efd2ddd59e0ff94b5576c31ea84f0b96fb21810a43906de48eceff10d42",
+      "zone": "reverse-pq.zone"
+    },
+    "upgrade-13-18": {
+      "algorithms": [
+        13,
+        18
+      ],
+      "apex": "policy-upgrade-13-18.suite.sk8scott.love.",
+      "description": "invalid 13, valid 18 A path",
+      "ds": "upgrade-13-18.ds",
+      "expect": {
+        "harden_no": "secure",
+        "harden_yes": "bogus"
+      },
+      "faults": [
+        "bad-a:13"
+      ],
+      "query": "policy-upgrade-13-18.suite.sk8scott.love.",
+      "sha256_ds": "c8c21856123def9ef0a55000f4e22ec69f5d56df1cb82be679bd1991e66b750d",
+      "sha256_zone": "75b9cac4184dee5af4a66aa4060ab5d0e6db8efc469e0dec51f465a8e4980d7e",
+      "zone": "upgrade-13-18.zone"
+    },
+    "upgrade-13-19": {
+      "algorithms": [
+        13,
+        19
+      ],
+      "apex": "policy-upgrade-13-19.suite.sk8scott.love.",
+      "description": "invalid 13, valid 19 A path",
+      "ds": "upgrade-13-19.ds",
+      "expect": {
+        "harden_no": "secure",
+        "harden_yes": "bogus"
+      },
+      "faults": [
+        "bad-a:13"
+      ],
+      "query": "policy-upgrade-13-19.suite.sk8scott.love.",
+      "sha256_ds": "3af502f5c2991415bc09c23b54488294c32a534296613979ebb46d9425946651",
+      "sha256_zone": "5925827c16cec248d2b1e687f3cbdf70aa315a93af1d75b8226a4cf5a42309b4",
+      "zone": "upgrade-13-19.zone"
+    },
+    "valid-13-18": {
+      "algorithms": [
+        13,
+        18
+      ],
+      "apex": "policy-valid-13-18.suite.sk8scott.love.",
+      "description": "valid dual classical + ML-DSA-44",
+      "ds": "valid-13-18.ds",
+      "expect": {
+        "harden_no": "secure",
+        "harden_yes": "secure"
+      },
+      "faults": [],
+      "query": "policy-valid-13-18.suite.sk8scott.love.",
+      "sha256_ds": "d34ebdf50403527b2fe9c817dbecd1fc9c8c570248a84b14247d17cda611e98a",
+      "sha256_zone": "ed1e6938178cf78f2402eab71b35b1a4bce04b01502ef83c394defbe2f969e95",
+      "zone": "valid-13-18.zone"
+    },
+    "valid-13-18-19": {
+      "algorithms": [
+        13,
+        18,
+        19
+      ],
+      "apex": "policy-valid-13-18-19.suite.sk8scott.love.",
+      "description": "valid triple",
+      "ds": "valid-13-18-19.ds",
+      "expect": {
+        "harden_no": "secure",
+        "harden_yes": "secure"
+      },
+      "faults": [],
+      "query": "policy-valid-13-18-19.suite.sk8scott.love.",
+      "sha256_ds": "4dffad0924e21cf569435f22180a663341fa1b376ff6156c65a5ae65a169edbd",
+      "sha256_zone": "77a52b1913d8eeff48249022b96864b0ee39fa8a9616878420f4712d79c20296",
+      "zone": "valid-13-18-19.zone"
+    },
+    "valid-13-19": {
+      "algorithms": [
+        13,
+        19
+      ],
+      "apex": "policy-valid-13-19.suite.sk8scott.love.",
+      "description": "valid dual classical + MTL-ML-DSA-44",
+      "ds": "valid-13-19.ds",
+      "expect": {
+        "harden_no": "secure",
+        "harden_yes": "secure"
+      },
+      "faults": [],
+      "query": "policy-valid-13-19.suite.sk8scott.love.",
+      "sha256_ds": "584793dc48f10abe8b682de5c8bf68cddbcd96bf63feda2ce2f474d80a4e2f8e",
+      "sha256_zone": "1bda7d217d4202bfa3bbd9748230a3ada3b8af94351ad425fca4439e678e8588",
+      "zone": "valid-13-19.zone"
+    },
+    "valid-18-19": {
+      "algorithms": [
+        18,
+        19
+      ],
+      "apex": "policy-valid-18-19.suite.sk8scott.love.",
+      "description": "valid dual post-quantum",
+      "ds": "valid-18-19.ds",
+      "expect": {
+        "harden_no": "secure",
+        "harden_yes": "secure"
+      },
+      "faults": [],
+      "query": "policy-valid-18-19.suite.sk8scott.love.",
+      "sha256_ds": "b0bad14dfe51ac19410acfe18b3d48d34be1e54e0d4205f1ee323d380a2553fe",
+      "sha256_zone": "29783820c0dd7e49568632a844b094210adf9fdf3345d0f70812296ebc48b519",
+      "zone": "valid-18-19.zone"
+    }
+  },
+  "signer_sha256": "e0d0c7d9f7bb0819eff19f5a393479ffd949de3025cb65fed8474716ab65ef75",
+  "validity_days": 30,
+  "warning": "Test-only keys; not for production use."
+}

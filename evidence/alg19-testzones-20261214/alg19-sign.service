@@ -1,0 +1,9 @@
+[Unit]
+Description=Re-sign nineteen.sk8scott.love (13+18+19)
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=kenzie
+Group=kenzie
+ExecStart=/opt/alg19/bin/sign-zone.sh

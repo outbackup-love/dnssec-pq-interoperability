@@ -1,0 +1,10 @@
+HTTP/2 200 
+server: cloudflare
+date: Mon, 14 Dec 2026 15:01:48 GMT
+content-type: application/dns-json
+access-control-allow-origin: *
+x-content-type-options: nosniff
+content-length: 322
+cf-ray: a69e15fce86ad72d-BNE
+alt-svc: h3=":443"; ma=86400
+

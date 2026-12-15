@@ -1,0 +1,11 @@
+$ORIGIN eighteen.sk8scott.love.
+$TTL 300
+@	IN SOA	ns-mtl.sk8scott.love. hostmaster.sk8scott.love. (
+		2026121503 ; serial
+		300        ; refresh
+		900        ; retry
+		604800     ; expire
+		300 )      ; minimum
+@	IN NS	ns-mtl.sk8scott.love.
+@	IN A	192.0.2.80
+www	IN A	192.0.2.80

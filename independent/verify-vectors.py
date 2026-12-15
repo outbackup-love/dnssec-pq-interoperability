@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""Verify the deterministic algorithm 18/19 vector file with OpenSSL."""
+import argparse
+import base64
+import hashlib
+import importlib.util
+import json
+import os
+import struct
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+
+def load_signer():
+    spec = importlib.util.spec_from_file_location('mtl19_signer', os.path.join(HERE, 'sign-mtl19.py'))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+mod = load_signer()
+
+
+def der_len(n):
+    if n < 128:
+        return bytes([n])
+    b = n.to_bytes((n.bit_length() + 7) // 8, 'big')
+    return bytes([0x80 | len(b)]) + b
+
+
+def mldsa_verify(pub, msg, sig, td):
+    oid = bytes.fromhex('0609608648016503040311')
+    algid = bytes.fromhex('300b') + oid
+    bitstr = b'\x03' + der_len(len(pub) + 1) + b'\x00' + pub
+    spki = b'\x30' + der_len(len(algid) + len(bitstr)) + algid + bitstr
+    pd = os.path.join(td, 'pub.der')
+    pp = os.path.join(td, 'pub.pem')
+    mf = os.path.join(td, 'msg.bin')
+    sf = os.path.join(td, 'sig.bin')
+    open(pd, 'wb').write(spki)
+    open(mf, 'wb').write(msg)
+    open(sf, 'wb').write(sig)
+    subprocess.run(['openssl', 'pkey', '-pubin', '-inform', 'DER', '-in', pd, '-out', pp],
+                   check=True, capture_output=True)
+    p = subprocess.run(['openssl', 'pkeyutl', '-verify', '-pubin', '-inkey', pp,
+                        '-rawin', '-in', mf, '-sigfile', sf], capture_output=True)
+    return p.returncode == 0
+
+
+def parse_mtl_sig(sig):
+    assert sig[0] == 1, 'MTL-Type must be 0x01'
+    b = sig[1:]
+    flags = struct.unpack('>H', b[0:2])[0]
+    assert flags == 0
+    sid = b[2:34]
+    rand = b[34:50]
+    leaf, rl, rr = struct.unpack('>QQQ', b[50:74])
+    sc = struct.unpack('>H', b[74:76])[0]
+    siblings = [b[76 + 16 * i:76 + 16 * (i + 1)] for i in range(sc)]
+    off = 76 + 16 * sc
+    lflags = struct.unpack('>H', b[off:off + 2])[0]
+    lsid = b[off + 2:off + 34]
+    rc = struct.unpack('>H', b[off + 34:off + 36])[0]
+    roff = off + 36
+    rungs = []
+    for _ in range(rc):
+        l, r = struct.unpack('>QQ', b[roff:roff + 16])
+        rungs.append((l, r, b[roff + 16:roff + 32]))
+        roff += 32
+    signed_ladder = b[off:roff]
+    siglen = struct.unpack('>I', b[roff:roff + 4])[0]
+    inner_sig = b[roff + 4:roff + 4 + siglen]
+    assert roff + 4 + siglen == len(b)
+    return {
+        'flags': flags, 'sid': sid, 'rand': rand, 'leaf': leaf, 'rl': rl, 'rr': rr,
+        'siblings': siblings, 'lflags': lflags, 'lsid': lsid, 'rungs': rungs,
+        'signed_ladder': signed_ladder, 'inner_sig': inner_sig,
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('vectors', nargs='?', default=os.path.join(HERE, 'vectors', 'alg19-vectors.json'))
+    ap.add_argument('--work-dir')
+    args = ap.parse_args()
+    d = json.load(open(args.vectors))
+    if args.work_dir:
+        os.makedirs(args.work_dir, exist_ok=True)
+    checks = 0
+
+    for v in d['cshake128']:
+        out = mod.cshake128(bytes.fromhex(v['input_hex']), v['outlen'],
+                            bytes.fromhex(v['n_hex']),
+                            bytes.fromhex(v['s_hex']))
+        assert out.hex() == v['output_hex'], f"cSHAKE mismatch: {v['name']}"
+        checks += 1
+
+    lv = d['leaf_vector']
+    leaf_input = bytes.fromhex(lv['input_hex'])
+    sid = bytes.fromhex(lv['sid_hex'])
+    rand = bytes.fromhex(lv['randomizer_hex'])
+    msg = bytes.fromhex(lv['message_hex'])
+    assert leaf_input == (sid + rand + struct.pack('>Q', lv['leaf_index']) + b'\x00' + msg)
+    assert mod.cshake128(leaf_input, 16, s=b'MTLLEAF').hex() == lv['leaf_hash_hex']
+    checks += 1
+
+    iv = d['internal_vector']
+    internal_input = (bytes.fromhex(iv['sid_hex']) +
+                      struct.pack('>QQ', iv['left'], iv['right']) +
+                      bytes.fromhex(iv['left_hash_hex']) +
+                      bytes.fromhex(iv['right_hash_hex']))
+    assert internal_input.hex() == iv['input_hex']
+    assert mod.cshake128(internal_input, 16, s=b'MTLINT').hex() == iv['internal_hash_hex']
+    checks += 1
+
+    for role, k in d['keys'].items():
+        pub = bytes.fromhex(k['public_key_hex'])
+        assert len(pub) == 1312
+        assert base64.b64decode(k['public_key_base64']) == pub
+        for alg_s, a in k['algorithms'].items():
+            alg = int(alg_s)
+            rdata = struct.pack('>HBB', k['flags'], 3, alg) + pub
+            assert rdata.hex() == a['dnskey_rdata_hex']
+            assert mod.key_tag(rdata) == a['key_tag']
+            ds = hashlib.sha256(mod.wire_name(d['zone']['apex']) + rdata).hexdigest().upper()
+            assert ds == a['ds_sha256_hex']
+            checks += 3
+
+    td_obj = tempfile.TemporaryDirectory(prefix='mtl19-verify-', dir=args.work_dir)
+    with td_obj as td:
+        pub_by_role = {role: bytes.fromhex(k['public_key_hex']) for role, k in d['keys'].items()}
+        for section, alg in (('algorithm19', 19), ('algorithm18', 18)):
+            for r in d[section]['rrsigs']:
+                role = 'ksk' if r['type_covered'] == 'DNSKEY' else 'zsk'
+                pub = pub_by_role[role]
+                msg = bytes.fromhex(r['signed_message_hex'])
+                rrsig_rdata = bytes.fromhex(r['rrsig_rdata_wo_sig_hex'])
+                assert msg.startswith(rrsig_rdata)
+                sig = base64.b64decode(r['signature_base64'])
+                assert r['algorithm'] == alg
+                if alg == 19:
+                    p = parse_mtl_sig(sig)
+                    m = r['mtl']
+                    assert p['sid'].hex() == m['sid_hex']
+                    assert p['rand'].hex() == m['randomizer_hex']
+                    assert p['leaf'] == m['leaf_index']
+                    assert (p['rl'], p['rr']) == (m['rung_left'], m['rung_right'])
+                    assert [x.hex() for x in p['siblings']] == m['sibling_hashes_hex']
+                    assert p['signed_ladder'].hex() == m['signed_ladder_hex']
+                    assert p['inner_sig'].hex() == m['inner_signature_hex']
+                    assert p['sid'] == p['lsid']
+                    assert p['flags'] == 0 and p['lflags'] == 0
+                    assert r['mtl']['full_signature_hex'] == sig.hex()
+                    leaf_input = p['sid'] + p['rand'] + struct.pack('>Q', p['leaf']) + b'\x00' + msg
+                    h = mod.cshake128(leaf_input, 16, s=b'MTLLEAF')
+                    assert h.hex() == m['leaf_hash_hex']
+                    if not p['siblings']:
+                        root = h
+                    else:
+                        root = h
+                        for i in range(1, len(p['siblings']) + 1):
+                            li = p['leaf'] & ~((1 << i) - 1)
+                            ri = li + (1 << i) - 1
+                            mid = li + (1 << (i - 1))
+                            sib = p['siblings'][i - 1]
+                            data = p['sid'] + struct.pack('>QQ', li, ri)
+                            data += (root + sib) if p['leaf'] < mid else (sib + root)
+                            root = mod.cshake128(data, 16, s=b'MTLINT')
+                    rung_hash = next(x[2] for x in p['rungs']
+                                     if (x[0], x[1]) == (p['rl'], p['rr']))
+                    assert root == rung_hash
+                    assert root.hex() == m['rung_hash_hex']
+                    rungs_json = [{'left': l, 'right': rr, 'hash_hex': hh.hex()}
+                                  for l, rr, hh in p['rungs']]
+                    assert rungs_json == m['rungs']
+                    assert m['rung_count'] == len(p['rungs'])
+                    ladder = (struct.pack('>H', p['lflags']) + p['sid'] +
+                              struct.pack('>H', len(p['rungs'])) +
+                              b''.join(struct.pack('>QQ', l, rr) + hh for l, rr, hh in p['rungs']))
+                    assert ladder == p['signed_ladder']
+                    assert mldsa_verify(pub, p['signed_ladder'], p['inner_sig'], td), \
+                        f"inner signature failed: {r['owner']} {r['type_covered']}"
+                    expected_full = (b'\x01' + struct.pack('>H', 0) + p['sid'] + p['rand'] +
+                                     struct.pack('>QQQH', p['leaf'], p['rl'], p['rr'],
+                                                 len(p['siblings'])) +
+                                     b''.join(p['siblings']) + p['signed_ladder'] +
+                                     struct.pack('>I', len(p['inner_sig'])) + p['inner_sig'])
+                    assert expected_full == sig
+                    checks += 8
+                else:
+                    assert sig.hex() == r['signature_hex']
+                    assert len(sig) == 2420
+                    assert mldsa_verify(pub, msg, sig, td), \
+                        f"alg18 signature failed: {r['owner']} {r['type_covered']}"
+                    checks += 2
+    print(f'PASS {checks} checks: {args.vectors}')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

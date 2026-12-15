@@ -1,0 +1,6 @@
+$ORIGIN vector.test.
+$TTL 300
+@ IN SOA @ hostmaster.vector.test. 2026121501 300 60 86400 300
+@ IN NS @
+@ IN A 192.0.2.10
+www IN A 192.0.2.80

@@ -1,0 +1,16 @@
+[Unit]
+Description=Algorithm 19 validating Unbound (13/18/19, port 5357)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kenzie
+Group=kenzie
+Environment=LD_LIBRARY_PATH=/opt/alg19/lib
+ExecStart=/opt/alg19/bin/unbound -d -c /opt/alg19/etc/unbound.conf
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,73 @@
+# DNSSEC post-quantum interoperability — algorithms 13, 18 and 19
+
+Lab material for DNSSEC algorithm 18 (ML-DSA-44), algorithm 19
+(MTL-ML-DSA-44), algorithm 13 (ECDSA P-256) baselines, deterministic
+known-answer vectors, failure fixtures and mixed-algorithm policy fixtures.
+
+No production keys, credentials or customer data are in this repository.
+Test-only key seeds in the generator scripts are public test material.
+
+## Contents
+
+- `independent/` — standalone Python signer for algorithms 13/18/19
+  (`sign-mtl19.py`), deterministic vectors (`vectors/`), symmetric algorithm
+  18/19 failure fixtures (`fixtures/`), mixed algorithm policy fixtures
+  (`policy-fixtures/`), generators and validators. Details in
+  `independent/README.md`, `independent/vectors/README.md`,
+  `independent/fixtures/README.md`, `independent/policy-fixtures/README.md`.
+- `patches/` — patches for Verisign MTL/ldns/NSD/Unbound used in the lab
+  public test zones: cSHAKE128 correction, algorithm 19 constants, full-only
+  signing/serving, OpenSSL 4 build fix.
+- `verifier/` — offline verifier `verify-mtl19.py` (checks every RRSIG for
+  13/18/19 and DS digests) and `verify-chain.py` (root trust anchor through
+  parent zones), plus root anchors.
+- `evidence/` — public-only snapshots: independent signer evidence,
+  stock-NSD wire test, patch/verifier audit, and public test-zone captures.
+- `docs/` — lab notes, claim wording, timeline and build notes.
+
+## Status
+
+- Independent signer produces algorithm 18 and 19 zones, serves them unchanged
+  through stock NSD 4.10.1, and validates at patched Unbound 1.21.0 with
+  `MTL signature (19) - Full Signature Verification SUCCESS!`.
+- Deterministic vectors: `independent/verify-vectors.py` checks 87 items
+  (cSHAKE128, leaf/internal hashes, Merkle paths, signed ladders, full
+  signatures, DNSKEY and DS for algorithms 18 and 19).
+- Symmetric single-algorithm fixtures: 20 scenarios (10 each for 18 and 19),
+  validated with patched NSD/Unbound: 20 scenarios, 0 failed checks.
+- Mixed policy fixtures: 11 scenarios (13+18, 13+19, 18+19, 13+18+19 and
+  downgrade/upgrade pairs), validated with patched Unbound in harden on/off
+  modes: 11 scenarios, 0 failed checks.
+- Public test-zone snapshots are in `evidence/`; live zone names and records
+  are noted in `docs/ALG19-TEST-ZONES.md` and were changing during December
+  2026.
+
+## Limits
+
+- Algorithms 18 and 19 are Internet-Drafts; IANA algorithm 19 is referenced
+  by draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05, which is an individual draft.
+- The public test zones on Kenzie use patched Verisign forks; the independent
+  signer is newer lab work and is not deployed on the public zones from this
+  repository snapshot.
+- No world-first or priority claim is made here. Independent third-party
+  verification is pending.
+- No license file is included yet.
+- Raw evidence logs, configs and scripts keep their original lab paths
+  (for example `/opt/alg19` or `/home/...`); they are included as captured
+  evidence. Use the portable commands under `independent/` for new runs.
+
+## Quick checks
+
+```sh
+python3 independent/verify-vectors.py --work-dir ./work
+python3 independent/gen-vectors.py --out-dir ./vectors-new --work-dir ./work
+# Fixture validation needs patched NSD/Unbound builds:
+python3 independent/validate-fixtures.py \
+  --nsd <patched-nsd> --unbound <patched-unbound> \
+  --work-dir ./work --report ./fixtures-report.json
+python3 independent/validate-policy-fixtures.py \
+  --nsd <patched-nsd> --unbound <patched-unbound> \
+  --work-dir ./work --report ./policy-report.json
+```
+
+See `CLAIMS.md`, `TIMELINE.md` and `BUILD.md`.

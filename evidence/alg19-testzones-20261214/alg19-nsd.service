@@ -1,0 +1,18 @@
+[Unit]
+Description=Algorithm 19 authoritative NSD (nineteen.sk8scott.love)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kenzie
+Group=kenzie
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+ExecStartPre=/opt/alg19/bin/nsd-checkconf /opt/alg19/etc/nsd.conf
+ExecStart=/opt/alg19/bin/nsd -d -c /opt/alg19/etc/nsd.conf
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

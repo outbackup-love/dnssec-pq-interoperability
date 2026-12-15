@@ -1,0 +1,11 @@
+$ORIGIN indep.example.
+$TTL 300
+@ IN SOA ns1.indep.example. hostmaster.indep.example. 2026121501 300 60 86400 300
+@ IN NS ns1.indep.example.
+@ IN A 192.0.2.1
+@ IN AAAA 2001:db8::1
+@ IN TXT "v=spf1 -all"
+@ IN MX 10 mail.indep.example.
+ns1 IN A 192.0.2.53
+mail IN A 192.0.2.25
+www IN CNAME @

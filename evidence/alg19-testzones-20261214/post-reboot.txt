@@ -1,0 +1,26 @@
+captured_utc=2026-12-14T15:01:27Z
+note: Kenzie auto-update reboot at 2026-12-14T15:00Z (03:00 local); post-reboot checks
+kenzie.outbackup.love
+utc=2026-12-14T15:01:32Z
+ 03:01:32 up 1 min,  2 users,  load average: 0.15, 0.05, 0.01
+active
+active
+active
+Sun 2026-12-20 04:07:34 +12 5 days Tue 2026-12-15 02:16:49 +12      - alg19-sign.timer alg19-sign.service
+### quanta-classic
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 58125
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+### nineteen
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 249
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+### quantum-jewels
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 47394
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+### cccp
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 13997
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+### authoritative NSD zone log
+[2026-12-15 03:00:17.300] nsd[961]: info: zone cccp.sk8scott.love read with success
+[2026-12-15 03:00:17.301] nsd[961]: info: zone nineteen.sk8scott.love read with success
+[2026-12-15 03:00:17.301] nsd[961]: info: zone quanta-classic.sk8scott.love read with success
+[2026-12-15 03:00:17.302] nsd[961]: info: zone quantum-jewels.sk8scott.love read with success

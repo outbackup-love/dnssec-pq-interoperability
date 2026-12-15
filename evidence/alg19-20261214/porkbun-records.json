@@ -1,0 +1,60 @@
+{
+  "captured_utc": "2026-12-14T14:32:32Z",
+  "status": "SUCCESS",
+  "records": [
+    {
+      "content": "148.113.58.240",
+      "id": "611206719",
+      "name": "ns-mtl.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "A"
+    },
+    {
+      "content": "2402:1f00:8303::7ae",
+      "id": "611206729",
+      "name": "ns-mtl.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "AAAA"
+    },
+    {
+      "content": "39323 13 2 2cf7160238682c2ff7fa9fbb9863d9c9022ca6f940ab1f9b34cd0934dffa661e",
+      "id": "611206744",
+      "name": "nineteen.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "11923 18 2 35fc81c1b4224d682b92fffc6b9068d797107d863da95844b52dfaf2cef12b61",
+      "id": "611206753",
+      "name": "nineteen.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "52625 19 2 f88a93c427c7cdcd79430999ffbbc90d1f357c6c5ce0d201e57264e9043567a8",
+      "id": "611206763",
+      "name": "nineteen.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "DS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "id": "611206740",
+      "name": "nineteen.sk8scott.love",
+      "notes": "",
+      "prio": "0",
+      "ttl": "300",
+      "type": "NS"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+captured_utc=2026-12-14T15:50:38Z
+openssl=OpenSSL 3.5.3 16 Sep 2025 (Library: OpenSSL 3.5.3 16 Sep 2025)
+
+######## quanta-classic zone + parent chain ########
+zone: evidence/alg19-testzones-20261214/zone/quanta-classic.sk8scott.love.signed
+root anchor: valkyrie/onesies/polkadot/root.key
+root anchors: {20326: (257, 8, 260), 38696: (257, 8, 260)}
+root DNSKEY from 198.41.0.4: 3 keys
+  root DNSKEY: RRSIG tag=38696 alg=8 OK (Verified OK)
+
+== love. ==
+DS from 198.41.0.4
+  DS love.: RRSIG tag=8763 alg=8 OK (Verified OK)
+authoritative candidates: ['64.96.1.1', '64.96.2.1', '64.78.205.1', '64.78.204.1']
+DNSKEY from 64.96.1.1: 2 keys
+  DNSKEY love.: RRSIG tag=33211 alg=13 OK (Verified OK)
+  DNSKEY love.: RRSIG tag=27205 alg=13 OK (Verified OK)
+  DS 27205 13 2: matches child KSK tag 27205
+
+== sk8scott.love. ==
+DS from 64.96.1.1
+  DS sk8scott.love.: RRSIG tag=33211 alg=13 OK (Verified OK)
+authoritative candidates: ['162.159.11.180', '173.245.58.37', '162.159.10.150', '162.159.8.140']
+DNSKEY from 162.159.11.180: 2 keys
+  DNSKEY sk8scott.love.: RRSIG tag=2371 alg=13 OK (Verified OK)
+  DS 2371 13 2: matches child KSK tag 2371
+
+== quanta-classic.sk8scott.love. ==
+DS from 162.159.11.180
+  DS quanta-classic.sk8scott.love.: RRSIG tag=34505 alg=13 OK (Verified OK)
+child DNSKEY from signed zone file
+  DS 1868 13 2: matches child KSK tag 1868
+  DS 35584 19 2: matches child KSK tag 35584
+  DS 53106 18 2: matches child KSK tag 53106
+DS sha256 (tag 1868, alg 13): DE990F6C8D9E283BA2B02092CEB46627CAE166F08B495E0F0B0A7F25C50D467D
+DS sha256 (tag 53106, alg 18): 845EA2CD9DC51EEA41E6CF150CFFA16D9B0D22E6F3A97E54C29BB873EA44E93A
+DS sha256 (tag 35584): 5914E986C3BD994C60CCA8EF3A2B711D837797675E071B39BB2B4A30A0CD87D4
+PASS
+PASS
+rc=0
+
+######## nineteen zone + parent chain ########
+zone: evidence/alg19-testzones-20261214/zone/nineteen.sk8scott.love.signed
+root anchor: valkyrie/onesies/polkadot/root.key
+root anchors: {20326: (257, 8, 260), 38696: (257, 8, 260)}
+root DNSKEY from 198.41.0.4: 3 keys
+  root DNSKEY: RRSIG tag=38696 alg=8 OK (Verified OK)
+
+== love. ==
+DS from 198.41.0.4
+  DS love.: RRSIG tag=8763 alg=8 OK (Verified OK)
+authoritative candidates: ['64.96.1.1', '64.96.2.1', '64.78.205.1', '64.78.204.1']
+DNSKEY from 64.96.1.1: 2 keys
+  DNSKEY love.: RRSIG tag=33211 alg=13 OK (Verified OK)
+  DNSKEY love.: RRSIG tag=27205 alg=13 OK (Verified OK)
+  DS 27205 13 2: matches child KSK tag 27205
+
+== sk8scott.love. ==
+DS from 64.96.1.1
+  DS sk8scott.love.: RRSIG tag=33211 alg=13 OK (Verified OK)
+authoritative candidates: ['162.159.11.180', '173.245.58.37', '162.159.10.150', '162.159.8.140']
+DNSKEY from 162.159.11.180: 2 keys
+  DNSKEY sk8scott.love.: RRSIG tag=2371 alg=13 OK (Verified OK)
+  DS 2371 13 2: matches child KSK tag 2371
+
+== nineteen.sk8scott.love. ==
+DS from 162.159.11.180
+  DS nineteen.sk8scott.love.: RRSIG tag=34505 alg=13 OK (Verified OK)
+child DNSKEY from signed zone file
+  DS 52625 19 2: matches child KSK tag 52625
+A www.nineteen.sk8scott.love. RRSIG tag=46255: path=True mldsa=True (Signature Verified Successfully)
+NSEC www.nineteen.sk8scott.love. RRSIG tag=46255: path=True mldsa=True (Signature Verified Successfully)
+DS sha256 (tag 52625): F88A93C427C7CDCD79430999FFBBC90D1F357C6C5CE0D201E57264E9043567A8
+PASS
+PASS
+rc=0
+
+######## quantum-jewels zone + parent chain ########
+zone: evidence/alg19-testzones-20261214/zone/quantum-jewels.sk8scott.love.signed
+root anchor: valkyrie/onesies/polkadot/root.key
+root anchors: {20326: (257, 8, 260), 38696: (257, 8, 260)}
+root DNSKEY from 198.41.0.4: 3 keys
+  root DNSKEY: RRSIG tag=38696 alg=8 OK (Verified OK)
+
+== love. ==
+DS from 198.41.0.4
+  DS love.: RRSIG tag=8763 alg=8 OK (Verified OK)
+authoritative candidates: ['64.96.1.1', '64.96.2.1', '64.78.205.1', '64.78.204.1']
+DNSKEY from 64.96.1.1: 2 keys
+  DNSKEY love.: RRSIG tag=33211 alg=13 OK (Verified OK)
+  DNSKEY love.: RRSIG tag=27205 alg=13 OK (Verified OK)
+  DS 27205 13 2: matches child KSK tag 27205
+
+== sk8scott.love. ==
+DS from 64.96.1.1
+  DS sk8scott.love.: RRSIG tag=33211 alg=13 OK (Verified OK)
+authoritative candidates: ['162.159.11.180', '173.245.58.37', '162.159.10.150', '162.159.8.140']
+DNSKEY from 162.159.11.180: 2 keys
+  DNSKEY sk8scott.love.: RRSIG tag=2371 alg=13 OK (Verified OK)
+  DS 2371 13 2: matches child KSK tag 2371
+
+== quantum-jewels.sk8scott.love. ==
+DS from 162.159.11.180
+  DS quantum-jewels.sk8scott.love.: RRSIG tag=34505 alg=13 OK (Verified OK)
+child DNSKEY from signed zone file
+  DS 45800 19 2: matches child KSK tag 45800
+  DS 62773 18 2: matches child KSK tag 62773
+alg18 RRSIGs verified: 7
+DS sha256 (tag 62773, alg 18): 8AD0EC48FE1BD78DF05016E910F5BAD6E9500F3A4E10406273399811955099AD
+DS sha256 (tag 45800): CB205CEDB25C8202595C3619AFED6A6A3B2D1C2C8077EB2DEF5121CB5F998375
+PASS
+PASS
+rc=0
+
+######## cccp zone + parent chain ########
+zone: evidence/alg19-testzones-20261214/zone/cccp.sk8scott.love.signed
+root anchor: valkyrie/onesies/polkadot/root.key
+root anchors: {20326: (257, 8, 260), 38696: (257, 8, 260)}
+root DNSKEY from 198.41.0.4: 3 keys
+  root DNSKEY: RRSIG tag=38696 alg=8 OK (Verified OK)
+
+== love. ==
+DS from 198.41.0.4
+  DS love.: RRSIG tag=8763 alg=8 OK (Verified OK)
+authoritative candidates: ['64.96.1.1', '64.96.2.1', '64.78.205.1', '64.78.204.1']
+DNSKEY from 64.96.1.1: 2 keys
+  DNSKEY love.: RRSIG tag=33211 alg=13 OK (Verified OK)
+  DNSKEY love.: RRSIG tag=27205 alg=13 OK (Verified OK)
+  DS 27205 13 2: matches child KSK tag 27205
+
+== sk8scott.love. ==
+DS from 64.96.1.1
+  DS sk8scott.love.: RRSIG tag=33211 alg=13 OK (Verified OK)
+authoritative candidates: ['162.159.11.180', '173.245.58.37', '162.159.10.150', '162.159.8.140']
+DNSKEY from 162.159.11.180: 2 keys
+  DNSKEY sk8scott.love.: RRSIG tag=2371 alg=13 OK (Verified OK)
+  DS 2371 13 2: matches child KSK tag 2371
+
+== cccp.sk8scott.love. ==
+DS from 162.159.11.180
+  DS cccp.sk8scott.love.: RRSIG tag=34505 alg=13 OK (Verified OK)
+child DNSKEY from signed zone file
+  DS 8078 19 2: matches child KSK tag 8078
+A www.cccp.sk8scott.love. RRSIG tag=53146: path=True mldsa=False (Signature Verification Failure8037F49B3C7F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:794:ML-DSA-44 digest_verify:)
+NSEC www.cccp.sk8scott.love. RRSIG tag=53146: path=True mldsa=True (Signature Verified Successfully)
+DS sha256 (tag 8078): E50816EA5AFF37E5C5EDA13B6324851EDC3EBB512E232788AE9E905BE2B96BD4
+FAIL
+FAIL: child zone verifier failed
+rc=1

@@ -1,0 +1,848 @@
+#!/usr/bin/env python3
+"""Independent DNSSEC algorithm 19 (MTL-ML-DSA-44) zone signer.
+
+Does not use Verisign's MTL library, patched ldns, patched NSD or patched
+Unbound. It implements the full-signature (MTL-Type 0x01) construction from
+draft-kaizer-dnsop-ml-mtl-dnssec-05 in Python and uses OpenSSL's ML-DSA-44
+implementation for the ladder signature.
+
+Signed zone output uses full RRSIGs only, an NSEC chain, one KSK and one ZSK
+(or a single CSK when --zsk is omitted).
+
+Dependencies: Python 3, OpenSSL 3.5+ with ML-DSA-44.
+"""
+import argparse
+import base64
+import datetime
+import hashlib
+import ipaddress
+import os
+import secrets
+import shlex
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+
+# ---------- Keccak / cSHAKE128 (SP 800-185) ----------
+MASK = (1 << 64) - 1
+RC = [0x0000000000000001, 0x0000000000008082, 0x800000000000808A, 0x8000000080008000,
+      0x000000000000808B, 0x0000000080000001, 0x8000000080008081, 0x8000000000008009,
+      0x000000000000008A, 0x0000000000000088, 0x0000000080008009, 0x000000008000000A,
+      0x000000008000808B, 0x800000000000008B, 0x8000000000008089, 0x8000000000008003,
+      0x8000000000008002, 0x8000000000000080, 0x000000000000800A, 0x800000008000000A,
+      0x8000000080008081, 0x8000000000008080, 0x0000000080000001, 0x8000000080008008]
+ROT = [[0, 36, 3, 41, 18], [1, 44, 10, 45, 2], [62, 6, 43, 15, 61],
+       [28, 55, 25, 21, 56], [27, 20, 39, 8, 14]]
+
+
+def rol(x, n):
+    n %= 64
+    return ((x << n) | (x >> (64 - n))) & MASK if n else x
+
+
+def keccak_f(a):
+    for rnd in range(24):
+        c = [a[x] ^ a[x + 5] ^ a[x + 10] ^ a[x + 15] ^ a[x + 20] for x in range(5)]
+        d = [c[(x - 1) % 5] ^ rol(c[(x + 1) % 5], 1) for x in range(5)]
+        for x in range(5):
+            for y in range(5):
+                a[x + 5 * y] ^= d[x]
+        b = [0] * 25
+        for x in range(5):
+            for y in range(5):
+                b[y + 5 * ((2 * x + 3 * y) % 5)] = rol(a[x + 5 * y], ROT[x][y])
+        for x in range(5):
+            for y in range(5):
+                a[x + 5 * y] = b[x + 5 * y] ^ ((~b[(x + 1) % 5 + 5 * y]) & b[(x + 2) % 5 + 5 * y])
+        a[0] ^= RC[rnd]
+
+
+def keccak(data, outlen, rate=168, suffix=0x04):
+    state = [0] * 25
+    msg = bytearray(data)
+    msg.append(suffix)
+    while len(msg) % rate != 0:
+        msg.append(0)
+    msg[-1] |= 0x80
+    for off in range(0, len(msg), rate):
+        block = msg[off:off + rate]
+        for i in range(rate // 8):
+            state[i] ^= int.from_bytes(block[8 * i:8 * i + 8], 'little')
+        keccak_f(state)
+    out = b''
+    while len(out) < outlen:
+        for i in range(rate // 8):
+            out += state[i].to_bytes(8, 'little')
+        if len(out) < outlen:
+            keccak_f(state)
+    return out[:outlen]
+
+
+def left_encode(x):
+    b = x.to_bytes(max(1, (x.bit_length() + 7) // 8), 'big')
+    return bytes([len(b)]) + b
+
+
+def encode_string(s):
+    return left_encode(len(s) * 8) + s
+
+
+def bytepad(x, w):
+    z = left_encode(w) + x
+    return z + b'\x00' * ((w - len(z) % w) % w)
+
+
+def cshake128(data, outlen, n=b'', s=b''):
+    if not n and not s:
+        return hashlib.shake_128(data).digest(outlen)
+    return keccak(bytepad(encode_string(n) + encode_string(s), 168) + data, outlen)
+
+
+# ---------- DNS wire helpers ----------
+TYPE_BY_NAME = {
+    'A': 1, 'NS': 2, 'CNAME': 5, 'SOA': 6, 'PTR': 12, 'MX': 15, 'TXT': 16,
+    'AAAA': 28, 'SRV': 33, 'DS': 43, 'RRSIG': 46, 'NSEC': 47, 'DNSKEY': 48,
+    'NSEC3': 50, 'NSEC3PARAM': 51, 'TLSA': 52, 'CAA': 257,
+}
+NAME_BY_TYPE = {v: k for k, v in TYPE_BY_NAME.items()}
+SUPPORTED_INPUT = {'A', 'AAAA', 'NS', 'SOA', 'CNAME', 'PTR', 'MX', 'TXT', 'SRV', 'CAA'}
+
+
+def wire_name(name):
+    name = name.rstrip('.').lower()
+    if not name:
+        return b'\x00'
+    out = b''
+    for label in name.split('.'):
+        b = label.encode('ascii')
+        if not 1 <= len(b) <= 63:
+            raise ValueError(f'invalid label {label!r}')
+        out += bytes([len(b)]) + b
+    if len(out) + 1 > 255:
+        raise ValueError(f'name too long: {name}')
+    return out + b'\x00'
+
+
+def canonical_owner_key(name):
+    return tuple(label.encode('ascii') for label in name.rstrip('.').lower().split('.'))[::-1]
+
+
+def abs_name(name, origin):
+    name = name.strip().lower()
+    if name == '@':
+        if not origin:
+            raise ValueError('@ used without origin')
+        return origin
+    if name.endswith('.'):
+        return name
+    if not origin:
+        raise ValueError(f'relative name {name!r} without origin')
+    return name + '.' + origin
+
+
+def txt_wire(tokens):
+    out = b''
+    for token in tokens:
+        b = token.encode('utf-8')
+        if not b:
+            out += b'\x00'
+            continue
+        while b:
+            chunk, b = b[:255], b[255:]
+            out += bytes([len(chunk)]) + chunk
+    return out
+
+
+def rdata_wire(rr):
+    t = rr['type']
+    r = rr['rdata']
+    if t == 'A':
+        return ipaddress.IPv4Address(r[0]).packed
+    if t == 'AAAA':
+        return ipaddress.IPv6Address(r[0]).packed
+    if t in ('NS', 'CNAME', 'PTR'):
+        return wire_name(r[0] + ('' if r[0].endswith('.') else '.'))
+    if t == 'SOA':
+        return (wire_name(r[0]) + wire_name(r[1]) +
+                struct.pack('>IIIII', *[int(x) for x in r[2:7]]))
+    if t == 'MX':
+        return struct.pack('>H', int(r[0])) + wire_name(r[1])
+    if t == 'TXT':
+        return txt_wire(r)
+    if t == 'SRV':
+        return struct.pack('>HHH', int(r[0]), int(r[1]), int(r[2])) + wire_name(r[3])
+    if t == 'CAA':
+        tag = r[1].encode('ascii')
+        val = r[2].encode('utf-8')
+        if len(tag) > 255:
+            raise ValueError('CAA tag too long')
+        return struct.pack('>B', int(r[0])) + bytes([len(tag)]) + tag + val
+    if t == 'DNSKEY':
+        flags, proto, alg = int(r[0]), int(r[1]), int(r[2])
+        key = base64.b64decode(''.join(r[3:]))
+        return struct.pack('>HBB', flags, proto, alg) + key
+    if t == 'NSEC':
+        return wire_name(r[0]) + type_bitmap(r[1:])
+    if t == 'NSEC3PARAM':
+        salt = b'' if r[3] == '-' else bytes.fromhex(r[3])
+        if len(salt) > 255:
+            raise ValueError('NSEC3 salt too long')
+        return struct.pack('>BBH', int(r[0]), int(r[1]), int(r[2])) + bytes([len(salt)]) + salt
+    if t == 'NSEC3':
+        salt = b'' if r[3] == '-' else bytes.fromhex(r[3])
+        next_hash = b32hex_decode(r[4])
+        if len(salt) > 255 or len(next_hash) > 255:
+            raise ValueError('NSEC3 field too long')
+        return (struct.pack('>BBH', int(r[0]), int(r[1]), int(r[2])) +
+                bytes([len(salt)]) + salt + bytes([len(next_hash)]) + next_hash +
+                type_bitmap(r[5:]))
+    raise ValueError(f'unsupported RDATA type {t}')
+
+
+def type_bitmap(type_names):
+    types = sorted(TYPE_BY_NAME[x] for x in type_names)
+    windows = {}
+    for c in types:
+        windows.setdefault(c >> 8, set()).add(c & 0xff)
+    bitmap = b''
+    for win in sorted(windows):
+        bits = bytearray(32)
+        for low in sorted(windows[win]):
+            bits[low >> 3] |= 0x80 >> (low & 7)
+        while bits and bits[-1] == 0:
+            bits.pop()
+        bitmap += bytes([win, len(bits)]) + bytes(bits)
+    return bitmap
+
+
+def b32hex_encode(data):
+    return base64.b32hexencode(data).decode('ascii').rstrip('=').lower()
+
+
+def b32hex_decode(text):
+    t = text.upper()
+    if len(t) % 8:
+        t += '=' * (8 - len(t) % 8)
+    return base64.b32hexdecode(t)
+
+
+def rdata_to_text(rr):
+    t = rr['type']
+    r = rr['rdata']
+    if t == 'TXT':
+        return ' '.join('"' + x.replace('\\', '\\\\').replace('"', '\\"') + '"' for x in r)
+    if t == 'CAA':
+        return f'{r[0]} {r[1]} "{r[2]}"'
+    return ' '.join(r)
+
+
+def format_rr(rr):
+    return f"{rr['owner']}\t{rr['ttl']}\tIN\t{rr['type']}\t{rdata_to_text(rr)}"
+
+
+def key_tag(dnskey_rdata):
+    s = 0
+    for i, byte in enumerate(dnskey_rdata):
+        s += byte if (i & 1) else (byte << 8)
+    s += (s >> 16) & 0xffff
+    return s & 0xffff
+
+
+def make_rrsig_rdata_wo_sig(rrsig):
+    return (struct.pack('>HBBIIIH', TYPE_BY_NAME[rrsig['covered']], rrsig['alg'],
+                        rrsig['labels'], rrsig['ottl'], rrsig['exp'],
+                        rrsig['inc'], rrsig['tag']) +
+            wire_name(rrsig['signer']))
+
+
+def signed_message(rrset, rrsig):
+    data = make_rrsig_rdata_wo_sig(rrsig)
+    for rr in sorted(rrset, key=rdata_wire):
+        rd = rdata_wire(rr)
+        data += (wire_name(rr['owner']) + struct.pack('>HHIH', TYPE_BY_NAME[rr['type']],
+                                                      1, rrsig['ottl'], len(rd)) + rd)
+    return data
+
+
+def name_labels(name):
+    labels = name.rstrip('.').split('.')
+    if labels and labels[0] == '*':
+        return len(labels) - 1
+    return len(labels)
+
+
+# ---------- zone parsing ----------
+def parse_zone(path):
+    origin = None
+    default_ttl = 300
+    last_owner = None
+    records = []
+    with open(path) as f:
+        for lineno, raw in enumerate(f, 1):
+            line = raw.strip()
+            if not line:
+                continue
+            lex = shlex.shlex(line, posix=True)
+            lex.whitespace_split = True
+            lex.commenters = ';'
+            tokens = list(lex)
+            if not tokens:
+                continue
+            if tokens[0].startswith('$'):
+                d = tokens[0].upper()
+                if d == '$ORIGIN':
+                    origin = tokens[1].lower()
+                    if not origin.endswith('.'):
+                        origin += '.'
+                elif d == '$TTL':
+                    default_ttl = int(tokens[1])
+                else:
+                    raise ValueError(f'{path}:{lineno}: unsupported directive {d}')
+                continue
+            if tokens[0] == '@' or tokens[0].endswith('.') or not tokens[0].isdigit() and tokens[0].upper() not in TYPE_BY_NAME and tokens[0].upper() != 'IN':
+                owner = abs_name(tokens.pop(0), origin)
+                last_owner = owner
+            else:
+                if last_owner is None:
+                    raise ValueError(f'{path}:{lineno}: missing owner')
+                owner = last_owner
+            ttl = default_ttl
+            if tokens and tokens[0].isdigit():
+                ttl = int(tokens.pop(0))
+            if tokens and tokens[0].upper() == 'IN':
+                tokens.pop(0)
+            if not tokens:
+                raise ValueError(f'{path}:{lineno}: missing type')
+            rtype = tokens.pop(0).upper()
+            if rtype in ('DNSKEY', 'RRSIG', 'NSEC'):
+                continue
+            if rtype not in SUPPORTED_INPUT:
+                raise ValueError(f'{path}:{lineno}: unsupported type {rtype}')
+            if origin is None:
+                raise ValueError(f'{path}:{lineno}: zone must have $ORIGIN')
+            if rtype in ('NS', 'CNAME', 'PTR'):
+                if len(tokens) != 1:
+                    raise ValueError(f'{path}:{lineno}: bad {rtype} RDATA')
+                tokens[0] = abs_name(tokens[0], origin)
+            elif rtype == 'MX':
+                if len(tokens) != 2:
+                    raise ValueError(f'{path}:{lineno}: bad MX RDATA')
+                tokens[1] = abs_name(tokens[1], origin)
+            elif rtype == 'SRV':
+                if len(tokens) != 4:
+                    raise ValueError(f'{path}:{lineno}: bad SRV RDATA')
+                tokens[3] = abs_name(tokens[3], origin)
+            elif rtype == 'SOA':
+                if len(tokens) != 7:
+                    raise ValueError(f'{path}:{lineno}: bad SOA RDATA')
+                tokens[0] = abs_name(tokens[0], origin)
+                tokens[1] = abs_name(tokens[1], origin)
+            records.append({'owner': owner, 'ttl': ttl, 'type': rtype, 'rdata': tokens})
+    if not records:
+        raise ValueError('empty zone')
+    soa = [r for r in records if r['type'] == 'SOA']
+    if len(soa) != 1:
+        raise ValueError('zone must contain exactly one SOA')
+    apex = soa[0]['owner']
+    for r in records:
+        if not (r['owner'].endswith('.' + apex) or r['owner'] == apex):
+            raise ValueError(f'owner {r["owner"]} outside apex {apex}')
+    return records, apex, default_ttl
+
+
+# ---------- ML-DSA-44 key and signature via OpenSSL ----------
+def der_tlv(data, off):
+    tag = data[off]
+    off += 1
+    l = data[off]
+    off += 1
+    if l & 0x80:
+        n = l & 0x7f
+        l = int.from_bytes(data[off:off + n], 'big')
+        off += n
+    if off + l > len(data):
+        raise ValueError('DER truncated')
+    return tag, data[off:off + l], off + l
+
+
+def load_key(path, algorithm=19):
+    p = subprocess.run(['openssl', 'pkey', '-in', path, '-pubout', '-outform', 'DER'],
+                       capture_output=True)
+    if p.returncode != 0:
+        raise RuntimeError(f'cannot read public key from {path}: {p.stderr.decode().strip()}')
+    der = p.stdout
+    tag, body, _ = der_tlv(der, 0)
+    if tag != 0x30:
+        raise ValueError('SPKI is not a SEQUENCE')
+    t1, algid, off = der_tlv(body, 0)
+    t2, bitstr, off = der_tlv(body, off)
+    if t1 != 0x30 or t2 != 0x03:
+        raise ValueError('unexpected SPKI structure')
+    if not bitstr or bitstr[0] != 0:
+        raise ValueError('unexpected BIT STRING')
+    if algorithm == 13:
+        if bytes.fromhex('06072a8648ce3d0201') not in algid:
+            raise ValueError(f'{path}: not an EC key')
+        raw = bitstr[1:]
+        if len(raw) != 65 or raw[0] != 0x04:
+            raise ValueError(f'{path}: expected uncompressed P-256 point')
+        return raw[1:]
+    if bytes.fromhex('0609608648016503040311') not in algid:
+        raise ValueError(f'{path}: not an ML-DSA-44 key')
+    pub = bitstr[1:]
+    if len(pub) != 1312:
+        raise ValueError(f'{path}: ML-DSA-44 public key length {len(pub)}')
+    return pub
+
+
+def der_ecdsa_raw(der):
+    tag, body, _ = der_tlv(der, 0)
+    if tag != 0x30:
+        raise ValueError('ECDSA signature is not a SEQUENCE')
+    tr, r, off = der_tlv(body, 0)
+    ts, s, off2 = der_tlv(body, off)
+    if tr != 2 or ts != 2 or off2 != len(body):
+        raise ValueError('unexpected ECDSA signature DER')
+    return (int.from_bytes(r, 'big').to_bytes(32, 'big') +
+            int.from_bytes(s, 'big').to_bytes(32, 'big'))
+
+
+class SignerKey:
+    def __init__(self, path, flags, algorithm):
+        if algorithm not in (13, 18, 19):
+            raise ValueError('algorithm must be 13, 18 or 19')
+        self.path = path
+        self.flags = flags
+        self.algorithm = algorithm
+        self.pub = load_key(path, algorithm)
+        self.rdata = struct.pack('>HBB', flags, 3, algorithm) + self.pub
+        self.tag = key_tag(self.rdata)
+        self.dnskey = {
+            'owner': None,
+            'ttl': None,
+            'type': 'DNSKEY',
+            'rdata': [str(flags), '3', str(algorithm), base64.b64encode(self.pub).decode('ascii')],
+        }
+
+    def sign(self, msg, workdir, deterministic=False):
+        with tempfile.TemporaryDirectory(prefix='mtl19-sign-', dir=workdir) as td:
+            mf = os.path.join(td, 'msg.bin')
+            sf = os.path.join(td, 'sig.bin')
+            with open(mf, 'wb') as f:
+                f.write(msg)
+            if self.algorithm == 13:
+                p = subprocess.run(['openssl', 'dgst', '-sha256', '-sign', self.path,
+                                    '-out', sf, mf], capture_output=True)
+                if p.returncode != 0:
+                    raise RuntimeError(f'OpenSSL ECDSA sign failed: {p.stderr.decode().strip()}')
+                sig = der_ecdsa_raw(open(sf, 'rb').read())
+                if len(sig) != 64:
+                    raise RuntimeError(f'ECDSA P-256 signature length {len(sig)}')
+                return sig
+            cmd = ['openssl', 'pkeyutl', '-sign', '-inkey', self.path,
+                   '-rawin', '-in', mf, '-out', sf]
+            if deterministic:
+                cmd += ['-pkeyopt', 'deterministic:1']
+            p = subprocess.run(cmd, capture_output=True)
+            if p.returncode != 0:
+                raise RuntimeError(f'OpenSSL sign failed: {p.stderr.decode().strip()}')
+            sig = open(sf, 'rb').read()
+        if len(sig) != 2420:
+            raise RuntimeError(f'ML-DSA-44 signature length {len(sig)}')
+        return sig
+
+
+# ---------- MTL full signature ----------
+def full_mtl_signatures(messages, key, workdir, sid=None, randomizers=None, deterministic=False):
+    n = len(messages)
+    if n < 1:
+        raise ValueError('empty node set')
+    sid = sid or secrets.token_bytes(32)
+    if len(sid) != 32:
+        raise ValueError('SID must be 32 octets')
+    if randomizers is None:
+        randomizers = [secrets.token_bytes(16) for _ in range(n)]
+    if len(randomizers) != n:
+        raise ValueError('randomizer count mismatch')
+    leaves = []
+    for i, msg in enumerate(messages):
+        leaf_data = sid + randomizers[i] + struct.pack('>Q', i) + b'\x00' + msg
+        leaves.append(cshake128(leaf_data, 16, s=b'MTLLEAF'))
+    memo = {}
+
+    def node_hash(left, right):
+        if left == right:
+            return leaves[left]
+        key_pair = (left, right)
+        if key_pair in memo:
+            return memo[key_pair]
+        half = (right - left + 1) // 2
+        mid = left + half
+        hl = node_hash(left, mid - 1)
+        hr = node_hash(mid, right)
+        data = sid + struct.pack('>QQ', left, right) + hl + hr
+        h = cshake128(data, 16, s=b'MTLINT')
+        memo[key_pair] = h
+        return h
+
+    rungs = []
+    left = 0
+    for bit in range(n.bit_length() - 1, -1, -1):
+        if n & (1 << bit):
+            right = left + (1 << bit) - 1
+            rungs.append((left, right, node_hash(left, right)))
+            left = right + 1
+    if left != n:
+        raise AssertionError('rung construction failed')
+    ladder_unsigned = struct.pack('>H', 0) + sid + struct.pack('>H', len(rungs))
+    for l, r, h in rungs:
+        ladder_unsigned += struct.pack('>QQ', l, r) + h
+    inner_sig = key.sign(ladder_unsigned, workdir, deterministic=deterministic)
+    signed_ladder = ladder_unsigned + struct.pack('>I', len(inner_sig)) + inner_sig
+
+    results = []
+    for i in range(n):
+        target = next((l, r) for l, r, _ in rungs if l <= i <= r)
+        rl, rr = target
+        size = rr - rl + 1
+        depth = size.bit_length() - 1
+        if (1 << depth) != size:
+            raise AssertionError('rung not power of two')
+        siblings = []
+        for k in range(1, depth + 1):
+            li = i & ~((1 << k) - 1)
+            ri = li + (1 << k) - 1
+            mid = li + (1 << (k - 1))
+            if i < mid:
+                siblings.append(node_hash(mid, ri))
+            else:
+                siblings.append(node_hash(li, mid - 1))
+        condensed = (struct.pack('>H', 0) + sid + randomizers[i] +
+                     struct.pack('>QQQH', i, rl, rr, len(siblings)) +
+                     b''.join(siblings))
+        full = b'\x01' + condensed + signed_ladder
+        results.append({'leaf': i, 'rung': (rl, rr), 'siblings': len(siblings),
+                        'sid': sid, 'sig': full})
+    return results, rungs, len(signed_ladder)
+
+
+# ---------- zone signing ----------
+def build_nsec(records, apex, ttl):
+    owners = {}
+    for r in records:
+        if r['type'] in ('RRSIG', 'NSEC'):
+            continue
+        owners.setdefault(r['owner'], set()).add(r['type'])
+    owners.setdefault(apex, set())
+    owners[apex].add('SOA')
+    owners[apex].add('NS')
+    order = sorted(owners, key=canonical_owner_key)
+    nsecs = []
+    for idx, owner in enumerate(order):
+        next_owner = order[(idx + 1) % len(order)]
+        types = sorted(owners[owner] | {'NSEC', 'RRSIG'}, key=lambda x: TYPE_BY_NAME[x])
+        nsecs.append({'owner': owner, 'ttl': ttl, 'type': 'NSEC',
+                      'rdata': [next_owner] + types})
+    return nsecs
+
+
+def parse_time(value):
+    if value is None:
+        return None
+    if value.isdigit() and len(value) == 14:
+        dt = datetime.datetime.strptime(value, '%Y%m%d%H%M%S').replace(tzinfo=datetime.timezone.utc)
+        return int(dt.timestamp())
+    return int(value)
+
+
+def nsec3_hash(name, salt, iterations):
+    h = hashlib.sha1(wire_name(name) + salt).digest()
+    for _ in range(iterations):
+        h = hashlib.sha1(h + salt).digest()
+    return h
+
+
+def build_nsec3(records, apex, ttl, iterations=0, salt=b''):
+    owners = {}
+    for r in records:
+        if r['type'] in ('RRSIG', 'NSEC', 'NSEC3', 'NSEC3PARAM'):
+            continue
+        owners.setdefault(r['owner'], set()).add(r['type'])
+    owners.setdefault(apex, set())
+    owners[apex].add('SOA')
+    owners[apex].add('NS')
+    owners[apex].add('NSEC3PARAM')
+    entries = []
+    for owner, types in owners.items():
+        h = nsec3_hash(owner, salt, iterations)
+        entries.append((h, owner, types | {'RRSIG'}))
+    entries.sort(key=lambda x: x[0])
+    salt_token = salt.hex() if salt else '-'
+    nsec3s = []
+    for idx, (h, owner, types) in enumerate(entries):
+        next_hash = entries[(idx + 1) % len(entries)][0]
+        rdata = ['1', '0', str(iterations), salt_token, b32hex_encode(next_hash)]
+        rdata += sorted(types, key=lambda x: TYPE_BY_NAME[x])
+        nsec3s.append({'owner': b32hex_encode(h) + '.' + apex, 'ttl': ttl,
+                       'type': 'NSEC3', 'rdata': rdata})
+    nsec3param = {'owner': apex, 'ttl': ttl, 'type': 'NSEC3PARAM',
+                  'rdata': ['1', '0', str(iterations), salt_token]}
+    return nsec3s, nsec3param
+
+
+FAULT_NAMES = {
+    'expired-a', 'future-a', 'expired-dnskey', 'future-dnskey',
+    'bad-a', 'bad-dnskey', 'omit-a', 'omit-dnskey',
+}
+
+
+def parse_faults(values):
+    out = []
+    for value in values or []:
+        name, _, alg_s = value.partition(':')
+        if name not in FAULT_NAMES:
+            raise ValueError(f'unknown fault {name}')
+        alg = None
+        if alg_s:
+            alg = int(alg_s)
+            if alg not in (13, 18, 19):
+                raise ValueError(f'bad fault algorithm {alg}')
+        out.append((name, alg))
+    return out
+
+
+def fault_matches(faults, name, alg):
+    return any(n == name and (a is None or a == alg) for n, a in faults)
+
+
+def main():
+    ap = argparse.ArgumentParser(description='Independent DNSSEC algorithms 13/18/19 signer')
+    ap.add_argument('zone', help='unsigned input zone file')
+    ap.add_argument('--ksk', help='private key PEM for the KSK (single-algorithm mode)')
+    ap.add_argument('--zsk', help='private key PEM for the ZSK (default: same as KSK)')
+    ap.add_argument('--algorithm', type=int, choices=(13, 18, 19), default=19,
+                    help='13 = ECDSA P-256, 18 = ML-DSA-44, 19 = MTL-ML-DSA-44 (default: 19)')
+    ap.add_argument('--alg-key', action='append', metavar='ALG:KSK[:ZSK]',
+                    help='add or combine an algorithm key set; repeat for multi-algorithm')
+    ap.add_argument('-o', '--out', help='output signed zone file (default: stdout)')
+    ap.add_argument('--ds-out', help='write DS record(s) here')
+    ap.add_argument('--inception', help='RRSIG inception, Unix time or YYYYMMDDHHMMSS')
+    ap.add_argument('--expiration', help='RRSIG expiration, Unix time or YYYYMMDDHHMMSS')
+    ap.add_argument('--now', help='reference time for faults, Unix time or YYYYMMDDHHMMSS')
+    ap.add_argument('--validity-days', type=int, default=30, help='validity if expiration omitted')
+    ap.add_argument('--work-dir', help='directory for OpenSSL temporary files')
+    ap.add_argument('--deterministic', action='store_true',
+                    help='use OpenSSL deterministic ML-DSA signing (test use)')
+    ap.add_argument('--seed-hex', help='hex seed for fixed test SID/randomizers')
+    ap.add_argument('--nsec3', action='store_true', help='emit NSEC3 and NSEC3PARAM')
+    ap.add_argument('--nsec3-iterations', type=int, default=0)
+    ap.add_argument('--nsec3-salt-hex', default='')
+    ap.add_argument('--fault', action='append', default=[],
+                    help='test fault: expired-a|future-a|expired-dnskey|future-dnskey|'
+                         'bad-a|bad-dnskey|omit-a|omit-dnskey, optionally :ALG')
+    ap.add_argument('--quiet', action='store_true')
+    args = ap.parse_args()
+    try:
+        faults = parse_faults(args.fault)
+    except ValueError as exc:
+        ap.error(str(exc))
+
+    key_specs = []
+    if args.alg_key:
+        if args.ksk:
+            ap.error('use --alg-key or --ksk/--zsk, not both')
+        for spec in args.alg_key:
+            parts = spec.split(':')
+            if len(parts) not in (2, 3):
+                ap.error(f'bad --alg-key {spec!r}; expected ALG:KSK[:ZSK]')
+            try:
+                alg = int(parts[0])
+            except ValueError:
+                ap.error(f'bad --alg-key algorithm {parts[0]!r}')
+            if alg not in (13, 18, 19):
+                ap.error(f'bad --alg-key algorithm {alg}')
+            key_specs.append((alg, parts[1], parts[2] if len(parts) == 3 else parts[1]))
+    else:
+        if not args.ksk:
+            ap.error('--ksk or --alg-key is required')
+        key_specs = [(args.algorithm, args.ksk, args.zsk or args.ksk)]
+
+    alg_keys = {}
+    for alg, ksk_path, zsk_path in key_specs:
+        if alg in alg_keys:
+            ap.error(f'duplicate algorithm {alg}')
+        ksk = SignerKey(ksk_path, 257, alg)
+        if zsk_path and os.path.abspath(zsk_path) != os.path.abspath(ksk_path):
+            zsk = SignerKey(zsk_path, 256, alg)
+        else:
+            zsk = ksk
+        if zsk is not ksk and zsk.pub == ksk.pub:
+            zsk = ksk
+        alg_keys[alg] = (ksk, zsk)
+
+    records, apex, default_ttl = parse_zone(args.zone)
+    dnskey_ttl = default_ttl
+    keys = []
+    for alg in sorted(alg_keys):
+        for key in alg_keys[alg]:
+            if all(key is not existing for existing in keys):
+                keys.append(key)
+    for key in keys:
+        key.dnskey['owner'] = apex
+        key.dnskey['ttl'] = dnskey_ttl
+        records.append(dict(key.dnskey))
+    if args.nsec3:
+        salt = bytes.fromhex(args.nsec3_salt_hex) if args.nsec3_salt_hex else b''
+        nsec3s, nsec3param = build_nsec3(records, apex, dnskey_ttl,
+                                         args.nsec3_iterations, salt)
+        records.extend(nsec3s)
+        records.append(nsec3param)
+    else:
+        records.extend(build_nsec(records, apex, dnskey_ttl))
+
+    now = parse_time(args.now) if args.now else int(time.time())
+    inc = parse_time(args.inception)
+    if inc is None:
+        inc = now - 3600
+    exp = parse_time(args.expiration)
+    if exp is None:
+        exp = now + args.validity_days * 86400
+
+    groups = {}
+    for r in records:
+        if r['type'] == 'RRSIG':
+            continue
+        groups.setdefault((r['owner'], r['type']), []).append(r)
+    ordered_groups = sorted(groups.items(),
+                            key=lambda kv: (canonical_owner_key(kv[0][0]), TYPE_BY_NAME[kv[0][1]]))
+
+    pending = []
+    for (owner, rtype), rrset in ordered_groups:
+        rrset_sorted = sorted(rrset, key=rdata_wire)
+        ttl = rrset_sorted[0]['ttl']
+        is_apex_a = owner == apex and rtype == 'A'
+        is_dnskey = rtype == 'DNSKEY'
+        for alg in sorted(alg_keys):
+            ksk, zsk = alg_keys[alg]
+            key = ksk if is_dnskey else zsk
+            group_inc, group_exp = inc, exp
+            if fault_matches(faults, 'expired-a', alg) and is_apex_a:
+                group_exp, group_inc = now - 3600, now - 7200
+            elif fault_matches(faults, 'future-a', alg) and is_apex_a:
+                group_inc, group_exp = now + 7 * 86400, now + args.validity_days * 86400
+            elif fault_matches(faults, 'expired-dnskey', alg) and is_dnskey:
+                group_exp, group_inc = now - 3600, now - 7200
+            elif fault_matches(faults, 'future-dnskey', alg) and is_dnskey:
+                group_inc, group_exp = now + 7 * 86400, now + args.validity_days * 86400
+            rrsig = {
+                'owner': owner, 'ttl': ttl, 'type': 'RRSIG', 'covered': rtype,
+                'alg': alg, 'labels': name_labels(owner), 'ottl': ttl,
+                'exp': group_exp, 'inc': group_inc, 'tag': key.tag, 'signer': apex,
+            }
+            msg = signed_message(rrset_sorted, rrsig)
+            pending.append({'key': key, 'rrsig': rrsig, 'msg': msg,
+                            'rrset': rrset_sorted})
+
+    filtered = []
+    for item in pending:
+        rr = item['rrsig']
+        if fault_matches(faults, 'omit-a', rr['alg']) and rr['owner'] == apex and rr['covered'] == 'A':
+            continue
+        if fault_matches(faults, 'omit-dnskey', rr['alg']) and rr['covered'] == 'DNSKEY':
+            continue
+        filtered.append(item)
+    pending = filtered
+
+    by_key = {}
+    for item in pending:
+        key = item['key']
+        by_key.setdefault(id(key), (key, []))[1].append(item)
+
+    workdir = args.work_dir
+    if workdir:
+        os.makedirs(workdir, exist_ok=True)
+    seed = bytes.fromhex(args.seed_hex) if args.seed_hex else None
+    summary = []
+    for key, items in sorted(by_key.values(), key=lambda kv: (kv[0].algorithm, kv[0].tag)):
+        tag = key.tag
+        if key.algorithm == 19:
+            messages = [x['msg'] for x in items]
+            sid = None
+            randomizers = None
+            if seed is not None:
+                sid = hashlib.shake_128(seed + b'SID' + struct.pack('>H', tag)).digest(32)
+                randomizers = [
+                    hashlib.shake_128(seed + b'RND' + struct.pack('>HI', tag, i)).digest(16)
+                    for i in range(len(messages))
+                ]
+            results, rungs, ladder_len = full_mtl_signatures(
+                messages, key, workdir, sid=sid, randomizers=randomizers,
+                deterministic=args.deterministic)
+            for item, result in zip(items, results):
+                item['rrsig']['sig'] = result['sig']
+                item['result'] = result
+            summary.append({'algorithm': 19, 'tag': tag, 'flags': key.flags,
+                            'messages': len(items),
+                            'sid': results[0]['sid'].hex(),
+                            'rungs': [(l, r, h.hex()) for l, r, h in rungs],
+                            'ladder_len': ladder_len,
+                            'full_sig_len': len(results[0]['sig'])})
+        else:
+            for item in items:
+                item['rrsig']['sig'] = key.sign(
+                    item['msg'], workdir,
+                    deterministic=args.deterministic if key.algorithm == 18 else False)
+            summary.append({'algorithm': key.algorithm, 'tag': tag, 'flags': key.flags,
+                            'messages': len(items),
+                            'sid': '-', 'rungs': [], 'ladder_len': 0,
+                            'full_sig_len': len(items[0]['rrsig']['sig'])})
+
+    for item in pending:
+        rr = item['rrsig']
+        sig = rr['sig']
+        if fault_matches(faults, 'bad-a', rr['alg']) and rr['owner'] == apex and rr['covered'] == 'A':
+            rr['sig'] = sig[:-1] + bytes([sig[-1] ^ 1])
+        if fault_matches(faults, 'bad-dnskey', rr['alg']) and rr['covered'] == 'DNSKEY':
+            rr['sig'] = rr['sig'][:-1] + bytes([rr['sig'][-1] ^ 1])
+
+    out_lines = []
+    for r in records:
+        out_lines.append(format_rr(r))
+    for item in pending:
+        r = item['rrsig']
+        exp_s = datetime.datetime.fromtimestamp(r['exp'], datetime.timezone.utc).strftime('%Y%m%d%H%M%S')
+        inc_s = datetime.datetime.fromtimestamp(r['inc'], datetime.timezone.utc).strftime('%Y%m%d%H%M%S')
+        sig_b64 = base64.b64encode(r['sig']).decode('ascii')
+        out_lines.append(
+            f"{r['owner']}\t{r['ttl']}\tIN\tRRSIG\t{r['covered']} {r['alg']} {r['labels']} "
+            f"{r['ottl']} {exp_s} {inc_s} {r['tag']} {r['signer']} {sig_b64}")
+    out_text = '\n'.join(out_lines) + '\n'
+
+    ds_lines = []
+    for key in keys:
+        if key.flags == 257:
+            digest = hashlib.sha256(wire_name(apex) + key.rdata).hexdigest().upper()
+            ds_lines.append(f"{apex}\tIN\tDS\t{key.tag} {key.algorithm} 2 {digest}")
+    ds_text = '\n'.join(ds_lines) + '\n'
+
+    if args.out:
+        with open(args.out, 'w') as f:
+            f.write(out_text)
+    else:
+        sys.stdout.write(out_text)
+    if args.ds_out:
+        with open(args.ds_out, 'w') as f:
+            f.write(ds_text)
+    if not args.quiet:
+        for line in ds_lines:
+            print(line, file=sys.stderr)
+        for s in summary:
+            print(f"alg {s['algorithm']} key tag {s['tag']} flags {s['flags']} "
+                  f"messages {s['messages']} SID {s['sid']} rungs {len(s['rungs'])} "
+                  f"ladder {s['ladder_len']} full_sig {s['full_sig_len']}", file=sys.stderr)
+
+
+if __name__ == '__main__':
+    main()

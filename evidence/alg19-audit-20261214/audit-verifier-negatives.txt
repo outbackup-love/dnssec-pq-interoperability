@@ -1,0 +1,18 @@
+captured_utc= 2026-12-14T15:51:50Z
+verifier_sha256= 72a887bda5d973c936466c967eb8e7638504fcd94f2b5b8b42e11a974184e43a
+== original quanta-classic (valid) ==
+exit=0 final_output=PASS
+== mutated www A rdata ==
+exit=1 final_output=FAIL
+== mutated www A alg19 RRSIG inner signature byte ==
+exit=1 final_output=FAIL
+== mutated leaf randomizer byte ==
+exit=1 final_output=FAIL
+== mutated Merkle sibling byte (siblings=2) ==
+exit=1 final_output=FAIL
+== mutated www A alg13 RRSIG inner signature byte ==
+exit=1 final_output=FAIL
+== wrong expected DS digest ==
+exit=1 final_output=FAIL
+== cccp broken www A RRSIG ==
+exit=1 final_output=FAIL

@@ -1,0 +1,5 @@
+captured_utc= 2026-12-14T15:50:55Z
+== original quanta-classic ==
+(0, 'PASS')
+== mutated www A alg13 RRSIG inner signature byte ==
+exit 1 last: FAIL

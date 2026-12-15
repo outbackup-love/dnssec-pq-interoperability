@@ -1,0 +1,5 @@
+[1797293963] unbound[956251:0] info: validation success indep.example. AAAA IN
+[1797293963] unbound[956251:0] info: validation success indep.example. TXT IN
+[1797293963] unbound[956251:0] info: validation success indep.example. MX IN
+[1797293963] unbound[956251:0] info: validation success www.indep.example. CNAME IN
+[1797293963] unbound[956251:0] info: validation success nonexistent.indep.example. A IN

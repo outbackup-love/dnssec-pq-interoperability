@@ -1,0 +1,21 @@
+captured_utc=2026-12-14T14:33:00Z
+host_timezone=+12 (journal timestamps below are Kenzie local, UTC+12)
+### restart validator and query
+kenzie.outbackup.love
+query_utc=2026-12-14T14:33:07Z
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 23576
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+; EDNS: version: 0, flags: do; udp: 1232
+Dec 15 02:33:08 kenzie unbound[76884]: [1797258788] unbound[76884:0] info: validated DS love. DS IN
+Dec 15 02:33:08 kenzie unbound[76884]: [1797258788] unbound[76884:0] info: validated DNSKEY love. DNSKEY IN
+Dec 15 02:33:08 kenzie unbound[76884]: [1797258788] unbound[76884:0] info: validated DS sk8scott.love. DS IN
+Dec 15 02:33:08 kenzie unbound[76884]: [1797258788] unbound[76884:0] info: validated DNSKEY sk8scott.love. DNSKEY IN
+Dec 15 02:33:08 kenzie unbound[76884]: [1797258788] unbound[76884:0] info: validated DS nineteen.sk8scott.love. DS IN
+Dec 15 02:33:08 kenzie unbound[76884]: [1797258788] unbound[76884:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+Dec 15 02:33:08 kenzie unbound[76884]: [1797258788] unbound[76884:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+Dec 15 02:33:08 kenzie unbound[76884]: [1797258788] unbound[76884:0] info: validated DNSKEY nineteen.sk8scott.love. DNSKEY IN
+Dec 15 02:33:08 kenzie unbound[76884]: [1797258788] unbound[76884:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+Dec 15 02:33:08 kenzie unbound[76884]: [1797258788] unbound[76884:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+Dec 15 02:33:08 kenzie unbound[76884]: [1797258788] unbound[76884:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+Dec 15 02:33:08 kenzie unbound[76884]: [1797258788] unbound[76884:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+Dec 15 02:33:08 kenzie unbound[76884]: [1797258788] unbound[76884:0] info: validation success www.nineteen.sk8scott.love. A IN

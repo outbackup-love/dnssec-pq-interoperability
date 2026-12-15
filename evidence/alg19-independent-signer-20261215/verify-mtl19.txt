@@ -1,0 +1,12 @@
+owner: nineteen.polkadot.
+DNSKEY tags: {45513: (257, 19, 1312), 7355: (256, 19, 1312)}
+NS nineteen.polkadot. RRSIG tag=7355: path=True mldsa=True (Signature Verified Successfully)
+SOA nineteen.polkadot. RRSIG tag=7355: path=True mldsa=True (Signature Verified Successfully)
+NSEC nineteen.polkadot. RRSIG tag=7355: path=True mldsa=True (Signature Verified Successfully)
+DNSKEY nineteen.polkadot. RRSIG tag=45513: path=True mldsa=True (Signature Verified Successfully)
+A ns1.nineteen.polkadot. RRSIG tag=7355: path=True mldsa=True (Signature Verified Successfully)
+NSEC ns1.nineteen.polkadot. RRSIG tag=7355: path=True mldsa=True (Signature Verified Successfully)
+A www.nineteen.polkadot. RRSIG tag=7355: path=True mldsa=True (Signature Verified Successfully)
+NSEC www.nineteen.polkadot. RRSIG tag=7355: path=True mldsa=True (Signature Verified Successfully)
+DS sha256 (tag 45513): 1C5B7694EDFC8CA539DAC04E2FB3128AE3E81FC73C182A566250FC2B5D7A4567
+PASS

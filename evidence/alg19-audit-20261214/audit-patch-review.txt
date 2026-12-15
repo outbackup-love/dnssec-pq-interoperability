@@ -1,0 +1,19 @@
+captured_utc=2026-12-14T15:38:12Z
+== patch hashes ==
+64c77bb10909a50cd32a97f8bd1893b025366ea1b38f12a0b61e44f1451c5a87  records/alg19-ldns-19.patch
+f61477f78fa6ec33674bed2976f0b7aa620a5cb071ae7386ce5f7cd7f37844eb  records/alg19-mtl-cshake.patch
+375fc8cb4f9cd74d81f95262b5abdbe5dcf5f7d86353cf0eb48887a7d1880823  records/alg19-namingo.patch
+f0d32dbebe3b8047c4dd51ca2ade4cb8e9b00efa0bddc97d6439eea2187d87ae  records/alg19-nsd-19.patch
+3367adac64a7e4bf5e546d0ff47961cad971a5e39b73c2a25ea71d1aa269595b  records/alg19-unbound-19.patch
+d60a595f4125dfb84b99c0c5e3fb1d1310d7dd3e4f53d1b0979219402918696a  records/alg19-unbound-openssl4.patch
+== removed shortcut checks ==
+no && 0 in packet.c
+no full_signature in dnssec_sign.c
+== NSD packet.c diff stat ==
+ src/packet.c       | 104 +----------------------------------------------------
+ src/val_pqc_algo.c |   2 +-
+ 2 files changed, 2 insertions(+), 104 deletions(-)
+== ldns dnssec_sign.c diff stat ==
+ src/configure.ac  |  2 +-
+ src/dnssec_sign.c | 53 +++++++++++------------------------------------------
+ 2 files changed, 12 insertions(+), 43 deletions(-)

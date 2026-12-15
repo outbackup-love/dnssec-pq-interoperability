@@ -1,0 +1,6 @@
+$ORIGIN nineteen.polkadot.
+$TTL 300
+@ IN SOA ns1.nineteen.polkadot. hostmaster.nineteen.polkadot. 2026121401 300 60 86400 300
+@ IN NS ns1.nineteen.polkadot.
+ns1 IN A 192.0.2.80
+www IN A 192.0.2.80

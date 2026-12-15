@@ -1,0 +1,81 @@
+captured_utc=2026-12-14T15:51:23Z
+== verifier output on R710 (OpenSSL OpenSSL 3.5.3 16 Sep 2025 (Library: OpenSSL 3.5.3 16 Sep 2025)) for all four zones ==
+### quanta-classic
+owner: quanta-classic.sk8scott.love.
+DNSKEY tags: {23741: (256, 13, 64), 46265: (256, 18, 1312), 18670: (256, 19, 1312), 1868: (257, 13, 64), 53106: (257, 18, 1312), 35584: (257, 19, 1312)}
+SOA quanta-classic.sk8scott.love. RRSIG tag=18670: path=True mldsa=True (Signature Verified Successfully)
+A quanta-classic.sk8scott.love. RRSIG tag=18670: path=True mldsa=True (Signature Verified Successfully)
+NS quanta-classic.sk8scott.love. RRSIG tag=18670: path=True mldsa=True (Signature Verified Successfully)
+DNSKEY quanta-classic.sk8scott.love. RRSIG tag=35584: path=True mldsa=True (Signature Verified Successfully)
+NSEC quanta-classic.sk8scott.love. RRSIG tag=18670: path=True mldsa=True (Signature Verified Successfully)
+A www.quanta-classic.sk8scott.love. RRSIG tag=18670: path=True mldsa=True (Signature Verified Successfully)
+NSEC www.quanta-classic.sk8scott.love. RRSIG tag=18670: path=True mldsa=True (Signature Verified Successfully)
+ALG18 SOA quanta-classic.sk8scott.love. RRSIG tag=46265: mldsa=True (Signature Verified Successfully)
+ALG18 A quanta-classic.sk8scott.love. RRSIG tag=46265: mldsa=True (Signature Verified Successfully)
+ALG18 NS quanta-classic.sk8scott.love. RRSIG tag=46265: mldsa=True (Signature Verified Successfully)
+ALG18 DNSKEY quanta-classic.sk8scott.love. RRSIG tag=53106: mldsa=True (Signature Verified Successfully)
+ALG18 NSEC quanta-classic.sk8scott.love. RRSIG tag=46265: mldsa=True (Signature Verified Successfully)
+ALG18 A www.quanta-classic.sk8scott.love. RRSIG tag=46265: mldsa=True (Signature Verified Successfully)
+ALG18 NSEC www.quanta-classic.sk8scott.love. RRSIG tag=46265: mldsa=True (Signature Verified Successfully)
+alg18 RRSIGs verified: 7
+ALG13 SOA quanta-classic.sk8scott.love. RRSIG tag=23741: ecdsa=True (Verified OK)
+ALG13 A quanta-classic.sk8scott.love. RRSIG tag=23741: ecdsa=True (Verified OK)
+ALG13 NS quanta-classic.sk8scott.love. RRSIG tag=23741: ecdsa=True (Verified OK)
+ALG13 DNSKEY quanta-classic.sk8scott.love. RRSIG tag=1868: ecdsa=True (Verified OK)
+ALG13 NSEC quanta-classic.sk8scott.love. RRSIG tag=23741: ecdsa=True (Verified OK)
+ALG13 A www.quanta-classic.sk8scott.love. RRSIG tag=23741: ecdsa=True (Verified OK)
+ALG13 NSEC www.quanta-classic.sk8scott.love. RRSIG tag=23741: ecdsa=True (Verified OK)
+alg13 RRSIGs verified: 7
+DS sha256 (tag 1868, alg 13): DE990F6C8D9E283BA2B02092CEB46627CAE166F08B495E0F0B0A7F25C50D467D
+DS sha256 (tag 53106, alg 18): 845EA2CD9DC51EEA41E6CF150CFFA16D9B0D22E6F3A97E54C29BB873EA44E93A
+DS sha256 (tag 35584): 5914E986C3BD994C60CCA8EF3A2B711D837797675E071B39BB2B4A30A0CD87D4
+PASS
+rc=0
+### nineteen
+owner: nineteen.sk8scott.love.
+DNSKEY tags: {46255: (256, 19, 1312), 52625: (257, 19, 1312)}
+SOA nineteen.sk8scott.love. RRSIG tag=46255: path=True mldsa=True (Signature Verified Successfully)
+A nineteen.sk8scott.love. RRSIG tag=46255: path=True mldsa=True (Signature Verified Successfully)
+NS nineteen.sk8scott.love. RRSIG tag=46255: path=True mldsa=True (Signature Verified Successfully)
+DNSKEY nineteen.sk8scott.love. RRSIG tag=52625: path=True mldsa=True (Signature Verified Successfully)
+NSEC nineteen.sk8scott.love. RRSIG tag=46255: path=True mldsa=True (Signature Verified Successfully)
+A www.nineteen.sk8scott.love. RRSIG tag=46255: path=True mldsa=True (Signature Verified Successfully)
+NSEC www.nineteen.sk8scott.love. RRSIG tag=46255: path=True mldsa=True (Signature Verified Successfully)
+DS sha256 (tag 52625): F88A93C427C7CDCD79430999FFBBC90D1F357C6C5CE0D201E57264E9043567A8
+PASS
+rc=0
+### quantum-jewels
+owner: quantum-jewels.sk8scott.love.
+DNSKEY tags: {19288: (256, 18, 1312), 23867: (256, 19, 1312), 62773: (257, 18, 1312), 45800: (257, 19, 1312)}
+SOA quantum-jewels.sk8scott.love. RRSIG tag=23867: path=True mldsa=True (Signature Verified Successfully)
+A quantum-jewels.sk8scott.love. RRSIG tag=23867: path=True mldsa=True (Signature Verified Successfully)
+NS quantum-jewels.sk8scott.love. RRSIG tag=23867: path=True mldsa=True (Signature Verified Successfully)
+DNSKEY quantum-jewels.sk8scott.love. RRSIG tag=45800: path=True mldsa=True (Signature Verified Successfully)
+NSEC quantum-jewels.sk8scott.love. RRSIG tag=23867: path=True mldsa=True (Signature Verified Successfully)
+A www.quantum-jewels.sk8scott.love. RRSIG tag=23867: path=True mldsa=True (Signature Verified Successfully)
+NSEC www.quantum-jewels.sk8scott.love. RRSIG tag=23867: path=True mldsa=True (Signature Verified Successfully)
+ALG18 SOA quantum-jewels.sk8scott.love. RRSIG tag=19288: mldsa=True (Signature Verified Successfully)
+ALG18 A quantum-jewels.sk8scott.love. RRSIG tag=19288: mldsa=True (Signature Verified Successfully)
+ALG18 NS quantum-jewels.sk8scott.love. RRSIG tag=19288: mldsa=True (Signature Verified Successfully)
+ALG18 DNSKEY quantum-jewels.sk8scott.love. RRSIG tag=62773: mldsa=True (Signature Verified Successfully)
+ALG18 NSEC quantum-jewels.sk8scott.love. RRSIG tag=19288: mldsa=True (Signature Verified Successfully)
+ALG18 A www.quantum-jewels.sk8scott.love. RRSIG tag=19288: mldsa=True (Signature Verified Successfully)
+ALG18 NSEC www.quantum-jewels.sk8scott.love. RRSIG tag=19288: mldsa=True (Signature Verified Successfully)
+alg18 RRSIGs verified: 7
+DS sha256 (tag 62773, alg 18): 8AD0EC48FE1BD78DF05016E910F5BAD6E9500F3A4E10406273399811955099AD
+DS sha256 (tag 45800): CB205CEDB25C8202595C3619AFED6A6A3B2D1C2C8077EB2DEF5121CB5F998375
+PASS
+rc=0
+### cccp
+owner: cccp.sk8scott.love.
+DNSKEY tags: {53146: (256, 19, 1312), 8078: (257, 19, 1312)}
+SOA cccp.sk8scott.love. RRSIG tag=53146: path=True mldsa=True (Signature Verified Successfully)
+A cccp.sk8scott.love. RRSIG tag=53146: path=True mldsa=True (Signature Verified Successfully)
+NS cccp.sk8scott.love. RRSIG tag=53146: path=True mldsa=True (Signature Verified Successfully)
+DNSKEY cccp.sk8scott.love. RRSIG tag=8078: path=True mldsa=True (Signature Verified Successfully)
+NSEC cccp.sk8scott.love. RRSIG tag=53146: path=True mldsa=True (Signature Verified Successfully)
+A www.cccp.sk8scott.love. RRSIG tag=53146: path=True mldsa=False (Signature Verification Failure80570DE6E47F0000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:794:ML-DSA-44 digest_verify:)
+NSEC www.cccp.sk8scott.love. RRSIG tag=53146: path=True mldsa=True (Signature Verified Successfully)
+DS sha256 (tag 8078): E50816EA5AFF37E5C5EDA13B6324851EDC3EBB512E232788AE9E905BE2B96BD4
+FAIL
+rc=1

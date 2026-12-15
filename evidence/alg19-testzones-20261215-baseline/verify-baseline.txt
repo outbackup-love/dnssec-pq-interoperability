@@ -1,0 +1,38 @@
+== eighteen ==
+owner: eighteen.sk8scott.love.
+DNSKEY tags: {31530: (256, 18, 1312), 8449: (257, 18, 1312)}
+no alg19 RRSIGs found
+ALG18 SOA eighteen.sk8scott.love. RRSIG tag=31530: mldsa=True (Signature Verified Successfully)
+ALG18 A eighteen.sk8scott.love. RRSIG tag=31530: mldsa=True (Signature Verified Successfully)
+ALG18 NS eighteen.sk8scott.love. RRSIG tag=31530: mldsa=True (Signature Verified Successfully)
+ALG18 DNSKEY eighteen.sk8scott.love. RRSIG tag=8449: mldsa=True (Signature Verified Successfully)
+ALG18 NSEC eighteen.sk8scott.love. RRSIG tag=31530: mldsa=True (Signature Verified Successfully)
+ALG18 A www.eighteen.sk8scott.love. RRSIG tag=31530: mldsa=True (Signature Verified Successfully)
+ALG18 NSEC www.eighteen.sk8scott.love. RRSIG tag=31530: mldsa=True (Signature Verified Successfully)
+alg18 RRSIGs verified: 7
+no algorithm-19 KSK
+DS sha256 (tag 8449, alg 18): 463B86AF9BA968E2EF0A0E2C36013DCF7C4A422257FC68955893C1770344B444
+PASS
+rc=0
+== 3teen-9teen ==
+owner: 3teen-9teen.sk8scott.love.
+DNSKEY tags: {61585: (256, 13, 64), 38278: (256, 19, 1312), 22257: (257, 13, 64), 64905: (257, 19, 1312)}
+SOA 3teen-9teen.sk8scott.love. RRSIG tag=38278: path=True mldsa=True (Signature Verified Successfully)
+A 3teen-9teen.sk8scott.love. RRSIG tag=38278: path=True mldsa=True (Signature Verified Successfully)
+NS 3teen-9teen.sk8scott.love. RRSIG tag=38278: path=True mldsa=True (Signature Verified Successfully)
+DNSKEY 3teen-9teen.sk8scott.love. RRSIG tag=64905: path=True mldsa=True (Signature Verified Successfully)
+NSEC 3teen-9teen.sk8scott.love. RRSIG tag=38278: path=True mldsa=True (Signature Verified Successfully)
+A www.3teen-9teen.sk8scott.love. RRSIG tag=38278: path=True mldsa=True (Signature Verified Successfully)
+NSEC www.3teen-9teen.sk8scott.love. RRSIG tag=38278: path=True mldsa=True (Signature Verified Successfully)
+ALG13 SOA 3teen-9teen.sk8scott.love. RRSIG tag=61585: ecdsa=True (Verified OK)
+ALG13 A 3teen-9teen.sk8scott.love. RRSIG tag=61585: ecdsa=True (Verified OK)
+ALG13 NS 3teen-9teen.sk8scott.love. RRSIG tag=61585: ecdsa=True (Verified OK)
+ALG13 DNSKEY 3teen-9teen.sk8scott.love. RRSIG tag=22257: ecdsa=True (Verified OK)
+ALG13 NSEC 3teen-9teen.sk8scott.love. RRSIG tag=61585: ecdsa=True (Verified OK)
+ALG13 A www.3teen-9teen.sk8scott.love. RRSIG tag=61585: ecdsa=True (Verified OK)
+ALG13 NSEC www.3teen-9teen.sk8scott.love. RRSIG tag=61585: ecdsa=True (Verified OK)
+alg13 RRSIGs verified: 7
+DS sha256 (tag 22257, alg 13): E787CBA5A4EF8A8913E4631FE27B97C0EEBB3E58494CF556BE22291044B00994
+DS sha256 (tag 64905): 4A2ECAAEEF62C6BF2623AADC4E16FB4202E7C038BB019AB14A1DDAB262C99534
+PASS
+rc=0

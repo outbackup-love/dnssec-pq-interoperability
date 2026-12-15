@@ -1,0 +1,11 @@
+captured_utc=2026-12-14T15:36:20Z
+lib=/opt/alg19/lib/libmtlslib.so (Kenzie OpenSSL 4.0.4 build, built 2026-12-14)
+kenzie.outbackup.love
+direct C mtl_hash_cshake tests (Kenzie OpenSSL 4.0.4 build)
+cSHAKE256 NIST prefix: True
+cSHAKE128 MTLLEAF len=1: rc=0 match=True
+cSHAKE128 MTLLEAF len=200: rc=0 match=True
+cSHAKE128 MTLLEAF len=512: rc=0 match=True
+cSHAKE128 MTLINT len=1: rc=0 match=True
+cSHAKE128 MTLINT len=200: rc=0 match=True
+cSHAKE128 MTLINT len=512: rc=0 match=True

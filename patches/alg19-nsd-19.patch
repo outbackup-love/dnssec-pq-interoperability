@@ -1,0 +1,142 @@
+diff --git a/src/packet.c b/src/packet.c
+index 6816a61..ec18ca2 100644
+--- a/src/packet.c
++++ b/src/packet.c
+@@ -56,11 +56,6 @@ packet_encode_rr(query_type *q, domain_type *owner, rr_type *rr, uint32_t ttl)
+ 	uint16_t j;
+ 	size_t hstart = 0;
+ 	size_t hend = 0;
+-#ifdef MTL_MODE_FULL_CODE
+-	uint16_t hash_size = 0;
+-	size_t offset = 0;
+-	size_t condensed_sig_size = 0;
+-#endif
+ 
+ 	assert(q);
+ 	assert(owner);
+@@ -84,101 +79,7 @@ packet_encode_rr(query_type *q, domain_type *owner, rr_type *rr, uint32_t ttl)
+ 	buffer_skip(q->packet, sizeof(rdlength));
+ 
+ 	for (j = 0; j < rr->rdata_count; ++j) {
+-#ifdef MTL_MODE_FULL_CODE
+-		rrset_type *apex_rrsigs;
+-
+-		if(rr->type == TYPE_RRSIG
+-		&& j == 8 /* The signature data */
+-		&& q->edns.mtl_mode_full
+-		&& rr_rrsig_type_covered(rr) != TYPE_SOA
+-		&& rr_rrsig_type_covered(rr) != TYPE_DNSKEY			
+-		&& rr_rrsig_algorithm_mtl(rr)
+-		&& q->reply_full == 0
+-		&& (apex_rrsigs = domain_find_rrset(
+-				q->zone->apex, q->zone, TYPE_RRSIG))) {
+-			size_t k;
+-
+-			// A condensed signature is being turned into a full signature here
+-
+-			if(val_algo_get_condensed_size(rr, &condensed_sig_size) != 0) {
+-				RCODE_SET(q->packet, RCODE_SERVFAIL);
+-				return 2;
+-			}	
+-
+-			size_t buffer_start = buffer_position(q->packet);
+-			buffer_write_u8(q->packet, 2); /* 2 for condensed signature */
+-			/* First the condensed signature */
+-			buffer_write(q->packet,
+-				rdata_atom_data(rr->rdatas[j])+1,
+-				condensed_sig_size-1); // Offset by 1 due to the condensed/full signature byte
+-
+-			for(k = 0; k < apex_rrsigs->rr_count; k++) {
+-				rr_type* rrsig = &apex_rrsigs->rrs[k];
+-				uint16_t sibling_count;
+-
+-				if(rrsig->rdata_count < 9
+-				|| rr_rrsig_type_covered(rrsig) != TYPE_SOA
+-				|| !rr_rrsig_algorithm_mtl(rr)
+-				|| rr_rrsig_keytag(rrsig)!=rr_rrsig_keytag(rr)
+-			    || rr_rrsig_algorithm(rrsig)!=rr_rrsig_algorithm(rr))
+-					continue;
+-
+-				if(val_algo_get_condensed_size(rrsig, &condensed_sig_size) != 0) {
+-					RCODE_SET(q->packet, RCODE_SERVFAIL);
+-					return 2;
+-				}	
+-				uint8_t* signed_ladder = rdata_atom_data(rrsig->rdatas[8]) + condensed_sig_size;
+-				size_t signed_ladder_len = rdata_atom_size(rrsig->rdatas[8]) - condensed_sig_size;
+-				uint64_t leaf_index = 0;
+-				if(val_algo_get_leaf_index_from_condensed(rr, &leaf_index)) {
+-					RCODE_SET(q->packet, RCODE_SERVFAIL);
+-					return 2;
+-				}
+-
+-				// If the sigtag does not match then make these signature full signatures	
+-				if(!val_algo_sigtag_match(signed_ladder, signed_ladder_len, &q->edns, leaf_index)) {
+-					buffer_write(q->packet, signed_ladder, signed_ladder_len);
+-					buffer_write_u8_at(q->packet, buffer_start, 1);
+-				}
+-				break;
+-			}
+-			if(k == apex_rrsigs->rr_count) {
+-			}		
+-		} else {
+-			if(rr->type == TYPE_RRSIG
+-			&& j == 8 /* The signature data */
+-			&& q->edns.mtl_mode_full 
+-			&& (rr_rrsig_type_covered(rr) == TYPE_SOA
+-			    || rr_rrsig_type_covered(rr) == TYPE_DNSKEY)		
+-			&& rr_rrsig_algorithm_mtl(rr)) 
+-			{	
+-				// A full signature is being added to the buffer here for a SOA or DNSKEY.
+-				if(val_algo_get_condensed_size(rr, &condensed_sig_size) != 0) {
+-					RCODE_SET(q->packet, RCODE_SERVFAIL);
+-					return 2;
+-				}
+-
+-				uint8_t* signed_ladder = rdata_atom_data(rr->rdatas[8]) + condensed_sig_size;
+-				size_t signed_ladder_len = rdata_atom_size(rr->rdatas[8]) - condensed_sig_size;
+-				uint64_t leaf_index = 0;
+-				if(val_algo_get_leaf_index_from_condensed(rr, &leaf_index)) {
+-					RCODE_SET(q->packet, RCODE_SERVFAIL);
+-					return 2;
+-				}
+-
+-				// If the sigtag matches condense these full signatures
+-				if(val_algo_sigtag_match(signed_ladder, signed_ladder_len, &q->edns, leaf_index)) {
+-					// First the condensed signature byte
+-					buffer_write_u8(q->packet, 2);
+-					// Then the authentication path
+-					buffer_write(q->packet,
+-						rdata_atom_data(rr->rdatas[j])+1,
+-						condensed_sig_size - 1);  // Offset by 1 due to the condensed/full signature byte					
+-					break;
+-				}
+-				// else is fall through to normal behavior
+-			} 
+-#endif
++		/* Full MTL signatures are stored in the zone and encoded as-is. */
+ 		switch (rdata_atom_wireformat_type(rr->type, j)) {
+ 		case RDATA_WF_COMPRESSED_DNAME:
+ 			encode_dname(q, rdata_atom_domain(rr->rdatas[j]));
+@@ -197,9 +98,6 @@ packet_encode_rr(query_type *q, domain_type *owner, rr_type *rr, uint32_t ttl)
+ 				     rdata_atom_size(rr->rdatas[j]));
+ 			break;
+ 		}
+-#ifdef MTL_MODE_FULL_CODE
+-		}
+-#endif	
+ 	}
+ 
+ 	if (!query_overflow(q)) {
+diff --git a/src/val_pqc_algo.c b/src/val_pqc_algo.c
+index 354382d..6a38b68 100644
+--- a/src/val_pqc_algo.c
++++ b/src/val_pqc_algo.c
+@@ -39,7 +39,7 @@ PQC_DNSSEC_ALGOS sig_algos[] = {
+     {"ML-DSA-87",                        101, ALGO_LIBOQS, ENABLED, 2592, 32},
+     {"SLH_DSA_PURE_SHA2_128S",           102, ALGO_LIBOQS, ENABLED,  128, 16},
+     {"SLH_DSA_PURE_SHAKE_128S",          103, ALGO_LIBOQS, ENABLED,  128, 16},
+-    {"ML-DSA-44-MTL-SHAKE-128",          118, ALGO_MTLLIB, ENABLED, 1312, 16},
++    {"ML-DSA-44-MTL-SHAKE-128",           19, ALGO_MTLLIB, ENABLED, 1312, 16},
+     {"ML-DSA-65-MTL-SHAKE-192",          110, ALGO_MTLLIB, ENABLED, 1952, 24},
+     {"ML-DSA-87-MTL-SHAKE-256",          111, ALGO_MTLLIB, ENABLED, 2592, 32},
+     {"SLH-DSA-SHA2-128s-MTL-SHA2-128",   112, ALGO_MTLLIB, ENABLED,  128, 16},
