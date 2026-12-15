@@ -1,0 +1,136 @@
+kenzie.outbackup.love
+== quanta-classic.sk8scott.love ==
+serial 2026121505
+Zone is verified and complete
+alg19 full RRSIGs: 8
+owner: quanta-classic.sk8scott.love.
+DNSKEY tags: {23741: [(256, 13, 64)], 46265: [(256, 18, 1312)], 18670: [(256, 19, 1312)], 1868: [(257, 13, 64)], 53106: [(257, 18, 1312)], 35584: [(257, 19, 1312)]}
+evaluation_time_utc: 20261215103220
+ALG13 SOA quanta-classic.sk8scott.love. RRSIG tag=23741: path=True sig=True (Verified OK)
+ALG18 SOA quanta-classic.sk8scott.love. RRSIG tag=46265: path=True sig=True (Signature Verified Successfully)
+ALG19 SOA quanta-classic.sk8scott.love. RRSIG tag=18670: path=True sig=True (Signature Verified Successfully)
+ALG13 A quanta-classic.sk8scott.love. RRSIG tag=23741: path=True sig=True (Verified OK)
+ALG18 A quanta-classic.sk8scott.love. RRSIG tag=46265: path=True sig=True (Signature Verified Successfully)
+ALG19 A quanta-classic.sk8scott.love. RRSIG tag=18670: path=True sig=True (Signature Verified Successfully)
+ALG13 NS quanta-classic.sk8scott.love. RRSIG tag=23741: path=True sig=True (Verified OK)
+ALG18 NS quanta-classic.sk8scott.love. RRSIG tag=46265: path=True sig=True (Signature Verified Successfully)
+ALG19 NS quanta-classic.sk8scott.love. RRSIG tag=18670: path=True sig=True (Signature Verified Successfully)
+ALG13 DNSKEY quanta-classic.sk8scott.love. RRSIG tag=1868: path=True sig=True (Verified OK)
+ALG18 DNSKEY quanta-classic.sk8scott.love. RRSIG tag=53106: path=True sig=True (Signature Verified Successfully)
+ALG19 DNSKEY quanta-classic.sk8scott.love. RRSIG tag=35584: path=True sig=True (Signature Verified Successfully)
+ALG13 ZONEMD quanta-classic.sk8scott.love. RRSIG tag=23741: path=True sig=True (Verified OK)
+ALG18 ZONEMD quanta-classic.sk8scott.love. RRSIG tag=46265: path=True sig=True (Signature Verified Successfully)
+ALG19 ZONEMD quanta-classic.sk8scott.love. RRSIG tag=18670: path=True sig=True (Signature Verified Successfully)
+ALG13 NSEC quanta-classic.sk8scott.love. RRSIG tag=23741: path=True sig=True (Verified OK)
+ALG18 NSEC quanta-classic.sk8scott.love. RRSIG tag=46265: path=True sig=True (Signature Verified Successfully)
+ALG19 NSEC quanta-classic.sk8scott.love. RRSIG tag=18670: path=True sig=True (Signature Verified Successfully)
+ALG13 A www.quanta-classic.sk8scott.love. RRSIG tag=23741: path=True sig=True (Verified OK)
+ALG18 A www.quanta-classic.sk8scott.love. RRSIG tag=46265: path=True sig=True (Signature Verified Successfully)
+ALG19 A www.quanta-classic.sk8scott.love. RRSIG tag=18670: path=True sig=True (Signature Verified Successfully)
+ALG13 NSEC www.quanta-classic.sk8scott.love. RRSIG tag=23741: path=True sig=True (Verified OK)
+ALG18 NSEC www.quanta-classic.sk8scott.love. RRSIG tag=46265: path=True sig=True (Signature Verified Successfully)
+ALG19 NSEC www.quanta-classic.sk8scott.love. RRSIG tag=18670: path=True sig=True (Signature Verified Successfully)
+DS sha256 (tag 1868, alg 13): DE990F6C8D9E283BA2B02092CEB46627CAE166F08B495E0F0B0A7F25C50D467D
+DS sha256 (tag 53106, alg 18): 845EA2CD9DC51EEA41E6CF150CFFA16D9B0D22E6F3A97E54C29BB873EA44E93A
+DS sha256 (tag 35584): 5914E986C3BD994C60CCA8EF3A2B711D837797675E071B39BB2B4A30A0CD87D4
+PASS
+ZONEMD serial=2026121505 scheme=1 hash=sha384 VALID digest=99cf50d835521f04fd0682670a33e60404ee7c71511365e970c14790e2895906ea9e5b079c8ddd9fc1830a1bc8d344d5
+ZONEMD serial=2026121505 scheme=1 hash=sha512 VALID digest=1c099f948678f168ea0ec31943773290becc2f591a9c12602c5790210977b510f251bf0e4a795a4d3379b8efe7940a4aa97ff6fdacb0d0aeee66da2f20c389de
+zonemd_records=2 valid=2 payload_bytes=44079
+== nineteen.sk8scott.love ==
+serial 2026121507
+Zone is verified and complete
+alg19 full RRSIGs: 8
+owner: nineteen.sk8scott.love.
+DNSKEY tags: {46255: [(256, 19, 1312)], 52625: [(257, 19, 1312)]}
+evaluation_time_utc: 20261215103220
+ALG19 SOA nineteen.sk8scott.love. RRSIG tag=46255: path=True sig=True (Signature Verified Successfully)
+ALG19 A nineteen.sk8scott.love. RRSIG tag=46255: path=True sig=True (Signature Verified Successfully)
+ALG19 NS nineteen.sk8scott.love. RRSIG tag=46255: path=True sig=True (Signature Verified Successfully)
+ALG19 DNSKEY nineteen.sk8scott.love. RRSIG tag=52625: path=True sig=True (Signature Verified Successfully)
+ALG19 ZONEMD nineteen.sk8scott.love. RRSIG tag=46255: path=True sig=True (Signature Verified Successfully)
+ALG19 NSEC nineteen.sk8scott.love. RRSIG tag=46255: path=True sig=True (Signature Verified Successfully)
+ALG19 A www.nineteen.sk8scott.love. RRSIG tag=46255: path=True sig=True (Signature Verified Successfully)
+ALG19 NSEC www.nineteen.sk8scott.love. RRSIG tag=46255: path=True sig=True (Signature Verified Successfully)
+DS sha256 (tag 52625): F88A93C427C7CDCD79430999FFBBC90D1F357C6C5CE0D201E57264E9043567A8
+PASS
+ZONEMD serial=2026121507 scheme=1 hash=sha384 VALID digest=810fc2efc5fbc6a21de75354d41dba3d726f3dcc5dbba856370b28b4428c2725121b1eb1ebaa79be3b16c30fef1f0971
+ZONEMD serial=2026121507 scheme=1 hash=sha512 VALID digest=2458afac9c4ded53ad8c2ecedd59688cab74a6078ff166bea78d72feeeda841d3221eae6dfa88f0b40a4157497d2d90ecf61f54764e2fe3ceb04e7318bc146e6
+zonemd_records=2 valid=2 payload_bytes=22227
+== quantum-jewels.sk8scott.love ==
+serial 2026121505
+Zone is verified and complete
+alg19 full RRSIGs: 8
+owner: quantum-jewels.sk8scott.love.
+DNSKEY tags: {19288: [(256, 18, 1312)], 23867: [(256, 19, 1312)], 62773: [(257, 18, 1312)], 45800: [(257, 19, 1312)]}
+evaluation_time_utc: 20261215103220
+ALG18 SOA quantum-jewels.sk8scott.love. RRSIG tag=19288: path=True sig=True (Signature Verified Successfully)
+ALG19 SOA quantum-jewels.sk8scott.love. RRSIG tag=23867: path=True sig=True (Signature Verified Successfully)
+ALG18 A quantum-jewels.sk8scott.love. RRSIG tag=19288: path=True sig=True (Signature Verified Successfully)
+ALG19 A quantum-jewels.sk8scott.love. RRSIG tag=23867: path=True sig=True (Signature Verified Successfully)
+ALG18 NS quantum-jewels.sk8scott.love. RRSIG tag=19288: path=True sig=True (Signature Verified Successfully)
+ALG19 NS quantum-jewels.sk8scott.love. RRSIG tag=23867: path=True sig=True (Signature Verified Successfully)
+ALG18 DNSKEY quantum-jewels.sk8scott.love. RRSIG tag=62773: path=True sig=True (Signature Verified Successfully)
+ALG19 DNSKEY quantum-jewels.sk8scott.love. RRSIG tag=45800: path=True sig=True (Signature Verified Successfully)
+ALG18 ZONEMD quantum-jewels.sk8scott.love. RRSIG tag=19288: path=True sig=True (Signature Verified Successfully)
+ALG19 ZONEMD quantum-jewels.sk8scott.love. RRSIG tag=23867: path=True sig=True (Signature Verified Successfully)
+ALG18 NSEC quantum-jewels.sk8scott.love. RRSIG tag=19288: path=True sig=True (Signature Verified Successfully)
+ALG19 NSEC quantum-jewels.sk8scott.love. RRSIG tag=23867: path=True sig=True (Signature Verified Successfully)
+ALG18 A www.quantum-jewels.sk8scott.love. RRSIG tag=19288: path=True sig=True (Signature Verified Successfully)
+ALG19 A www.quantum-jewels.sk8scott.love. RRSIG tag=23867: path=True sig=True (Signature Verified Successfully)
+ALG18 NSEC www.quantum-jewels.sk8scott.love. RRSIG tag=19288: path=True sig=True (Signature Verified Successfully)
+ALG19 NSEC www.quantum-jewels.sk8scott.love. RRSIG tag=23867: path=True sig=True (Signature Verified Successfully)
+DS sha256 (tag 62773, alg 18): 8AD0EC48FE1BD78DF05016E910F5BAD6E9500F3A4E10406273399811955099AD
+DS sha256 (tag 45800): CB205CEDB25C8202595C3619AFED6A6A3B2D1C2C8077EB2DEF5121CB5F998375
+PASS
+ZONEMD serial=2026121505 scheme=1 hash=sha384 VALID digest=e6e3b42f9458524af9d3e5fd461a93b243b5c0c83e9f7124e0811b080b3cb70a89adcc940b32da22bffd3a486561f5f9
+ZONEMD serial=2026121505 scheme=1 hash=sha512 VALID digest=16aef623ab35a93475c2fa0424728e94370c7abcd8f7a4e373c0885d08971cbbf4a7659973849279b477ddd9d00b23bc4e34a20fd858d299e6cf20ce68cde355
+zonemd_records=2 valid=2 payload_bytes=42791
+== eighteen.sk8scott.love ==
+serial 2026121504
+Zone is verified and complete
+owner: eighteen.sk8scott.love.
+DNSKEY tags: {31530: [(256, 18, 1312)], 8449: [(257, 18, 1312)]}
+evaluation_time_utc: 20261215103221
+ALG18 SOA eighteen.sk8scott.love. RRSIG tag=31530: path=True sig=True (Signature Verified Successfully)
+ALG18 A eighteen.sk8scott.love. RRSIG tag=31530: path=True sig=True (Signature Verified Successfully)
+ALG18 NS eighteen.sk8scott.love. RRSIG tag=31530: path=True sig=True (Signature Verified Successfully)
+ALG18 DNSKEY eighteen.sk8scott.love. RRSIG tag=8449: path=True sig=True (Signature Verified Successfully)
+ALG18 ZONEMD eighteen.sk8scott.love. RRSIG tag=31530: path=True sig=True (Signature Verified Successfully)
+ALG18 NSEC eighteen.sk8scott.love. RRSIG tag=31530: path=True sig=True (Signature Verified Successfully)
+ALG18 A www.eighteen.sk8scott.love. RRSIG tag=31530: path=True sig=True (Signature Verified Successfully)
+ALG18 NSEC www.eighteen.sk8scott.love. RRSIG tag=31530: path=True sig=True (Signature Verified Successfully)
+DS sha256 (tag 8449, alg 18): 463B86AF9BA968E2EF0A0E2C36013DCF7C4A422257FC68955893C1770344B444
+PASS
+ZONEMD serial=2026121504 scheme=1 hash=sha384 VALID digest=79c2c41c0093abbc95dec8ed237968dda4790336a7db4de307d07d29bb532be25fbbee6ef865b28a0d780433da340241
+ZONEMD serial=2026121504 scheme=1 hash=sha512 VALID digest=82a247f5c82577c49d9a616d48d73e12263c63bda9ba496b1925c63ab0ad1f43d037e56c3bdb122513248d0548f5964006eabc10508e66da19a3ad44c9ad4a6e
+zonemd_records=2 valid=2 payload_bytes=20560
+== 3teen-9teen.sk8scott.love ==
+serial 2026121503
+Zone is verified and complete
+alg19 full RRSIGs: 8
+owner: 3teen-9teen.sk8scott.love.
+DNSKEY tags: {61585: [(256, 13, 64)], 38278: [(256, 19, 1312)], 22257: [(257, 13, 64)], 64905: [(257, 19, 1312)]}
+evaluation_time_utc: 20261215103221
+ALG13 SOA 3teen-9teen.sk8scott.love. RRSIG tag=61585: path=True sig=True (Verified OK)
+ALG19 SOA 3teen-9teen.sk8scott.love. RRSIG tag=38278: path=True sig=True (Signature Verified Successfully)
+ALG13 A 3teen-9teen.sk8scott.love. RRSIG tag=61585: path=True sig=True (Verified OK)
+ALG19 A 3teen-9teen.sk8scott.love. RRSIG tag=38278: path=True sig=True (Signature Verified Successfully)
+ALG13 NS 3teen-9teen.sk8scott.love. RRSIG tag=61585: path=True sig=True (Verified OK)
+ALG19 NS 3teen-9teen.sk8scott.love. RRSIG tag=38278: path=True sig=True (Signature Verified Successfully)
+ALG13 DNSKEY 3teen-9teen.sk8scott.love. RRSIG tag=22257: path=True sig=True (Verified OK)
+ALG19 DNSKEY 3teen-9teen.sk8scott.love. RRSIG tag=64905: path=True sig=True (Signature Verified Successfully)
+ALG13 ZONEMD 3teen-9teen.sk8scott.love. RRSIG tag=61585: path=True sig=True (Verified OK)
+ALG19 ZONEMD 3teen-9teen.sk8scott.love. RRSIG tag=38278: path=True sig=True (Signature Verified Successfully)
+ALG13 NSEC 3teen-9teen.sk8scott.love. RRSIG tag=61585: path=True sig=True (Verified OK)
+ALG19 NSEC 3teen-9teen.sk8scott.love. RRSIG tag=38278: path=True sig=True (Signature Verified Successfully)
+ALG13 A www.3teen-9teen.sk8scott.love. RRSIG tag=61585: path=True sig=True (Verified OK)
+ALG19 A www.3teen-9teen.sk8scott.love. RRSIG tag=38278: path=True sig=True (Signature Verified Successfully)
+ALG13 NSEC www.3teen-9teen.sk8scott.love. RRSIG tag=61585: path=True sig=True (Verified OK)
+ALG19 NSEC www.3teen-9teen.sk8scott.love. RRSIG tag=38278: path=True sig=True (Signature Verified Successfully)
+DS sha256 (tag 22257, alg 13): E787CBA5A4EF8A8913E4631FE27B97C0EEBB3E58494CF556BE22291044B00994
+DS sha256 (tag 64905): 4A2ECAAEEF62C6BF2623AADC4E16FB4202E7C038BB019AB14A1DDAB262C99534
+PASS
+ZONEMD serial=2026121503 scheme=1 hash=sha384 VALID digest=7b1b644c236fb82bec9a3eadc6fd0878cec15715a25fa8edb12351fc3aa26fd01ecd481e4fcb65aeec9c10f2d6a3ba3a
+ZONEMD serial=2026121503 scheme=1 hash=sha512 VALID digest=6c784856e28d0b3656ab231d7f153c200ca87aab1511efb55c62f0d8b3136b8be13c6830c24091c0f3dc8ecef2ab343f6395f69f6f4c0d30e5d7e9b4ce78b962
+zonemd_records=2 valid=2 payload_bytes=23427

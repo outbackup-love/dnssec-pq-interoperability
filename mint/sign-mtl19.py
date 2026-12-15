@@ -106,7 +106,7 @@ def cshake128(data, outlen, n=b'', s=b''):
 TYPE_BY_NAME = {
     'A': 1, 'NS': 2, 'CNAME': 5, 'SOA': 6, 'PTR': 12, 'MX': 15, 'TXT': 16,
     'AAAA': 28, 'SRV': 33, 'DS': 43, 'RRSIG': 46, 'NSEC': 47, 'DNSKEY': 48,
-    'NSEC3': 50, 'NSEC3PARAM': 51, 'TLSA': 52, 'CAA': 257,
+    'NSEC3': 50, 'NSEC3PARAM': 51, 'TLSA': 52, 'ZONEMD': 63, 'CAA': 257,
 }
 NAME_BY_TYPE = {v: k for k, v in TYPE_BY_NAME.items()}
 SUPPORTED_INPUT = {'A', 'AAAA', 'NS', 'SOA', 'CNAME', 'PTR', 'MX', 'TXT', 'SRV', 'CAA', 'DS'}
@@ -202,6 +202,9 @@ def rdata_wire(rr):
         return (struct.pack('>BBH', int(r[0]), int(r[1]), int(r[2])) +
                 bytes([len(salt)]) + salt + bytes([len(next_hash)]) + next_hash +
                 type_bitmap(r[5:]))
+    if t == 'ZONEMD':
+        return (struct.pack('>IBB', int(r[0]), int(r[1]), int(r[2])) +
+                bytes.fromhex(''.join(r[3:])))
     raise ValueError(f'unsupported RDATA type {t}')
 
 
@@ -268,6 +271,10 @@ def signed_message(rrset, rrsig):
         data += (wire_name(rr['owner']) + struct.pack('>HHIH', TYPE_BY_NAME[rr['type']],
                                                       1, rrsig['ottl'], len(rd)) + rd)
     return data
+
+
+def rrsig_rdata_wire(rrsig):
+    return (make_rrsig_rdata_wo_sig(rrsig) + rrsig['sig'])
 
 
 def name_labels(name):
@@ -691,6 +698,7 @@ def build_nsec3(records, apex, ttl, iterations=0, salt=b''):
 FAULT_NAMES = {
     'expired-a', 'future-a', 'expired-dnskey', 'future-dnskey',
     'bad-a', 'bad-dnskey', 'omit-a', 'omit-dnskey',
+    'bad-www-a', 'omit-www-a',
 }
 
 
@@ -742,7 +750,10 @@ def main():
     ap.add_argument('--nsec3-salt-hex', default='')
     ap.add_argument('--fault', action='append', default=[],
                     help='test fault: expired-a|future-a|expired-dnskey|future-dnskey|'
-                         'bad-a|bad-dnskey|omit-a|omit-dnskey, optionally :ALG')
+                         'bad-a|bad-dnskey|omit-a|omit-dnskey|bad-www-a|omit-www-a, '
+                         'optionally :ALG')
+    ap.add_argument('--zonemd', action='append', default=[], choices=('sha384', 'sha512'),
+                    help='emit RFC 8976 SIMPLE ZONEMD record (repeat for both)')
     ap.add_argument('--quiet', action='store_true')
     args = ap.parse_args()
     try:
@@ -831,6 +842,17 @@ def main():
         key.dnskey['ttl'] = dnskey_ttl
         records.append(dict(key.dnskey))
 
+    soa_record = next(r for r in records if r['type'] == 'SOA')
+    soa_serial = int(soa_record['rdata'][2])
+    zonemd_hashes = []
+    for zh in args.zonemd:
+        halg = 1 if zh == 'sha384' else 2
+        if halg not in [h for h, _ in zonemd_hashes]:
+            zonemd_hashes.append((halg, 48 if halg == 1 else 64))
+    for halg, dlen in zonemd_hashes:
+        records.append({'owner': apex, 'ttl': dnskey_ttl, 'type': 'ZONEMD',
+                        'rdata': [str(soa_serial), '1', str(halg), '00' * dlen]})
+
     ksk_signers = {}
     for alg in sorted(alg_keys):
         signers = [alg_keys[alg][0]]
@@ -864,8 +886,12 @@ def main():
                             key=lambda kv: (canonical_owner_key(kv[0][0]), TYPE_BY_NAME[kv[0][1]]))
 
     pending = []
+    zonemd_rrset = None
     for (owner, rtype), rrset in ordered_groups:
         rrset_sorted = sorted(rrset, key=rdata_wire)
+        if rtype == 'ZONEMD':
+            zonemd_rrset = rrset_sorted
+            continue
         ttl = rrset_sorted[0]['ttl']
         is_apex_a = owner == apex and rtype == 'A'
         is_dnskey = rtype == 'DNSKEY'
@@ -897,6 +923,9 @@ def main():
         if fault_matches(faults, 'omit-a', rr['alg']) and rr['owner'] == apex and rr['covered'] == 'A':
             continue
         if fault_matches(faults, 'omit-dnskey', rr['alg']) and rr['covered'] == 'DNSKEY':
+            continue
+        if (fault_matches(faults, 'omit-www-a', rr['alg'])
+                and rr['owner'] == 'www.' + apex and rr['covered'] == 'A'):
             continue
         filtered.append(item)
     pending = filtered
@@ -952,6 +981,91 @@ def main():
             rr['sig'] = sig[:-1] + bytes([sig[-1] ^ 1])
         if fault_matches(faults, 'bad-dnskey', rr['alg']) and rr['covered'] == 'DNSKEY':
             rr['sig'] = rr['sig'][:-1] + bytes([rr['sig'][-1] ^ 1])
+        if (fault_matches(faults, 'bad-www-a', rr['alg'])
+                and rr['owner'] == 'www.' + apex and rr['covered'] == 'A'):
+            rr['sig'] = sig[:-1] + bytes([sig[-1] ^ 1])
+
+    if zonemd_hashes:
+        # RFC 8976 SIMPLE digest: canonical wire RRs, apex ZONEMD and its RRSIG
+        # excluded, owner then numeric type then canonical RDATA order.
+        digest_items = []
+        seen_digest = set()
+        for r in records:
+            if r['type'] == 'ZONEMD':
+                continue
+            rd = rdata_wire(r)
+            code = TYPE_BY_NAME[r['type']]
+            dedupe = (r['owner'].lower(), code, rd)
+            if dedupe in seen_digest:
+                continue
+            seen_digest.add(dedupe)
+            key = (canonical_owner_key(r['owner']), code, rd)
+            wire = (wire_name(r['owner']) + struct.pack('>HHIH', code, 1, r['ttl'], len(rd)) + rd)
+            digest_items.append((key, wire))
+        for item in pending:
+            rr = item['rrsig']
+            if rr['owner'] == apex and rr['covered'] == 'ZONEMD':
+                continue
+            rd = rrsig_rdata_wire(rr)
+            code = TYPE_BY_NAME['RRSIG']
+            dedupe = (rr['owner'].lower(), code, rd)
+            if dedupe in seen_digest:
+                continue
+            seen_digest.add(dedupe)
+            key = (canonical_owner_key(rr['owner']), code, rd)
+            wire = (wire_name(rr['owner']) + struct.pack('>HHIH', code, 1, rr['ttl'], len(rd)) + rd)
+            digest_items.append((key, wire))
+        digest_items.sort(key=lambda x: x[0])
+        payload = b''.join(w for _, w in digest_items)
+        for r in records:
+            if r['type'] != 'ZONEMD':
+                continue
+            halg = int(r['rdata'][2])
+            digest = hashlib.sha384(payload).hexdigest() if halg == 1 else hashlib.sha512(payload).hexdigest()
+            r['rdata'] = [str(soa_serial), '1', str(halg), digest]
+
+        zonemd_pending = []
+        for alg in sorted(alg_keys):
+            _, zsk = alg_keys[alg]
+            rrsig = {
+                'owner': apex, 'ttl': zonemd_rrset[0]['ttl'], 'type': 'RRSIG',
+                'covered': 'ZONEMD', 'alg': alg, 'labels': name_labels(apex),
+                'ottl': zonemd_rrset[0]['ttl'], 'exp': exp, 'inc': inc,
+                'tag': zsk.tag, 'signer': apex,
+            }
+            msg = signed_message(zonemd_rrset, rrsig)
+            zonemd_pending.append({'key': zsk, 'rrsig': rrsig, 'msg': msg,
+                                   'rrset': zonemd_rrset})
+        for item in zonemd_pending:
+            key = item['key']
+            if key.algorithm == 19:
+                # ZONEMD is signed in a second MTL node set (RFC 8976 updates
+                # the digest after the first signing pass), so draft-05
+                # requires a SID distinct from the main ZSK node set.
+                sid = None
+                randomizers = None
+                if seed is not None:
+                    sid = hashlib.shake_128(
+                        seed + b'SID-ZONEMD' + struct.pack('>H', key.tag)).digest(32)
+                    randomizers = [hashlib.shake_128(
+                        seed + b'RND-ZONEMD' + struct.pack('>H', key.tag)).digest(16)]
+                results, _, _ = full_mtl_signatures(
+                    [item['msg']], key, workdir, sid=sid, randomizers=randomizers,
+                    deterministic=args.deterministic)
+                item['rrsig']['sig'] = results[0]['sig']
+            else:
+                item['rrsig']['sig'] = key.sign(
+                    item['msg'], workdir,
+                    deterministic=args.deterministic if key.algorithm == 18 else False)
+        for s in summary:
+            count = len([x for x in zonemd_pending if x['key'].algorithm == s['algorithm']
+                         and x['key'].tag == s['tag']])
+            if count:
+                s['messages'] += count
+                s['full_sig_len'] = len([x for x in zonemd_pending
+                                         if x['key'].algorithm == s['algorithm']
+                                         and x['key'].tag == s['tag']][0]['rrsig']['sig'])
+        pending.extend(zonemd_pending)
 
     out_lines = []
     for r in records:

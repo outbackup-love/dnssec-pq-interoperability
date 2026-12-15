@@ -17,8 +17,10 @@ Created the public algorithm-19 KSK rollover test zone under
 - DS2: `22027 19 2 64EAF2B29B9AA30058DB3F6614AA009E68C8375E89666115D1390D7626D26487`
   (Porkbun id `611418125`, added at S2).
 - Porkbun NS id `611414895`: `ns-mtl.sk8scott.love.` TTL 300.
-- Signed zone SOA serial `2026121504`; final RRSIG validity 2026-12-15 to
-  2027-01-14. The zone is held out of weekly `sign-zone.sh` while rollover
+- Signed zone SOA serial `2026121504` at cycle S5; final RRSIG validity
+  2026-12-15 to 2027-01-14. Re-signed after the cycle with RFC 8976 ZONEMD
+  SHA-384 and SHA-512 at serial `2026121505` using K2 `22027` and Z1 `33421`
+  (DS2 unchanged, K1 retained); see `records/ALG19-ZONEMD-20261215.md`. The zone is held out of weekly `sign-zone.sh` while rollover
   keys are active.
 - Backups: `/home/kenzie/alg19/backups-20261215-rollover19/` and
   `/home/kenzie/alg19/backups-20261215-rollover19-cycle/` (`s0` baseline,

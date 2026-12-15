@@ -132,6 +132,16 @@ NSD and ldns were rebuilt on Kenzie, deployed, and retested. The independent
 verifier now checks every alg-19 and alg-18 RRSIG in the zone; negative tests
 pass (all tampered zones FAIL).
 
+## ZONEMD
+
+All 25 public zones carry RFC 8976 ZONEMD with SIMPLE scheme, SHA-384
+(hash 1) and SHA-512 (hash 2), signed by the zone ZSK(s). The five weekly
+valid zones are signed with both digests by `sign-zone.sh`; `rollover19`
+final was re-signed with both at serial `2026121505`; all 19 static fixtures
+were regenerated with both and unchanged DS values. See
+`records/ALG19-ZONEMD-20261215.md` and
+`evidence/alg19-zonemd-20261215/`.
+
 ## Evidence
 
 Evidence snapshots: `evidence/alg19-testzones-20261214/` (initial test-zone

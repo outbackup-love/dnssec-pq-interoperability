@@ -68,3 +68,10 @@ All dates 2026 UTC unless noted. Commit links point to this public repository.
   `nsec3-18/19`, `wildcard18/19`, `cccp19`, stock BIND 9.21.28 and stock
   Unbound 1.21.0. Evidence:
   `evidence/alg19-resolver-matrix-20261215-refresh/`.
+- **2026-12-15** — RFC 8976 ZONEMD SHA-384 and SHA-512 added to all 25
+  public test zones (weekly valid zones, `rollover19` final serial
+  `2026121505`, and 19 regenerated static fixtures with unchanged DS values).
+  Mint `--zonemd`, Assay ZONEMD RR support and independent
+  `assay/verify-zonemd.py`; RFC 8976 Appendix A examples pass. Evidence:
+  `evidence/alg19-zonemd-20261215/`,
+  `evidence/alg19-public-fixtures-zonemd-20261215/`.

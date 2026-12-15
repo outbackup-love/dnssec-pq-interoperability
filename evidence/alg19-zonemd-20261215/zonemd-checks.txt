@@ -1,0 +1,27 @@
+ZONEMD live checks — 2026-12-15
+auth=148.113.58.240:53, resolver=100.104.97.15:5357
+quanta-classic zonemd=2 serial=2026121505 hash=1,2 rrsig=13,18,19 | patched_unbound=NOERROR ad
+quantum-jewels zonemd=2 serial=2026121505 hash=1,2 rrsig=18,19 | patched_unbound=NOERROR ad
+nineteen       zonemd=2 serial=2026121507 hash=1,2 rrsig=19 | patched_unbound=NOERROR ad
+eighteen       zonemd=2 serial=2026121504 hash=1,2 rrsig=18 | patched_unbound=NOERROR ad
+3teen-9teen    zonemd=2 serial=2026121503 hash=1,2 rrsig=13,19 | patched_unbound=NOERROR ad
+rollover19     zonemd=2 serial=2026121505 hash=1,2 rrsig=19 | patched_unbound=NOERROR ad
+nsec3-18       zonemd=2 serial=2026121501 hash=1,2 rrsig=18 | patched_unbound=NOERROR ad
+nsec3-19       zonemd=2 serial=2026121501 hash=1,2 rrsig=19 | patched_unbound=NOERROR ad
+wildcard18     zonemd=2 serial=2026121501 hash=1,2 rrsig=18 | patched_unbound=NOERROR ad
+wildcard19     zonemd=2 serial=2026121501 hash=1,2 rrsig=19 | patched_unbound=NOERROR ad
+cccp19         zonemd=2 serial=2026121501 hash=1,2 rrsig=19 | patched_unbound=NOERROR ad
+cccp18         zonemd=2 serial=2026121501 hash=1,2 rrsig=18 | patched_unbound=NOERROR ad
+cccp13-19      zonemd=2 serial=2026121501 hash=1,2 rrsig=13,19 | patched_unbound=NOERROR ad
+expired18      zonemd=2 serial=2026121501 hash=1,2 rrsig=18 | patched_unbound=NOERROR ad
+expired19      zonemd=2 serial=2026121501 hash=1,2 rrsig=19 | patched_unbound=NOERROR ad
+future18       zonemd=2 serial=2026121501 hash=1,2 rrsig=18 | patched_unbound=NOERROR ad
+future19       zonemd=2 serial=2026121501 hash=1,2 rrsig=19 | patched_unbound=NOERROR ad
+bad-key18      zonemd=2 serial=2026121501 hash=1,2 rrsig=18 | patched_unbound=SERVFAIL
+bad-key19      zonemd=2 serial=2026121501 hash=1,2 rrsig=19 | patched_unbound=SERVFAIL
+bad-ds18       zonemd=2 serial=2026121501 hash=1,2 rrsig=18 | patched_unbound=SERVFAIL
+bad-ds19       zonemd=2 serial=2026121501 hash=1,2 rrsig=19 | patched_unbound=SERVFAIL
+downgrade19    zonemd=2 serial=2026121501 hash=1,2 rrsig=13,19 | patched_unbound=NOERROR ad
+upgrade19      zonemd=2 serial=2026121501 hash=1,2 rrsig=13,19 | patched_unbound=NOERROR ad
+downgrade-pq   zonemd=2 serial=2026121501 hash=1,2 rrsig=18,19 | patched_unbound=NOERROR ad
+reverse-pq     zonemd=2 serial=2026121501 hash=1,2 rrsig=18,19 | patched_unbound=NOERROR ad

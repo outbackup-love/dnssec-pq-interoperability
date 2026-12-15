@@ -140,7 +140,7 @@ def wire_name(name):
 TYPE_CODES = {
     'A': 1, 'NS': 2, 'CNAME': 5, 'SOA': 6, 'PTR': 12, 'MX': 15, 'TXT': 16,
     'AAAA': 28, 'SRV': 33, 'DS': 43, 'RRSIG': 46, 'NSEC': 47, 'DNSKEY': 48,
-    'NSEC3': 50, 'NSEC3PARAM': 51, 'TLSA': 52, 'CAA': 257,
+    'NSEC3': 50, 'NSEC3PARAM': 51, 'TLSA': 52, 'ZONEMD': 63, 'CAA': 257,
 }
 
 
@@ -244,6 +244,9 @@ def rdata_wire(rr):
         return (struct.pack('>BBH', int(r[0]), int(r[1]), int(r[2])) +
                 bytes([len(salt)]) + salt + bytes([len(next_hash)]) + next_hash +
                 type_bitmap(r[5:]))
+    if t == 'ZONEMD':
+        return (struct.pack('>IBB', int(r[0]), int(r[1]), int(r[2])) +
+                bytes.fromhex(''.join(r[3:])))
     raise ValueError(t)
 
 

@@ -1,0 +1,24 @@
+kenzie.outbackup.love
+serial 2026121505
+Zone is verified and complete
+owner: rollover19.sk8scott.love.
+DNSKEY tags: {33421: [(256, 19, 1312)], 22027: [(257, 19, 1312)]}
+evaluation_time_utc: 20261215103241
+ALG19 SOA rollover19.sk8scott.love. RRSIG tag=33421: path=True sig=True (Signature Verified Successfully)
+ALG19 A rollover19.sk8scott.love. RRSIG tag=33421: path=True sig=True (Signature Verified Successfully)
+ALG19 NS rollover19.sk8scott.love. RRSIG tag=33421: path=True sig=True (Signature Verified Successfully)
+ALG19 DNSKEY rollover19.sk8scott.love. RRSIG tag=22027: path=True sig=True (Signature Verified Successfully)
+ALG19 ZONEMD rollover19.sk8scott.love. RRSIG tag=33421: path=True sig=True (Signature Verified Successfully)
+ALG19 NSEC rollover19.sk8scott.love. RRSIG tag=33421: path=True sig=True (Signature Verified Successfully)
+ALG19 A www.rollover19.sk8scott.love. RRSIG tag=33421: path=True sig=True (Signature Verified Successfully)
+ALG19 NSEC www.rollover19.sk8scott.love. RRSIG tag=33421: path=True sig=True (Signature Verified Successfully)
+DS sha256 (tag 22027): 64EAF2B29B9AA30058DB3F6614AA009E68C8375E89666115D1390D7626D26487
+PASS
+ZONEMD serial=2026121505 scheme=1 hash=sha384 VALID digest=a158284b15763032c0156dfe3ad6d217e457fd737d64eb84da27e54bc11bf6e4a90c15454273f0c587cea5efa01d1e37
+ZONEMD serial=2026121505 scheme=1 hash=sha512 VALID digest=26fb7e0ffb4df7f6b2552c602e21fb330159ac71698c73d1e068a147ad98b9bc33955d9c72946c7bd3a1ba8cb401be2cc80c968c6ec0d3871502bfecab7ecd3d
+zonemd_records=2 valid=2 payload_bytes=22163
+== DNSKEY tags ==
+DNSKEY 256 33421
+DNSKEY 257 22027
+RRSIG DNSKEY 22027
+active

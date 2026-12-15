@@ -45,6 +45,13 @@ the lab snapshots cited. No world-first or priority claim is made.
   signer enforcement in `verify-chain.py`; `verify-vectors.py` refuses `-O`;
   EC key loading checks the P-256 curve OID. Evidence:
   `evidence/verifier-fixes-20261215/`.
+- All 25 public `sk8scott.love` test zones publish RFC 8976 ZONEMD for
+  SIMPLE SHA-384 (hash 1) and SHA-512 (hash 2), signed by the zone ZSKs;
+  Mint, Assay and independent `verify-zonemd.py` support the same records
+  and the verifier passes RFC 8976 Appendix A.1–A.3. Evidence:
+  `evidence/alg19-zonemd-20261215/`,
+  `evidence/alg19-public-fixtures-zonemd-20261215/`,
+  `docs/ALG19-ZONEMD-20261215.md`.
 - The Assay (`assay/verify-mtl19.py`, `assay/verify-chain.py`) checks every
   RRSIG in a zone for algorithms 8, 13, 18 and 19 using OpenSSL and its own
   cSHAKE128/Merkle path implementation, and `verify-chain.py` verifies the

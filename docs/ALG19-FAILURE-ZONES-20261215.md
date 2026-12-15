@@ -72,6 +72,10 @@ over to `cccp19`), `nsec3-18/19`, and `wildcard18/19`.
 | `wildcard19.sk8scott.love` | 19 | signed wildcard answer (alg 19) | DS 611350429, NS 611350413 | 61442 19 2 ce0003e745b9ecde28844371ebcfba750737d38b18344e239b2a4076a31b4bc3 |
 
 Evidence: `evidence/alg19-public-fixtures-later-20261215/`.
+
+All 19 failure/policy and feature fixtures were regenerated 2026-12-15 with
+RFC 8976 ZONEMD SHA-384 and SHA-512 records (same keys, base time and DS
+values); evidence `evidence/alg19-public-fixtures-zonemd-20261215/`.
 `rollover19.sk8scott.love` public cycle S1–S5 completed 2026-12-15:
 final DNSKEY tags `22027`/`33421`, DS2 tag `22027` (Porkbun id `611418125`),
 DS1 id `611414900` deleted; NS `611414895`. See

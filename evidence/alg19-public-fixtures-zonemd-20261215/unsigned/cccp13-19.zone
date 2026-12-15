@@ -1,0 +1,6 @@
+$ORIGIN cccp13-19.sk8scott.love.
+$TTL 300
+@ IN SOA ns-mtl.sk8scott.love. hostmaster.sk8scott.love. 2026121501 300 900 604800 300
+@ IN NS ns-mtl.sk8scott.love.
+@ IN A 192.0.2.80
+www IN A 192.0.2.80

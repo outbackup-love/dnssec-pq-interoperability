@@ -14,7 +14,8 @@ ldns, NSD or Unbound code.
   from `draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05` sections 4 and 5.
 - Uses OpenSSL for RSA, ECDSA and ML-DSA-44 key handling and signing;
   cSHAKE128 is implemented in Python from SP 800-185.
-- Generates DNSKEY records, NSEC/NSEC3 chains, RRSIGs and DS records.
+- Generates DNSKEY records, NSEC/NSEC3 chains, RRSIGs, DS records and
+  optional RFC 8976 ZONEMD records (`--zonemd sha384 --zonemd sha512`).
   Supports KSK + ZSK or a single CSK.
 - Full MTL signatures only; no condensed `0x02` path and no SigTag extension.
 
@@ -62,8 +63,11 @@ Test options: `--deterministic` uses OpenSSL deterministic ML-DSA signing;
 `--seed-hex` fixes SID and randomizer bytes for reproducible test output.
 `--nsec3` emits an NSEC3 chain and NSEC3PARAM. Repeatable `--fault` injects
 `expired-a`, `future-a`, `expired-dnskey`, `future-dnskey`, `bad-a`,
-`bad-dnskey`, `omit-a`, `omit-dnskey`; append `:ALG` to target one
-algorithm in a mixed zone.
+`bad-dnskey`, `omit-a`, `omit-dnskey`, `bad-www-a`, `omit-www-a`; append
+`:ALG` to target one algorithm in a mixed zone. `--zonemd sha384|sha512`
+(repeatable) adds SIMPLE ZONEMD placeholders before NSEC/NSEC3, computes
+RFC 8976 digests over final wire RRs and signs the ZONEMD RRset; the alg-19
+ZONEMD signature uses a separate MTL node set SID per draft-05.
 
 Input is a simple zone file with `$ORIGIN`, `$TTL`, `@`/relative/absolute
 owner names, and these types: `A`, `AAAA`, `NS`, `SOA`, `CNAME`, `PTR`, `MX`,

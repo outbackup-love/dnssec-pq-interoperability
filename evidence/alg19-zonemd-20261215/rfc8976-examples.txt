@@ -1,0 +1,13 @@
+RFC 8976 Appendix A test vectors
+== rfc-a1.zone
+ZONEMD serial=2018031900 scheme=1 hash=sha384 VALID digest=c68090d90a7aed716bc459f9340e3d7c1370d4d24b7e2fc3a1ddc0b9a87153b9a9713b3c9ae5cc27777f98b8e730044c
+zonemd_records=1 valid=1 payload_bytes=197
+== rfc-a2.zone
+ZONEMD serial=2018031900 scheme=1 hash=sha384 VALID digest=a3b69bad980a3504e1cffcb0fd6397f93848071c93151f552ae2f6b1711d4bd2d8b39808226d7b9db71e34b72077f8fe
+zonemd_records=1 valid=1 payload_bytes=853
+== rfc-a3.zone
+ZONEMD serial=2018031900 scheme=1 hash=sha384 VALID digest=62e6cf51b02e54b9b5f967d547ce43136792901f9f88e637493daaf401c92c279dd10f0edb1c56f8080211f8480ee306
+ZONEMD serial=2018031900 scheme=1 hash=sha512 VALID digest=08cfa1115c7b948c4163a901270395ea226a930cd2cbcf2fa9a5e6eb85f37c8a4e114d884e66f176eab121cb02db7d652e0cc4827e7a3204f166b47e5613fd27
+ZONEMD serial=2018031900 scheme=1 hash=240 INVALID: unsupported hash 240
+ZONEMD serial=2018031900 scheme=241 hash=sha384 INVALID: unsupported scheme 241; digest length 20 != 48
+zonemd_records=4 valid=2 payload_bytes=254

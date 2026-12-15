@@ -23,9 +23,10 @@ material; they are not for production use.
 - `patches/` — patches for Verisign MTL/ldns/NSD/Unbound used in the lab
   public test zones: the cSHAKE128 patch for `mtl_hash.c` (draft-05 §5.2),
   algorithm 19 constants, full-only signing/serving, OpenSSL 4 build fix.
-- `assay/` — the Assay: offline verifier `verify-mtl19.py` (checks every
-  RRSIG for 8/13/18/19 and DS digests) and `verify-chain.py` (root trust
-  anchor through parent zones), plus root anchors.
+- `assay/` — the Assay: offline verifiers `verify-mtl19.py` (checks every
+  RRSIG for 8/13/18/19 and DS digests), `verify-zonemd.py` (RFC 8976 ZONEMD
+  SIMPLE SHA-384/SHA-512), `verify-chain.py` (root trust anchor through
+  parent zones), plus root anchors.
 - `evidence/` — public-only snapshots: Mint signer evidence,
   stock-NSD wire test, patch and Assay audit, and public test-zone captures.
 - `docs/` — lab notes, claim wording, timeline and build notes; algorithm
@@ -55,6 +56,12 @@ material; they are not for production use.
 - Public test-zone snapshots are in `evidence/`; live zone names and records
   are noted in `docs/ALG19-TEST-ZONES.md` and were changing during December
   2026.
+- RFC 8976 ZONEMD added 2026-12-15 to all 25 public zones with SIMPLE scheme
+  hash `1` SHA-384 and hash `2` SHA-512, signed by the zone ZSK(s); the Mint
+  supports `--zonemd sha384|sha512` and the Assay has independent
+  `assay/verify-zonemd.py`, checked against RFC 8976 Appendix A.1–A.3.
+  Evidence: `evidence/alg19-zonemd-20261215/` and
+  `evidence/alg19-public-fixtures-zonemd-20261215/`.
 - Public resolver matrix refresh 2026-12-15:
   `evidence/alg19-resolver-matrix-20261215-refresh/` covers 25 public zones
   (10 valid, 15 failure or policy) at the authoritative server, patched

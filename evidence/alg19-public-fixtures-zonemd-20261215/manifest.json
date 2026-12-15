@@ -1,0 +1,908 @@
+{
+  "base_time": "20261215013315",
+  "description": "Public algorithm 18/19 failure and policy fixtures",
+  "domain": "sk8scott.love",
+  "expiration": "20270114013315",
+  "porkbun_records": [
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "name": "cccp18",
+      "ttl": 300,
+      "type": "NS"
+    },
+    {
+      "content": "11998 18 2 f4b33f88d8246bb247b3124ca39d6e80faf4ba7e07e76c7256cc0a6f1bc5f488",
+      "name": "cccp18",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "name": "cccp13-19",
+      "ttl": 300,
+      "type": "NS"
+    },
+    {
+      "content": "13474 13 2 425f2f1708424b5be8cb67c26fb0c1b42606b85f49e958d37ab39bc2a32f9514",
+      "name": "cccp13-19",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "42734 19 2 229df2650a46d2e55049e1b8427a1b6df111638419299b983538e5600c7f8a5f",
+      "name": "cccp13-19",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "name": "expired18",
+      "ttl": 300,
+      "type": "NS"
+    },
+    {
+      "content": "48670 18 2 a132ccdb4dc0d1e11e0f20a5f4f56eeb78f6ce91b39b42355a36f1799782b7a8",
+      "name": "expired18",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "name": "expired19",
+      "ttl": 300,
+      "type": "NS"
+    },
+    {
+      "content": "9963 19 2 1404a054c089a2398f8a8380d46a935ffc400cabb0051cc68c0be84868c44edb",
+      "name": "expired19",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "name": "future18",
+      "ttl": 300,
+      "type": "NS"
+    },
+    {
+      "content": "12124 18 2 1c7cd3d3487fd26334e1053ef4881270e2a2bf7fc829ebfd212021789fc09bd7",
+      "name": "future18",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "name": "future19",
+      "ttl": 300,
+      "type": "NS"
+    },
+    {
+      "content": "26937 19 2 4747e4c86ec895bae9d31196305c9c5ddaa467cd1dd52ed9d0b106405d435c5b",
+      "name": "future19",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "name": "bad-key18",
+      "ttl": 300,
+      "type": "NS"
+    },
+    {
+      "content": "18179 18 2 b322d1c7ded993d1c8b30c27337c59715562567c2323b575245ae18e6e893a9b",
+      "name": "bad-key18",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "name": "bad-key19",
+      "ttl": 300,
+      "type": "NS"
+    },
+    {
+      "content": "18209 19 2 180ec4c4d32edb2744a9a9902730043be39b7980855d9ceb30585643dd0df874",
+      "name": "bad-key19",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "name": "bad-ds18",
+      "ttl": 300,
+      "type": "NS"
+    },
+    {
+      "content": "28682 18 2 947c2d384e7307038ed3da5bbab65c8f7adfd3b2f5dd7f7cd219f7cefa2c489a",
+      "name": "bad-ds18",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "name": "bad-ds19",
+      "ttl": 300,
+      "type": "NS"
+    },
+    {
+      "content": "30532 19 2 dc4cfc7d37a6c8702a70c337b04754be6614f2a96766d4a914c1addbb2d0f9e0",
+      "name": "bad-ds19",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "name": "downgrade19",
+      "ttl": 300,
+      "type": "NS"
+    },
+    {
+      "content": "60919 13 2 517421e5d3ef9817d2246834aedac67828d5baa2cf05755a6d6c09145cfacc7c",
+      "name": "downgrade19",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "38653 19 2 06f2e0ba79025a5deca72b60d20946f9c80cfe705aa3f02a714ff1883a1af821",
+      "name": "downgrade19",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "name": "upgrade19",
+      "ttl": 300,
+      "type": "NS"
+    },
+    {
+      "content": "36940 13 2 08be254200af75354b7b7e3ada74f0db3797bcb5030c19837e3aa400452586e3",
+      "name": "upgrade19",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "18151 19 2 bca700f6e14fdfb43fb0b9cdf1f847cb44f9ac2f3a464b41433aa590730f2868",
+      "name": "upgrade19",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "name": "downgrade-pq",
+      "ttl": 300,
+      "type": "NS"
+    },
+    {
+      "content": "25031 18 2 b4bad125c33d96a25868bab86b219799c5153ab340dcbe19469b35f9165a8ed8",
+      "name": "downgrade-pq",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "38685 19 2 f4879e51b7a7b8b32cf620f62d1e680e0de2e78e57acad5cac3306dd9c757669",
+      "name": "downgrade-pq",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "name": "reverse-pq",
+      "ttl": 300,
+      "type": "NS"
+    },
+    {
+      "content": "33671 18 2 35c6782bcd1bb9b0bfce08cd060d9802c44c19ef4d43141399885ed04bfcedd4",
+      "name": "reverse-pq",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "41815 19 2 44959ce7ab73484fae6256955eb81c91aad27435f242811c037cfdd6cb31e58f",
+      "name": "reverse-pq",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "name": "cccp19",
+      "ttl": 300,
+      "type": "NS"
+    },
+    {
+      "content": "61790 19 2 b8e94b16513e19fa64f7b30d22fa6c21f526fa520a71581834e1e5b45b181089",
+      "name": "cccp19",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "name": "nsec3-18",
+      "ttl": 300,
+      "type": "NS"
+    },
+    {
+      "content": "35210 18 2 f137dbb105234964614e749b24658d35439c4dd998380ffd0dea5800dbcb29ab",
+      "name": "nsec3-18",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "name": "nsec3-19",
+      "ttl": 300,
+      "type": "NS"
+    },
+    {
+      "content": "40027 19 2 8aea078189b879c0fc236f3700d7ff6f7214f653a4b9ddcdb45c461d6ddc3e5a",
+      "name": "nsec3-19",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "name": "wildcard18",
+      "ttl": 300,
+      "type": "NS"
+    },
+    {
+      "content": "42706 18 2 4b716825b2ff7b150be42feac5558d5cf3ec5a9c1f473e74940126a808ecb299",
+      "name": "wildcard18",
+      "ttl": 300,
+      "type": "DS"
+    },
+    {
+      "content": "ns-mtl.sk8scott.love.",
+      "name": "wildcard19",
+      "ttl": 300,
+      "type": "NS"
+    },
+    {
+      "content": "61442 19 2 ce0003e745b9ecde28844371ebcfba750737d38b18344e239b2a4076a31b4bc3",
+      "name": "wildcard19",
+      "ttl": 300,
+      "type": "DS"
+    }
+  ],
+  "signer": "valkyrie/alg19-independent/sign-mtl19.py",
+  "signer_sha256": "988601cda4bcedd459a03551c31a0c1e9e64a0900afd7f63b9d4ded2f3ebbcb5",
+  "zonemd": [
+    "sha384",
+    "sha512"
+  ],
+  "zones": {
+    "bad-ds18": {
+      "algorithms": [
+        18
+      ],
+      "apex": "bad-ds18.sk8scott.love.",
+      "correct_ds": [
+        "bad-ds18.sk8scott.love.\tIN\tDS\t28682 18 2 58F94E85E3CDA1BDD5B609F29B5B719FF87710B7CB51C79444390DBC97AFC910"
+      ],
+      "description": "wrong DS digest published at Porkbun",
+      "ds_file": "evidence/alg19-public-fixtures-zonemd-20261215/ds/bad-ds18.ds",
+      "expect": {
+        "harden": "bogus",
+        "noharden": "bogus"
+      },
+      "extra": {},
+      "faults": [],
+      "keys": {
+        "18": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/bad-ds18/ksk18.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/bad-ds18/zsk18.pem"
+        }
+      },
+      "mutation": null,
+      "published_ds": [
+        "bad-ds18.sk8scott.love. IN DS 28682 18 2 947C2D384E7307038ED3DA5BBAB65C8F7ADFD3B2F5DD7F7CD219F7CEFA2C489A"
+      ],
+      "query": "www",
+      "sha256_ds": "0cf687a6276f22fc6818d46f2fe89ae15d559b2850033aad71cb90c9be594fdb",
+      "sha256_signed": "167a60d3dcb86ed704106747b928f57c69080c865ecda34f984e46e3c60ab7a9",
+      "signed_zone": "evidence/alg19-public-fixtures-zonemd-20261215/signed/bad-ds18.signed",
+      "unsigned_zone": "evidence/alg19-public-fixtures-zonemd-20261215/unsigned/bad-ds18.zone"
+    },
+    "bad-ds19": {
+      "algorithms": [
+        19
+      ],
+      "apex": "bad-ds19.sk8scott.love.",
+      "correct_ds": [
+        "bad-ds19.sk8scott.love.\tIN\tDS\t30532 19 2 B02A8E795CB637E3C87E053BDC88FCE09B5358A215A90768F33FF67A68BAB020"
+      ],
+      "description": "wrong DS digest published at Porkbun",
+      "ds_file": "evidence/alg19-public-fixtures-zonemd-20261215/ds/bad-ds19.ds",
+      "expect": {
+        "harden": "bogus",
+        "noharden": "bogus"
+      },
+      "extra": {},
+      "faults": [],
+      "keys": {
+        "19": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/bad-ds19/ksk19.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/bad-ds19/zsk19.pem"
+        }
+      },
+      "mutation": null,
+      "published_ds": [
+        "bad-ds19.sk8scott.love. IN DS 30532 19 2 DC4CFC7D37A6C8702A70C337B04754BE6614F2A96766D4A914C1ADDBB2D0F9E0"
+      ],
+      "query": "www",
+      "sha256_ds": "b6cf01a11f0d27797c4f69a5977ec22145b58c314e478d2d7c440b488f8c60a3",
+      "sha256_signed": "ada6aeff7c47f0040f1bef5e9235f137247adc30c2e1509be358a2df322ba8da",
+      "signed_zone": "evidence/alg19-public-fixtures-zonemd-20261215/signed/bad-ds19.signed",
+      "unsigned_zone": "evidence/alg19-public-fixtures-zonemd-20261215/unsigned/bad-ds19.zone"
+    },
+    "bad-key18": {
+      "algorithms": [
+        18
+      ],
+      "apex": "bad-key18.sk8scott.love.",
+      "correct_ds": null,
+      "description": "DNSKEY RRSIG 18 corrupted",
+      "ds_file": "evidence/alg19-public-fixtures-zonemd-20261215/ds/bad-key18.ds",
+      "expect": {
+        "harden": "bogus",
+        "noharden": "bogus"
+      },
+      "extra": {},
+      "faults": [
+        "bad-dnskey:18"
+      ],
+      "keys": {
+        "18": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/bad-key18/ksk18.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/bad-key18/zsk18.pem"
+        }
+      },
+      "mutation": null,
+      "published_ds": [
+        "bad-key18.sk8scott.love. IN DS 18179 18 2 B322D1C7DED993D1C8B30C27337C59715562567C2323B575245AE18E6E893A9B"
+      ],
+      "query": "www",
+      "sha256_ds": "a04b9639c1d2af58a93945a3f26b2ffb21d46d2b0336875ae50ff538b074ed2d",
+      "sha256_signed": "3471773b72f0211e3d7fb84a87876f63010b8650059b923b3bebff4497162eb9",
+      "signed_zone": "evidence/alg19-public-fixtures-zonemd-20261215/signed/bad-key18.signed",
+      "unsigned_zone": "evidence/alg19-public-fixtures-zonemd-20261215/unsigned/bad-key18.zone"
+    },
+    "bad-key19": {
+      "algorithms": [
+        19
+      ],
+      "apex": "bad-key19.sk8scott.love.",
+      "correct_ds": null,
+      "description": "DNSKEY RRSIG 19 corrupted",
+      "ds_file": "evidence/alg19-public-fixtures-zonemd-20261215/ds/bad-key19.ds",
+      "expect": {
+        "harden": "bogus",
+        "noharden": "bogus"
+      },
+      "extra": {},
+      "faults": [
+        "bad-dnskey:19"
+      ],
+      "keys": {
+        "19": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/bad-key19/ksk19.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/bad-key19/zsk19.pem"
+        }
+      },
+      "mutation": null,
+      "published_ds": [
+        "bad-key19.sk8scott.love. IN DS 18209 19 2 180EC4C4D32EDB2744A9A9902730043BE39B7980855D9CEB30585643DD0DF874"
+      ],
+      "query": "www",
+      "sha256_ds": "338be016997d2f1cb21faed3d00fb0cbcc34d22f8a22455bad0ca67f10525a92",
+      "sha256_signed": "1ec3c3658e95615f229b1db0b96b44937cd1591cffba1246af1b82fc1173b065",
+      "signed_zone": "evidence/alg19-public-fixtures-zonemd-20261215/signed/bad-key19.signed",
+      "unsigned_zone": "evidence/alg19-public-fixtures-zonemd-20261215/unsigned/bad-key19.zone"
+    },
+    "cccp13-19": {
+      "algorithms": [
+        13,
+        19
+      ],
+      "apex": "cccp13-19.sk8scott.love.",
+      "correct_ds": null,
+      "description": "www A RRSIG 19 corrupted; 13 path valid",
+      "ds_file": "evidence/alg19-public-fixtures-zonemd-20261215/ds/cccp13-19.ds",
+      "expect": {
+        "harden": "bogus",
+        "noharden": "secure"
+      },
+      "extra": {},
+      "faults": [],
+      "keys": {
+        "13": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/cccp13-19/ksk13.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/cccp13-19/zsk13.pem"
+        },
+        "19": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/cccp13-19/ksk19.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/cccp13-19/zsk19.pem"
+        }
+      },
+      "mutation": "bad-www-a:19",
+      "published_ds": [
+        "cccp13-19.sk8scott.love. IN DS 13474 13 2 425F2F1708424B5BE8CB67C26FB0C1B42606B85F49E958D37AB39BC2A32F9514",
+        "cccp13-19.sk8scott.love. IN DS 42734 19 2 229DF2650A46D2E55049E1B8427A1B6DF111638419299B983538E5600C7F8A5F"
+      ],
+      "query": "www",
+      "sha256_ds": "67e324dc8d96ed2dd8f339baa9896c59d4eef985331d419cfde7fa02d95e075d",
+      "sha256_signed": "6d74ec97e5db428e9c6ab7ca3a7b55e2409c7c3054e9d86898d684c280c2821f",
+      "signed_zone": "evidence/alg19-public-fixtures-zonemd-20261215/signed/cccp13-19.signed",
+      "unsigned_zone": "evidence/alg19-public-fixtures-zonemd-20261215/unsigned/cccp13-19.zone"
+    },
+    "cccp18": {
+      "algorithms": [
+        18
+      ],
+      "apex": "cccp18.sk8scott.love.",
+      "correct_ds": null,
+      "description": "www A RRSIG 18 corrupted",
+      "ds_file": "evidence/alg19-public-fixtures-zonemd-20261215/ds/cccp18.ds",
+      "expect": {
+        "harden": "bogus",
+        "noharden": "bogus"
+      },
+      "extra": {},
+      "faults": [],
+      "keys": {
+        "18": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/cccp18/ksk18.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/cccp18/zsk18.pem"
+        }
+      },
+      "mutation": "bad-www-a:18",
+      "published_ds": [
+        "cccp18.sk8scott.love. IN DS 11998 18 2 F4B33F88D8246BB247B3124CA39D6E80FAF4BA7E07E76C7256CC0A6F1BC5F488"
+      ],
+      "query": "www",
+      "sha256_ds": "68adb443a3999cc165b5f04c5ffab7af178607531a6fc30bb24686dce0584cda",
+      "sha256_signed": "9db6886e91c3b945211eaf40e5df42f4460eacf47fa7f6f364c8aa75e39c611f",
+      "signed_zone": "evidence/alg19-public-fixtures-zonemd-20261215/signed/cccp18.signed",
+      "unsigned_zone": "evidence/alg19-public-fixtures-zonemd-20261215/unsigned/cccp18.zone"
+    },
+    "cccp19": {
+      "algorithms": [
+        19
+      ],
+      "apex": "cccp19.sk8scott.love.",
+      "correct_ds": null,
+      "description": "www A RRSIG 19 corrupted",
+      "ds_file": "evidence/alg19-public-fixtures-zonemd-20261215/ds/cccp19.ds",
+      "expect": {
+        "harden": "bogus",
+        "noharden": "bogus"
+      },
+      "extra": {},
+      "faults": [],
+      "keys": {
+        "19": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/cccp19/ksk19.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/cccp19/zsk19.pem"
+        }
+      },
+      "mutation": "bad-www-a:19",
+      "published_ds": [
+        "cccp19.sk8scott.love. IN DS 61790 19 2 B8E94B16513E19FA64F7B30D22FA6C21F526FA520A71581834E1E5B45B181089"
+      ],
+      "query": "www",
+      "sha256_ds": "e9f390c4f444945bf6bcb70cac1475857a55d9fb319625e732226b338350aa89",
+      "sha256_signed": "93a429467e2f3564d0fec742fd7dab48e955ec9f06429d240c76d1a52180eee5",
+      "signed_zone": "evidence/alg19-public-fixtures-zonemd-20261215/signed/cccp19.signed",
+      "unsigned_zone": "evidence/alg19-public-fixtures-zonemd-20261215/unsigned/cccp19.zone"
+    },
+    "downgrade-pq": {
+      "algorithms": [
+        18,
+        19
+      ],
+      "apex": "downgrade-pq.sk8scott.love.",
+      "correct_ds": null,
+      "description": "18+19: invalid 19 www A RRSIG; 18 valid",
+      "ds_file": "evidence/alg19-public-fixtures-zonemd-20261215/ds/downgrade-pq.ds",
+      "expect": {
+        "harden": "bogus",
+        "noharden": "secure"
+      },
+      "extra": {},
+      "faults": [],
+      "keys": {
+        "18": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/downgrade-pq/ksk18.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/downgrade-pq/zsk18.pem"
+        },
+        "19": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/downgrade-pq/ksk19.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/downgrade-pq/zsk19.pem"
+        }
+      },
+      "mutation": "bad-www-a:19",
+      "published_ds": [
+        "downgrade-pq.sk8scott.love. IN DS 25031 18 2 B4BAD125C33D96A25868BAB86B219799C5153AB340DCBE19469B35F9165A8ED8",
+        "downgrade-pq.sk8scott.love. IN DS 38685 19 2 F4879E51B7A7B8B32CF620F62D1E680E0DE2E78E57ACAD5CAC3306DD9C757669"
+      ],
+      "query": "www",
+      "sha256_ds": "31d0edc8227dc313dbef64e1ab25e4cbba08c1c3df3027805af6d7f0c1acdd75",
+      "sha256_signed": "002a90d0f2eff09150c1d29a408c07edece6e9bbc5bc85a527b3c9e0e0bd9854",
+      "signed_zone": "evidence/alg19-public-fixtures-zonemd-20261215/signed/downgrade-pq.signed",
+      "unsigned_zone": "evidence/alg19-public-fixtures-zonemd-20261215/unsigned/downgrade-pq.zone"
+    },
+    "downgrade19": {
+      "algorithms": [
+        13,
+        19
+      ],
+      "apex": "downgrade19.sk8scott.love.",
+      "correct_ds": null,
+      "description": "13+19: missing 19 www A RRSIG; 13 valid",
+      "ds_file": "evidence/alg19-public-fixtures-zonemd-20261215/ds/downgrade19.ds",
+      "expect": {
+        "harden": "bogus",
+        "noharden": "secure"
+      },
+      "extra": {},
+      "faults": [],
+      "keys": {
+        "13": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/downgrade19/ksk13.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/downgrade19/zsk13.pem"
+        },
+        "19": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/downgrade19/ksk19.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/downgrade19/zsk19.pem"
+        }
+      },
+      "mutation": "omit-www-a:19",
+      "published_ds": [
+        "downgrade19.sk8scott.love. IN DS 60919 13 2 517421E5D3EF9817D2246834AEDAC67828D5BAA2CF05755A6D6C09145CFACC7C",
+        "downgrade19.sk8scott.love. IN DS 38653 19 2 06F2E0BA79025A5DECA72B60D20946F9C80CFE705AA3F02A714FF1883A1AF821"
+      ],
+      "query": "www",
+      "sha256_ds": "0b3c5ba59b2324c8d176d9eb15fb3c594e8603013af6807692bdc08ced52185f",
+      "sha256_signed": "bb80a65f40f7950e5d0631ff796d5f83f682c91462cbc04bc3c7397672d481c1",
+      "signed_zone": "evidence/alg19-public-fixtures-zonemd-20261215/signed/downgrade19.signed",
+      "unsigned_zone": "evidence/alg19-public-fixtures-zonemd-20261215/unsigned/downgrade19.zone"
+    },
+    "expired18": {
+      "algorithms": [
+        18
+      ],
+      "apex": "expired18.sk8scott.love.",
+      "correct_ds": null,
+      "description": "apex A RRSIG 18 expired",
+      "ds_file": "evidence/alg19-public-fixtures-zonemd-20261215/ds/expired18.ds",
+      "expect": {
+        "harden": "bogus",
+        "noharden": "bogus",
+        "www": "secure"
+      },
+      "extra": {},
+      "faults": [
+        "expired-a:18"
+      ],
+      "keys": {
+        "18": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/expired18/ksk18.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/expired18/zsk18.pem"
+        }
+      },
+      "mutation": null,
+      "published_ds": [
+        "expired18.sk8scott.love. IN DS 48670 18 2 A132CCDB4DC0D1E11E0F20A5F4F56EEB78F6CE91B39B42355A36F1799782B7A8"
+      ],
+      "query": "apex",
+      "sha256_ds": "9775bd20644e7ac602f32093092ea36d65d70324c52f0b1af66c26495283c72d",
+      "sha256_signed": "1e1fb0a258991cf51a0ed06e743628557827ebdb990a103a1956a883ac3395b6",
+      "signed_zone": "evidence/alg19-public-fixtures-zonemd-20261215/signed/expired18.signed",
+      "unsigned_zone": "evidence/alg19-public-fixtures-zonemd-20261215/unsigned/expired18.zone"
+    },
+    "expired19": {
+      "algorithms": [
+        19
+      ],
+      "apex": "expired19.sk8scott.love.",
+      "correct_ds": null,
+      "description": "apex A RRSIG 19 expired",
+      "ds_file": "evidence/alg19-public-fixtures-zonemd-20261215/ds/expired19.ds",
+      "expect": {
+        "harden": "bogus",
+        "noharden": "bogus",
+        "www": "secure"
+      },
+      "extra": {},
+      "faults": [
+        "expired-a:19"
+      ],
+      "keys": {
+        "19": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/expired19/ksk19.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/expired19/zsk19.pem"
+        }
+      },
+      "mutation": null,
+      "published_ds": [
+        "expired19.sk8scott.love. IN DS 9963 19 2 1404A054C089A2398F8A8380D46A935FFC400CABB0051CC68C0BE84868C44EDB"
+      ],
+      "query": "apex",
+      "sha256_ds": "aa6d6fb0cfea01b0e2ff25b37834873e9ec82f0c19b8badff553f997971aa682",
+      "sha256_signed": "71ecfcba7f6f271e4129bd4c8fbcabc9d4645b749849946c5ba51b81d0c3c711",
+      "signed_zone": "evidence/alg19-public-fixtures-zonemd-20261215/signed/expired19.signed",
+      "unsigned_zone": "evidence/alg19-public-fixtures-zonemd-20261215/unsigned/expired19.zone"
+    },
+    "future18": {
+      "algorithms": [
+        18
+      ],
+      "apex": "future18.sk8scott.love.",
+      "correct_ds": null,
+      "description": "apex A RRSIG 18 inception in future",
+      "ds_file": "evidence/alg19-public-fixtures-zonemd-20261215/ds/future18.ds",
+      "expect": {
+        "harden": "bogus",
+        "noharden": "bogus",
+        "www": "secure"
+      },
+      "extra": {},
+      "faults": [
+        "future-a:18"
+      ],
+      "keys": {
+        "18": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/future18/ksk18.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/future18/zsk18.pem"
+        }
+      },
+      "mutation": null,
+      "published_ds": [
+        "future18.sk8scott.love. IN DS 12124 18 2 1C7CD3D3487FD26334E1053EF4881270E2A2BF7FC829EBFD212021789FC09BD7"
+      ],
+      "query": "apex",
+      "sha256_ds": "7091513273c6ae8a8531f50e1fbd4e3233801339d11389f285871f8afe26e032",
+      "sha256_signed": "672c582fe4700953179fe6de40d43f9173956ff1b127d364e0b61b025119fd2c",
+      "signed_zone": "evidence/alg19-public-fixtures-zonemd-20261215/signed/future18.signed",
+      "unsigned_zone": "evidence/alg19-public-fixtures-zonemd-20261215/unsigned/future18.zone"
+    },
+    "future19": {
+      "algorithms": [
+        19
+      ],
+      "apex": "future19.sk8scott.love.",
+      "correct_ds": null,
+      "description": "apex A RRSIG 19 inception in future",
+      "ds_file": "evidence/alg19-public-fixtures-zonemd-20261215/ds/future19.ds",
+      "expect": {
+        "harden": "bogus",
+        "noharden": "bogus",
+        "www": "secure"
+      },
+      "extra": {},
+      "faults": [
+        "future-a:19"
+      ],
+      "keys": {
+        "19": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/future19/ksk19.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/future19/zsk19.pem"
+        }
+      },
+      "mutation": null,
+      "published_ds": [
+        "future19.sk8scott.love. IN DS 26937 19 2 4747E4C86EC895BAE9D31196305C9C5DDAA467CD1DD52ED9D0B106405D435C5B"
+      ],
+      "query": "apex",
+      "sha256_ds": "1564852e9cb1cd8c2d3d65a6a5962e6c4a2035d5677a36ffc7fd76a979bd401d",
+      "sha256_signed": "54568b1bb9e4b9ed2c312fd3bf137e3c9925e94324b0465e38394e46d142bfc2",
+      "signed_zone": "evidence/alg19-public-fixtures-zonemd-20261215/signed/future19.signed",
+      "unsigned_zone": "evidence/alg19-public-fixtures-zonemd-20261215/unsigned/future19.zone"
+    },
+    "nsec3-18": {
+      "algorithms": [
+        18
+      ],
+      "apex": "nsec3-18.sk8scott.love.",
+      "correct_ds": null,
+      "description": "NSEC3 denial of existence (alg 18)",
+      "ds_file": "evidence/alg19-public-fixtures-zonemd-20261215/ds/nsec3-18.ds",
+      "expect": {
+        "denial": "nsec3",
+        "harden": "secure",
+        "noharden": "secure",
+        "nxdomain": "secure"
+      },
+      "extra": {
+        "nsec3": true
+      },
+      "faults": [],
+      "keys": {
+        "18": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/nsec3-18/ksk18.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/nsec3-18/zsk18.pem"
+        }
+      },
+      "mutation": null,
+      "published_ds": [
+        "nsec3-18.sk8scott.love. IN DS 35210 18 2 F137DBB105234964614E749B24658D35439C4DD998380FFD0DEA5800DBCB29AB"
+      ],
+      "query": "www",
+      "sha256_ds": "00480297eecf07fa8a7d94900963be3d392bc6a06a0cae14b5b2473578917b09",
+      "sha256_signed": "80299f10f3ac42cfadae6da38aec461366bcbc68d4dcd91ea9db262fc09d8636",
+      "signed_zone": "evidence/alg19-public-fixtures-zonemd-20261215/signed/nsec3-18.signed",
+      "unsigned_zone": "evidence/alg19-public-fixtures-zonemd-20261215/unsigned/nsec3-18.zone"
+    },
+    "nsec3-19": {
+      "algorithms": [
+        19
+      ],
+      "apex": "nsec3-19.sk8scott.love.",
+      "correct_ds": null,
+      "description": "NSEC3 denial of existence (alg 19)",
+      "ds_file": "evidence/alg19-public-fixtures-zonemd-20261215/ds/nsec3-19.ds",
+      "expect": {
+        "denial": "nsec3",
+        "harden": "secure",
+        "noharden": "secure",
+        "nxdomain": "secure"
+      },
+      "extra": {
+        "nsec3": true
+      },
+      "faults": [],
+      "keys": {
+        "19": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/nsec3-19/ksk19.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/nsec3-19/zsk19.pem"
+        }
+      },
+      "mutation": null,
+      "published_ds": [
+        "nsec3-19.sk8scott.love. IN DS 40027 19 2 8AEA078189B879C0FC236F3700D7FF6F7214F653A4B9DDCDB45C461D6DDC3E5A"
+      ],
+      "query": "www",
+      "sha256_ds": "61e42449a4cbbe912365c6dc8e0b70bbca22c68dcf10e90ab96265e32b1caf7e",
+      "sha256_signed": "2f5ec259c9bb4715c807d3c4bc4b0f5f84f58b97c2563572cbc6cad6758af73d",
+      "signed_zone": "evidence/alg19-public-fixtures-zonemd-20261215/signed/nsec3-19.signed",
+      "unsigned_zone": "evidence/alg19-public-fixtures-zonemd-20261215/unsigned/nsec3-19.zone"
+    },
+    "reverse-pq": {
+      "algorithms": [
+        18,
+        19
+      ],
+      "apex": "reverse-pq.sk8scott.love.",
+      "correct_ds": null,
+      "description": "18+19: invalid 18 www A RRSIG; 19 valid",
+      "ds_file": "evidence/alg19-public-fixtures-zonemd-20261215/ds/reverse-pq.ds",
+      "expect": {
+        "harden": "bogus",
+        "noharden": "secure"
+      },
+      "extra": {},
+      "faults": [],
+      "keys": {
+        "18": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/reverse-pq/ksk18.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/reverse-pq/zsk18.pem"
+        },
+        "19": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/reverse-pq/ksk19.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/reverse-pq/zsk19.pem"
+        }
+      },
+      "mutation": "bad-www-a:18",
+      "published_ds": [
+        "reverse-pq.sk8scott.love. IN DS 33671 18 2 35C6782BCD1BB9B0BFCE08CD060D9802C44C19EF4D43141399885ED04BFCEDD4",
+        "reverse-pq.sk8scott.love. IN DS 41815 19 2 44959CE7AB73484FAE6256955EB81C91AAD27435F242811C037CFDD6CB31E58F"
+      ],
+      "query": "www",
+      "sha256_ds": "060aa3f8001c27c662e42ae4e0f898021367e71d1da0b06ae2fcf08dccec520c",
+      "sha256_signed": "541b3d46d6c187c7960f6ca8e0857a4b1fedeb03736ab93830589a0c4d44eb5b",
+      "signed_zone": "evidence/alg19-public-fixtures-zonemd-20261215/signed/reverse-pq.signed",
+      "unsigned_zone": "evidence/alg19-public-fixtures-zonemd-20261215/unsigned/reverse-pq.zone"
+    },
+    "upgrade19": {
+      "algorithms": [
+        13,
+        19
+      ],
+      "apex": "upgrade19.sk8scott.love.",
+      "correct_ds": null,
+      "description": "13+19: invalid 13 www A RRSIG; 19 valid",
+      "ds_file": "evidence/alg19-public-fixtures-zonemd-20261215/ds/upgrade19.ds",
+      "expect": {
+        "harden": "bogus",
+        "noharden": "secure"
+      },
+      "extra": {},
+      "faults": [],
+      "keys": {
+        "13": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/upgrade19/ksk13.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/upgrade19/zsk13.pem"
+        },
+        "19": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/upgrade19/ksk19.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/upgrade19/zsk19.pem"
+        }
+      },
+      "mutation": "bad-www-a:13",
+      "published_ds": [
+        "upgrade19.sk8scott.love. IN DS 36940 13 2 08BE254200AF75354B7B7E3ADA74F0DB3797BCB5030C19837E3AA400452586E3",
+        "upgrade19.sk8scott.love. IN DS 18151 19 2 BCA700F6E14FDFB43FB0B9CDF1F847CB44F9AC2F3A464B41433AA590730F2868"
+      ],
+      "query": "www",
+      "sha256_ds": "b577d916d638b319ee472899bcb7321046692b87232227aefff34de8c0bb2f09",
+      "sha256_signed": "9e4990a7bf939ae37718254e3f22636ba0fd6170c2c682f057acca6d8fbc3d74",
+      "signed_zone": "evidence/alg19-public-fixtures-zonemd-20261215/signed/upgrade19.signed",
+      "unsigned_zone": "evidence/alg19-public-fixtures-zonemd-20261215/unsigned/upgrade19.zone"
+    },
+    "wildcard18": {
+      "algorithms": [
+        18
+      ],
+      "apex": "wildcard18.sk8scott.love.",
+      "correct_ds": null,
+      "description": "signed wildcard answer (alg 18)",
+      "ds_file": "evidence/alg19-public-fixtures-zonemd-20261215/ds/wildcard18.ds",
+      "expect": {
+        "harden": "secure",
+        "noharden": "secure",
+        "wildcard": "secure"
+      },
+      "extra": {
+        "wildcard": true
+      },
+      "faults": [],
+      "keys": {
+        "18": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/wildcard18/ksk18.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/wildcard18/zsk18.pem"
+        }
+      },
+      "mutation": null,
+      "published_ds": [
+        "wildcard18.sk8scott.love. IN DS 42706 18 2 4B716825B2FF7B150BE42FEAC5558D5CF3EC5A9C1F473E74940126A808ECB299"
+      ],
+      "query": "wildcard",
+      "sha256_ds": "ba76cc69a23e9c0bf963032dbd0d008afe3c4ca82963e266a799ce1b3064b559",
+      "sha256_signed": "e1dfec90b2d9a081c923a8c18e88fd905491865c8139d72c1b5d4475e9b9b352",
+      "signed_zone": "evidence/alg19-public-fixtures-zonemd-20261215/signed/wildcard18.signed",
+      "unsigned_zone": "evidence/alg19-public-fixtures-zonemd-20261215/unsigned/wildcard18.zone"
+    },
+    "wildcard19": {
+      "algorithms": [
+        19
+      ],
+      "apex": "wildcard19.sk8scott.love.",
+      "correct_ds": null,
+      "description": "signed wildcard answer (alg 19)",
+      "ds_file": "evidence/alg19-public-fixtures-zonemd-20261215/ds/wildcard19.ds",
+      "expect": {
+        "harden": "secure",
+        "noharden": "secure",
+        "wildcard": "secure"
+      },
+      "extra": {
+        "wildcard": true
+      },
+      "faults": [],
+      "keys": {
+        "19": {
+          "ksk": "valkyrie/credentials/alg19-fixtures/wildcard19/ksk19.pem",
+          "zsk": "valkyrie/credentials/alg19-fixtures/wildcard19/zsk19.pem"
+        }
+      },
+      "mutation": null,
+      "published_ds": [
+        "wildcard19.sk8scott.love. IN DS 61442 19 2 CE0003E745B9ECDE28844371EBCFBA750737D38B18344E239B2A4076A31B4BC3"
+      ],
+      "query": "wildcard",
+      "sha256_ds": "f1cbb45120a83d3816808028f39202f7fe575d36e90b1635691e8978c70627ee",
+      "sha256_signed": "58b4ad891b2eb16bf909937b05dff89dab456f8e59b9d95bc27c0ec744c2785d",
+      "signed_zone": "evidence/alg19-public-fixtures-zonemd-20261215/signed/wildcard19.signed",
+      "unsigned_zone": "evidence/alg19-public-fixtures-zonemd-20261215/unsigned/wildcard19.zone"
+    }
+  }
+}
