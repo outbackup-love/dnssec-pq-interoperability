@@ -1,0 +1,89 @@
+{
+  "base_zone": "/home/drives/NomCertAlles/valkyrie/alg19-independent/vectors/vector.test.alg19.signed",
+  "ldns_verify_zone": "/home/drives/agents/scratch/alg19/mtl-mode-ldns/src/examples/.libs/ldns-verify-zone",
+  "meta": {
+    "apex": "vector.test.",
+    "ksk_tags": [
+      59830
+    ],
+    "target_zsk": 53129,
+    "www": "www.vector.test.",
+    "zsk_tags": [
+      53129
+    ]
+  },
+  "tests": [
+    {
+      "exit_code": 0,
+      "mutated_rrsigs": 0,
+      "output_lines": [
+        "Zone is verified and complete"
+      ],
+      "reports_verified": true,
+      "test": "01-valid.zone"
+    },
+    {
+      "exit_code": 0,
+      "mutated_rrsigs": 1,
+      "output_lines": [
+        "Zone is verified and complete",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_signed_ladder:1104): OQS_SIG_verify - Failed!\u001b[0m"
+      ],
+      "reports_verified": true,
+      "test": "02-corrupt-before-valid.zone"
+    },
+    {
+      "exit_code": 0,
+      "mutated_rrsigs": 1,
+      "output_lines": [
+        "Zone is verified and complete",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_signed_ladder:1104): OQS_SIG_verify - Failed!\u001b[0m"
+      ],
+      "reports_verified": true,
+      "test": "03-corrupt-after-valid.zone"
+    },
+    {
+      "exit_code": 35,
+      "mutated_rrsigs": 6,
+      "output_lines": [
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_signed_ladder:1104): OQS_SIG_verify - Failed!\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_signed_ladder:1104): OQS_SIG_verify - Failed!\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_signed_ladder:1104): OQS_SIG_verify - Failed!\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_signed_ladder:1104): OQS_SIG_verify - Failed!\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_signed_ladder:1104): OQS_SIG_verify - Failed!\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_with_ctx_str:1036): Unable to validate the provided ladder\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_signed_ladder:1104): OQS_SIG_verify - Failed!\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_with_ctx_str:1036): Unable to validate the provided ladder\u001b[0m",
+        "Error: Bogus DNSSEC signature for vector.test.\tA",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_signed_ladder:1104): OQS_SIG_verify - Failed!\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_with_ctx_str:1036): Unable to validate the provided ladder\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_signed_ladder:1104): OQS_SIG_verify - Failed!\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_with_ctx_str:1036): Unable to validate the provided ladder\u001b[0m",
+        "Error: Bogus DNSSEC signature for vector.test.\tNS",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_signed_ladder:1104): OQS_SIG_verify - Failed!\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_with_ctx_str:1036): Unable to validate the provided ladder\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_signed_ladder:1104): OQS_SIG_verify - Failed!\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_with_ctx_str:1036): Unable to validate the provided ladder\u001b[0m",
+        "Error: Bogus DNSSEC signature for vector.test.\tSOA",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_signed_ladder:1104): OQS_SIG_verify - Failed!\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_with_ctx_str:1036): Unable to validate the provided ladder\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_signed_ladder:1104): OQS_SIG_verify - Failed!\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_with_ctx_str:1036): Unable to validate the provided ladder\u001b[0m",
+        "Error: Bogus DNSSEC signature for vector.test.\tNSEC",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_signed_ladder:1104): OQS_SIG_verify - Failed!\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_with_ctx_str:1036): Unable to validate the provided ladder\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_signed_ladder:1104): OQS_SIG_verify - Failed!\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_with_ctx_str:1036): Unable to validate the provided ladder\u001b[0m",
+        "Error: Bogus DNSSEC signature for www.vector.test.\tA",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_signed_ladder:1104): OQS_SIG_verify - Failed!\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_with_ctx_str:1036): Unable to validate the provided ladder\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_signed_ladder:1104): OQS_SIG_verify - Failed!\u001b[0m",
+        "\u001b[31m    ERROR (mtllib.c:mtllib_verify_with_ctx_str:1036): Unable to validate the provided ladder\u001b[0m",
+        "Error: Bogus DNSSEC signature for www.vector.test.\tNSEC",
+        "There were errors in the zone"
+      ],
+      "reports_verified": false,
+      "test": "04-empty-cache.zone"
+    }
+  ]
+}
