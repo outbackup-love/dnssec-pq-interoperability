@@ -16,3 +16,8 @@ All dates 2026 UTC unless noted.
   multi-algorithm signer and mixed policy fixtures; stock NSD wire test.
 - **2026-12-15** — Public test-zone set names and test matrix work continued
   in the lab; snapshots in `evidence/` are dated.
+- **2026-12-15** — `patches/alg19-mtl-cshake.patch` revised: SP 800-185
+  cSHAKE128/256 verified independently, bounds-safe streaming prefix,
+  multi-block bytepad, empty-customization SHAKE case, cSHAKE KATs and
+  regenerated upstream test vectors; upstream `mtltest` 91/91. No message
+  sent to the draft authors.

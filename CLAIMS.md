@@ -41,12 +41,16 @@ the lab snapshots cited. No world-first or priority claim is made.
   `verify-chain.py` verifies the chain from root anchors to the child zone.
   - Evidence: `verifier/`, `evidence/alg19-audit-20261214/`.
 - Patch audit records the Verisign fork changes: MTL cSHAKE128
-  implementation, algorithm 19 constants, full-only ldns signing, NSD
-  packet-encoding removal of condensed conversion, Unbound validation table
-  and OpenSSL 4 accessor fix. The `ldns-verify-zone` ladder-cache observation
-  is also recorded.
+  implementation (revised 2026-12-15: bounds-safe streaming sponge,
+  multi-block bytepad, empty-customization SHAKE case, cSHAKE KAT tests,
+  regenerated upstream test vectors; upstream `mtltest` 91/91), algorithm 19
+  constants, full-only ldns signing, NSD packet-encoding removal of condensed
+  conversion, Unbound validation table and OpenSSL 4 accessor fix. The
+  `ldns-verify-zone` ladder-cache observation is also recorded.
   - Evidence: `patches/`, `docs/ALG19-AUDIT.md`,
-    `evidence/alg19-audit-20261214/`.
+    `docs/ALG19-CSHAKE-REVIEW-2026-12-15.md`,
+    `evidence/alg19-audit-20261214/`,
+    `evidence/alg19-cshake-review-20261215/`.
 
 ## Not claimed
 

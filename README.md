@@ -16,8 +16,8 @@ Test-only key seeds in the generator scripts are public test material.
   `independent/README.md`, `independent/vectors/README.md`,
   `independent/fixtures/README.md`, `independent/policy-fixtures/README.md`.
 - `patches/` — patches for Verisign MTL/ldns/NSD/Unbound used in the lab
-  public test zones: cSHAKE128 correction, algorithm 19 constants, full-only
-  signing/serving, OpenSSL 4 build fix.
+  public test zones: the cSHAKE128 patch for `mtl_hash.c` (draft-05 §5.2),
+  algorithm 19 constants, full-only signing/serving, OpenSSL 4 build fix.
 - `verifier/` — offline verifier `verify-mtl19.py` (checks every RRSIG for
   13/18/19 and DS digests) and `verify-chain.py` (root trust anchor through
   parent zones), plus root anchors.
@@ -50,6 +50,11 @@ Test-only key seeds in the generator scripts are public test material.
 
 - Algorithms 18 and 19 are Internet-Drafts; IANA algorithm 19 is referenced
   by draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05, which is an individual draft.
+- `patches/alg19-mtl-cshake.patch` revised 2026-12-15: the upstream SHAKE
+  placeholder is replaced with SP 800-185 cSHAKE128/256 for `MTLLEAF` and
+  `MTLINT`; upstream `mtltest` passes 91 checks with regenerated cSHAKE test
+  vectors and added known-answer tests. See
+  `docs/ALG19-CSHAKE-REVIEW-2026-12-15.md`.
 - The public test zones on Kenzie use patched Verisign forks; the independent
   signer is newer lab work and is not deployed on the public zones from this
   repository snapshot.

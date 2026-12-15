@@ -1,0 +1,35 @@
+Upstream mtltest results with patches/alg19-mtl-cshake.patch
+captured 2026-12-15 (UTC)
+
+Source: verisign/MTL at fa19f72c5dc520c9298ab11d584ac9f32d954722 (HEAD,
+2026-11-14). Built with GCC, OpenSSL 3.5.7, liboqs 0.16.0 (static, minimal
+SIG_ML_DSA / SIG_SLH_DSA / SIG_FALCON). The repository has no autotools in
+this environment; test/*.c and src/*.c were compiled directly with the same
+sources and libraries as test/Makefile.am (mtltest_LDADD = libmtllib.a -loqs).
+The unpatched tree passes ("MTL Test completed successfully!").
+
+First patch version (kept mtl_hash_shake() as plain SHAKE, redirected
+MTL_HASH_SHAKE to cSHAKE, left SHAKE-derived vectors):
+  - mtltest_mtl_hash aborted: test/mtltest_mtl_hash.c:187
+    mtltest_node_set_hash_leaf_single: Assertion `memcmp(hash, target_hash,
+    hash_len) == 0' failed.
+  - mtltest_mtllib aborted: test/mtltest_mtllib.c:884
+    mtltest_mtllib_verify_condensed: Assertion `mtllib_verify(ctx, msg, sig,
+    unsigned_ladder, &condensed_len) == MTLLIB_OK' failed.
+  - the other six modules passed.
+
+Revised patch: test/mtltest_test_vectors.h regenerated for cSHAKE128/256
+(leaf/internal hash vectors, condensed/full signatures, unsigned ladders, with
+and without ctx string); cSHAKE known-answer test added to
+test/mtltest_mtl_hash.c. Result: 91 successful checks, exit 0.
+
+Tail of the run:
+
+    Running Test (mtltest_mtllib:136) - Verify MTL library verify a signed ladder that is corrupt...  Success
+    Running Test (mtltest_mtllib:138) - Verify MTL library verify a signed ladder with NULL parameters...  Success
+    Running Test (mtltest_mtllib:140) - Verify MTL library get signed ladder size function...  Success
+    Running Test (mtltest_mtllib:142) - Verify MTL hash size lookup function...  Success
+    Running Test (mtltest_mtllib:144) - Verify MTL signature buffer SID lookup function...  Success
+    Running Test (mtltest_mtllib:146) - Verify MTL signature buffer get leaf index function...  Success
+    Running Test (mtltest_mtllib:148) - Verify MTL signature buffer get condensed signature length function...  Success
+MTL Test completed successfully!

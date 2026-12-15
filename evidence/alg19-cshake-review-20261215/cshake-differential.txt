@@ -1,0 +1,41 @@
+cSHAKE differential and sanitizer results
+captured 2026-12-15 (UTC)
+
+Environment: Debian 13 container, GCC, OpenSSL 3.5.7.
+Source: verisign/MTL fa19f72c5dc520c9298ab11d584ac9f32d954722 with
+patches/alg19-mtl-cshake.patch applied (git apply --check clean).
+Independent reference: pycryptodome cSHAKE128/cSHAKE256.
+
+1) mtl_hash_cshake() primitive differential
+   out_len 16/24/32; custom "MTLLEAF", "MTLINT", "Email Signature", "X";
+   input lengths 1..1000 including 135/136/137, 167/168/169, 271/272/273,
+   336, 511, 512.
+   Result: 276 tests, 0 failures.
+   NIST SP 800-185 cSHAKE256 sample (00010203, "Email Signature"):
+     0 d008828e2b80ac9d2218ffee1d070c48b8e4c87bff32c9699d5b6896eee0edd1
+   cSHAKE128 "Email Signature" first 16 bytes:
+     c1c36925b6409a04f1b504fcbca9d82b (match)
+   Empty customization string:
+     outlen 16: 5881092dd818bf5cf8a3ddb793fbcba7 == SHAKE128
+     outlen 32: 483366601360a8771c6863080cc4114d8db44530f8f1e1ee4f94ea37e78b5739 == SHAKE256
+   Pattern tests (all-zero / all-ff inputs at 135,136,137,167,168,169,336):
+     done, no mismatches.
+
+2) Long customization strings (multi-block bytepad)
+   S lengths 129, 130, 161, 162, 163, 200, 300, 513, 1000;
+   message lengths 1, 16, 136, 168, 200; outlen 16/24/32.
+   Result: 135 cases, 0 failures.
+
+3) Node hash wrappers
+   mtl_node_set_hash_leaf_shake / mtl_node_set_hash_int_shake with
+   S="MTLLEAF"/"MTLINT" over the draft-05 section 5.2 layout:
+   40 random leaf + 20 random internal cases, 0 failures.
+
+4) Sanitizers (ASan + UBSan)
+   cshake_harness cshake 16 with S = 3000 'A' characters, input 00010203:
+     0 1e92ae817bd9d4b7747555e0f94ac5a5
+     ASan/UBSan clean, exit 0.
+   mtltest_mtl_hash module built with -fsanitize=address,undefined:
+     all tests pass (cSHAKE, SHAKE, leaf and internal wrappers).
+   (The first patch version overflowed the stack at S length 194; the
+   streaming implementation in this revision has no fixed prefix buffer.)
