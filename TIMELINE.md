@@ -63,3 +63,8 @@ All dates 2026 UTC unless noted. Commit links point to this public repository.
   encoding, RFC 5702 signatures, 39-check vectors including the RFC 5702
   §6.1 example, and a 10-scenario fixture group; combined 8/18/19 fixture
   run passes 30/30.
+- **2026-12-15** — Public resolver matrix refreshed: 25 zones (10 valid, 15
+  failure or policy) at seven resolvers, adding `rollover19` final S5,
+  `nsec3-18/19`, `wildcard18/19`, `cccp19`, stock BIND 9.21.28 and stock
+  Unbound 1.21.0. Evidence:
+  `evidence/alg19-resolver-matrix-20261215-refresh/`.

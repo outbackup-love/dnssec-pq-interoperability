@@ -1,0 +1,9 @@
+[
+  ["auth", "148.113.58.240", 53, "Kenzie authoritative (patched NSD)"],
+  ["patched-unbound", "100.104.97.15", 5357, "Kenzie patched Unbound 1.21.0 (harden-algo-downgrade)"],
+  ["cloudflare", "1.1.1.1", 53, "Cloudflare 1.1.1.1"],
+  ["google", "8.8.8.8", 53, "Google 8.8.8.8"],
+  ["quad9", "9.9.9.9", 53, "Quad9 9.9.9.9"],
+  ["stock-bind", "127.0.0.1", 15390, "stock BIND 9.21.28 (local lab validator)"],
+  ["stock-unbound", "127.0.0.1", 15391, "stock Unbound 1.21.0 (local lab validator)"]
+]

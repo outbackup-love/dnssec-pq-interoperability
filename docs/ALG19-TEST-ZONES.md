@@ -139,5 +139,7 @@ behaviour), `evidence/alg19-audit-20261214/` (patch audit, direct cSHAKE
 tests, all-RRSIG verification for 13/18/19, parent-chain verification from the
 root trust anchor, and negative tests), and
 `evidence/alg19-testzones-20261215-baseline/` (new `eighteen` and
-`3teen-9teen` baselines). See `records/ALG19-AUDIT.md` and
-`records/ALG19-TEST-ZONE-PLAN-2026-12-15.md`.
+`3teen-9teen` baselines), and `evidence/alg19-resolver-matrix-20261215-refresh/`
+(25-zone matrix: 10 valid and 15 failure/policy zones at seven resolvers,
+including stock BIND 9.21.28 and stock Unbound 1.21.0). See
+`records/ALG19-AUDIT.md` and `records/ALG19-TEST-ZONE-PLAN-2026-12-15.md`.

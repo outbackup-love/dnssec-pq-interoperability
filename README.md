@@ -55,10 +55,15 @@ material; they are not for production use.
 - Public test-zone snapshots are in `evidence/`; live zone names and records
   are noted in `docs/ALG19-TEST-ZONES.md` and were changing during December
   2026.
-- Public resolver matrix snapshot 2026-12-15: `evidence/alg19-resolver-matrix-20261215/`
-  covers authoritative, patched Unbound, Cloudflare 1.1.1.1, Google 8.8.8.8
-  and Quad9 9.9.9.9 for 20 public zones. Script:
-  `mint/resolver-matrix.py`.
+- Public resolver matrix refresh 2026-12-15:
+  `evidence/alg19-resolver-matrix-20261215-refresh/` covers 25 public zones
+  (10 valid, 15 failure or policy) at the authoritative server, patched
+  Unbound 1.21.0, Cloudflare 1.1.1.1, Google 8.8.8.8, Quad9 9.9.9.9, stock
+  BIND 9.21.28 and stock Unbound 1.21.0. Stock BIND validates algorithm 18
+  and 13; stock Unbound validates algorithm 13; patched Unbound returns `ad`
+  on all ten valid zones and `SERVFAIL` on all fifteen failure or policy
+  zones. Earlier snapshot: `evidence/alg19-resolver-matrix-20261215/` (20
+  zones, five resolvers). Script: `mint/resolver-matrix.py`.
 - Rollover lab 2026-12-15: 16/16 stages PASS (ZSK pre-publish/activate/retire,
   KSK pre-publish/double-DS/activate/retire, negative controls), plus a
   six-stage fixture rehearsal. Evidence:

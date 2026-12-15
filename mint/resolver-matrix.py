@@ -4,6 +4,7 @@
 Read-only. Writes JSON and a Markdown table for the resolver behaviour matrix.
 """
 import argparse
+import concurrent.futures
 import json
 import os
 import re
@@ -76,21 +77,41 @@ def main():
     ap.add_argument('--out-md', required=True)
     ap.add_argument('--resolvers', default='all',
                     help='comma-separated resolver names or all')
+    ap.add_argument('--resolvers-file', default=None,
+                    help='JSON list of [name, server, port, description]')
     args = ap.parse_args()
     zones = json.load(open(args.zones))
+    all_resolvers = RESOLVERS
+    if args.resolvers_file:
+        all_resolvers = [tuple(r) for r in json.load(open(args.resolvers_file))]
     wanted = None if args.resolvers == 'all' else set(args.resolvers.split(','))
-    resolvers = [r for r in RESOLVERS if wanted is None or r[0] in wanted]
+    resolvers = [r for r in all_resolvers if wanted is None or r[0] in wanted]
     rows = []
     started = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     for z in zones:
         zone = z['zone']
-        q = zone if z.get('query') == 'apex' else 'www.' + zone
+        label = z.get('query', 'www')
+        if label == 'apex':
+            q = zone
+        elif label == 'www':
+            q = 'www.' + zone
+        else:
+            q = label + '.' + zone
         qname = q + '.'
         row = {'zone': zone, 'category': z.get('category'),
                'algorithms': z.get('algorithms'), 'query': qname,
                'expected_ub': z.get('expected_ub'), 'results': {}}
-        for name, server, port, desc in resolvers:
-            row['results'][name] = run_dig(args.dig, server, port, qname, 'A')
+        def query_one(r):
+            name, server, port, desc = r
+            res = run_dig(args.dig, server, port, qname, 'A')
+            for _ in range(2):
+                if res['status'] is not None:
+                    break
+                res = run_dig(args.dig, server, port, qname, 'A')
+            return name, res
+        with concurrent.futures.ThreadPoolExecutor(max_workers=len(resolvers)) as ex:
+            for name, res in ex.map(query_one, resolvers):
+                row['results'][name] = res
         rows.append(row)
     doc = {'started_utc': started, 'resolvers': [
         {'name': n, 'server': s, 'port': p, 'description': d}
