@@ -16,8 +16,8 @@ All dates 2026 UTC unless noted. Commit links point to this public repository.
 - **2026-12-14** — Lab public test zones built on Kenzie with patched
   Verisign forks; patches, independent verifier, cSHAKE correction, chain
   verification and negative tests; audit evidence captured. Initial public
-  evidence bundle (`independent/`, `verifier/`, `patches/`, `docs/`,
-  `evidence/`): commit
+  evidence bundle (now `mint/`, `assay/`, `patches/`, `docs/`, `evidence/`):
+  commit
   [`c585e14`](https://github.com/outbackup-love/dnssec-pq-interoperability/commit/c585e14260848772a4cb33c82df5847015966576).
 - **2026-12-15** — Independent algorithm 18/19 signer built and verified;
   deterministic known-answer vectors; symmetric 18/19 failure fixtures;
@@ -49,3 +49,6 @@ All dates 2026 UTC unless noted. Commit links point to this public repository.
   old-key retention, cached-Unbound bogus-recovery probe, legacy `cccp`
   retirement to `cccp19`, and public `rollover19.sk8scott.love` baseline S0
   (`docs/ALG19-ROLLOVER19-PUBLIC.md`, `docs/ALG19-POLKADOT-ROLLOVER-LIVE.md`).
+- **2026-12-15** — Block utilities renamed: `independent/` becomes `mint/`
+  (the Mint) and `verifier/` becomes `assay/` (the Assay). Release
+  [`v0.2.0`](https://github.com/outbackup-love/dnssec-pq-interoperability/releases/tag/v0.2.0).

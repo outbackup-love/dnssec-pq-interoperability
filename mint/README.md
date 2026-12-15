@@ -1,7 +1,8 @@
-# Independent DNSSEC signer — algorithms 18 and 19
+# Mint — independent DNSSEC signer, vectors and fixtures
 
-`sign-mtl19.py` signs simple master-format zones without Verisign's MTL,
-ldns, NSD or Unbound code.
+The Mint is the standalone signer and fixture workshop for algorithms 13, 18
+and 19. `sign-mtl19.py` signs simple master-format zones without Verisign's
+MTL, ldns, NSD or Unbound code.
 
 - Algorithm 19: full MTL signature (`MTL-Type 0x01`), one cSHAKE128 Merkle
   tree per signing key, signed ladder, per-leaf authentication path. Written
@@ -87,8 +88,8 @@ skips any existing `DNSKEY`, `RRSIG` or `NSEC` lines.
 Evidence: `evidence/alg19-independent-signer-20261215/`.
 
 - Algorithm 19 signed zone (`nineteen.polkadot` test zone):
-  `verify-mtl19.py` returns `PASS` for all 8 RRSIGs and the DS; every alg-19
-  RRSIG starts `0x01`.
+  `assay/verify-mtl19.py` returns `PASS` for all 8 RRSIGs and the DS; every
+  alg-19 RRSIG starts `0x01`.
 - The same zone served by patched NSD 4.10.1 and validated by patched
   Unbound 1.21.0 (MTL/liboqs, not the signer) returns `ad` and logs
   `MTL signature (19) - Full Signature Verification SUCCESS!`.
@@ -96,7 +97,7 @@ Evidence: `evidence/alg19-independent-signer-20261215/`.
   for all five queries through the same patched Unbound.
 - Algorithm 18 signed zone validates through the same patched Unbound
   (`validation success`).
-- Single-CSK mode (`--ksk` only) also passes `verify-mtl19.py`.
+- Single-CSK mode (`--ksk` only) also passes `assay/verify-mtl19.py`.
 
 ## Limits
 

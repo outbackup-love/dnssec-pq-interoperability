@@ -12,7 +12,7 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SIGNER = os.path.join(os.path.dirname(HERE), 'alg19-independent', 'sign-mtl19.py')
+SIGNER = os.path.join(os.path.dirname(HERE), 'sign-mtl19.py')
 
 
 def load_signer():

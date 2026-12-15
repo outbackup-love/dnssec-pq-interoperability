@@ -6,7 +6,7 @@ the lab snapshots cited. No world-first or priority claim is made.
 ## Supported by this repository
 
 - An independent algorithm 19 (MTL-ML-DSA-44) signer is implemented in
-  `independent/sign-mtl19.py` without Verisign MTL, ldns, NSD or Unbound
+  `mint/sign-mtl19.py` without Verisign MTL, ldns, NSD or Unbound
   code. It uses Python cSHAKE128 and OpenSSL ML-DSA-44, implements the
   draft-kaizer-05 full `0x01` format, and also signs algorithms 13 and 18 and
   mixed-algorithm zones.
@@ -20,26 +20,27 @@ the lab snapshots cited. No world-first or priority claim is made.
     `docs/ALG19-STOCK-NSD-WIRE-2026-12-15.md`.
 - Deterministic algorithm 18/19 known-answer vectors cover cSHAKE128,
   leaf/internal hashes, Merkle tree paths, signed ladders, inner/full
-  signatures, DNSKEY and DS. `independent/verify-vectors.py` reports
+  signatures, DNSKEY and DS. `mint/verify-vectors.py` reports
   `PASS 87 checks`; regeneration is byte-identical.
-  - Evidence: `independent/vectors/`, `evidence/alg19-independent-signer-20261215/`.
+  - Evidence: `mint/vectors/`, `evidence/alg19-independent-signer-20261215/`.
 - Symmetric algorithm 18/19 failure fixtures cover 10 scenarios per
   algorithm; patched Unbound validation: 20 scenarios, 0 failed checks.
-  - Evidence: `independent/fixtures/`, `independent/fixtures/validation-report.json`.
+  - Evidence: `mint/fixtures/`, `mint/fixtures/validation-report.json`.
 - Mixed-algorithm policy fixtures cover 11 scenarios; patched Unbound
   validation: 11 scenarios, 0 failed checks with `harden-algo-downgrade` on
   and off.
-  - Evidence: `independent/policy-fixtures/`,
-    `independent/policy-fixtures/validation-report.json`.
-- Verifier modes: `--verify-present`, `--require-algorithms 13,18,19`,
+  - Evidence: `mint/policy-fixtures/`,
+    `mint/policy-fixtures/validation-report.json`.
+- Assay modes: `--verify-present`, `--require-algorithms 13,18,19`,
   `--at-time`, `--require-dnskey-signers`, plus strict DS-matched DNSKEY
   signer enforcement in `verify-chain.py`; `verify-vectors.py` refuses `-O`;
   EC key loading checks the P-256 curve OID. Evidence:
   `evidence/verifier-fixes-20261215/`.
-- Verifier code checks every RRSIG in a zone for algorithms 13, 18 and 19
-  using OpenSSL and its own cSHAKE128/Merkle path implementation, and
-  `verify-chain.py` verifies the chain from root anchors to the child zone.
-  - Evidence: `verifier/`, `evidence/alg19-audit-20261214/`.
+- The Assay (`assay/verify-mtl19.py`, `assay/verify-chain.py`) checks every
+  RRSIG in a zone for algorithms 13, 18 and 19 using OpenSSL and its own
+  cSHAKE128/Merkle path implementation, and `verify-chain.py` verifies the
+  chain from root anchors to the child zone.
+  - Evidence: `assay/`, `evidence/alg19-audit-20261214/`.
 - Patch audit records the Verisign fork changes: MTL cSHAKE128
   implementation (revised 2026-12-15: bounds-safe streaming sponge,
   multi-block bytepad, empty-customization SHAKE case, cSHAKE KAT tests,

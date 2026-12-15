@@ -21,7 +21,7 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
-SIGNER = os.path.join(REPO, 'valkyrie', 'alg19-independent', 'sign-mtl19.py')
+SIGNER = os.path.join(REPO, 'mint', 'sign-mtl19.py')
 sys.path.insert(0, HERE)
 import validate_stages as vs  # noqa: E402
 

@@ -53,26 +53,26 @@ jobs:
           test "$(openssl version | awk '{print $2}')" = "$OPENSSL_VERSION"
           mkdir -p "$WORK"
 
-          python3 independent/verify-vectors.py --work-dir "$WORK/vectors"
-          python3 independent/gen-vectors.py --out-dir "$WORK/vectors-new" --work-dir "$WORK/vectors"
-          cmp independent/vectors/alg19-vectors.json "$WORK/vectors-new/alg19-vectors.json"
-          cmp independent/vectors/vector.test.alg19.signed "$WORK/vectors-new/vector.test.alg19.signed"
-          cmp independent/vectors/vector.test.alg18.signed "$WORK/vectors-new/vector.test.alg18.signed"
+          python3 mint/verify-vectors.py --work-dir "$WORK/vectors"
+          python3 mint/gen-vectors.py --out-dir "$WORK/vectors-new" --work-dir "$WORK/vectors"
+          cmp mint/vectors/alg19-vectors.json "$WORK/vectors-new/alg19-vectors.json"
+          cmp mint/vectors/vector.test.alg19.signed "$WORK/vectors-new/vector.test.alg19.signed"
+          cmp mint/vectors/vector.test.alg18.signed "$WORK/vectors-new/vector.test.alg18.signed"
 
-          if python3 -O independent/verify-vectors.py --work-dir "$WORK/vectors" >"$WORK/opt.out" 2>&1; then
+          if python3 -O mint/verify-vectors.py --work-dir "$WORK/vectors" >"$WORK/opt.out" 2>&1; then
             echo "verify-vectors.py ran under -O"
             cat "$WORK/opt.out"
             exit 1
           fi
           grep -q "refuses to run" "$WORK/opt.out"
 
-          ds19=$(awk '{print $7}' independent/vectors/vector.test.alg19.ds)
-          ds18=$(awk '{print $7}' independent/vectors/vector.test.alg18.ds)
-          MTL19_WORK="$WORK/v19" python3 verifier/verify-mtl19.py \
-            independent/vectors/vector.test.alg19.signed "$ds19" \
+          ds19=$(awk '{print $7}' mint/vectors/vector.test.alg19.ds)
+          ds18=$(awk '{print $7}' mint/vectors/vector.test.alg18.ds)
+          MTL19_WORK="$WORK/v19" python3 assay/verify-mtl19.py \
+            mint/vectors/vector.test.alg19.signed "$ds19" \
             --at-time 20261220000000 --require-algorithms 19
-          MTL19_WORK="$WORK/v18" python3 verifier/verify-mtl19.py \
-            independent/vectors/vector.test.alg18.signed "$ds18" \
+          MTL19_WORK="$WORK/v18" python3 assay/verify-mtl19.py \
+            mint/vectors/vector.test.alg18.signed "$ds18" \
             --at-time 20261220000000 --require-algorithms 18
 
           cat > "$WORK/ci.zone" <<'EOF'
@@ -86,7 +86,7 @@ jobs:
           EOF
 
           openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:P-384 -out "$WORK/p384.pem" 2>/dev/null
-          if python3 independent/sign-mtl19.py "$WORK/ci.zone" --algorithm 13 --ksk "$WORK/p384.pem" \
+          if python3 mint/sign-mtl19.py "$WORK/ci.zone" --algorithm 13 --ksk "$WORK/p384.pem" \
             --out "$WORK/rejected.zone" --work-dir "$WORK/sign-reject" >"$WORK/p384.out" 2>&1; then
             echo "P-384 key was accepted"
             cat "$WORK/p384.out"
@@ -103,7 +103,7 @@ jobs:
             -out "$WORK/ksk19.pem"
 
           sign() {
-            python3 independent/sign-mtl19.py "$WORK/ci.zone" \
+            python3 mint/sign-mtl19.py "$WORK/ci.zone" \
               --alg-key 13:"$WORK/p256.pem" --alg-key 18:"$WORK/ksk18.pem" --alg-key 19:"$WORK/ksk19.pem" \
               --inception 20261215000000 --expiration 20270114000000 \
               --seed-hex 000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f \
@@ -111,11 +111,11 @@ jobs:
           }
           sign --out "$WORK/ci.signed" --ds-out "$WORK/ci.ds" --work-dir "$WORK/sign"
           ds=$(awk '$5==19 {print $7}' "$WORK/ci.ds")
-          MTL19_WORK="$WORK/vci" python3 verifier/verify-mtl19.py "$WORK/ci.signed" "$ds" \
+          MTL19_WORK="$WORK/vci" python3 assay/verify-mtl19.py "$WORK/ci.signed" "$ds" \
             --at-time 20261220000000 --require-algorithms 13,18,19
 
           sign --fault bad-a:19 --out "$WORK/bad.signed" --work-dir "$WORK/sign-bad"
-          if MTL19_WORK="$WORK/vbad" python3 verifier/verify-mtl19.py "$WORK/bad.signed" \
+          if MTL19_WORK="$WORK/vbad" python3 assay/verify-mtl19.py "$WORK/bad.signed" \
             --at-time 20261220000000 --require-algorithms 13,18,19 >"$WORK/bad.out" 2>&1; then
             echo "corrupted zone passed"
             exit 1
@@ -123,7 +123,7 @@ jobs:
           grep -q "^FAIL" "$WORK/bad.out"
 
           sign --fault omit-a:19 --out "$WORK/omit.signed" --work-dir "$WORK/sign-omit"
-          if MTL19_WORK="$WORK/vomit" python3 verifier/verify-mtl19.py "$WORK/omit.signed" \
+          if MTL19_WORK="$WORK/vomit" python3 assay/verify-mtl19.py "$WORK/omit.signed" \
             --at-time 20261220000000 --require-algorithms 13,18,19 >"$WORK/omit.out" 2>&1; then
             echo "omitted signature passed --require-algorithms"
             exit 1

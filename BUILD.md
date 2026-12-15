@@ -7,26 +7,26 @@ OpenSSL 3.5.3 and 4.0.4); patched NSD and Unbound only for fixture
 validation, not for signing.
 
 ```sh
-python3 independent/verify-vectors.py --work-dir ./work
-python3 independent/gen-vectors.py --out-dir ./vectors-new --work-dir ./work
-python3 independent/verify-vectors.py ./vectors-new/alg19-vectors.json --work-dir ./work
+python3 mint/verify-vectors.py --work-dir ./work
+python3 mint/gen-vectors.py --out-dir ./vectors-new --work-dir ./work
+python3 mint/verify-vectors.py ./vectors-new/alg19-vectors.json --work-dir ./work
 ```
 
 Fixture generation uses the existing deterministic test seeds:
 
 ```sh
-python3 independent/gen-test-zones.py --work-dir ./work
-python3 independent/gen-policy-zones.py --work-dir ./work
+python3 mint/gen-test-zones.py --work-dir ./work
+python3 mint/gen-policy-zones.py --work-dir ./work
 ```
 
 Validation needs patched NSD 4.10.1 and patched Unbound 1.21.0 with the MTL
 library and liboqs:
 
 ```sh
-python3 independent/validate-fixtures.py \
+python3 mint/validate-fixtures.py \
   --nsd <patched-nsd> --unbound <patched-unbound> \
   --work-dir ./work --report ./fixtures-validation.json
-python3 independent/validate-policy-fixtures.py \
+python3 mint/validate-policy-fixtures.py \
   --nsd <patched-nsd> --unbound <patched-unbound> \
   --work-dir ./work --report ./policy-validation.json
 ```

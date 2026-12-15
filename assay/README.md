@@ -1,4 +1,7 @@
-# Independent verifier
+# Assay — offline DNSSEC verifier
+
+The Assay is the offline verifier for this repository. The Mint produces
+zones and fixtures; the Assay checks every signature and trust chain.
 
 - `verify-mtl19.py` — verifies every RRSIG in a signed zone for algorithms
   13 (ECDSA P-256 via OpenSSL), 18 (ML-DSA-44 via OpenSSL) and 19

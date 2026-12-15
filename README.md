@@ -11,31 +11,31 @@ Test-only key seeds in the generator scripts are public test material.
 
 ## Contents
 
-- `independent/` — standalone Python signer for algorithms 13/18/19
+- `mint/` — the Mint: standalone Python signer for algorithms 13/18/19
   (`sign-mtl19.py`), deterministic vectors (`vectors/`), symmetric algorithm
   18/19 failure fixtures (`fixtures/`), mixed algorithm policy fixtures
   (`policy-fixtures/`), rollover staged fixtures (`rollover-lab/`), live/lab
   rollover and recovery scripts (`rollover/`), generators and validators.
-  Details in `independent/README.md`, `independent/vectors/README.md`,
-  `independent/fixtures/README.md`, `independent/policy-fixtures/README.md`.
+  Details in `mint/README.md`, `mint/vectors/README.md`,
+  `mint/fixtures/README.md`, `mint/policy-fixtures/README.md`.
 - `patches/` — patches for Verisign MTL/ldns/NSD/Unbound used in the lab
   public test zones: the cSHAKE128 patch for `mtl_hash.c` (draft-05 §5.2),
   algorithm 19 constants, full-only signing/serving, OpenSSL 4 build fix.
-- `verifier/` — offline verifier `verify-mtl19.py` (checks every RRSIG for
-  13/18/19 and DS digests) and `verify-chain.py` (root trust anchor through
-  parent zones), plus root anchors.
-- `evidence/` — public-only snapshots: independent signer evidence,
-  stock-NSD wire test, patch/verifier audit, and public test-zone captures.
+- `assay/` — the Assay: offline verifier `verify-mtl19.py` (checks every
+  RRSIG for 13/18/19 and DS digests) and `verify-chain.py` (root trust anchor
+  through parent zones), plus root anchors.
+- `evidence/` — public-only snapshots: Mint signer evidence,
+  stock-NSD wire test, patch and Assay audit, and public test-zone captures.
 - `docs/` — lab notes, claim wording, timeline and build notes.
 - `LICENSE`, `LICENSES/` — BSD 3-Clause for original work; upstream licence
   texts and notices for the Verisign-fork patches.
 
 ## Status
 
-- Independent signer produces algorithm 18 and 19 zones, serves them unchanged
-  through stock NSD 4.10.1, and validates at patched Unbound 1.21.0 with
-  `MTL signature (19) - Full Signature Verification SUCCESS!`.
-- Deterministic vectors: `independent/verify-vectors.py` checks 87 items
+- The Mint (independent signer) produces algorithm 18 and 19 zones, serves
+  them unchanged through stock NSD 4.10.1, and validates at patched Unbound
+  1.21.0 with `MTL signature (19) - Full Signature Verification SUCCESS!`.
+- Deterministic vectors: `mint/verify-vectors.py` checks 87 items
   (cSHAKE128, leaf/internal hashes, Merkle paths, signed ladders, full
   signatures, DNSKEY and DS for algorithms 18 and 19).
 - Symmetric single-algorithm fixtures: 20 scenarios (10 each for 18 and 19),
@@ -49,7 +49,7 @@ Test-only key seeds in the generator scripts are public test material.
 - Public resolver matrix snapshot 2026-12-15: `evidence/alg19-resolver-matrix-20261215/`
   covers authoritative, patched Unbound, Cloudflare 1.1.1.1, Google 8.8.8.8
   and Quad9 9.9.9.9 for 20 public zones. Script:
-  `independent/resolver-matrix.py`.
+  `mint/resolver-matrix.py`.
 - Rollover lab 2026-12-15: 16/16 stages PASS (ZSK pre-publish/activate/retire,
   KSK pre-publish/double-DS/activate/retire, negative controls), plus a
   six-stage fixture rehearsal. Evidence:
@@ -67,7 +67,8 @@ Test-only key seeds in the generator scripts are public test material.
 - Legacy `cccp.sk8scott.love` retired 2026-12-15; `cccp19.sk8scott.love` is
   the deliberately broken algorithm-19 control. Evidence:
   `evidence/alg19-cccp-cutover-20261215/`.
-- Release `v0.1.0` (2026-12-15); `.github/workflows/ci.yml` runs the
+- Release `v0.2.0` (2026-12-15): block utilities renamed to `mint/` (the
+  Mint) and `assay/` (the Assay). `.github/workflows/ci.yml` runs the
   deterministic vectors, signer and verifier regression checks with OpenSSL
   3.5.3.
 
@@ -80,9 +81,9 @@ Test-only key seeds in the generator scripts are public test material.
   `MTLINT`; upstream `mtltest` passes 91 checks with regenerated cSHAKE test
   vectors and added known-answer tests. See
   `docs/ALG19-CSHAKE-REVIEW-2026-12-15.md`.
-- The public test zones on Kenzie use patched Verisign forks; the independent
-  signer is newer lab work and is not deployed on the public zones from this
-  repository snapshot.
+- The public test zones on Kenzie use patched Verisign forks; the Mint
+  (independent signer) is newer lab work and is not deployed on the public
+  zones from this repository snapshot.
 - No world-first or priority claim is made here. Independent third-party
   verification is pending.
 - Original code and evidence are BSD 3-Clause. Patches under `patches/`
@@ -90,18 +91,21 @@ Test-only key seeds in the generator scripts are public test material.
   ldns/NSD/Unbound BSD 3-Clause. See `LICENSE` and `LICENSES/`.
 - Raw evidence logs, configs and scripts keep their original lab paths
   (for example `/opt/alg19` or `/home/...`); they are included as captured
-  evidence. Use the portable commands under `independent/` for new runs.
+  evidence. Use the portable commands under `mint/` and `assay/` for new
+  runs.
 
 ## Quick checks
 
 ```sh
-python3 independent/verify-vectors.py --work-dir ./work
-python3 independent/gen-vectors.py --out-dir ./vectors-new --work-dir ./work
+python3 mint/verify-vectors.py --work-dir ./work
+python3 assay/verify-mtl19.py mint/vectors/vector.test.alg19.signed \
+  --at-time 20261220000000 --require-algorithms 19
+python3 mint/gen-vectors.py --out-dir ./vectors-new --work-dir ./work
 # Fixture validation needs patched NSD/Unbound builds:
-python3 independent/validate-fixtures.py \
+python3 mint/validate-fixtures.py \
   --nsd <patched-nsd> --unbound <patched-unbound> \
   --work-dir ./work --report ./fixtures-report.json
-python3 independent/validate-policy-fixtures.py \
+python3 mint/validate-policy-fixtures.py \
   --nsd <patched-nsd> --unbound <patched-unbound> \
   --work-dir ./work --report ./policy-report.json
 ```

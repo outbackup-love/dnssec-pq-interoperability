@@ -1,8 +1,8 @@
 # Licences and attribution
 
-Original work in this repository (the independent signer, verifiers, vectors,
-fixtures, generators, documentation and evidence) is released under the BSD
-3-Clause License in [`../LICENSE`](../LICENSE).
+Original work in this repository (the Mint, the Assay, vectors, fixtures,
+generators, documentation and evidence) is released under the BSD 3-Clause
+License in [`../LICENSE`](../LICENSE).
 
 The patch files in [`../patches/`](../patches/) modify upstream projects and
 remain under the upstream terms. The full upstream licence texts are kept
