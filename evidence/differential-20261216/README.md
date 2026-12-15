@@ -55,3 +55,7 @@ Shared codec: `dns_rdata.py` is used by Mint, `assay/verify-mtl19.py` and
 codec (`manifest.json` signer hash updated); patched NSD 4.10.1 + Unbound
 1.21.0 validation passed **90 scenarios, 0 failed checks**
 (`fixtures-recheck.txt`, `mint/fixtures/validation-report.json`).
+
+The differential run also requires `denial_ok: true` from Assay on the
+injected ECDSA/ML-DSA zones; denial-chain checks are recorded separately in
+`evidence/denial-proofs-20261216/`.

@@ -1,0 +1,28 @@
+Independent NSEC/NSEC3 denial-proof checks
+== valid
+DS sha256 (tag 32804, alg 8): 7DEEE66FFE883D5A1EA5A28576938287CD537899E9B1C79CD8EEDD77A6D7FA6A
+CRYPTO PASS
+COVERAGE PASS
+CHAIN NOT_CHECKED
+DENIAL PASS
+ZONEMD NOT_CHECKED
+PASS
+{"coverage_ok": true, "crypto_ok": true, "denial_ok": true, "dnskey_signers_ok": true, "ds_ok": true, "ok": true}
+== nsec3
+DS sha256 (tag 32804, alg 8): 6ECDE96CBACF9C4414663D1F8D4D33D0D2B87AC93644CA2F8F5374717DC53EA6
+CRYPTO PASS
+COVERAGE PASS
+CHAIN NOT_CHECKED
+DENIAL PASS
+ZONEMD NOT_CHECKED
+PASS
+{"coverage_ok": true, "crypto_ok": true, "denial_ok": true, "dnskey_signers_ok": true, "ds_ok": true, "ok": true}
+== wildcard
+DS sha256 (tag 32804, alg 8): C5693447CDA7C6D1185D402E176CA3D86BEC1F2ADB4237CA9F8BC2C8BE6C3540
+CRYPTO PASS
+COVERAGE PASS
+CHAIN NOT_CHECKED
+DENIAL PASS
+ZONEMD NOT_CHECKED
+PASS
+{"coverage_ok": true, "crypto_ok": true, "denial_ok": true, "dnskey_signers_ok": true, "ds_ok": true, "ok": true}

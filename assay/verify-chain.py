@@ -114,11 +114,14 @@ def key_is_usable(k):
             (k['flags'] & 0x0080) == 0)
 
 
-def finish(code, chain_ok, crypto_ok, coverage_ok):
+def finish(code, chain_ok, crypto_ok, coverage_ok, denial_ok=None):
     print(f"CHAIN {'PASS' if chain_ok else 'FAIL'}")
     print(f"CRYPTO {'PASS' if crypto_ok else 'FAIL'}")
     print(f"COVERAGE {'PASS' if coverage_ok else 'FAIL'}")
-    print('DENIAL NOT_CHECKED')
+    if denial_ok is None:
+        print('DENIAL NOT_CHECKED')
+    else:
+        print(f"DENIAL {'PASS' if denial_ok else 'FAIL'}")
     print('ZONEMD NOT_CHECKED')
     print('PASS' if code == 0 else 'FAIL')
     if args.json:
@@ -126,6 +129,7 @@ def finish(code, chain_ok, crypto_ok, coverage_ok):
             'chain_ok': bool(chain_ok),
             'crypto_ok': bool(crypto_ok),
             'coverage_ok': bool(coverage_ok),
+            'denial_ok': denial_ok,
             'ok': code == 0,
         }, sort_keys=True))
     return code
@@ -588,6 +592,7 @@ def main():
                     break
             tail = "\n".join(p.stdout.strip().splitlines()[-12:])
             print(tail)
+            denial_ok = None
             if child_result is None:
                 crypto_ok = False
                 coverage_ok = False
@@ -599,12 +604,16 @@ def main():
                     coverage_ok = False
                 if not child_result.get('dnskey_signers_ok'):
                     chain_ok = False
+                if child_result.get('denial_ok') is False:
+                    denial_ok = False
+                elif child_result.get('denial_ok') is True:
+                    denial_ok = True
                 if not child_result.get('ok'):
                     chain_ok = False
                     crypto_ok = crypto_ok and bool(child_result.get('crypto_ok'))
                     coverage_ok = coverage_ok and bool(child_result.get('coverage_ok'))
-            ok = p.returncode == 0 and chain_ok and crypto_ok and coverage_ok
-            return finish(0 if ok else 1, chain_ok, crypto_ok, coverage_ok)
+            ok = p.returncode == 0 and chain_ok and crypto_ok and coverage_ok and denial_ok is not False
+            return finish(0 if ok else 1, chain_ok, crypto_ok, coverage_ok, denial_ok)
 
         servers = discover_servers(zone)
         print(f"authoritative candidates: {servers[:4]}")

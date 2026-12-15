@@ -126,7 +126,8 @@ def assay_zone(zone, alg, work, td):
         raise AssertionError(f'Assay failed on {zone}\n{p.stdout}\n{p.stderr}')
     result = json.loads(p.stdout.strip().splitlines()[-1])
     if not (result.get('ok') and result.get('crypto_ok') and
-            result.get('coverage_ok') and result.get('ds_ok')):
+            result.get('coverage_ok') and result.get('ds_ok') and
+            result.get('denial_ok')):
         raise AssertionError(f'Assay JSON failed on {zone}: {result}')
 
 

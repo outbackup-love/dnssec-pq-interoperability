@@ -43,13 +43,14 @@ zones.
 - **Tests:** vector checks 87 for algorithms 18/19, 34 for 7, 39 for 8,
   37 for 10, 35 for 13, 35 for 14 and 38 each for 15/16; 90 symmetric
   fixture scenarios (10 each for 7/8/10/13/14/15/16/18/19); 11 mixed policy
-  scenarios; `assay/test-verifier.py` runs 23 checks including CDS/CDNSKEY
-  round-trip, new algorithms, JSON result and ZONEMD apex handling.
+  scenarios; `assay/test-verifier.py` runs 28 checks including CDS/CDNSKEY
+  round-trip, new algorithms, JSON result, ZONEMD apex handling and denial
+  chains; `tests/test-service-auth.py` passes 30 checks.
 - **Assay:** verifies every RRSIG for 7/8/10/13/14/15/16/18/19, DS
-  digests and the chain from root anchors; enforces DNSKEY/RRSIG semantics;
-  strict canonical zone parsing; separate `CHAIN`, `CRYPTO` and `COVERAGE`
-  status lines; `--json` structured results; DS matching without SEP flag
-  requirement.
+  digests and the chain from root anchors; verifies NSEC/NSEC3 denial chains
+  and bitmaps; enforces DNSKEY/RRSIG semantics; strict canonical zone parsing;
+  separate `CHAIN`, `CRYPTO`, `COVERAGE` and `DENIAL` status lines; `--json`
+  structured results; DS matching without SEP flag requirement.
 - **Wire validation:** Mint zones are served by stock NSD 4.10.1 and
   validated by patched Unbound 1.21.0 with
   `MTL signature (19) - Full Signature Verification SUCCESS!`.

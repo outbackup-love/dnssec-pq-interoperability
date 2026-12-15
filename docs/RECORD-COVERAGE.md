@@ -41,6 +41,14 @@ and `verify-zonemd.py` uses the same wire encoding for ZONEMD digests.
 | URI | 256 | yes | yes | URI discovery |
 | CAA | 257 | yes | yes | CA authorization |
 
+## Denial proofs
+
+`assay/verify-mtl19.py` validates NSEC circular owner order and type
+bitmaps, and NSEC3PARAM/hash/iteration/salt consistency, name-to-hash
+coverage, hash chain order and bitmaps. `DENIAL` reports `PASS`/`FAIL`;
+`verify-chain.py` consumes `denial_ok` from child JSON. Tampered NSEC next
+names and NSEC3 next hashes fail denial checks in `assay/test-verifier.py`.
+
 ## Validation scope
 
 - Mint validates each presentation record while parsing and emits canonical

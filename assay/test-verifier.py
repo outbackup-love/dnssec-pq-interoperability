@@ -265,6 +265,56 @@ www IN A 192.0.2.80
             raise AssertionError(f'ZONEMD trailing $ORIGIN test failed\n{res.stdout}\n{res.stderr}')
         checks += 1
 
+        # Denial-proof checks: NSEC, NSEC3 and wildcard NSEC chains pass.
+        fixtures = os.path.join(REPO, 'mint', 'fixtures', 'alg8')
+        for scenario in ('valid', 'nsec3', 'wildcard'):
+            z = os.path.join(fixtures, scenario + '.zone')
+            d = os.path.join(fixtures, scenario + '.ds')
+            ds_val = next(line.split()[6] for line in open(d)
+                          if len(line.split()) >= 7 and line.split()[4] == '8')
+            res = run_verify(z, os.path.join(td, 'v-denial-' + scenario), ds_val,
+                             '--at-time', '20261220000000', '--require-algorithms', '8',
+                             '--json')
+            if res.returncode != 0 or 'DENIAL PASS' not in res.stdout:
+                raise AssertionError(f'{scenario} denial should pass\n{res.stdout}')
+            obj = json.loads(res.stdout.strip().splitlines()[-1])
+            if obj.get('denial_ok') is not True:
+                raise AssertionError(f'{scenario} JSON denial_ok: {obj}')
+            checks += 1
+        # Tampered NSEC next name and NSEC3 next hash fail denial.
+        ns_bad = os.path.join(td, 'nsec-bad.zone')
+        lines = []
+        for line in open(os.path.join(fixtures, 'valid.zone')):
+            parts = line.rstrip('\n').split('\t')
+            if len(parts) >= 5 and parts[3] == 'NSEC':
+                r = parts[4].split()
+                r[0] = 'wrong.example.'
+                line = '\t'.join(parts[:4] + [' '.join(r)]) + '\n'
+            lines.append(line)
+        open(ns_bad, 'w').writelines(lines)
+        ds_val = next(line.split()[6] for line in open(os.path.join(fixtures, 'valid.ds'))
+                      if len(line.split()) >= 7 and line.split()[4] == '8')
+        res = run_verify(ns_bad, os.path.join(td, 'v-denial-nsec-bad'), ds_val,
+                         '--at-time', '20261220000000', '--require-algorithms', '8')
+        expect_fail(res, ['DENIAL FAIL'], 'tampered NSEC chain')
+        checks += 1
+        n3_bad = os.path.join(td, 'nsec3-bad.zone')
+        lines = []
+        for line in open(os.path.join(fixtures, 'nsec3.zone')):
+            parts = line.rstrip('\n').split('\t')
+            if len(parts) >= 5 and parts[3] == 'NSEC3':
+                r = parts[4].split()
+                r[4] = '00000000000000000000000000000000'
+                line = '\t'.join(parts[:4] + [' '.join(r)]) + '\n'
+            lines.append(line)
+        open(n3_bad, 'w').writelines(lines)
+        ds_val = next(line.split()[6] for line in open(os.path.join(fixtures, 'nsec3.ds'))
+                      if len(line.split()) >= 7 and line.split()[4] == '8')
+        res = run_verify(n3_bad, os.path.join(td, 'v-denial-nsec3-bad'), ds_val,
+                         '--at-time', '20261220000000', '--require-algorithms', '8')
+        expect_fail(res, ['DENIAL FAIL'], 'tampered NSEC3 chain')
+        checks += 1
+
     print(f'PASS {checks} checks')
     return 0
 

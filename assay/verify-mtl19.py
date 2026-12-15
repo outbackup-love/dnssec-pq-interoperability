@@ -842,11 +842,167 @@ for tag, ksk in sorted(ksks, key=lambda x: (x[1]['alg'], x[0])):
 if expected_matched is not None:
     print('FAIL: expected DS digest did not match any KSK')
     ds_ok = False
-ok = crypto_ok and coverage_ok and ds_ok
+def _denial_key(name):
+    return tuple(label.lower().encode('ascii')
+                 for label in name.rstrip('.').split('.'))[::-1]
+
+
+def _nsec3_hash(name, salt, iterations):
+    h = hashlib.sha1(wire_name(name) + salt).digest()
+    for _ in range(iterations):
+        h = hashlib.sha1(h + salt).digest()
+    return h
+
+
+def verify_denial(by_type, valid_rrsets_by_alg, apex):
+    nsec_owners = {o for (t, o) in by_type if t == 'NSEC'}
+    nsec3_owners = {o for (t, o) in by_type if t == 'NSEC3'}
+    if nsec_owners and nsec3_owners:
+        return False, ['zone contains both NSEC and NSEC3 records']
+    if not nsec_owners and not nsec3_owners:
+        return None, []
+    errors = []
+    signed_rrsets = set().union(*valid_rrsets_by_alg.values())
+    all_owners = {o for (t, o) in by_type}
+    if nsec_owners:
+        if nsec_owners != all_owners:
+            missing = sorted(all_owners - nsec_owners)
+            extra = sorted(nsec_owners - all_owners)
+            if missing:
+                errors.append(f'NSEC chain missing owners {missing[:5]}')
+            if extra:
+                errors.append(f'NSEC chain has unknown owners {extra[:5]}')
+        ordered = sorted(nsec_owners, key=_denial_key)
+        for idx, owner in enumerate(ordered):
+            expected_next = ordered[(idx + 1) % len(ordered)] if ordered else owner
+            rrset = by_type.get(('NSEC', owner), [])
+            if len(rrset) != 1:
+                errors.append(f'NSEC at {owner}: expected one record, found {len(rrset)}')
+                continue
+            r = rrset[0]['rdata']
+            if len(r) < 2:
+                errors.append(f'NSEC at {owner}: missing next name or types')
+                continue
+            if r[0].lower() != expected_next:
+                errors.append(f'NSEC at {owner}: next {r[0]} != {expected_next}')
+            if ('NSEC', owner) not in signed_rrsets:
+                errors.append(f'NSEC at {owner}: no valid RRSIG')
+            types = {x.upper() for x in r[1:]}
+            unknown = sorted(types - set(TYPE_CODES))
+            if unknown:
+                errors.append(f'NSEC at {owner}: unknown bitmap types {unknown}')
+            expected = {t for (t, o) in by_type if o == owner} | {'RRSIG'}
+            if types != expected:
+                errors.append(f'NSEC at {owner}: bitmap mismatch missing={sorted(expected - types)} '
+                              f'extra={sorted(types - expected)}')
+        return not errors, errors
+
+    params = by_type.get(('NSEC3PARAM', apex), [])
+    if len(params) != 1:
+        return False, [f'NSEC3PARAM at apex: expected one record, found {len(params)}']
+    if ('NSEC3PARAM', apex) not in signed_rrsets:
+        errors.append('NSEC3PARAM at apex: no valid RRSIG')
+    pr = params[0]['rdata']
+    if len(pr) != 4:
+        return False, errors + ['NSEC3PARAM malformed']
+    try:
+        p_alg, p_flags, p_iter = int(pr[0]), int(pr[1]), int(pr[2])
+        p_salt = b'' if pr[3] == '-' else bytes.fromhex(pr[3])
+    except Exception as exc:
+        return False, errors + [f'NSEC3PARAM malformed: {exc}']
+    if p_alg != 1:
+        errors.append(f'NSEC3 hash algorithm {p_alg} unsupported')
+    if p_flags != 0:
+        errors.append(f'NSEC3 opt-out flag {p_flags} not supported by this check')
+    suffix = '.' + apex
+    entries = {}
+    for owner in nsec3_owners:
+        if not owner.endswith(suffix):
+            errors.append(f'NSEC3 owner {owner} outside apex {apex}')
+            continue
+        label = owner[:-len(suffix)]
+        if not label or '.' in label:
+            errors.append(f'NSEC3 owner {owner} has malformed hash label')
+            continue
+        try:
+            owner_hash = b32hex_decode(label)
+        except Exception as exc:
+            errors.append(f'NSEC3 owner {owner} bad base32hex: {exc}')
+            continue
+        if len(owner_hash) != 20:
+            errors.append(f'NSEC3 owner {owner}: hash length {len(owner_hash)} != 20')
+        rrset = by_type.get(('NSEC3', owner), [])
+        if len(rrset) != 1:
+            errors.append(f'NSEC3 at {owner}: expected one record, found {len(rrset)}')
+            continue
+        if ('NSEC3', owner) not in signed_rrsets:
+            errors.append(f'NSEC3 at {owner}: no valid RRSIG')
+        r = rrset[0]['rdata']
+        if len(r) < 6:
+            errors.append(f'NSEC3 at {owner}: malformed RDATA')
+            continue
+        try:
+            e_alg, e_flags, e_iter = int(r[0]), int(r[1]), int(r[2])
+            e_salt = b'' if r[3] == '-' else bytes.fromhex(r[3])
+            next_hash = b32hex_decode(r[4])
+        except Exception as exc:
+            errors.append(f'NSEC3 at {owner} malformed: {exc}')
+            continue
+        if e_alg != p_alg or e_iter != p_iter or e_salt != p_salt:
+            errors.append(f'NSEC3 at {owner}: parameters do not match NSEC3PARAM')
+        if e_flags != 0:
+            errors.append(f'NSEC3 at {owner}: flags {e_flags} not supported')
+        if len(next_hash) != 20:
+            errors.append(f'NSEC3 at {owner}: next hash length {len(next_hash)} != 20')
+        types = {x.upper() for x in r[5:]}
+        unknown = sorted(types - set(TYPE_CODES))
+        if unknown:
+            errors.append(f'NSEC3 at {owner}: unknown bitmap types {unknown}')
+        entries[owner_hash] = {'owner': owner, 'next': next_hash, 'types': types}
+    if errors and any('unsupported' in e or 'outside' in e or 'malformed' in e for e in errors):
+        return False, errors
+    original_owners = {o for (t, o) in by_type if t != 'NSEC3'}
+    hash_to_name = {}
+    name_to_hash = {}
+    for name in original_owners:
+        h = _nsec3_hash(name, p_salt, p_iter)
+        if h in hash_to_name:
+            errors.append(f'NSEC3 hash collision for {name} and {hash_to_name[h]}')
+        hash_to_name[h] = name
+        name_to_hash[name] = h
+    missing = sorted(set(hash_to_name) - set(entries))
+    extra = sorted(set(entries) - set(hash_to_name))
+    if missing:
+        errors.append(f'NSEC3 chain missing hashes for {len(missing)} owners')
+    if extra:
+        errors.append(f'NSEC3 chain has hashes for unknown owners ({len(extra)})')
+    ordered_hashes = sorted(entries)
+    for idx, h in enumerate(ordered_hashes):
+        expected_next = ordered_hashes[(idx + 1) % len(ordered_hashes)]
+        entry = entries[h]
+        if entry['next'] != expected_next:
+            errors.append(f'NSEC3 at {entry["owner"]}: next hash does not match chain order')
+        if h in hash_to_name:
+            orig = hash_to_name[h]
+            expected = {t for (t, o) in by_type if o == orig} | {'RRSIG'}
+            if entry['types'] != expected:
+                errors.append(f'NSEC3 for {orig}: bitmap mismatch '
+                              f'missing={sorted(expected - entry["types"])} '
+                              f'extra={sorted(entry["types"] - expected)}')
+    return not errors, errors
+
+
+denial_ok, denial_errors = verify_denial(by_type, valid_rrsets_by_alg, apex)
+for err in denial_errors:
+    print(f'FAIL: denial: {err}')
+ok = crypto_ok and coverage_ok and ds_ok and denial_ok is not False
 print(f"CRYPTO {'PASS' if crypto_ok and ds_ok else 'FAIL'}")
 print(f"COVERAGE {'PASS' if coverage_ok else 'FAIL'}")
 print('CHAIN NOT_CHECKED')
-print('DENIAL NOT_CHECKED')
+if denial_ok is None:
+    print('DENIAL NOT_CHECKED')
+else:
+    print(f"DENIAL {'PASS' if denial_ok else 'FAIL'}")
 print('ZONEMD NOT_CHECKED')
 print('PASS' if ok else 'FAIL')
 if args.json:
@@ -855,6 +1011,7 @@ if args.json:
         'coverage_ok': coverage_ok,
         'ds_ok': ds_ok,
         'dnskey_signers_ok': dnskey_signers_ok,
+        'denial_ok': denial_ok,
         'ok': ok,
     }, sort_keys=True))
 sys.exit(0 if ok else 1)

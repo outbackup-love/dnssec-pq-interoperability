@@ -12,9 +12,10 @@ world-first, priority or production-readiness claim is made.
   KSK/ZSK or CSK, multi-algorithm zones, NSEC/NSEC3, `DS`/`CDS`/`CDNSKEY`,
   ZONEMD and rollover keys.
 - **Assay** (`assay/verify-mtl19.py`) independently verifies every RRSIG for
-  7/8/10/13/14/15/16/18/19, DS digests, DNSKEY protocol/flags/revocation,
-  RRSIG signer/labels/covered type, validity windows and strict canonical
-  input, with `--json` results. `assay/verify-chain.py` verifies the chain
+  7/8/10/13/14/15/16/18/19, DS digests, NSEC/NSEC3 denial chains and type
+  bitmaps, DNSKEY protocol/flags/revocation, RRSIG signer/labels/covered
+  type, validity windows and strict canonical input, with `--json` results
+  including `denial_ok`. `assay/verify-chain.py` verifies the chain
   from algorithm-8 root anchors to a child zone with exact DS-matched
   DNSKEY RDATA identity (Zone Key flag; SEP not required) and structured
   child JSON results. `assay/verify-zonemd.py` implements RFC 8976 SIMPLE
@@ -25,8 +26,8 @@ world-first, priority or production-readiness claim is made.
   `alg16` 38. Symmetric fixtures cover 10 scenarios for each of
   7/8/10/13/14/15/16/18/19 (90/90 with patched NSD/Unbound); policy
   fixtures cover 11 scenarios (11/11 with `harden-algo-downgrade` on and
-  off). `assay/test-verifier.py` passes 23 checks including CDS/CDNSKEY,
-  new algorithm vectors and ZONEMD apex handling.
+  off). `assay/test-verifier.py` passes 28 checks including CDS/CDNSKEY,
+  new algorithm vectors, ZONEMD apex handling and NSEC/NSEC3 denial chains.
 - **Wire and rollover:** Mint zones load on stock NSD 4.10.1 and validate at
   patched Unbound 1.21.0. The lab rollover trial has 16/16 passing stages,
   the live `.polkadot` drill 8/8 with rollback/restore, cached-Unbound

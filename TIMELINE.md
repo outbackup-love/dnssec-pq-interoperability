@@ -24,3 +24,9 @@ Key milestones (2026 UTC). Commit history has the detailed changes.
   21 checks against cryptography, liboqs, BIND 9.21.28 and patched ldns.
   Evidence: `evidence/differential-20261216/`;
   coverage: `docs/RECORD-COVERAGE.md`.
+- **2026-12-16** — Assay denial-proof validation for NSEC and NSEC3 chains
+  (`DENIAL PASS/FAIL`, JSON `denial_ok`); chain verifier consumes structured
+  denial status; test-verifier 28 checks. Lab CDS/CDNSKEY algorithm
+  transitions on `nineteen.polkadot` (19 -> 13+19 -> 13 -> 19) complete
+  through Namingo hold-down, parent updates and resolver checks; baseline
+  restored.
