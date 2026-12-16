@@ -1,0 +1,354 @@
+{
+  "date": "2026-12-16",
+  "parent": "postquantum.love",
+  "query": "www.<zone>.postquantum.love A",
+  "resolvers": [
+    {
+      "name": "Cloudflare",
+      "address": "1.1.1.1",
+      "port": 53
+    },
+    {
+      "name": "Google",
+      "address": "8.8.8.8",
+      "port": 53
+    },
+    {
+      "name": "Quad9",
+      "address": "9.9.9.9",
+      "port": 53
+    },
+    {
+      "name": "Kenzie patched Unbound",
+      "address": "100.104.97.15",
+      "port": 5357
+    }
+  ],
+  "zones": [
+    {
+      "zone": "thirteen.postquantum.love",
+      "algorithms": [
+        13
+      ],
+      "results": [
+        {
+          "resolver": "Cloudflare",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Google",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Quad9",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Kenzie patched Unbound",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        }
+      ]
+    },
+    {
+      "zone": "fourteen.postquantum.love",
+      "algorithms": [
+        14
+      ],
+      "results": [
+        {
+          "resolver": "Cloudflare",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Google",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Quad9",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Kenzie patched Unbound",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        }
+      ]
+    },
+    {
+      "zone": "fifteen.postquantum.love",
+      "algorithms": [
+        15
+      ],
+      "results": [
+        {
+          "resolver": "Cloudflare",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Google",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Quad9",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Kenzie patched Unbound",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        }
+      ]
+    },
+    {
+      "zone": "sixteen.postquantum.love",
+      "algorithms": [
+        16
+      ],
+      "results": [
+        {
+          "resolver": "Cloudflare",
+          "status": "NOERROR",
+          "ad": false,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Google",
+          "status": "NOERROR",
+          "ad": false,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Quad9",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Kenzie patched Unbound",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        }
+      ]
+    },
+    {
+      "zone": "eighteen.postquantum.love",
+      "algorithms": [
+        18
+      ],
+      "results": [
+        {
+          "resolver": "Cloudflare",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Google",
+          "status": "NOERROR",
+          "ad": false,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Quad9",
+          "status": "NOERROR",
+          "ad": false,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Kenzie patched Unbound",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        }
+      ]
+    },
+    {
+      "zone": "nineteen.postquantum.love",
+      "algorithms": [
+        19
+      ],
+      "results": [
+        {
+          "resolver": "Cloudflare",
+          "status": "NOERROR",
+          "ad": false,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Google",
+          "status": "NOERROR",
+          "ad": false,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Quad9",
+          "status": "NOERROR",
+          "ad": false,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Kenzie patched Unbound",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        }
+      ]
+    },
+    {
+      "zone": "3teen-8teen.postquantum.love",
+      "algorithms": [
+        13,
+        18
+      ],
+      "results": [
+        {
+          "resolver": "Cloudflare",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Google",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Quad9",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Kenzie patched Unbound",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        }
+      ]
+    },
+    {
+      "zone": "3teen-9teen.postquantum.love",
+      "algorithms": [
+        13,
+        19
+      ],
+      "results": [
+        {
+          "resolver": "Cloudflare",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Google",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Quad9",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Kenzie patched Unbound",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        }
+      ]
+    },
+    {
+      "zone": "8teen-9teen.postquantum.love",
+      "algorithms": [
+        18,
+        19
+      ],
+      "results": [
+        {
+          "resolver": "Cloudflare",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Google",
+          "status": "NOERROR",
+          "ad": false,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Quad9",
+          "status": "NOERROR",
+          "ad": false,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Kenzie patched Unbound",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        }
+      ]
+    },
+    {
+      "zone": "quanta-classic.postquantum.love",
+      "algorithms": [
+        13,
+        18,
+        19
+      ],
+      "results": [
+        {
+          "resolver": "Cloudflare",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Google",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Quad9",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        },
+        {
+          "resolver": "Kenzie patched Unbound",
+          "status": "NOERROR",
+          "ad": true,
+          "answer": "139.99.227.152"
+        }
+      ]
+    }
+  ]
+}

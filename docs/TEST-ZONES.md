@@ -24,6 +24,40 @@ The six baseline zones use the profile in `fixtures/showme/showme-app-profile.js
 
 `nxname.thirteen.sk8scott.love` is delegated from `thirteen` with its DS in the `thirteen` zone. The responder `tools/compact-auth-server.py` signs RFC 9824 compact NSEC NODATA responses on demand with `NXNAME` and returns FORMERR for explicit NXNAME queries.
 
+## postquantum.love validation parent
+
+`postquantum.love` is a separate public validation parent bought at Porkbun on 2026-12-16. Porkbun serves the parent with RSA/ECDSA-signature algorithm 13 (DS `2371 13 2 2E77086E…10A52115` at `.love`); the default parking records were removed. Ten children delegate to `ns.postquantum.love.` on Onesies and are signed with Mint (NSEC, 30-day validity, apex and `www` A/AAAA).
+
+| Zone | Algorithms |
+| --- | --- |
+| `thirteen.postquantum.love` | 13 |
+| `fourteen.postquantum.love` | 14 |
+| `fifteen.postquantum.love` | 15 |
+| `sixteen.postquantum.love` | 16 |
+| `eighteen.postquantum.love` | 18 |
+| `nineteen.postquantum.love` | 19 |
+| `3teen-8teen.postquantum.love` | 13+18 |
+| `3teen-9teen.postquantum.love` | 13+19 |
+| `8teen-9teen.postquantum.love` | 18+19 |
+| `quanta-classic.postquantum.love` | 13+18+19 |
+
+Resolver AD matrix for `www.<zone>.postquantum.love A +dnssec`:
+
+| zone | algs | Cloudflare `1.1.1.1` | Google `8.8.8.8` | Quad9 `9.9.9.9` | Patched Unbound `:5357` |
+| --- | --- | --- | --- | --- | --- |
+| `thirteen` | 13 | AD | AD | AD | AD |
+| `fourteen` | 14 | AD | AD | AD | AD |
+| `fifteen` | 15 | AD | AD | AD | AD |
+| `sixteen` | 16 | no AD | no AD | AD | AD |
+| `eighteen` | 18 | AD | no AD | no AD | AD |
+| `nineteen` | 19 | no AD | no AD | no AD | AD |
+| `3teen-8teen` | 13+18 | AD | AD | AD | AD |
+| `3teen-9teen` | 13+19 | AD | AD | AD | AD |
+| `8teen-9teen` | 18+19 | AD | no AD | no AD | AD |
+| `quanta-classic` | 13+18+19 | AD | AD | AD | AD |
+
+Evidence: `evidence/postquantum-love-20261216/` (signed snapshots, DS files, matrix JSON/Markdown, `delv`, trace). `delv @1.1.1.1` locally validates 13–16 and marks `eighteen`/`nineteen` `unsigned answer`.
+
 ## Feature zones
 
 Static fixtures signed with Mint; these zones are valid.
@@ -70,9 +104,10 @@ Observed resolver classes:
 
 | Resolver | Observed validation | Behaviour summary |
 |---|---|---|
-| Patched Unbound 1.21.0 | 13, 18, 19 | Returns `ad` on all 10 valid zones; `SERVFAIL` on all 15 failure and policy zones with harden on. |
-| Cloudflare 1.1.1.1 | 13, 18 | Validates algorithm-13 and algorithm-18 paths; algorithm-19-only zones return insecure or EDE 1. |
-| Google 8.8.8.8, Quad9 9.9.9.9 | 13 | Return `ad` only where a valid algorithm-13 path exists. |
+| Patched Unbound 1.21.0 | 13, 14, 15, 16, 18, 19 | Returns `ad` on all 10 valid sk8scott zones and all 10 postquantum.love zones; `SERVFAIL` on all 15 sk8scott failure and policy zones with harden on. |
+| Cloudflare 1.1.1.1 | 13, 14, 15, 18 | Validates algorithm-13, 14, 15 and 18 paths; algorithm-16 and algorithm-19-only zones return insecure or no AD. |
+| Google 8.8.8.8 | 13, 14, 15 | Returns `ad` for algorithm-13, 14 and 15 paths; no AD for 16, 18 or 19. |
+| Quad9 9.9.9.9 | 13, 14, 15, 16 | Returns `ad` for algorithm-13, 14, 15 and 16 paths; no AD for 18 or 19. |
 | Stock BIND 9.21.28 | 13, 18 | Validates algorithm-18 and algorithm-13 paths; no algorithm 19. |
 | Stock Unbound 1.21.0 | 13 | Validates algorithm-13 path; treats algorithms 18 and 19 as unsupported. |
 

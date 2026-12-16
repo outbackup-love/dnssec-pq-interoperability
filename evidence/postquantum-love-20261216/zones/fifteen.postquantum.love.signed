@@ -1,0 +1,19 @@
+fifteen.postquantum.love.	300	IN	SOA	ns.postquantum.love. hostmaster.postquantum.love. 2026121601 900 1800 1209600 300
+fifteen.postquantum.love.	300	IN	NS	ns.postquantum.love.
+fifteen.postquantum.love.	300	IN	A	139.99.227.152
+fifteen.postquantum.love.	300	IN	AAAA	2402:1f00:8102:100::93f
+www.fifteen.postquantum.love.	300	IN	A	139.99.227.152
+www.fifteen.postquantum.love.	300	IN	AAAA	2402:1f00:8102:100::93f
+fifteen.postquantum.love.	300	IN	DNSKEY	257 3 15 6VJeIUWYD1vcIeekveqGFgBhF1hNjf+axxshWhYxzgE=
+fifteen.postquantum.love.	300	IN	DNSKEY	256 3 15 ks+xfwa4t29PvGOUP7KCPFDqFRdBh2lPTFyPhx1/Svw=
+fifteen.postquantum.love.	300	IN	NSEC	www.fifteen.postquantum.love. A NS SOA AAAA RRSIG NSEC DNSKEY
+www.fifteen.postquantum.love.	300	IN	NSEC	fifteen.postquantum.love. A AAAA RRSIG NSEC
+fifteen.postquantum.love.	300	IN	RRSIG	A 15 3 300 20270115110749 20261216100749 53500 fifteen.postquantum.love. LKHv+TAGIzuoB3bGZyHAiGq/c/6j+zetpNvBe9tqrd6QSGBvEbMpgN1C3F75zl+0iRECnjzfDrdPNJp3nFsJAA==
+fifteen.postquantum.love.	300	IN	RRSIG	NS 15 3 300 20270115110749 20261216100749 53500 fifteen.postquantum.love. ByYdtH8f7cegiAY5rqUsR6TAim7JK8ROgNXykon1XANAX7tw4O8/w21ScLJ1wayFcKRQyLykN8p7frQZCt0gBQ==
+fifteen.postquantum.love.	300	IN	RRSIG	SOA 15 3 300 20270115110749 20261216100749 53500 fifteen.postquantum.love. 7bGDW0kkuiDO17v7p97wO6LcFEu1AtAlDpLb2M4Rr3QAjgP4PnaybCYu8rULnNLMAukDoxVB7/TcNaP6flzzDQ==
+fifteen.postquantum.love.	300	IN	RRSIG	AAAA 15 3 300 20270115110749 20261216100749 53500 fifteen.postquantum.love. KjB+iatH4GC08IoMt682XA9VsghSOno5hOItqZmXpR2vtYlz18KtkQueuGhm4qvhIM9DpQ3Nex30N8IWQiwlBQ==
+fifteen.postquantum.love.	300	IN	RRSIG	NSEC 15 3 300 20270115110749 20261216100749 53500 fifteen.postquantum.love. mQK8pZu7BBW37CRC/sxt7hUu9o+3dLEm5eKijS7dbjSn7Wy2AM8+WiRv3uFUDummuWYVGj+5EdK3OHh5IrecBw==
+fifteen.postquantum.love.	300	IN	RRSIG	DNSKEY 15 3 300 20270115110749 20261216100749 55753 fifteen.postquantum.love. VptzjuqEsfnuwlI/81bXN9GQOpfHqXRl14fNA44aO5KG0O9YzIUGInvAK+tWgySwcsQ+W1vwS9aLFHuxfemeAA==
+www.fifteen.postquantum.love.	300	IN	RRSIG	A 15 4 300 20270115110749 20261216100749 53500 fifteen.postquantum.love. aWyYPFN6jnTssvtAK6h4k0GsXkORKnz5WRH1vemuUOu9ARM5R7vFkjoltcqvTT0NCf9TooRHc9J4U9khdYOICA==
+www.fifteen.postquantum.love.	300	IN	RRSIG	AAAA 15 4 300 20270115110749 20261216100749 53500 fifteen.postquantum.love. I/SalAo609pYgmjqUirFfb7qpQ91xIndB/CshsV6zBXQVpNrsWyhtZwmYFCsSV1kbJyecZ3VCs2T7ci1OY8XBA==
+www.fifteen.postquantum.love.	300	IN	RRSIG	NSEC 15 4 300 20270115110749 20261216100749 53500 fifteen.postquantum.love. ToIQOXy+P6uHtJ7uEkTRC/cetjXlf03AF84oB6XwjtT0OKmBoP2kCYGrDDfEmPNAF8w+4+qVgHtBcAoGO9aCBg==

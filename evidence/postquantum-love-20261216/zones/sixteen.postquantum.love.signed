@@ -1,0 +1,19 @@
+sixteen.postquantum.love.	300	IN	SOA	ns.postquantum.love. hostmaster.postquantum.love. 2026121601 900 1800 1209600 300
+sixteen.postquantum.love.	300	IN	NS	ns.postquantum.love.
+sixteen.postquantum.love.	300	IN	A	139.99.227.152
+sixteen.postquantum.love.	300	IN	AAAA	2402:1f00:8102:100::93f
+www.sixteen.postquantum.love.	300	IN	A	139.99.227.152
+www.sixteen.postquantum.love.	300	IN	AAAA	2402:1f00:8102:100::93f
+sixteen.postquantum.love.	300	IN	DNSKEY	257 3 16 JMWqx/ApDKyEjaATLuxn1229jWW+kgOz6W6Dv7C58A0Jx9hfhR5rx3VogRlSTT/wInjjv2JciB+A
+sixteen.postquantum.love.	300	IN	DNSKEY	256 3 16 O2Qzz2Wzdyy1we2qZdelbuuBD0b50mNh/KGwBVA3uumqrRdGDbkcBFB6pOe2jkRzW4RQdgoeY7SA
+sixteen.postquantum.love.	300	IN	NSEC	www.sixteen.postquantum.love. A NS SOA AAAA RRSIG NSEC DNSKEY
+www.sixteen.postquantum.love.	300	IN	NSEC	sixteen.postquantum.love. A AAAA RRSIG NSEC
+sixteen.postquantum.love.	300	IN	RRSIG	A 16 3 300 20270115110750 20261216100750 33917 sixteen.postquantum.love. qXMSYWV6BAN3gJkRcN3+Ru2YM7KRKgHNCTo1l62yHw0ajJK4RFuPsAFLxA4qkOKbGHcNIad1Hv2AHdfQpe5Omb4Ng9jYB/RSwPBI7cP9fGcuCePmuVd8Mp9r+sdDrfeIAry+j4L3POT9J5u4iDu4JgcA
+sixteen.postquantum.love.	300	IN	RRSIG	NS 16 3 300 20270115110750 20261216100750 33917 sixteen.postquantum.love. 68eO9eerGXuQaGrZ7fU93KQ8iPu0LOhzyfjYzwL2vcd3PJuizBEYrKgq7PGxLHOvXZdDA/Y/UpuA4iiq7RusHmFfTUJfiDdxp0mQjD+T9xztEEi7AIp+ThBavFU2lRXXMDgfMxZPMTPT+AA813cEuyAA
+sixteen.postquantum.love.	300	IN	RRSIG	SOA 16 3 300 20270115110750 20261216100750 33917 sixteen.postquantum.love. Jezg2fZNEiLXPKEgCzF8UfujcdJjM41/xk7NkUHtUjfzMl24l3/crbn8/B1ydLVp/9Up4O9KVwiA1zvnpOalYzpK1Nzq817Eifu3Qsms2rP47o1r6bYJ3+sFV0+fMJnbtHhlIdq25yP/ZZdQ3fc91i8A
+sixteen.postquantum.love.	300	IN	RRSIG	AAAA 16 3 300 20270115110750 20261216100750 33917 sixteen.postquantum.love. TYoDEvA9ecRzFIWhecg+r9RLWxjgZfNiFgBVTzHi0RsCimuESxIMp4nmlSzE4FQFtcNoUzQLt/oAvz+2ylCY0KKFa/UP/rEr/Er1+w85uvqX7d9Unck2DfNidbtfp4Owsq8vB9kdenLzNm6DKKBuwxAA
+sixteen.postquantum.love.	300	IN	RRSIG	NSEC 16 3 300 20270115110750 20261216100750 33917 sixteen.postquantum.love. yfb8TcY8lGHlQhB3GSOXzpLCKIXTK73L3uHbtxF9HYrc7dTDyTc6tZ+vw/FVQcrxqN8RrH+BsMCARhWcSSYmy3ar3R6JajbL1YMZxRtUGIUiFvAhPaOQ5ivVZJpLCYMD81VX8fwT0ygzBuMzHSAJyyUA
+sixteen.postquantum.love.	300	IN	RRSIG	DNSKEY 16 3 300 20270115110750 20261216100750 9144 sixteen.postquantum.love. fruUzs7HFL+L6eZyqSq+O+1gjMITdnV7twuzNddqTrvonb7/O3v0CMFqQ306UsWfz34xBXm2a2sAxL5GUzV/XtzIKJqhRzuYDSeIYKYv91Jc0EWE1BEiZURAAIVUjaVOf3CwGAFSmbiNYQvcdJy6hSoA
+www.sixteen.postquantum.love.	300	IN	RRSIG	A 16 4 300 20270115110750 20261216100750 33917 sixteen.postquantum.love. gbfYXDPO4CtonZJ7HQ+kCXBaHNsdQkm9oKShpFMwe2WDpTrk3lxXPDTZSyWNW/Xc04k6Hr7RmvSA5GyEaMPn3KZDE4h5YlurJlyhE2ip4yrnqLt+A6oGVx/KGc2/xykGn8u70iqfc3zDOtUun5CjXT4A
+www.sixteen.postquantum.love.	300	IN	RRSIG	AAAA 16 4 300 20270115110750 20261216100750 33917 sixteen.postquantum.love. R//KQLl+OKtatsCrjQQyP/Xm2qjHEvc0utEq8CufiPBYLhTwf35/INsQCluwIc36OPoCdH0jpBEAlb94aoYpV4Kh+0F/Sf00kHLIcGS+bOHQEX7hTSOlyejLW9uSBq+Il84rs9M0fJw5rOWGmGATpzMA
+www.sixteen.postquantum.love.	300	IN	RRSIG	NSEC 16 4 300 20270115110750 20261216100750 33917 sixteen.postquantum.love. 7zNBWjJ30Emb8YHyeKMtKOykcr2TJm64Su4o0hs4QSZ1+3XsbJQGwNLeoN73mqE5mIZVtdfp9McAyY98ubKxZEutQc2TgPxPxKlhUBQoSnsU48fuBBwEXQkwcpA+XK3Cupsr9Sjeu6cORO3Edq7Rzy0A

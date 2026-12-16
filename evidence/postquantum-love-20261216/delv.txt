@@ -1,0 +1,6 @@
+thirteen   ; fully validated
+fourteen   ; fully validated
+fifteen    ; fully validated
+sixteen    ; fully validated
+eighteen   ; unsigned answer
+nineteen   ; unsigned answer

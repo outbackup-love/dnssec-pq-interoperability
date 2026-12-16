@@ -1,0 +1,48 @@
+
+; <<>> DiG 9.20.30 <<>> +time=3 +tries=1 +trace +dnssec www.fifteen.postquantum.love A
+;; global options: +cmd
+.			517287	IN	NS	a.root-servers.net.
+.			517287	IN	NS	b.root-servers.net.
+.			517287	IN	NS	c.root-servers.net.
+.			517287	IN	NS	d.root-servers.net.
+.			517287	IN	NS	e.root-servers.net.
+.			517287	IN	NS	f.root-servers.net.
+.			517287	IN	NS	g.root-servers.net.
+.			517287	IN	NS	h.root-servers.net.
+.			517287	IN	NS	i.root-servers.net.
+.			517287	IN	NS	j.root-servers.net.
+.			517287	IN	NS	k.root-servers.net.
+.			517287	IN	NS	l.root-servers.net.
+.			517287	IN	NS	m.root-servers.net.
+.			517287	IN	RRSIG	NS 8 0 518400 20261229050000 20261216040000 8763 . Sq+rPBeNw2gk02wIM6xZwMOZNjuscugFaGjJ0sRLiAYP1H/wWJqpVglA JO58XsWHVIqdoRz2tmr/j1qzlq+O4sLPCN7Y74RtTsSFC8x7ajmrKKNe QbNJ5MtHvZP9ODMZGyumLWP50Aizf/0pEurFRzvT1U1ce5s3+mljehZn nnI3cPOWA5QIs+aj5akpR8UXil1mK9qCo3NPBw8d61Qzi9PobR7bdlH4 M6Ep71MquSXh8XbZ3hKASlY7oA/llpTpYcbhPSYUOb4L4ROJzec9l/8M gy5JHnbOUpfQRTy/hlUwdoOVO73h/W3F3Hbr0GqpV6md2pOTdsxJ/QKf 8uuuoQ==
+;; Received 525 bytes from 100.100.100.100#53(100.100.100.100) in 5 ms
+
+love.			172800	IN	NS	ns01.trs-dns.net.
+love.			172800	IN	NS	ns10.trs-dns.info.
+love.			172800	IN	NS	ns10.trs-dns.org.
+love.			172800	IN	NS	ns01.trs-dns.com.
+love.			86400	IN	DS	27205 13 2 099BAACEF86A52379CDC0F6756D1EADAA7963FF5C3A16CFE32340B10 9580B84B
+love.			86400	IN	RRSIG	DS 8 1 86400 20261229050000 20261216040000 8763 . sy0Y0S1C8AeI/OTUr6wrazR5ttAyDLvSRLkuzguvJgFAro/PLMdQntR3 1pX9Y6SrrKUZsGD7XWnF6oM+bM2r9l1+ZJORHzlHdZz++s+nFuGf0dTs 99EIDOrSDCHNWYHK7vEcrjuOaxun7cyIQk8DWSwQGTI37lz35GHB4kqE T5/8ck6SjA5KIdWweB55VksoQYWucpr0kbrfsws/OyzkmTurMdWm3Pf9 e/nXCq7bKU2yWZhVR+YtZZhhk7LEN4RPe9TqEXZl9e2osJwWW2Wqgx2v akY7OUOqCzKxqN+iPkW7+SxQm25qzIGyNkgmOJ+a0osW8Ef+zQLQVMGk EsN1Og==
+;; Received 689 bytes from 198.41.0.4#53(a.root-servers.net) in 137 ms
+
+;; Connection to 2620:171:813:1534:8::1#53(2620:171:813:1534:8::1) for www.fifteen.postquantum.love failed: network unreachable.
+postquantum.love.	900	IN	NS	maceio.ns.porkbun.com.
+postquantum.love.	900	IN	NS	curitiba.ns.porkbun.com.
+postquantum.love.	900	IN	NS	salvador.ns.porkbun.com.
+postquantum.love.	900	IN	NS	fortaleza.ns.porkbun.com.
+postquantum.love.	900	IN	DS	2371 13 2 2E77086E0D6D6249A74729DFF28B5CAE9FFA0C4F524AE1555D07CAAD 10A52115
+postquantum.love.	900	IN	RRSIG	DS 13 2 900 20270114135312 20261216100006 33211 love. fJu37Co39MZVAWs612gSGDtxgRhTAAbI2oW1kzbeukZgg/5cBRH7fSgQ OYpjKdY6W2+ColvWVs14cvQihd1pVw==
+;; Received 310 bytes from 64.78.205.1#53(ns10.trs-dns.org) in 47 ms
+
+fifteen.postquantum.love. 300	IN	NS	ns.postquantum.love.
+fifteen.postquantum.love. 300	IN	DS	55753 15 2 F1315D79CA7983D132266838AD381FC59193D5AFA77A4C9EE4CBE34F BFE9AB0E
+fifteen.postquantum.love. 300	IN	RRSIG	DS 13 3 300 20261217122048 20261215102048 34505 postquantum.love. ko7nZG8O7N5Zhugj47v5/YWgh/CueKHxKUg13B/YVeVM17WaeqN9g2TJ ruarzzIT27a6Zh/XhBXwfO0TsFPTkw==
+;; Received 278 bytes from 162.159.10.150#53(salvador.ns.porkbun.com) in 6 ms
+
+;; Connection to 2402:1f00:8102:100::93f#53(2402:1f00:8102:100::93f) for www.fifteen.postquantum.love failed: network unreachable.
+www.fifteen.postquantum.love. 300 IN	A	139.99.227.152
+www.fifteen.postquantum.love. 300 IN	RRSIG	A 15 4 300 20270115110749 20261216100749 53500 fifteen.postquantum.love. aWyYPFN6jnTssvtAK6h4k0GsXkORKnz5WRH1vemuUOu9ARM5R7vFkjol tcqvTT0NCf9TooRHc9J4U9khdYOICA==
+fifteen.postquantum.love. 300	IN	NS	ns.postquantum.love.
+fifteen.postquantum.love. 300	IN	RRSIG	NS 15 3 300 20270115110749 20261216100749 53500 fifteen.postquantum.love. ByYdtH8f7cegiAY5rqUsR6TAim7JK8ROgNXykon1XANAX7tw4O8/w21S cLJ1wayFcKRQyLykN8p7frQZCt0gBQ==
+;; Received 358 bytes from 139.99.227.152#53(ns.postquantum.love) in 36 ms
+

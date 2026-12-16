@@ -1,0 +1,19 @@
+fourteen.postquantum.love.	300	IN	SOA	ns.postquantum.love. hostmaster.postquantum.love. 2026121601 900 1800 1209600 300
+fourteen.postquantum.love.	300	IN	NS	ns.postquantum.love.
+fourteen.postquantum.love.	300	IN	A	139.99.227.152
+fourteen.postquantum.love.	300	IN	AAAA	2402:1f00:8102:100::93f
+www.fourteen.postquantum.love.	300	IN	A	139.99.227.152
+www.fourteen.postquantum.love.	300	IN	AAAA	2402:1f00:8102:100::93f
+fourteen.postquantum.love.	300	IN	DNSKEY	257 3 14 zy8WAcart7EubDtWYUSmQpHOFxhW4KdyUzYmc62GnPHk/WVaJlYletpHqR6j43j/Qagxp5tuRA2S2eTsOf/UEnO4s/6HhlsMnK/cTSjyCLlBZ26FR2Kdq4xXYBrSPj34
+fourteen.postquantum.love.	300	IN	DNSKEY	256 3 14 yLoOhKWGMgWIijWkx+/U92Hm5q1iWFDNJo11LIma73Dopd2Cuygn1vvR+DwYIT+uqVtHDjaxMO/SymxWWnsNVtnwTd4rRlhziYeLFJZKjynn1wNL2Lgb3plOeylAkbS9
+fourteen.postquantum.love.	300	IN	NSEC	www.fourteen.postquantum.love. A NS SOA AAAA RRSIG NSEC DNSKEY
+www.fourteen.postquantum.love.	300	IN	NSEC	fourteen.postquantum.love. A AAAA RRSIG NSEC
+fourteen.postquantum.love.	300	IN	RRSIG	A 14 3 300 20270115110749 20261216100749 57738 fourteen.postquantum.love. cUutBIX+4Vd/JneD4r1vuy/IaNr5oAA4Hum4YYmtp3TcKYnhU2Tx+fQxb8blCLO8sdmOJ6xo6ZgqpL/1iFJYxYzzz+lovVIwe1aCy9ucCqHu5A8ZkECjCbvRdLntMrJI
+fourteen.postquantum.love.	300	IN	RRSIG	NS 14 3 300 20270115110749 20261216100749 57738 fourteen.postquantum.love. nF+tOtiYwebnY5h+NUXacvPK3NojpqxFDU6rA4gVd+bXRrdzRYZ6/jE1rOXHtUG/aoZqxDhp8ZAuZ1LjQl5SqLtEEsgZEQ/YvaKp3RprXJFdPZFaFAgj6Cger8fq3U30
+fourteen.postquantum.love.	300	IN	RRSIG	SOA 14 3 300 20270115110749 20261216100749 57738 fourteen.postquantum.love. zzyUcyVdC6Fw2EFaKJw9iii96kvHkqD65lNQogpwZRG4/gbgm1WZ6mCRTVNzqPIktfai1i3dUaMYavTy5PRzLS367OzQC1m85/cdx6VaTf/85HmVyTM/OirMDIdtgERE
+fourteen.postquantum.love.	300	IN	RRSIG	AAAA 14 3 300 20270115110749 20261216100749 57738 fourteen.postquantum.love. WJlscEcrnvfqRuZl8wawfqFJ9Eh6z17VOpjgBYNyNwpKCUF1yK7RNththFuldH4+nqdeo6iY7GcmxW9uxbKNe0bxiOUPH9lEBOrQHLXr300+g5nnNRChEN3fMixPxkXQ
+fourteen.postquantum.love.	300	IN	RRSIG	NSEC 14 3 300 20270115110749 20261216100749 57738 fourteen.postquantum.love. HsqnWf+bePizjEYk/O4GM7Zsw+6pwCWKU8WqQ3OfOK9YKi/Ly/ocOEBFIcnXIMNc/SUDWcEtHvK28kpRGs7y4kBIdv9ViKp76rR7H0aUQGaQ74vI3nraCCLmI8yjRxNh
+fourteen.postquantum.love.	300	IN	RRSIG	DNSKEY 14 3 300 20270115110749 20261216100749 39406 fourteen.postquantum.love. NzvZawXGzEH4hR/sWMibwaDiUOZWcRsB4GsAFvY3UsaufRSioMfJRvad3D3ExEnVuqZZ9+ol7KNYK02JjgcmPgW3MaKeyhMwjuYCq3upaumW64UNRB2/iZTtvC72wgjj
+www.fourteen.postquantum.love.	300	IN	RRSIG	A 14 4 300 20270115110749 20261216100749 57738 fourteen.postquantum.love. ODgHTZdoFdvm/nVCfMRzwT2vwWNZRNoXZtA+cqgWPvSjAWMMv1GRHwSUU79U/kOMkFzT8MOaa0csQl8vIHZsSLFePaLsFwVzwgIpuGn4CSpFJJOBCDeHZmjJbtR+9/r5
+www.fourteen.postquantum.love.	300	IN	RRSIG	AAAA 14 4 300 20270115110749 20261216100749 57738 fourteen.postquantum.love. EWKuRv6Yo3UMrGjwRhP/zvzcSTeIKjiOoz+9GD/xjer7B9yLjg2YJUG5OlVkY+Au4PXPCKgzqS9/sSfUMlrUA8EOZ2VkhSCEVvBTF816dpW+Ye11A1RRc277hLQntFrz
+www.fourteen.postquantum.love.	300	IN	RRSIG	NSEC 14 4 300 20270115110749 20261216100749 57738 fourteen.postquantum.love. QGRQmMJvf8VBKSk6ZnFSA4J0I4iggG2jSK8m04FSDNQd1hVwZ/7xP7MgMVb8wF1sj1JbukOo1Y2kk2u71HesAkK+vcklCWTqnHPy52bcHpE5BdfIvOIhH19H0SMIhEMz

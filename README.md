@@ -60,6 +60,7 @@ Algorithms **7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23** are implemented. Deta
 - **Wire validation:** Mint zones are served by NSD 4.10.1 and validated by patched Unbound 1.21.0 with `MTL signature (19) - Full Signature Verification SUCCESS!` for algorithm 19, the OpenSSL `gostprov` provider for algorithm 23 and the OpenSSL default provider with SM2/SM3 for algorithm 17. All 110 algorithm fixture scenarios pass.
 - **Rollover:** 16/16 loopback lab stages, 8/8 live `.polkadot` stages with rollback/restore, 9/9 cached-Unbound recovery checks, and public `rollover19.sk8scott.love` cycle S0–S5 (5/5 stages PASS). Final public tags: K2 `22027`, Z1 `33421`; DS2 `22027`; K1 `12597` retired and retained for rollback.
 - **Public zones:** 25 `sk8scott.love` test zones (10 valid, 15 failure/policy) with RFC 8976 ZONEMD SHA-384/SHA-512; `cccp19` is the corrupted-RRSIG control. Resolver matrix covers seven resolvers. Details: `docs/TEST-ZONES.md` and `evidence/alg19-resolver-matrix-20261215-refresh/`.
+- **Public validation parent:** `postquantum.love` at Porkbun (algorithm 13) delegates ten Mint-signed children covering algorithms 13, 14, 15, 16, 18, 19 and mixed combinations to Onesies. Signed snapshots, DS files and the public resolver AD matrix are in `evidence/postquantum-love-20261216/`.
 - **CDS/CDNSKEY:** public offline evidence in `evidence/cds-cdnskey-20261215/`.
 
 ## Supported records
