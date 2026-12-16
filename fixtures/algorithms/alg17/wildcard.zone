@@ -1,0 +1,27 @@
+alg17-wildcard.suite.sk8scott.love.	300	IN	SOA	ns1.alg17-wildcard.suite.sk8scott.love. hostmaster.alg17-wildcard.suite.sk8scott.love. 2026121501 300 60 86400 300
+alg17-wildcard.suite.sk8scott.love.	300	IN	NS	ns1.alg17-wildcard.suite.sk8scott.love.
+alg17-wildcard.suite.sk8scott.love.	300	IN	A	192.0.2.10
+alg17-wildcard.suite.sk8scott.love.	300	IN	AAAA	2001:db8::10
+alg17-wildcard.suite.sk8scott.love.	300	IN	TXT	"suite fixture"
+ns1.alg17-wildcard.suite.sk8scott.love.	300	IN	A	192.0.2.53
+www.alg17-wildcard.suite.sk8scott.love.	300	IN	A	192.0.2.80
+*.alg17-wildcard.suite.sk8scott.love.	300	IN	A	192.0.2.99
+alg17-wildcard.suite.sk8scott.love.	300	IN	DNSKEY	257 3 17 RtEIb25ck4RH8FKA23B8J5p7RZw48Z5NmjCtLa358or0X8HcWzd3NrV+l+fgVjzMokyX9EDh0TfllB2E0utDyQ==
+alg17-wildcard.suite.sk8scott.love.	300	IN	DNSKEY	256 3 17 loALKvO+jE15n0SBe4GQPRMbGB/3cNgE4umr/QuglG/uzJfiEa4YIpDL8IgIVbY9OBhdAH21+bGgpAhhUAP05A==
+alg17-wildcard.suite.sk8scott.love.	300	IN	NSEC	*.alg17-wildcard.suite.sk8scott.love. A NS SOA TXT AAAA RRSIG NSEC DNSKEY
+*.alg17-wildcard.suite.sk8scott.love.	300	IN	NSEC	ns1.alg17-wildcard.suite.sk8scott.love. A RRSIG NSEC
+ns1.alg17-wildcard.suite.sk8scott.love.	300	IN	NSEC	www.alg17-wildcard.suite.sk8scott.love. A RRSIG NSEC
+www.alg17-wildcard.suite.sk8scott.love.	300	IN	NSEC	alg17-wildcard.suite.sk8scott.love. A RRSIG NSEC
+alg17-wildcard.suite.sk8scott.love.	300	IN	RRSIG	A 17 4 300 20270114000000 20261215000000 1060 alg17-wildcard.suite.sk8scott.love. WVjqyXMz5MMWgzqKa393/ncdPX8vyuCT4/BFV+5lqx6LHWvIzazheDWrEtTb2wduQ3X8uEQbqI+lN/KTzAPWPw==
+alg17-wildcard.suite.sk8scott.love.	300	IN	RRSIG	NS 17 4 300 20270114000000 20261215000000 1060 alg17-wildcard.suite.sk8scott.love. GZHDsBEGza12vhgzg1E3joK5xIjZiRgBtu343PfosHVbR+s0QnNS4N895xeoPfY/3Avdf4DiDWZtKkilWU0U7w==
+alg17-wildcard.suite.sk8scott.love.	300	IN	RRSIG	SOA 17 4 300 20270114000000 20261215000000 1060 alg17-wildcard.suite.sk8scott.love. pr5GyBkTNkn2gOxwyl8GTFlTdc0pinORIN5mPDQntyTbFUo4yGdL5N4ztHPQHhIUWQcqBpZZxX8S3RmScf6ENg==
+alg17-wildcard.suite.sk8scott.love.	300	IN	RRSIG	TXT 17 4 300 20270114000000 20261215000000 1060 alg17-wildcard.suite.sk8scott.love. I3XynEqtJnKZvZ4iUzWkxwVmhJ010laAYTkSQk+mKzOjQ81TIVfsMS5DabtLKEJFGc1ix7uwi84hpk5AsGXl5w==
+alg17-wildcard.suite.sk8scott.love.	300	IN	RRSIG	AAAA 17 4 300 20270114000000 20261215000000 1060 alg17-wildcard.suite.sk8scott.love. ay/WKAwmtEtsM8o3P66BCftfxYSkIGERnTlWeIjZ08gU2N4ijRm5jbH6zUZkQTqKYM8FOcWzkH97D5JjfcGeDw==
+alg17-wildcard.suite.sk8scott.love.	300	IN	RRSIG	NSEC 17 4 300 20270114000000 20261215000000 1060 alg17-wildcard.suite.sk8scott.love. ON4oL5nEgIoVByX6PMB7H3FuywUyvtrMKC9wegBUn+Ad8Tph7AY3kIWT8jT1HMuuC/H3Wdr8qGEJK13cj3A4wg==
+alg17-wildcard.suite.sk8scott.love.	300	IN	RRSIG	DNSKEY 17 4 300 20270114000000 20261215000000 16338 alg17-wildcard.suite.sk8scott.love. 5+5+irV0WTUorvQNyrJ5jJhDOpDrnG9qlgUfdJ+lrlTSoIt0mxu6qDN/5heJshls/vtZfsi2nNRgUxQqe75c3w==
+*.alg17-wildcard.suite.sk8scott.love.	300	IN	RRSIG	A 17 4 300 20270114000000 20261215000000 1060 alg17-wildcard.suite.sk8scott.love. gdqvKtz6mIh2bxsQlWxm54VE7wnPDxsx7hLPNN0DNTQzeKGytMjMI9KH22PDQGRRi0Oy8vcQ9pbSBrtKOvzA6w==
+*.alg17-wildcard.suite.sk8scott.love.	300	IN	RRSIG	NSEC 17 4 300 20270114000000 20261215000000 1060 alg17-wildcard.suite.sk8scott.love. SUOJwNLSn3+3Hh0NicLtr+VJLXx92wjsp92D/cOWnRwhqKy78V3zSWM/TCPQY1SpJB4Fx5t0S05YnmauM8Pevw==
+ns1.alg17-wildcard.suite.sk8scott.love.	300	IN	RRSIG	A 17 5 300 20270114000000 20261215000000 1060 alg17-wildcard.suite.sk8scott.love. 8LCMNorO4kF2vTdZo5XAA3mvRTvfQhULnZhbeG9RWZDfC5MRdQCoKykilxYl6JjgO5L0/N8dRVlvNwmGoSSjBw==
+ns1.alg17-wildcard.suite.sk8scott.love.	300	IN	RRSIG	NSEC 17 5 300 20270114000000 20261215000000 1060 alg17-wildcard.suite.sk8scott.love. TbJ9cXxIJP8TcYac6eM5B8/3vLQc88PP9iUBdjmLNbQLkls7P+rCiMJrb8Cyhx75t15aQW2p4czu3PtmBlH+qA==
+www.alg17-wildcard.suite.sk8scott.love.	300	IN	RRSIG	A 17 5 300 20270114000000 20261215000000 1060 alg17-wildcard.suite.sk8scott.love. zSCg8PANSUkPWY0CU+DGMYWTqw/lDav4kaOnlhKA1JSNWMcrdKatQRUE+nHaXCVDgGYinb9WgiV9tdjmO4pA5w==
+www.alg17-wildcard.suite.sk8scott.love.	300	IN	RRSIG	NSEC 17 5 300 20270114000000 20261215000000 1060 alg17-wildcard.suite.sk8scott.love. QAq050BMAu2DhMQPW5tVxJW8sosfQuGYd+Z8uZJ15tWJd+84jZ8CiBopoJ3hYGfdBQxaUcNYSTnHwza+NO9+Kw==

@@ -1,0 +1,194 @@
+diff --git a/src/sldns/keyraw.c b/src/sldns/keyraw.c
+index d44dd4e..548bb8b 100644
+--- a/src/sldns/keyraw.c
++++ b/src/sldns/keyraw.c
+@@ -99,6 +99,8 @@ sldns_rr_dnskey_key_size_raw(const unsigned char* keydata,
+ #endif
+ 	case LDNS_ECC_GOST12:
+ 		return 512;
++	case LDNS_SM2SM3:
++		return 512;
+ #ifdef USE_ECDSA
+         case LDNS_ECDSAP256SHA256:
+                 return 256;
+diff --git a/src/sldns/rrdef.h b/src/sldns/rrdef.h
+index 575db9e..2f80e68 100644
+--- a/src/sldns/rrdef.h
++++ b/src/sldns/rrdef.h
+@@ -384,6 +384,7 @@ enum sldns_enum_algorithm
+         LDNS_ECDSAP384SHA384    = 14,  /* RFC 6605 */
+ 		LDNS_ED25519			= 15,  /* RFC 8080 */
+ 		LDNS_ED448				= 16,  /* RFC 8080 */
++        LDNS_SM2SM3             = 17,  /* RFC 9563 */
+ //if optional algorithm enabled in configure.ac/.configure/config.h
+ //  set their enum to the algorithm number set
+ #ifdef PQC_ALGO_FL_DSA
+@@ -414,7 +415,8 @@ enum sldns_enum_hash
+         LDNS_SHA256             = 2,  /* RFC 4509 */
+         LDNS_HASH_GOST          = 3,  /* RFC 5933 */
+         LDNS_SHA384             = 4,  /* RFC 6605 */
+-        LDNS_HASH_GOST12        = 5   /* RFC 9558 */
++        LDNS_HASH_GOST12        = 5,  /* RFC 9558 */
++        LDNS_HASH_SM3           = 6   /* RFC 9563 */
+ };
+ typedef enum sldns_enum_hash sldns_hash;
+ 
+diff --git a/src/sldns/wire2str.c b/src/sldns/wire2str.c
+index 901960a..9fa74c6 100644
+--- a/src/sldns/wire2str.c
++++ b/src/sldns/wire2str.c
+@@ -51,6 +51,7 @@ static sldns_lookup_table sldns_algorithms_data[] = {
+ 	{ LDNS_ECDSAP384SHA384, "ECDSAP384SHA384"},
+ 	{ LDNS_ED25519, "ED25519"},
+ 	{ LDNS_ED448, "ED448"},
++	{ LDNS_SM2SM3, "SM2SM3"},
+ 	{ LDNS_INDIRECT, "INDIRECT" },
+ 	{ LDNS_PRIVATEDNS, "PRIVATEDNS" },
+ 	{ LDNS_PRIVATEOID, "PRIVATEOID" },
+@@ -65,6 +66,7 @@ static sldns_lookup_table sldns_hashes_data[] = {
+ 	{ LDNS_HASH_GOST, "HASH-GOST" },
+ 	{ LDNS_SHA384, "SHA384" },
+ 	{ LDNS_HASH_GOST12, "GOST12-256" },
++	{ LDNS_HASH_SM3, "SM3" },
+ 	{ 0, NULL }
+ };
+ sldns_lookup_table* sldns_hashes = sldns_hashes_data;
+diff --git a/src/validator/val_secalgo.c b/src/validator/val_secalgo.c
+index cf67764..1f56698 100644
+--- a/src/validator/val_secalgo.c
++++ b/src/validator/val_secalgo.c
+@@ -255,6 +255,27 @@ gost12_ds_digest(unsigned char* data, size_t len, unsigned char* dest)
+ 	return 1;
+ }
+ 
++#if !defined(OPENSSL_NO_SM2) && !defined(OPENSSL_NO_SM3)
++static EVP_PKEY*
++sm2_pkey_raw(unsigned char* key, size_t len)
++{
++	static const unsigned char prefix[27] = {
++		0x30, 0x59, 0x30, 0x13, 0x06, 0x07, 0x2a, 0x86,
++		0x48, 0xce, 0x3d, 0x02, 0x01, 0x06, 0x08, 0x2a,
++		0x81, 0x1c, 0xcf, 0x55, 0x01, 0x82, 0x2d, 0x03,
++		0x42, 0x00, 0x04
++	};
++	unsigned char der[27 + 64];
++	const unsigned char* p = der;
++
++	if(len != 64)
++		return NULL;
++	memmove(der, prefix, sizeof(prefix));
++	memmove(der + sizeof(prefix), key, 64);
++	return d2i_PUBKEY(NULL, &p, (long)sizeof(der));
++}
++#endif
++
+ static EVP_PKEY*
+ gost12_pkey_raw(unsigned char* key, size_t len)
+ {
+@@ -453,6 +474,10 @@ ds_digest_size_supported(int algo)
+ #endif
+ 		case LDNS_HASH_GOST12:
+ 			return gost12_init() ? 32 : 0;
++#if !defined(OPENSSL_NO_SM2) && !defined(OPENSSL_NO_SM3)
++		case LDNS_HASH_SM3:
++			return EVP_sm3() != NULL ? 32 : 0;
++#endif
+ #ifdef USE_ECDSA
+ 		case LDNS_SHA384:
+ 			return SHA384_DIGEST_LENGTH;
+@@ -511,6 +536,13 @@ secalgo_ds_digest(int algo, unsigned char* buf, size_t len,
+ 			if(gost12_init() && gost12_ds_digest(buf, len, res))
+ 				return 1;
+ 			break;
++#if !defined(OPENSSL_NO_SM2) && !defined(OPENSSL_NO_SM3)
++		case LDNS_HASH_SM3:
++			if(sldns_digest_evp(buf, (unsigned int)len, res, EVP_sm3()))
++				return 1;
++			log_crypto_error("could not digest with EVP_sm3", ERR_get_error());
++			break;
++#endif
+ #ifdef USE_ECDSA
+ 		case LDNS_SHA384:
+ #ifdef OPENSSL_FIPS
+@@ -599,6 +631,10 @@ dnskey_algo_id_is_supported(int id)
+ #endif
+ 	case LDNS_ECC_GOST12:
+ 		return gost12_init();
++#if !defined(OPENSSL_NO_SM2) && !defined(OPENSSL_NO_SM3)
++	case LDNS_SM2SM3:
++		return EVP_sm3() != NULL;
++#endif
+ 	default:
+ 		return 0;
+ 	}
+@@ -844,6 +880,20 @@ setup_key_digest(int algo, EVP_PKEY** evp_key, const EVP_MD** digest_type,
+ 				return 0;
+ 			}
+ 			break;
++#endif
++#if !defined(OPENSSL_NO_SM2) && !defined(OPENSSL_NO_SM3)
++		case LDNS_SM2SM3:
++			*evp_key = sm2_pkey_raw(key, keylen);
++			if(!*evp_key) {
++				verbose(VERB_QUERY, "verify: sm2_pkey_raw failed");
++				return 0;
++			}
++			*digest_type = EVP_sm3();
++			if(!*digest_type) {
++				verbose(VERB_QUERY, "verify: EVP_sm3 failed");
++				return 0;
++			}
++			break;
+ #endif
+ 		case LDNS_ECC_GOST12:
+ 			if(!gost12_init()) {
+@@ -971,6 +1021,7 @@ verify_canonrrset(sldns_buffer* buf, int algo, unsigned char* sigblock,
+ {
+ 	const EVP_MD *digest_type;
+ 	EVP_MD_CTX* ctx;
++	EVP_PKEY_CTX* pctx = NULL;
+ 	int res, dofree = 0, docrypto_free = 0;
+ 	EVP_PKEY *evp_key = NULL;
+ 
+@@ -1006,11 +1057,12 @@ verify_canonrrset(sldns_buffer* buf, int algo, unsigned char* sigblock,
+ 	else 
+ #endif
+ #ifdef USE_ECDSA
+-	if(algo == LDNS_ECDSAP256SHA256 || algo == LDNS_ECDSAP384SHA384) {
++	if(algo == LDNS_ECDSAP256SHA256 || algo == LDNS_ECDSAP384SHA384 ||
++	   algo == LDNS_SM2SM3) {
+ 		/* EVP uses ASN prefix on sig, which is not in the wire data */
+ 		if(!setup_ecdsa_sig(&sigblock, &sigblock_len)) {
+-			verbose(VERB_QUERY, "verify: failed to setup ECDSA sig");
+-			*reason = "use of signature for ECDSA crypto failed";
++			verbose(VERB_QUERY, "verify: failed to setup ECDSA/SM2 sig");
++			*reason = "use of signature for ECDSA/SM2 crypto failed";
+ 			EVP_PKEY_free(evp_key);
+ 			return sec_status_bogus;
+ 		}
+@@ -1056,13 +1108,24 @@ verify_canonrrset(sldns_buffer* buf, int algo, unsigned char* sigblock,
+ 
+ 	res = EVP_VerifyFinal(ctx, sigblock, sigblock_len, evp_key);
+ #else /* HAVE_EVP_DIGESTVERIFY */
+-	if(EVP_DigestVerifyInit(ctx, NULL, digest_type, NULL, evp_key) == 0) {
++	if(EVP_DigestVerifyInit(ctx, &pctx, digest_type, NULL, evp_key) == 0) {
+ 		enum sec_status sec;
+ 		sec = digest_error_status("verify: EVP_DigestVerifyInit failed");
+ 		digest_ctx_free(ctx, evp_key, sigblock,
+ 			dofree, docrypto_free);
+ 		return sec;
+ 	}
++	if(algo == LDNS_SM2SM3) {
++		static const unsigned char sm2_id[] = "1234567812345678";
++		if(!pctx || EVP_PKEY_CTX_set1_id(pctx, sm2_id,
++				(int)sizeof(sm2_id) - 1) <= 0) {
++			verbose(VERB_QUERY, "verify: failed to set SM2 ID");
++			*reason = "use of key for SM2 crypto failed";
++			digest_ctx_free(ctx, evp_key, sigblock,
++				dofree, docrypto_free);
++			return sec_status_bogus;
++		}
++	}
+ 	res = EVP_DigestVerify(ctx, sigblock, sigblock_len,
+ 		(unsigned char*)sldns_buffer_begin(buf),
+ 		sldns_buffer_limit(buf));

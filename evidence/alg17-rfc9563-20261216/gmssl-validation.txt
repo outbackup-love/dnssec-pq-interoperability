@@ -1,0 +1,3 @@
+gmssl external validation of algorithm 17 (SM2/SM3, RFC 9563)
+gmssl 3.2.2
+PASS 30 checks

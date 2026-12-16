@@ -1,0 +1,15 @@
+OpenSSL CLI verification of algorithm 17 (SM2/SM3, RFC 9563)
+Command: python3 evidence/alg17-rfc9563-20261216/verify-openssl-sm2.py --work-dir work/ev-sm2-ossl
+OpenSSL 3.5.3 16 Sep 2025 (Library: OpenSSL 3.5.3 16 Sep 2025)
+PASS OpenSSL verify RFC 9563 DNSKEY RRSIG (ZSK tag 65042)
+PASS OpenSSL SM3 RFC 9563 DS digest type 6 86671f82dd872e4ee73647a95dff7fd0af599ff8a43ffa26c9a2593091653c0e
+PASS OpenSSL verify Mint alg17 vector.test. A tag 1060
+PASS OpenSSL verify Mint alg17 vector.test. NS tag 1060
+PASS OpenSSL verify Mint alg17 vector.test. SOA tag 1060
+PASS OpenSSL verify Mint alg17 vector.test. NSEC tag 1060
+PASS OpenSSL verify Mint alg17 vector.test. DNSKEY tag 16338
+PASS OpenSSL verify Mint alg17 www.vector.test. A tag 1060
+PASS OpenSSL verify Mint alg17 www.vector.test. NSEC tag 1060
+PASS OpenSSL SM3 vector ksk DS digest type 6 558FDD0B886B60C1A1142807A1AAFB3752D9CCCCFEA8186F3D1E14939843CBA8
+PASS OpenSSL SM3 vector zsk DS digest type 6 18CD34485BF798BFA1B7DF4290ADC3FEB26382FB6CBA4A82207C92451F607119
+Exit: 0

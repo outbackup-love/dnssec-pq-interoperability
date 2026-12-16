@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify known-answer vectors for algorithms 7, 8, 10, 13-16, 18, 19 and 23."""
+"""Verify known-answer vectors for algorithms 7, 8, 10, 13-19 and 23."""
 import argparse
 import base64
 import hashlib
@@ -114,6 +114,121 @@ def eddsa_verify(pub, msg, sig, td, alg):
                         '-rawin', '-in', mf, '-sigfile', sf], capture_output=True)
     return p.returncode == 0
 
+
+
+
+def sm2_verify_openssl(pub, msg, sig, td):
+    if len(pub) != 64 or len(sig) != 64:
+        return False
+    spki = bytes.fromhex('3059301306072a8648ce3d020106082a811ccf5501822d03420004') + pub
+    r = int.from_bytes(sig[:32], 'big')
+    s = int.from_bytes(sig[32:], 'big')
+    body = der_int(r) + der_int(s)
+    der = b'\x30' + der_len(len(body)) + body
+    pd = os.path.join(td, 'sm2-pub.der')
+    pp = os.path.join(td, 'sm2-pub.pem')
+    mf = os.path.join(td, 'sm2-msg.bin')
+    sf = os.path.join(td, 'sm2-sig.der')
+    open(pd, 'wb').write(spki)
+    open(mf, 'wb').write(msg)
+    open(sf, 'wb').write(der)
+    subprocess.run(['openssl', 'pkey', '-pubin', '-inform', 'DER',
+                    '-in', pd, '-out', pp], check=True, capture_output=True)
+    p = subprocess.run(['openssl', 'dgst', '-sm3', '-verify', pp,
+                        '-sigopt', 'distid:1234567812345678',
+                        '-signature', sf, mf], capture_output=True)
+    return p.returncode == 0
+
+
+def verify_alg17(d, args, td):
+    g = mod._sm2
+    checks = 0
+    for role, k in d['keys'].items():
+        pub = bytes.fromhex(k['public_key_hex'])
+        assert len(pub) == 64
+        assert base64.b64decode(k['public_key_base64']) == pub
+        g.sm2_public_point(pub)
+        rdata = struct.pack('>HBB', k['flags'], 3, 17) + pub
+        assert rdata.hex() == k['dnskey_rdata_hex']
+        assert mod.key_tag(rdata) == k['key_tag']
+        ds_sha = hashlib.sha256(mod.wire_name(d['zone']['apex']) + rdata).hexdigest().upper()
+        assert ds_sha == k['ds_sha256_hex']
+        ds_sm3 = g.sm3(mod.wire_name(d['zone']['apex']) + rdata).hex().upper()
+        assert ds_sm3 == k['ds_sm3_hex']
+        checks += 7
+
+    for v in d['sm3']:
+        assert g.sm3(bytes.fromhex(v['input_hex'])).hex() == v['output_hex']
+        checks += 1
+    assert g.sm3(b'abc').hex() == '66c7f0f462eeedd9d1f2d46bdc10e4e24167c4875cf2f7a2297da02b8f4ba8e0'
+    assert g.sm3(b'abcd' * 16).hex() == 'debe9ff92275b8a138604889c18e5a4d6fdb70e5387e5765293dcba39c0c5732'
+    checks += 2
+
+    r95 = d['rfc9563']
+    priv = base64.b64decode(r95['private_key_base64'])
+    assert priv.hex() == r95['private_key_hex']
+    dpriv = int.from_bytes(priv, 'big')
+    ksk_pub = g.sm2_public_key(dpriv)
+    ksk_b64 = ('jZbZMBImG9dtGWSVEwnv2l32OVKcX7MMJv+83/+A41iaZuO0ajXMcuy'
+               'JbTr8Ud+kae6UlfqrnsG6tgADIPHxXA==')
+    zsk_pub = base64.b64decode(
+        '7EQ32PTAp+1ac6R9Ze2nfB8pPc2OJqkHSjugALr4SuD9awuQxhfw7wMpiXv7JK4/VwwTrCxJwu+qUuDsgoBK4w==')
+    assert base64.b64encode(ksk_pub).decode('ascii') == ksk_b64 == r95['ksk_public_key_base64']
+    ksk_rdata = struct.pack('>HBB', 257, 3, 17) + ksk_pub
+    zsk_rdata = struct.pack('>HBB', 256, 3, 17) + zsk_pub
+    assert ksk_rdata.hex() == r95['ksk_dnskey_rdata_hex']
+    assert zsk_rdata.hex() == r95['zsk_dnskey_rdata_hex']
+    assert mod.key_tag(ksk_rdata) == 27215 == r95['ksk_key_tag']
+    assert mod.key_tag(zsk_rdata) == 65042 == r95['zsk_key_tag']
+    ds = g.sm3(mod.wire_name('example.net.') + ksk_rdata).hex()
+    assert ds == '86671f82dd872e4ee73647a95dff7fd0af599ff8a43ffa26c9a2593091653c0e'
+    assert r95['ds_digest_hex'] == ds and r95['ds_digest_type'] == 6
+    checks += 8
+    rr_ksk = {'owner': 'example.', 'ttl': 3600, 'type': 'DNSKEY',
+              'rdata': ['257', '3', '17', r95['ksk_public_key_base64']]}
+    rr_zsk = {'owner': 'example.', 'ttl': 3600, 'type': 'DNSKEY',
+              'rdata': ['256', '3', '17', r95['zsk_public_key_base64']]}
+    rsig = {
+        'owner': r95['owner'], 'ttl': r95['original_ttl'], 'type': 'RRSIG',
+        'covered': r95['type_covered'], 'alg': r95['algorithm'],
+        'labels': r95['labels'], 'ottl': r95['original_ttl'],
+        'exp': r95['expiration'], 'inc': r95['inception'],
+        'tag': r95['key_tag'], 'signer': r95['signer'],
+    }
+    msg = mod.signed_message([rr_ksk, rr_zsk], rsig)
+    assert mod.make_rrsig_rdata_wo_sig(rsig).hex() == r95['rrsig_rdata_wo_sig_hex']
+    assert msg.hex() == r95['signed_message_hex']
+    assert g.sm2_za(zsk_pub).hex() == r95['za_hex']
+    assert g.sm2_digest(msg, zsk_pub).hex() == r95['digest_hex']
+    sig = base64.b64decode(r95['signature_base64'])
+    assert sig.hex() == r95['signature_hex']
+    assert base64.b64encode(g.SM2_DEFAULT_ID).decode('ascii') == r95['distinguishing_id_base64']
+    ok, out = g.sm2_verify(msg, zsk_pub, sig)
+    assert ok, out
+    assert sm2_verify_openssl(zsk_pub, msg, sig, td), 'OpenSSL SM2 RFC 9563 verify failed'
+    bad, _ = g.sm2_verify(msg, zsk_pub, sig[32:] + sig[:32])
+    assert not bad
+    checks += 10
+
+    pub_by_role = {role: bytes.fromhex(k['public_key_hex'])
+                   for role, k in d['keys'].items()}
+    for r in d['algorithm17']['rrsigs']:
+        role = 'ksk' if r['type_covered'] == 'DNSKEY' else 'zsk'
+        pub = pub_by_role[role]
+        msg = bytes.fromhex(r['signed_message_hex'])
+        rrsig_rdata = bytes.fromhex(r['rrsig_rdata_wo_sig_hex'])
+        assert msg.startswith(rrsig_rdata)
+        sig = base64.b64decode(r['signature_base64'])
+        assert r['algorithm'] == 17
+        assert sig.hex() == r['signature_hex']
+        assert len(sig) == 64
+        ok, out = g.sm2_verify(msg, pub, sig)
+        assert ok, f"alg17 signature failed: {r['owner']} {r['type_covered']}: {out}"
+        assert sm2_verify_openssl(pub, msg, sig, td), \
+            f"OpenSSL alg17 signature failed: {r['owner']} {r['type_covered']}"
+        checks += 6
+    print(f'PASS {checks} checks: {args.vectors}')
+    return 0
 
 
 def verify_alg23(d, args, td):
@@ -559,6 +674,10 @@ def main():
         td_obj = tempfile.TemporaryDirectory(prefix='alg13-verify-', dir=args.work_dir)
         with td_obj as td:
             return verify_alg13(d, args, td)
+    if d.get('format') == 'alg17-vectors-v1':
+        td_obj = tempfile.TemporaryDirectory(prefix='alg17-verify-', dir=args.work_dir)
+        with td_obj as td:
+            return verify_alg17(d, args, td)
     if d.get('format') == 'alg23-vectors-v1':
         return verify_alg23(d, args, None)
     if d.get('format') in ('alg7-vectors-v1', 'alg10-vectors-v1'):

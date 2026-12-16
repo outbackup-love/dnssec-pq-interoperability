@@ -219,8 +219,8 @@ ns1 IN A 192.0.2.53
         expect_fail(res, ['CRYPTO FAIL'], 'corrupt CDNSKEY RRSIG')
         checks += 1
 
-        # New algorithm vectors: 7, 10, 14, 15, 16, 23 verify and return JSON.
-        for alg in (7, 10, 14, 15, 16, 23):
+        # New algorithm vectors: 7, 10, 14, 15, 16, 17, 23 verify and return JSON.
+        for alg in (7, 10, 14, 15, 16, 17, 23):
             zpath = os.path.join(VECTORS, f'vector.test.alg{alg}.signed')
             dspath = os.path.join(VECTORS, f'vector.test.alg{alg}.ds')
             ds_val = next(line.split()[6] for line in open(dspath)
@@ -248,6 +248,34 @@ ns1 IN A 192.0.2.53
         res = run_verify(bad23, os.path.join(td, 'v-alg23-bad'), ds23,
                          '--at-time', '20261220000000', '--require-algorithms', '23')
         expect_fail(res, ['CRYPTO FAIL'], 'corrupt alg23 signature')
+        checks += 1
+
+        # Algorithm 17: corrupt an SM2 signature and reject it.
+        z17 = os.path.join(VECTORS, 'vector.test.alg17.signed')
+        ds17 = next(line.split()[6] for line in open(
+            os.path.join(VECTORS, 'vector.test.alg17.ds'))
+            if len(line.split()) >= 7 and line.split()[4] == '17')
+        bad17 = os.path.join(td, 'alg17-bad-sig.zone')
+        mutate_rrsig(z17, bad17,
+                     lambda f: f[0] == 'A' and f[1] == '17',
+                     8, lambda v: ('B' if v[0] != 'B' else 'C') + v[1:])
+        res = run_verify(bad17, os.path.join(td, 'v-alg17-bad'), ds17,
+                         '--at-time', '20261220000000', '--require-algorithms', '17')
+        expect_fail(res, ['CRYPTO FAIL'], 'corrupt alg17 signature')
+        checks += 1
+
+        # Algorithm 17: an off-curve DNSKEY point must fail verification.
+        z17_key = next(
+            line.split('\t')[4].split()[3] for line in open(z17)
+            if len(line.split('\t')) >= 5 and line.split('\t')[3] == 'DNSKEY'
+            and line.split('\t')[4].startswith('257 3 17 '))
+        raw_key = bytearray(base64.b64decode(z17_key))
+        raw_key[-1] ^= 1
+        bad17_key = os.path.join(td, 'alg17-bad-key.zone')
+        mutate_dnskey(z17, bad17_key, 3, base64.b64encode(bytes(raw_key)).decode())
+        res = run_verify(bad17_key, os.path.join(td, 'v-alg17-key'),
+                         '--at-time', '20261220000000', '--require-algorithms', '17')
+        expect_fail(res, ['CRYPTO FAIL'], 'off-curve alg17 DNSKEY')
         checks += 1
 
         # ZONEMD verifier: a trailing $ORIGIN change must not replace the SOA apex.

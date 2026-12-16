@@ -3,7 +3,8 @@
 ## Requirements
 
 - Python 3.10+ and OpenSSL 3.5+ with ML-DSA-44. Verified with OpenSSL 3.5.3; the lab stack also builds with 4.0.4.
-- Algorithm 23 needs Python only. The optional Unbound algorithm-23 patch needs the OpenSSL `gostprov` provider and an OpenSSL configuration that activates it.
+- Algorithm 17 needs Python only. The optional Unbound algorithm-17 patch needs OpenSSL built with SM2 and SM3 enabled (the OpenSSL default provider).
+- Algorithm 23 needs Python only. The optional Unbound algorithm-23 patch needs the OpenSSL `gostprov` provider module; it loads `default` and `gostprov` programmatically and does not require `OPENSSL_CONF`.
 - Patched NSD 4.10.1 and patched Unbound 1.21.0 for fixture validation and live lab-zone checks.
 - Optional differential tools: Python cryptography, liboqs shared library, BIND 9.21 `dnssec-verify` and patched `ldns-verify-zone`.
 
@@ -12,7 +13,7 @@ Mint, Assay, Chain-ganger, ZonedUp and Zone-Codecs require Python; RSA, ECDSA, E
 ## Offline checks
 
 ```sh
-for alg in 7 8 10 13 14 15 16 19 23; do
+for alg in 7 8 10 13 14 15 16 17 19 23; do
   python3 tools/verify-vectors.py "fixtures/vectors/alg${alg}-vectors.json" --work-dir ./work
 done
 python3 tools/gen-vectors.py --out-dir ./vectors-new --work-dir ./work
@@ -20,6 +21,14 @@ python3 tests/test-assay.py --work-dir ./work/assay-tests
 python3 tests/test-service-auth.py --work-dir ./work/service-auth
 python3 tests/test-new-records.py --work-dir ./work/new-records
 python3 tests/test-openpgp-rfc9980.py --work-dir ./work/openpgp-rfc9980
+```
+
+External algorithm 17 validation with gmssl:
+
+```sh
+python3 -m pip install --target ./work/gmssl-libs gmssl==3.2.2
+python3 tests/test-sm2-external.py --work-dir ./work/sm2-external \
+  --gmssl-libs ./work/gmssl-libs
 ```
 
 Optional independent verifier checks for the service-auth zone:
@@ -57,7 +66,7 @@ python3 tools/rollover-lab/validate-rollover-stages.py \
   --work-dir ./work/rollover --report ./rollover-validation.json
 ```
 
-Committed reports: `fixtures/algorithms/validation-report.json` (100 of 100), `fixtures/policy/validation-report.json` (11 of 11) and `fixtures/rollover-lab/validation-report.json` (6 stages, 0 failed).
+Committed reports: `fixtures/algorithms/validation-report.json` (110 of 110), `fixtures/policy/validation-report.json` (11 of 11) and `fixtures/rollover-lab/validation-report.json` (6 stages, 0 failed).
 
 ## Patched Verisign stack for public lab zones
 
@@ -69,7 +78,9 @@ Committed reports: `fixtures/algorithms/validation-report.json` (100 of 100), `f
 
 Build order: liboqs, MTL, then ldns, NSD and Unbound with the matching include, lib and rpath flags. Patch details and verification notes are in `docs/PATCHES.md`; build evidence is under `evidence/`.
 
-Algorithm 23 fixture validation also uses `patches/alg23-unbound-gost.patch` with the OpenSSL `gostprov` provider module (`gost-engine` provider build). The patch loads `default` and `gostprov` programmatically in a dedicated `OSSL_LIB_CTX`; no provider configuration is required. On Fedora 45, the algorithm 7 fixture pair also needs `rh-allow-sha1-signatures = yes` in `OPENSSL_CONF`; the algorithm 23 tests pass with `OPENSSL_CONF` unset. Evidence: `evidence/alg23-rfc9558-20261216/`.
+Algorithm 17 fixture validation uses `patches/alg17-unbound-sm2.patch` on top of `patches/alg23-unbound-gost.patch`. It requires OpenSSL built with SM2 and SM3 enabled in the default provider; the SM2/SM3 code is compiled out when `OPENSSL_NO_SM2` or `OPENSSL_NO_SM3` is set. On Kenzie the Fedora 45 OpenSSL 4.0.4 package is built with both disabled, so a lab OpenSSL 4.0.4 build with SM2/SM3 enabled was used for the algorithm 17 fixture validation. Evidence: `evidence/alg17-rfc9563-20261216/`.
+
+Algorithm 23 fixture validation also uses `patches/alg23-unbound-gost.patch` with the OpenSSL `gostprov` provider module (`gost-engine` provider build). The patch loads `default` and `gostprov` programmatically in a dedicated `OSSL_LIB_CTX`; no provider configuration is required. On Fedora 45, the algorithm 7 fixture pair also needs `rh-allow-sha1-signatures = yes` in `OPENSSL_CONF`; the algorithm 23 tests pass with `OPENSSL_CONF` unset. The combined algorithm 17 and 23 validation on the lab OpenSSL build records 110 of 110 scenarios passing. Evidence: `evidence/alg23-rfc9558-20261216/` and `evidence/alg17-rfc9563-20261216/`.
 
 ## Stock NSD wire test
 

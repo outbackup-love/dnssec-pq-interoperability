@@ -4,13 +4,13 @@ Run commands from the repository root. Each tool accepts `--help`.
 
 ## Mint
 
-`Mint` signs presentation-format zones without Verisign MTL, ldns, NSD or Unbound code. It uses OpenSSL for RSA, ECDSA, EdDSA and ML-DSA-44. cSHAKE128, the algorithm-19 Merkle tree and algorithm 23 GOST primitives are implemented in Python (`gost12.py`).
+`Mint` signs presentation-format zones without Verisign MTL, ldns, NSD or Unbound code. It uses OpenSSL for RSA, ECDSA, EdDSA and ML-DSA-44. cSHAKE128, the algorithm-19 Merkle tree, algorithm 17 SM2/SM3 primitives (`sm2.py`) and algorithm 23 GOST primitives (`gost12.py`) are implemented in Python.
 
 Input is a master-format zone with `$ORIGIN`, `$TTL`, `@`, relative or absolute owners and supported record types. Existing `DNSKEY`, `RRSIG` and `NSEC` lines are skipped; Mint creates keys, NSEC or NSEC3 chains, RRSIGs, DS records and optional ZONEMD. Input types are listed in `docs/RECORD-COVERAGE.md`. Output is one canonical RR per line.
 
 | Option | Effect |
 |---|---|
-| `--algorithm N` | Single-algorithm mode for `7`, `8`, `10`, `13`, `14`, `15`, `16`, `18`, `19` or `23`; default `19`. |
+| `--algorithm N` | Single-algorithm mode for `7`, `8`, `10`, `13`, `14`, `15`, `16`, `17`, `18`, `19` or `23`; default `19`. |
 | `--ksk PATH`, `--zsk PATH` | Private PEM keys for single-algorithm mode; omit `--zsk` for a single CSK. |
 | `--alg-key ALG:KSK[:ZSK]` | Add an algorithm key set; repeat for mixed-algorithm zones. |
 | `--extra-ksk ALG:PATH[:sign]`, `--extra-zsk ALG:PATH` | Publish rollover DNSKEYs; `:sign` makes an extra KSK sign DNSKEY. |
@@ -20,7 +20,7 @@ Input is a master-format zone with `$ORIGIN`, `$TTL`, `@`, relative or absolute 
 | `--compact-denial QNAME` | Sign an RFC 9824 compact-denial response fixture for a nonexistent name (NSEC, or NSEC3 with `--nsec3`) instead of a zone denial chain. |
 | `--zonemd sha384`, `--zonemd sha512` | Emit RFC 8976 SIMPLE ZONEMD; repeat for both hashes. |
 | `--fault NAME[:ALG]` | Inject `expired-a`, `future-a`, `expired-dnskey`, `future-dnskey`, `bad-a`, `bad-dnskey`, `omit-a`, `omit-dnskey`, `bad-www-a` or `omit-www-a`. |
-| `--deterministic`, `--seed-hex HEX` | Deterministic test signing with fixed MTL SID/randomizers and seeded GOST test nonces. |
+| `--deterministic`, `--seed-hex HEX` | Deterministic test signing with fixed MTL SID/randomizers and seeded SM2/GOST test nonces. |
 | `--work-dir PATH`, `--quiet` | Temporary OpenSSL workspace and output suppression. |
 
 Single algorithm with NSEC3 and both ZONEMD hashes:
@@ -39,6 +39,7 @@ python3 Mint zonefile \
   --alg-key 8:rsa.pem --alg-key 13:ecdsa.pem \
   --alg-key 18:ksk18.pem:zsk18.pem \
   --alg-key 19:ksk19.pem:zsk19.pem \
+  --alg-key 17:sm2-ksk.pem:sm2-zsk.pem \
   --alg-key 23:gost-ksk.pem:gost-zsk.pem \
   --out zone.signed --ds-out zone.ds
 ```
@@ -58,9 +59,9 @@ python3 Mint zonefile --algorithm 15 --ksk ksk.pem --zsk zsk.pem --nsec3 \
 
 Checks:
 
-- Every RRSIG for algorithms 7, 8, 10, 13, 14, 15, 16, 18, 19 and 23.
-- RSA/SHA-1/256/512, ECDSA P-256/P-384, Ed25519/Ed448, ML-DSA-44, full algorithm-19 MTL and algorithm-23 GOST R 34.10-2012 signatures.
-- DS SHA-256 digest for every KSK, and DS GOST R 34.11-2012 digest type 5 for algorithm 23 KSKs, when an expected digest is supplied.
+- Every RRSIG for algorithms 7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23.
+- RSA/SHA-1/256/512, ECDSA P-256/P-384, Ed25519/Ed448, algorithm-17 SM2/SM3, ML-DSA-44, full algorithm-19 MTL and algorithm-23 GOST R 34.10-2012 signatures.
+- DS SHA-256 digest for every KSK, DS SM3 digest type 6 for algorithm 17 KSKs and DS GOST R 34.11-2012 digest type 5 for algorithm 23 KSKs, when an expected digest is supplied.
 - DNSKEY protocol 3, Zone Key flag, revoked-key exclusion, key tag and RDATA identity.
 - RRSIG signer apex, wildcard-aware label count, covered type and validity window.
 - NSEC circular owner order and type bitmaps; NSEC3PARAM, hash, iteration, salt, coverage, chain order and bitmaps.
@@ -75,7 +76,7 @@ python3 Assay zone.signed [expected-ds-digest] \
   [--at-time YYYYMMDDHHMMSS] [--json]
 ```
 
-`--require-dnskey-signers` uses an ALL policy: every listed `ALG:TAG[:RDATA_SHA256]` identity must sign the DNSKEY RRset. `--require-algorithms` requires every listed algorithm to cover every RRset. `expected-ds-digest` matches a SHA-256 digest for any KSK and a GOST R 34.11-2012 digest type 5 for an algorithm 23 KSK.
+`--require-dnskey-signers` uses an ALL policy: every listed `ALG:TAG[:RDATA_SHA256]` identity must sign the DNSKEY RRset. `--require-algorithms` requires every listed algorithm to cover every RRset. `expected-ds-digest` matches a SHA-256 digest for any KSK, an SM3 digest type 6 for an algorithm 17 KSK and a GOST R 34.11-2012 digest type 5 for an algorithm 23 KSK.
 
 Status lines report `CRYPTO`, `COVERAGE`, `DENIAL`, `CHAIN NOT_CHECKED`, `ZONEMD NOT_CHECKED` and final `PASS` or `FAIL`. `--json` appends:
 
@@ -141,4 +142,4 @@ The module exports `TYPE_CODES`, `META_TYPES`, `RDATA_TYPES`, `rdata_wire(type, 
 | `tools/resolver-matrix.py` | Query the public zone list through configured resolvers and write JSON and Markdown. |
 | `tools/rollover-lab/`, `tools/rollover/` | Rollover fixture generator/validator and lab/live controllers. |
 | `tools/ldns-ladder-cache-test.py` | Reproduce the mtl-mode-ldns ladder-cache ordering behaviour. |
-| `tools/test_ec_keys.py`, `tools/test_rsa_keys.py`, `tools/test_gost_keys.py` | Public test-only key material for vectors and fixtures. |
+| `tools/test_ec_keys.py`, `tools/test_rsa_keys.py`, `tools/test_sm2_keys.py`, `tools/test_gost_keys.py` | Public test-only key material for vectors and fixtures. |

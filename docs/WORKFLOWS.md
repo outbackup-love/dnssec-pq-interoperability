@@ -55,7 +55,23 @@ python3 Mint ./work/example.zone --algorithm 23 \
   --out ./work/gost.signed --ds-out ./work/gost.ds
 python3 Assay ./work/gost.signed "$(awk '$5==23 {print $7}' ./work/gost.ds)" \
   --require-algorithms 23 --json
+
+# Algorithm 17 uses the public test keys from tools/test_sm2_keys.py.
+python3 - <<'PYKEY'
+import sys
+sys.path.insert(0, 'tools')
+import test_sm2_keys
+open('./work/sm2-ksk.pem', 'w').write(test_sm2_keys.SM2_KSK_PEM)
+open('./work/sm2-zsk.pem', 'w').write(test_sm2_keys.SM2_ZSK_PEM)
+PYKEY
+python3 Mint ./work/example.zone --algorithm 17 \
+  --ksk ./work/sm2-ksk.pem --zsk ./work/sm2-zsk.pem \
+  --out ./work/sm2.signed --ds-out ./work/sm2.ds
+python3 Assay ./work/sm2.signed "$(awk '$5==17 {print $7}' ./work/sm2.ds)" \
+  --require-algorithms 17 --json
 ```
+
+For algorithm 17 with `--nsec3`, Mint requires iterations 0 and an empty salt per RFC 9563 section 5.
 
 Policy fixtures for downgrade behaviour:
 
@@ -91,7 +107,7 @@ python3 tools/validate-fixtures.py \
   --work-dir ./work/fixtures --report ./work/fixtures-report.json
 ```
 
-Expected: 100 scenarios, 0 failed.
+Expected: 110 scenarios, 0 failed.
 
 ## CDS and CDNSKEY
 
@@ -158,14 +174,22 @@ Expected: 21 checks with every optional tool supplied.
 ## Vectors
 
 ```sh
-for alg in 7 8 10 13 14 15 16 19 23; do
+for alg in 7 8 10 13 14 15 16 17 19 23; do
   python3 tools/verify-vectors.py "fixtures/vectors/alg${alg}-vectors.json" --work-dir ./work
 done
 python3 tools/gen-vectors.py --out-dir ./work/vectors-new --work-dir ./work
 python3 tools/verify-vectors.py ./work/vectors-new/alg19-vectors.json --work-dir ./work
 ```
 
-Algorithm 7, 8, 10, 15, 16, 18, 19 and 23 outputs regenerate byte for byte. Algorithm 23 vector signing uses the deterministic test nonce. ECDSA 13 and 14 signatures are randomised and verified. `tools/verify-vectors.py` refuses Python `-O`.
+Algorithm 7, 8, 10, 15, 16, 17, 18, 19 and 23 outputs regenerate byte for byte. Algorithm 17 and 23 vector signing uses the deterministic test nonce. ECDSA 13 and 14 signatures are randomised and verified. `tools/verify-vectors.py` refuses Python `-O`.
+
+External gmssl checks for algorithm 17:
+
+```sh
+python3 -m pip install --target ./work/gmssl-libs gmssl==3.2.2
+python3 tests/test-sm2-external.py --work-dir ./work/sm2-external \
+  --gmssl-libs ./work/gmssl-libs
+```
 
 ## Public resolver matrix
 

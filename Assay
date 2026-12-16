@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Independent verifier for DNSSEC algorithms 7, 8, 10, 13, 14, 15, 16, 18, 19 and 23.
+"""Independent verifier for DNSSEC algorithms 7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23.
 
 Does not use the Verisign forks, mtllib or unbound: cSHAKE128 is implemented
 from SP 800-185, the Merkle path is walked from draft-kaiser-05 sections 5.1
 and 5.2, RSA/SHA-1/256/512, ECDSA P-256/P-384, Ed25519/Ed448 and ML-DSA-44
-signatures are checked with OpenSSL, and algorithm 23 (GOST R 34.10-2012) with
-Streebog-256 (RFC 9558) is implemented in gost12.py.
+signatures are checked with OpenSSL, algorithm 17 (SM2/SM3, RFC 9563) is
+implemented in sm2.py, and algorithm 23 (GOST R 34.10-2012) with Streebog-256
+(RFC 9558) is implemented in gost12.py.
 """
 import argparse
 import base64
@@ -30,9 +31,12 @@ _spec.loader.exec_module(_rdata)
 _gost_spec = importlib.util.spec_from_loader('gost12', importlib.machinery.SourceFileLoader('gost12', os.path.join(HERE, 'gost12.py')))
 _gost = importlib.util.module_from_spec(_gost_spec)
 _gost_spec.loader.exec_module(_gost)
+_sm2_spec = importlib.util.spec_from_loader('sm2', importlib.machinery.SourceFileLoader('sm2', os.path.join(HERE, 'sm2.py')))
+_sm2 = importlib.util.module_from_spec(_sm2_spec)
+_sm2_spec.loader.exec_module(_sm2)
 
-ap = argparse.ArgumentParser(description='Independent DNSSEC verifier for algorithms 7/8/10/13/14/15/16/18/19/23')
-SUPPORTED_ALGORITHMS = (7, 8, 10, 13, 14, 15, 16, 18, 19, 23)
+ap = argparse.ArgumentParser(description='Independent DNSSEC verifier for algorithms 7/8/10/13/14/15/16/17/18/19/23')
+SUPPORTED_ALGORITHMS = (7, 8, 10, 13, 14, 15, 16, 17, 18, 19, 23)
 RSA_VERIFY_HASH = {7: 'sha1', 8: 'sha256', 10: 'sha512'}
 ECDSA_VERIFY = {13: ('sha256', 32), 14: ('sha384', 48)}
 EDDSA_VERIFY = {15: 32, 16: 57}
@@ -587,6 +591,10 @@ def eddsa_verify(msg, pub, sig, alg):
     return p.returncode == 0, p.stdout.strip() + p.stderr.strip()
 
 
+def sm2_verify(msg, pub, sig):
+    return _sm2.sm2_verify(msg, pub, sig)
+
+
 def gost_verify(msg, pub, sig):
     return _gost.gost_verify(msg, pub, sig)
 
@@ -803,6 +811,9 @@ for rsig in rrsigs:
             elif alg in EDDSA_VERIFY:
                 sig_ok, out = eddsa_verify(msg, candidate['key'], rsig['sig'], alg)
                 path_ok = True
+            elif alg == 17:
+                sig_ok, out = sm2_verify(msg, candidate['key'], rsig['sig'])
+                path_ok = True
             elif alg == 23:
                 sig_ok, out = gost_verify(msg, candidate['key'], rsig['sig'])
                 path_ok = True
@@ -872,6 +883,11 @@ for tag, ksk in sorted(ksks, key=lambda x: (x[1]['alg'], x[0])):
         print(f'DS sha256 (tag {tag}, alg {ksk["alg"]}): {ds}')
     if expected_matched is not None and ds == expected_matched:
         expected_matched = None
+    if ksk['alg'] == 17:
+        sm3_ds = _sm2.sm3(wire_name(apex) + ksk['rdata']).hex().upper()
+        print(f'DS sm3 (tag {tag}, alg 17): {sm3_ds}')
+        if expected_matched is not None and sm3_ds == expected_matched:
+            expected_matched = None
     if ksk['alg'] == 23:
         gost_ds = _gost.streebog(wire_name(apex) + ksk['rdata'], 32).hex().upper()
         print(f'DS gost12-256 (tag {tag}, alg 23): {gost_ds}')

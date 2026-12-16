@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Generate known-answer vectors for algorithms 7, 8, 10, 13-16, 18, 19 and 23.
+"""Generate known-answer vectors for algorithms 7, 8, 10, 13-19 and 23.
 
-Uses fixed test-only ML-DSA-44 and GOST key material, OpenSSL deterministic
-ML-DSA signing and seeded test nonces for algorithm 23. The test keys and
-signing seeds are public test material; do not use them for any real zone.
+Uses fixed test-only ML-DSA-44, SM2 and GOST key material, OpenSSL
+deterministic ML-DSA signing and seeded test nonces for algorithms 17 and 23.
+The test keys and signing seeds are public test material; do not use them for
+any real zone.
 """
 import argparse
 import base64
@@ -27,6 +28,7 @@ from test_ec_keys import (
     ED25519_KSK_PEM, ED25519_ZSK_PEM, ED448_KSK_PEM, ED448_ZSK_PEM,
 )
 from test_gost_keys import GOST_KSK_PEM, GOST_ZSK_PEM
+from test_sm2_keys import SM2_KSK_PEM, SM2_ZSK_PEM
 
 
 def load_signer():
@@ -797,6 +799,128 @@ def main():
             json.dump(alg23_vectors, f, indent=2, sort_keys=True)
             f.write('\n')
         print(out_alg23)
+
+        # Algorithm 17 (SM2/SM3, RFC 9563).
+        sm2_kp = os.path.join(td2, 'alg17-ksk.pem')
+        sm2_zp = os.path.join(td2, 'alg17-zsk.pem')
+        open(sm2_kp, 'w').write(SM2_KSK_PEM)
+        open(sm2_zp, 'w').write(SM2_ZSK_PEM)
+        sm2_signed = os.path.join(args.out_dir, 'vector.test.alg17.signed')
+        sm2_ds = os.path.join(args.out_dir, 'vector.test.alg17.ds')
+        run([sys.executable, SIGNER, zone_path, '--algorithm', '17',
+             '--ksk', sm2_kp, '--zsk', sm2_zp,
+             '--out', sm2_signed, '--ds-out', sm2_ds,
+             '--inception', INCEPTION, '--expiration', EXPIRATION,
+             '--work-dir', td2, '--deterministic', '--seed-hex', TREE_SEED,
+             '--quiet'])
+        recs17, sigs17 = parse_signed_zone(sm2_signed)
+        sm2_keys = {}
+        for role, path, flags in [('ksk', sm2_kp, 257), ('zsk', sm2_zp, 256)]:
+            pub = mod.load_key(path, 17)
+            rdata = struct.pack('>HBB', flags, 3, 17) + pub
+            sm2_keys[role] = {
+                'role': role, 'flags': flags,
+                'public_key_hex': pub.hex(),
+                'public_key_base64': base64.b64encode(pub).decode('ascii'),
+                'dnskey_rdata_hex': rdata.hex(),
+                'key_tag': mod.key_tag(rdata),
+                'ds_sha256_hex': hashlib.sha256(
+                    mod.wire_name('vector.test.') + rdata).hexdigest().upper(),
+                'ds_sm3_hex': mod._sm2.sm3(
+                    mod.wire_name('vector.test.') + rdata).hex().upper(),
+            }
+        sm2_rfc_priv_b64 = 'V24tjJgXxp2ykscKRZdT+iuR5J1xRQN+FKoQACmo9fA='
+        sm2_rfc_priv = base64.b64decode(sm2_rfc_priv_b64)
+        sm2_rfc_d = int.from_bytes(sm2_rfc_priv, 'big')
+        sm2_rfc_ksk_pub = mod._sm2.sm2_public_key(sm2_rfc_d)
+        sm2_rfc_ksk_b64 = ('jZbZMBImG9dtGWSVEwnv2l32OVKcX7MMJv+83/+A41iaZuO0ajXMcuy'
+                           'JbTr8Ud+kae6UlfqrnsG6tgADIPHxXA==')
+        sm2_rfc_zsk_pub = base64.b64decode(
+            '7EQ32PTAp+1ac6R9Ze2nfB8pPc2OJqkHSjugALr4SuD9awuQxhfw7wMpiXv7JK4/VwwTrCxJwu+qUuDsgoBK4w==')
+        sm2_rfc_sig_b64 = ('lF2eq49e62Nn4aT5x8ZI6PdRSTPHPDixZdyllM6GWu4lkRWkpTgWLE4l'
+                           'QK/+qHdNS4DdTd36Jsuu0FSO5k48Qg==')
+        sm2_rfc_sig = base64.b64decode(sm2_rfc_sig_b64)
+        sm2_ksk_rdata = struct.pack('>HBB', 257, 3, 17) + sm2_rfc_ksk_pub
+        sm2_zsk_rdata = struct.pack('>HBB', 256, 3, 17) + sm2_rfc_zsk_pub
+        sm2_rsig = {
+            'owner': 'example.', 'ttl': 3600, 'type': 'RRSIG',
+            'covered': 'DNSKEY', 'alg': 17, 'labels': 1, 'ottl': 3600,
+            'exp': mod.parse_time('20230901000000'),
+            'inc': mod.parse_time('20220901000000'),
+            'tag': 65042, 'signer': 'example.',
+        }
+        sm2_rr_ksk = {'owner': 'example.', 'ttl': 3600, 'type': 'DNSKEY',
+                      'rdata': ['257', '3', '17', sm2_rfc_ksk_b64]}
+        sm2_rr_zsk = {'owner': 'example.', 'ttl': 3600, 'type': 'DNSKEY',
+                      'rdata': ['256', '3', '17',
+                                base64.b64encode(sm2_rfc_zsk_pub).decode('ascii')]}
+        sm2_msg = mod.signed_message([sm2_rr_ksk, sm2_rr_zsk], sm2_rsig)
+        sm2_digest = mod._sm2.sm2_digest(sm2_msg, sm2_rfc_zsk_pub)
+        assert mod._sm2.sm2_verify(sm2_msg, sm2_rfc_zsk_pub, sm2_rfc_sig)[0]
+        sm2_ds_digest = mod._sm2.sm3(mod.wire_name('example.net.') + sm2_ksk_rdata).hex()
+        assert sm2_ds_digest == '86671f82dd872e4ee73647a95dff7fd0af599ff8a43ffa26c9a2593091653c0e'
+        rfc9563 = {
+            'reference': 'RFC 9563 sections 2-6',
+            'note': 'The RFC 9563 printed DS uses owner example. while its digest matches SM3 of example.net. | KSK RDATA; the printed DNSKEY excerpt omits the KSK DNSKEY and the DNSKEY RRSIG verifies over the canonical RRset containing both the KSK (tag 27215) and ZSK (tag 65042).',
+            'private_key_base64': sm2_rfc_priv_b64,
+            'private_key_hex': sm2_rfc_priv.hex(),
+            'ksk_public_key_base64': sm2_rfc_ksk_b64,
+            'ksk_public_key_hex': sm2_rfc_ksk_pub.hex(),
+            'ksk_dnskey_rdata_hex': sm2_ksk_rdata.hex(),
+            'ksk_key_tag': mod.key_tag(sm2_ksk_rdata),
+            'zsk_public_key_base64': base64.b64encode(sm2_rfc_zsk_pub).decode('ascii'),
+            'zsk_public_key_hex': sm2_rfc_zsk_pub.hex(),
+            'zsk_dnskey_rdata_hex': sm2_zsk_rdata.hex(),
+            'zsk_key_tag': mod.key_tag(sm2_zsk_rdata),
+            'ds_digest_type': 6,
+            'ds_digest_hex': sm2_ds_digest,
+            'ds_owner_wire': 'example.net.',
+            'owner': 'example.',
+            'type_covered': 'DNSKEY',
+            'original_ttl': 3600,
+            'algorithm': 17,
+            'labels': 1,
+            'inception': mod.parse_time('20220901000000'),
+            'expiration': mod.parse_time('20230901000000'),
+            'key_tag': 65042,
+            'signer': 'example.',
+            'distinguishing_id_base64': base64.b64encode(mod._sm2.SM2_DEFAULT_ID).decode('ascii'),
+            'rrsig_rdata_wo_sig_hex': mod.make_rrsig_rdata_wo_sig(sm2_rsig).hex(),
+            'signed_message_hex': sm2_msg.hex(),
+            'za_hex': mod._sm2.sm2_za(sm2_rfc_zsk_pub).hex(),
+            'digest_hex': sm2_digest.hex(),
+            'signature_base64': sm2_rfc_sig_b64,
+            'signature_hex': sm2_rfc_sig.hex(),
+        }
+        sm2_vectors = {
+            'format': 'alg17-vectors-v1',
+            'description': 'DNSSEC algorithm 17 (SM2/SM3, RFC 9563) known-answer vectors',
+            'generated': '2026-12-16',
+            'warning': 'Test-only SM2 private keys in tools/test_sm2_keys.py; not for production use. Vector signing uses a deterministic test nonce.',
+            'references': ['RFC 9563', 'GB/T 32918', 'GB/T 32905', 'GM/T 0003', 'GM/T 0004'],
+            'openssl': subprocess.run(['openssl', 'version'], capture_output=True,
+                                      text=True).stdout.strip(),
+            'zone': vectors['zone'],
+            'keys': sm2_keys,
+            'algorithm17': {
+                'signed_zone': os.path.basename(sm2_signed),
+                'ds_file': os.path.basename(sm2_ds),
+                'ds_text': open(sm2_ds).read(),
+                'rrsigs': [make_vector_rrsig(recs17, r) for r in sigs17 if r['alg'] == 17],
+            },
+            'sm3': [
+                {'name': 'abc', 'input_hex': b'abc'.hex(),
+                 'output_hex': '66c7f0f462eeedd9d1f2d46bdc10e4e24167c4875cf2f7a2297da02b8f4ba8e0'},
+                {'name': 'abcd_x16', 'input_hex': (b'abcd' * 16).hex(),
+                 'output_hex': 'debe9ff92275b8a138604889c18e5a4d6fdb70e5387e5765293dcba39c0c5732'},
+            ],
+            'rfc9563': rfc9563,
+        }
+        out_alg17 = os.path.join(args.out_dir, 'alg17-vectors.json')
+        with open(out_alg17, 'w') as f:
+            json.dump(sm2_vectors, f, indent=2, sort_keys=True)
+            f.write('\n')
+        print(out_alg17)
 
 
 if __name__ == '__main__':
