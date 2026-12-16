@@ -1,0 +1,21 @@
+---PS
+ 102775 ods      /opt/opendnssec-mldsa/sbin/ods-enforcerd -c /opt/opendnssec-mldsa/etc/opendnssec/conf.xml
+ 102850 ods      /opt/opendnssec-mldsa/sbin/ods-signerd -c /opt/opendnssec-mldsa/etc/opendnssec/conf.xml
+---SIGNED
+total 72
+drwxr-xr-x. 1 ods ods   132 Dec 17 00:59 .
+drwxr-xr-x. 1 ods ods    92 Dec 17 00:59 ..
+-rw-r--r--. 1 ods ods 34689 Dec 17 00:59 eighteen.queensland.sk8scott.love
+-rw-r--r--. 1 ods ods 36498 Dec 17 00:59 nineteen.queensland.sk8scott.love
+---LOGS
+Dec 17 00:59:18 queensland.sk8scott.love ods-signerd[54928]: [STATS] lab.queensland.sk8scott.love 2026121643 RR[count=0 time=0(sec)] NSEC[count=0 time=0(sec)] RRSIG[new=4 reused=5 time=0(sec) avg=0(sig/sec)] TOTAL[time=0(sec)]
+Dec 17 00:59:27 queensland.sk8scott.love sudo[102847]:   fedora : PWD=/home/fedora ; USER=root ; COMMAND=/opt/opendnssec-mldsa/sbin/ods-signerd -c /opt/opendnssec-mldsa/etc/opendnssec/conf.xml
+Dec 17 00:59:27 queensland.sk8scott.love ods-signerd[102850]: [engine] signer started (version 2.1.14), pid 102850
+Dec 17 00:59:27 queensland.sk8scott.love ods-signerd[102850]: [signconf] zone eighteen.queensland.sk8scott.love signconf: RESIGN[PT10M] REFRESH[PT30M] VALIDITY[PT1H] DENIAL[PT1H] KEYSET[PT0S] JITTER[PT1M] OFFSET[PT1H] NSEC[47] DNSKEYTTL[PT5M] SOATTL[PT5M] MINIMUM[PT5M] SERIAL[unixtime]
+Dec 17 00:59:27 queensland.sk8scott.love ods-signerd[102850]: [namedb] wipe denial of existence space zone nineteen.queensland.sk8scott.love
+Dec 17 00:59:27 queensland.sk8scott.love ods-signerd[102850]: [signconf] zone nineteen.queensland.sk8scott.love signconf: RESIGN[PT10M] REFRESH[PT30M] VALIDITY[PT1H] DENIAL[PT1H] KEYSET[PT0S] JITTER[PT1M] OFFSET[PT1H] NSEC[47] DNSKEYTTL[PT5M] SOATTL[PT5M] MINIMUM[PT5M] SERIAL[unixtime]
+Dec 17 00:59:27 queensland.sk8scott.love ods-signerd[102850]: [STATS] eighteen.queensland.sk8scott.love 2026121603 RR[count=1 time=0(sec)] NSEC[count=0 time=0(sec)] RRSIG[new=9 reused=0 time=0(sec) avg=0(sig/sec)] TOTAL[time=0(sec)]
+Dec 17 00:59:27 queensland.sk8scott.love ods-signerd[102850]: [namedb] zone nineteen.queensland.sk8scott.love unable to use unixtime as serial: 1797425967 does not increase 2026121601. Serial set to 2026121602
+Dec 17 00:59:27 queensland.sk8scott.love ods-signerd[102850]: [STATS] nineteen.queensland.sk8scott.love 2026121602 RR[count=5 time=0(sec)] NSEC[count=3 time=0(sec)] RRSIG[new=9 reused=0 time=0(sec) avg=0(sig/sec)] TOTAL[time=0(sec)]
+Dec 17 00:59:32 queensland.sk8scott.love ods-enforcerd[102775]: [enforcer] performing key purge for zone eighteen.queensland.sk8scott.love
+Dec 17 00:59:34 queensland.sk8scott.love ods-enforcerd[102775]: [enforcer] performing key purge for zone nineteen.queensland.sk8scott.love

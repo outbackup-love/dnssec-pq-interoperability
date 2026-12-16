@@ -1,0 +1,20 @@
+owner: nineteen.queensland.sk8scott.love.
+DNSKEY tags: {18029: [(257, 19, 1312)], 10388: [(256, 19, 1312)]}
+evaluation_time_utc: 20261216130126
+ALG19 SOA nineteen.queensland.sk8scott.love. RRSIG tag=10388 keyid=84378ba0328d2015: path=True sig=True (Signature Verified Successfully)
+ALG19 DNSKEY nineteen.queensland.sk8scott.love. RRSIG tag=18029 keyid=c808b63386e3e4eb: path=True sig=True (Signature Verified Successfully)
+ALG19 NS nineteen.queensland.sk8scott.love. RRSIG tag=10388 keyid=84378ba0328d2015: path=True sig=True (Signature Verified Successfully)
+ALG19 A nineteen.queensland.sk8scott.love. RRSIG tag=10388 keyid=84378ba0328d2015: path=True sig=True (Signature Verified Successfully)
+ALG19 NSEC nineteen.queensland.sk8scott.love. RRSIG tag=10388 keyid=84378ba0328d2015: path=True sig=True (Signature Verified Successfully)
+ALG19 A ns1.nineteen.queensland.sk8scott.love. RRSIG tag=10388 keyid=84378ba0328d2015: path=True sig=True (Signature Verified Successfully)
+ALG19 NSEC ns1.nineteen.queensland.sk8scott.love. RRSIG tag=10388 keyid=84378ba0328d2015: path=True sig=True (Signature Verified Successfully)
+ALG19 A www.nineteen.queensland.sk8scott.love. RRSIG tag=10388 keyid=84378ba0328d2015: path=True sig=True (Signature Verified Successfully)
+ALG19 NSEC www.nineteen.queensland.sk8scott.love. RRSIG tag=10388 keyid=84378ba0328d2015: path=True sig=True (Signature Verified Successfully)
+DS sha256 (tag 18029): FAE66EFAB94EF0AFE98734A7D56F27BEC48E06D34170EBF13F1ED4EAFEC00241
+CRYPTO PASS
+COVERAGE PASS
+CHAIN NOT_CHECKED
+DENIAL PASS
+ZONEMD NOT_CHECKED
+PASS
+{"coverage_ok": true, "crypto_ok": true, "denial_ok": true, "dnskey_signers_ok": true, "ds_ok": true, "ok": true}

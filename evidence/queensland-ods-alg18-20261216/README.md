@@ -7,7 +7,7 @@ system OpenDNSSEC service and its token `queensland-ods1` remain unchanged.
 
 ## Patch
 
-`opendnssec-alg18.patch` applies to OpenDNSSEC `2.1.14` (`1f1bea2`, tag
+`opendnssec-mldsa.patch` applies to OpenDNSSEC `2.1.14` (`1f1bea2`, tag
 `2.1.14`). It adds:
 
 - PKCS#11 constants `CKK_ML_DSA`, `CKM_ML_DSA_KEY_PAIR_GEN`, `CKM_ML_DSA`,

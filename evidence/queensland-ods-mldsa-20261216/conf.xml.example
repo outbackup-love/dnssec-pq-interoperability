@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+ <RepositoryList>
+  <Repository name="SoftHSMMLDSA">
+   <Module>/opt/softhsm-mldsa/lib/softhsm/libsofthsm2.so</Module>
+   <TokenLabel>queensland-mldsa</TokenLabel>
+   <PIN>REDACTED</PIN>
+  </Repository>
+ </RepositoryList>
+ <Common>
+  <Logging><Verbosity>3</Verbosity><Syslog><Facility>local0</Facility></Syslog></Logging>
+  <PolicyFile>/opt/opendnssec-mldsa/etc/opendnssec/kasp.xml</PolicyFile>
+  <ZoneListFile>/opt/opendnssec-mldsa/etc/opendnssec/zonelist.xml</ZoneListFile>
+ </Common>
+ <Enforcer>
+  <Privileges><User>ods</User><Group>ods</Group></Privileges>
+  <Datastore><SQLite>/var/opendnssec-mldsa/opendnssec/kasp.db</SQLite></Datastore>
+  <WorkingDirectory>/var/opendnssec-mldsa/opendnssec/enforcer</WorkingDirectory>
+ </Enforcer>
+ <Signer>
+  <Privileges><User>ods</User><Group>ods</Group></Privileges>
+  <WorkingDirectory>/var/opendnssec-mldsa/opendnssec/signer</WorkingDirectory>
+  <WorkerThreads>1</WorkerThreads>
+  <Listener><Interface><Address>127.0.0.1</Address><Port>15355</Port></Interface></Listener>
+ </Signer>
+</Configuration>

@@ -1,0 +1,5 @@
+rrsig count 9
+covered/algs [('A', '19'), ('DNSKEY', '19'), ('NS', '19'), ('NSEC', '19'), ('SOA', '19')]
+all 2569 and 0x01 True
+unique sids 9 of 9
+all single-leaf rung, inner sig 2420, flags 0

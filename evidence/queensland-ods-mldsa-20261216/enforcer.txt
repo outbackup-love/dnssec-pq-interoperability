@@ -1,0 +1,38 @@
+---START_ENFORCER
+Policy lab18 already up-to-date
+Created policy lab19 successfully
+Zone eighteen.queensland.sk8scott.love already up-to-date
+Zone nineteen.queensland.sk8scott.love created successfully
+---POLICIES
+Policy:                         Description:                                    
+lab18                           Lab policy algorithm 18 ML-DSA-44               
+lab19                           Lab policy algorithm 19 ML-DSA-44               
+---ZONES
+Database set to: /var/opendnssec-mldsa/opendnssec/kasp.db
+Zones:
+Zone:                           Policy:       Next change:               Signer Configuration:             
+eighteen.queensland.sk8scott.love lab18         Wed Dec 23 23:49:52 2026   /var/opendnssec-mldsa/opendnssec/signconf/eighteen.queensland.sk8scott.love.xml
+nineteen.queensland.sk8scott.love lab19         Thu Dec 17 01:09:04 2026   /var/opendnssec-mldsa/opendnssec/signconf/nineteen.queensland.sk8scott.love.xml
+---KEYS
+eighteen.queensland.sk8scott.love ZSK      active    2482 caa64d65fb8f85e6755e89967ca28ead NA           omnipresent  NA           omnipresent  1    1    2026-12-23 23:49:52
+eighteen.queensland.sk8scott.love KSK      ready     64471 db01cebe5faa3f4821655a0ba54a9ebc rumoured     omnipresent  omnipresent  NA           1    1    waiting for ds-seen
+nineteen.queensland.sk8scott.love KSK      publish   18029 4cc058a31b159f28948a422481d0fbcd hidden       rumoured     rumoured     NA           1    1    2026-12-17 01:09:04
+nineteen.queensland.sk8scott.love ZSK      ready     10388 cc52869a6620499694d422d63ce9fc38 NA           rumoured     NA           rumoured     1    1    2026-12-17 01:09:04
+---ENFLOG
+Dec 17 00:59:01 queensland.sk8scott.love sudo[102769]:   fedora : PWD=/home/fedora ; USER=root ; COMMAND=/usr/sbin/install -o ods -g ods -m 640 /home/fedora/ods-pq/nineteen.queensland.sk8scott.love.zone /var/opendnssec-mldsa/opendnssec/unsigned/nineteen.queensland.sk8scott.love
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [policy_import] policy lab19 created
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [zonelist_import] zone nineteen.queensland.sk8scott.love created
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: 1 zone(s) found on policy "lab19"
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [hsm_key_factory_generate] 13 keys needed for 1 zones covering 31536000 seconds, generating 13 keys for policy lab19
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: 1 zone(s) found on policy "lab19"
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [hsm_key_factory_generate] 53 keys needed for 1 zones covering 31536000 seconds, generating 53 keys for policy lab19
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [enforcer] update zone: nineteen.queensland.sk8scott.love
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: 1 zone(s) found on policy "lab19"
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [hsm_key_factory_generate] 53 keys needed for 1 zones covering 31536000 seconds, generating 1 keys for policy lab19
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [signconf_cmd] performing signconf for zone nineteen.queensland.sk8scott.love
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [signconf_cmd] signconf done for zone nineteen.queensland.sk8scott.love, notifying signer
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [signconf_cmd] unable to notify signer of signconf changes for zone nineteen.queensland.sk8scott.love!
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: 1 zone(s) found on policy "lab19"
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [hsm_key_factory_generate] 13 keys needed for 1 zones covering 31536000 seconds, generating 1 keys for policy lab19
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [enforcer] update zone: nineteen.queensland.sk8scott.love
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [enforce_task] No changes to signconf file required for zone nineteen.queensland.sk8scott.love

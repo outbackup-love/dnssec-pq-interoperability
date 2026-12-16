@@ -1,0 +1,20 @@
+owner: eighteen.queensland.sk8scott.love.
+DNSKEY tags: {2482: [(256, 18, 1312)], 64471: [(257, 18, 1312)]}
+evaluation_time_utc: 20261216130125
+ALG18 SOA eighteen.queensland.sk8scott.love. RRSIG tag=2482 keyid=e6e9eedd9a78c622: path=True sig=True (Signature Verified Successfully)
+ALG18 DNSKEY eighteen.queensland.sk8scott.love. RRSIG tag=64471 keyid=66fdb5b22d8ccf8a: path=True sig=True (Signature Verified Successfully)
+ALG18 NS eighteen.queensland.sk8scott.love. RRSIG tag=2482 keyid=e6e9eedd9a78c622: path=True sig=True (Signature Verified Successfully)
+ALG18 A eighteen.queensland.sk8scott.love. RRSIG tag=2482 keyid=e6e9eedd9a78c622: path=True sig=True (Signature Verified Successfully)
+ALG18 NSEC eighteen.queensland.sk8scott.love. RRSIG tag=2482 keyid=e6e9eedd9a78c622: path=True sig=True (Signature Verified Successfully)
+ALG18 A ns1.eighteen.queensland.sk8scott.love. RRSIG tag=2482 keyid=e6e9eedd9a78c622: path=True sig=True (Signature Verified Successfully)
+ALG18 NSEC ns1.eighteen.queensland.sk8scott.love. RRSIG tag=2482 keyid=e6e9eedd9a78c622: path=True sig=True (Signature Verified Successfully)
+ALG18 A www.eighteen.queensland.sk8scott.love. RRSIG tag=2482 keyid=e6e9eedd9a78c622: path=True sig=True (Signature Verified Successfully)
+ALG18 NSEC www.eighteen.queensland.sk8scott.love. RRSIG tag=2482 keyid=e6e9eedd9a78c622: path=True sig=True (Signature Verified Successfully)
+DS sha256 (tag 64471, alg 18): 6D9233EAABEFC8DF86C839ECC433D2C9B9793C48A26992E1E08FC67B4C061537
+CRYPTO PASS
+COVERAGE PASS
+CHAIN NOT_CHECKED
+DENIAL PASS
+ZONEMD NOT_CHECKED
+PASS
+{"coverage_ok": true, "crypto_ok": true, "denial_ok": true, "dnskey_signers_ok": true, "ds_ok": true, "ok": true}

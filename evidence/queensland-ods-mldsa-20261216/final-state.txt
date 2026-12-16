@@ -1,0 +1,78 @@
+---KEYS
+eighteen.queensland.sk8scott.love ZSK      active    2482 caa64d65fb8f85e6755e89967ca28ead NA           omnipresent  NA           omnipresent  1    1    2026-12-23 23:49:52
+eighteen.queensland.sk8scott.love KSK      ready     64471 db01cebe5faa3f4821655a0ba54a9ebc rumoured     omnipresent  omnipresent  NA           1    1    waiting for ds-seen
+nineteen.queensland.sk8scott.love KSK      publish   18029 4cc058a31b159f28948a422481d0fbcd hidden       rumoured     rumoured     NA           1    1    2026-12-17 01:09:04
+nineteen.queensland.sk8scott.love ZSK      ready     10388 cc52869a6620499694d422d63ce9fc38 NA           rumoured     NA           rumoured     1    1    2026-12-17 01:09:04
+---HSM_MLDSA_COUNT
+136
+---JOURNAL
+Dec 17 00:59:02 queensland.sk8scott.love ods-enforcerd[102775]: [engine] running as pid 102775
+Dec 17 00:59:02 queensland.sk8scott.love ods-enforcerd[102775]: [engine] enforcer started
+Dec 17 00:59:02 queensland.sk8scott.love ods-enforcerd[102775]: [enforcer] update zone: eighteen.queensland.sk8scott.love
+Dec 17 00:59:02 queensland.sk8scott.love ods-enforcerd[102775]: [enforce_task] please submit DS with keytag 64471 for zone eighteen.queensland.sk8scott.love
+Dec 17 00:59:02 queensland.sk8scott.love ods-enforcerd[102775]: [keystate_ds_x_cmd] No "DelegationSignersubmitCommand" configured.
+Dec 17 00:59:02 queensland.sk8scott.love ods-enforcerd[102775]: [enforcer] update zone: eighteen.queensland.sk8scott.love
+Dec 17 00:59:02 queensland.sk8scott.love ods-enforcerd[102775]: [signconf_cmd] performing signconf for zone eighteen.queensland.sk8scott.love
+Dec 17 00:59:02 queensland.sk8scott.love ods-enforcerd[102775]: [signconf_cmd] signconf done for zone eighteen.queensland.sk8scott.love, notifying signer
+Dec 17 00:59:02 queensland.sk8scott.love ods-enforcerd[102775]: [signconf_cmd] unable to notify signer of signconf changes for zone eighteen.queensland.sk8scott.love!
+Dec 17 00:59:02 queensland.sk8scott.love ods-enforcerd[102775]: [enforcer] update zone: eighteen.queensland.sk8scott.love
+Dec 17 00:59:02 queensland.sk8scott.love ods-enforcerd[102775]: [enforce_task] No changes to signconf file required for zone eighteen.queensland.sk8scott.love
+Dec 17 00:59:02 queensland.sk8scott.love ods-enforcerd[102775]: [signconf_cmd] performing signconf for zone eighteen.queensland.sk8scott.love
+Dec 17 00:59:02 queensland.sk8scott.love ods-enforcerd[102775]: [signconf_cmd] signconf done for zone eighteen.queensland.sk8scott.love, notifying signer
+Dec 17 00:59:02 queensland.sk8scott.love ods-enforcerd[102775]: [signconf_cmd] unable to notify signer of signconf changes for zone eighteen.queensland.sk8scott.love!
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: INFO: The XML in /opt/opendnssec-mldsa/etc/opendnssec/kasp.xml is valid
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: WARNING: No policy named 'default' in /opt/opendnssec-mldsa/etc/opendnssec/kasp.xml. This means you will need to refer explicitly to the policy for each zone
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [policy_import] policy lab19 created
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [signconf_cmd] performing signconf for zone eighteen.queensland.sk8scott.love
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [signconf_cmd] signconf done for zone eighteen.queensland.sk8scott.love, notifying signer
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [signconf_cmd] unable to notify signer of signconf changes for zone eighteen.queensland.sk8scott.love!
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [enforcer] update zone: eighteen.queensland.sk8scott.love
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [enforce_task] No changes to signconf file required for zone eighteen.queensland.sk8scott.love
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [enforcer] update zone: eighteen.queensland.sk8scott.love
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: INFO: The XML in /opt/opendnssec-mldsa/etc/opendnssec/zonelist.xml is valid
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [zonelist_import] zone nineteen.queensland.sk8scott.love created
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: INFO: The XML in /var/opendnssec-mldsa/opendnssec/enforcer/zones.xml.new is valid
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [zonelist_import_cmd] internal zonelist exported successfully
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [enforce_task] No changes to signconf file required for zone eighteen.queensland.sk8scott.love
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: 1 zone(s) found on policy "lab19"
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [hsm_key_factory_generate] 13 keys needed for 1 zones covering 31536000 seconds, generating 13 keys for policy lab19
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: 13 new KSK(s) (1312 bits) need to be created.
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: 1 zone(s) found on policy "lab19"
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [hsm_key_factory_generate] 53 keys needed for 1 zones covering 31536000 seconds, generating 53 keys for policy lab19
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: 53 new ZSK(s) (1312 bits) need to be created.
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [enforcer] update zone: eighteen.queensland.sk8scott.love
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [enforce_task] No changes to signconf file required for zone eighteen.queensland.sk8scott.love
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [enforcer] update zone: nineteen.queensland.sk8scott.love
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: 1 zone(s) found on policy "lab19"
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [hsm_key_factory_generate] 53 keys needed for 1 zones covering 31536000 seconds, generating 1 keys for policy lab19
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: 1 new ZSK(s) (1312 bits) need to be created.
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [signconf_cmd] performing signconf for zone nineteen.queensland.sk8scott.love
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [signconf_cmd] signconf done for zone nineteen.queensland.sk8scott.love, notifying signer
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [signconf_cmd] unable to notify signer of signconf changes for zone nineteen.queensland.sk8scott.love!
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: 1 zone(s) found on policy "lab19"
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [hsm_key_factory_generate] 13 keys needed for 1 zones covering 31536000 seconds, generating 1 keys for policy lab19
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: 1 new KSK(s) (1312 bits) need to be created.
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [enforcer] update zone: eighteen.queensland.sk8scott.love
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [enforce_task] No changes to signconf file required for zone eighteen.queensland.sk8scott.love
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [enforcer] update zone: nineteen.queensland.sk8scott.love
+Dec 17 00:59:04 queensland.sk8scott.love ods-enforcerd[102775]: [enforce_task] No changes to signconf file required for zone nineteen.queensland.sk8scott.love
+Dec 17 00:59:27 queensland.sk8scott.love ods-signerd[102850]: [engine] signer started (version 2.1.14), pid 102850
+Dec 17 00:59:27 queensland.sk8scott.love ods-signerd[102850]: [signconf] zone eighteen.queensland.sk8scott.love signconf: RESIGN[PT10M] REFRESH[PT30M] VALIDITY[PT1H] DENIAL[PT1H] KEYSET[PT0S] JITTER[PT1M] OFFSET[PT1H] NSEC[47] DNSKEYTTL[PT5M] SOATTL[PT5M] MINIMUM[PT5M] SERIAL[unixtime]
+Dec 17 00:59:27 queensland.sk8scott.love ods-signerd[102850]: [namedb] wipe denial of existence space zone nineteen.queensland.sk8scott.love
+Dec 17 00:59:27 queensland.sk8scott.love ods-signerd[102850]: [signconf] zone nineteen.queensland.sk8scott.love signconf: RESIGN[PT10M] REFRESH[PT30M] VALIDITY[PT1H] DENIAL[PT1H] KEYSET[PT0S] JITTER[PT1M] OFFSET[PT1H] NSEC[47] DNSKEYTTL[PT5M] SOATTL[PT5M] MINIMUM[PT5M] SERIAL[unixtime]
+Dec 17 00:59:27 queensland.sk8scott.love ods-signerd[102850]: [STATS] eighteen.queensland.sk8scott.love 2026121603 RR[count=1 time=0(sec)] NSEC[count=0 time=0(sec)] RRSIG[new=9 reused=0 time=0(sec) avg=0(sig/sec)] TOTAL[time=0(sec)]
+Dec 17 00:59:27 queensland.sk8scott.love ods-signerd[102850]: [namedb] zone nineteen.queensland.sk8scott.love unable to use unixtime as serial: 1797425967 does not increase 2026121601. Serial set to 2026121602
+Dec 17 00:59:27 queensland.sk8scott.love ods-signerd[102850]: [STATS] nineteen.queensland.sk8scott.love 2026121602 RR[count=5 time=0(sec)] NSEC[count=3 time=0(sec)] RRSIG[new=9 reused=0 time=0(sec) avg=0(sig/sec)] TOTAL[time=0(sec)]
+Dec 17 00:59:32 queensland.sk8scott.love ods-enforcerd[102775]: [enforcer] performing key purge for zone eighteen.queensland.sk8scott.love
+Dec 17 00:59:32 queensland.sk8scott.love ods-enforcerd[102775]: [hsm_key_factory_delete_key] looking for keys to purge from HSM
+Dec 17 00:59:32 queensland.sk8scott.love ods-enforcerd[102775]: [enforcer] removeDeadKeys: keys deleted from HSM: 0
+Dec 17 00:59:34 queensland.sk8scott.love ods-enforcerd[102775]: [enforcer] performing key purge for zone nineteen.queensland.sk8scott.love
+Dec 17 00:59:34 queensland.sk8scott.love ods-enforcerd[102775]: [hsm_key_factory_delete_key] looking for keys to purge from HSM
+Dec 17 00:59:34 queensland.sk8scott.love ods-enforcerd[102775]: [enforcer] removeDeadKeys: keys deleted from HSM: 0
+---STOP
+stop /var/opendnssec-mldsa/run/opendnssec/enforcerd.pid pid 102775
+stop /var/opendnssec-mldsa/run/opendnssec/signerd.pid pid 102850
+---REMAINING
+---BASELINE
+active
+active
