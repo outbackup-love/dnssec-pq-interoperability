@@ -1,0 +1,52 @@
+# python3 Chain-ganger quantum-pentagon.postquantum.love.signed --require-algorithms 13,17,18,19,23 --json
+zone: /home/drives/agents/scratch/pq-pentagon/quantum-pentagon.postquantum.love.signed
+root anchor: /home/drives/agents/scratch/alg19-public-clone/root-anchors.txt
+root anchors: {20326: (257, 8, 260), 38696: (257, 8, 260)}
+root DNSKEY from 198.41.0.4: 3 keys
+  root DNSKEY: RRSIG tag=38696 alg=8 keyid=ea6577280a27b2ea OK (Verified OK)
+
+== love. ==
+DS from 198.41.0.4
+  DS love.: RRSIG tag=8763 alg=8 keyid=79c0eb5d690e3a39 OK (Verified OK)
+authoritative candidates: ['64.96.1.1', '64.96.2.1', '64.78.205.1', '64.78.204.1']
+DNSKEY from 64.96.1.1: 2 keys
+  DNSKEY love.: RRSIG tag=33211 alg=13 keyid=597570ab9356d13a OK (Verified OK)
+  DNSKEY love.: RRSIG tag=27205 alg=13 keyid=ef330098eb1449c0 OK (Verified OK)
+  DS 27205 13 2: matches child DNSKEY tag 27205 keyid=ef330098eb1449c0
+
+== postquantum.love. ==
+DS from 64.96.1.1
+  DS postquantum.love.: RRSIG tag=33211 alg=13 keyid=597570ab9356d13a OK (Verified OK)
+authoritative candidates: ['162.159.11.180', '173.245.58.37', '162.159.10.150', '162.159.8.140']
+DNSKEY from 162.159.11.180: 2 keys
+  DNSKEY postquantum.love.: RRSIG tag=2371 alg=13 keyid=3bf1bde591cc1a50 OK (Verified OK)
+  DS 2371 13 2: matches child DNSKEY tag 2371 keyid=3bf1bde591cc1a50
+
+== quantum-pentagon.postquantum.love. ==
+DS from 162.159.11.180
+  DS quantum-pentagon.postquantum.love.: RRSIG tag=34505 alg=13 keyid=af628ab863698fa2 OK (Verified OK)
+child DNSKEY from signed zone file
+  DS 20667 17 2: matches child DNSKEY tag 20667 keyid=3ba84a2367ff842e
+  DS 26092 18 2: matches child DNSKEY tag 26092 keyid=a71d806b01318141
+  DS 26098 13 2: matches child DNSKEY tag 26098 keyid=44579a98ad98ab02
+  DS 32289 23 2: matches child DNSKEY tag 32289 keyid=513ebe0ba4baeacf
+  DS 43329 19 2: matches child DNSKEY tag 43329 keyid=f2ed94704b83f740
+DS sm3 (tag 20667, alg 17): B48069308449C4B52CFF67D83176B1E69D1BE29A2719D326474876693A16233B
+DS sha256 (tag 26092, alg 18): FE6B3C35D2AADCD397DC5073E494DD5A82DBD82B294A898A391463C8875D46F9
+DS sha256 (tag 43329): D4CCD848D5DA7F4622E4166B75F169C2956590D9585FDA5974BFD430F1F5E5D0
+DS sha256 (tag 32289, alg 23): 9164DB26B5F39DF9031FE49683D5D0C8F9C1EA27A9AFE26A9E7496A7EAD2C7D1
+DS gost12-256 (tag 32289, alg 23): 707D1BA26E0560372AEF80C2AD5CAFDDCAF9C61B0BB2E082776AD2D212A04848
+CRYPTO PASS
+COVERAGE PASS
+CHAIN NOT_CHECKED
+DENIAL PASS
+ZONEMD NOT_CHECKED
+PASS
+{"coverage_ok": true, "crypto_ok": true, "denial_ok": true, "dnskey_signers_ok": true, "ds_ok": true, "ok": true}
+CHAIN PASS
+CRYPTO PASS
+COVERAGE PASS
+DENIAL PASS
+ZONEMD NOT_CHECKED
+PASS
+{"chain_ok": true, "coverage_ok": true, "crypto_ok": true, "denial_ok": true, "ok": true}

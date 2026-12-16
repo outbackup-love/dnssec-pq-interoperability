@@ -26,7 +26,7 @@ The six baseline zones use the profile in `fixtures/showme/showme-app-profile.js
 
 ## postquantum.love validation parent
 
-`postquantum.love` is a separate public validation parent bought at Porkbun on 2026-12-16. Porkbun serves the parent with RSA/ECDSA-signature algorithm 13 (DS `2371 13 2 2E77086E…10A52115` at `.love`); the default parking records were removed. Ten children delegate to `ns.postquantum.love.` on Onesies and are signed with Mint (NSEC, 30-day validity, apex and `www` A/AAAA).
+`postquantum.love` is a separate public validation parent bought at Porkbun on 2026-12-16. Porkbun serves the parent with RSA/ECDSA-signature algorithm 13 (DS `2371 13 2 2E77086E…10A52115` at `.love`); the default parking records were removed. Eleven children delegate to `ns.postquantum.love.` on Onesies and are signed with Mint (NSEC, 30-day validity, apex and `www` A/AAAA). `quantum-pentagon.postquantum.love` is signed with algorithms 13, 17, 18, 19 and 23 and carries dual SHA-384 and SHA-512 ZONEMD.
 
 | Zone | Algorithms |
 | --- | --- |
@@ -40,6 +40,7 @@ The six baseline zones use the profile in `fixtures/showme/showme-app-profile.js
 | `3teen-9teen.postquantum.love` | 13+19 |
 | `8teen-9teen.postquantum.love` | 18+19 |
 | `quanta-classic.postquantum.love` | 13+18+19 |
+| `quantum-pentagon.postquantum.love` | 13+17+18+19+23 |
 
 Resolver AD matrix for `www.<zone>.postquantum.love A +dnssec`:
 
@@ -55,8 +56,9 @@ Resolver AD matrix for `www.<zone>.postquantum.love A +dnssec`:
 | `3teen-9teen` | 13+19 | AD | AD | AD | AD |
 | `8teen-9teen` | 18+19 | AD | no AD | no AD | AD |
 | `quanta-classic` | 13+18+19 | AD | AD | AD | AD |
+| `quantum-pentagon` | 13+17+18+19+23 | AD | AD | AD | AD |
 
-Evidence: `evidence/postquantum-love-20261216/` (signed snapshots, DS files, matrix JSON/Markdown, `delv`, trace). `delv @1.1.1.1` locally validates 13–16 and marks `eighteen`/`nineteen` `unsigned answer`.
+Evidence: `evidence/postquantum-love-20261216/` and `evidence/quantum-pentagon-20261216/` (signed snapshots, DS files, resolver AD matrices, `delv`, trace, Assay, Chain-ganger and ZonedUp output). `delv @1.1.1.1` locally validates 13–16 and marks `eighteen`/`nineteen` `unsigned answer`. Porkbun child DS API accepts digest types 1, 2 and 4 only, so the live `quantum-pentagon` parent DS records are SHA-256 type 2; the Mint `.ds` file keeps native digest type 6 for algorithm 17 and type 5 for algorithm 23 and both DS sets pass Assay.
 
 ## Feature zones
 
@@ -104,7 +106,7 @@ Observed resolver classes:
 
 | Resolver | Observed validation | Behaviour summary |
 |---|---|---|
-| Patched Unbound 1.21.0 | 13, 14, 15, 16, 18, 19 | Returns `ad` on all 10 valid sk8scott zones and all 10 postquantum.love zones; `SERVFAIL` on all 15 sk8scott failure and policy zones with harden on. |
+| Patched Unbound 1.21.0 | 13, 14, 15, 16, 18, 19 | Returns `ad` on all 10 valid sk8scott zones and all 11 postquantum.love zones; `SERVFAIL` on all 15 sk8scott failure and policy zones with harden on. |
 | Cloudflare 1.1.1.1 | 13, 14, 15, 18 | Validates algorithm-13, 14, 15 and 18 paths; algorithm-16 and algorithm-19-only zones return insecure or no AD. |
 | Google 8.8.8.8 | 13, 14, 15 | Returns `ad` for algorithm-13, 14 and 15 paths; no AD for 16, 18 or 19. |
 | Quad9 9.9.9.9 | 13, 14, 15, 16 | Returns `ad` for algorithm-13, 14, 15 and 16 paths; no AD for 18 or 19. |

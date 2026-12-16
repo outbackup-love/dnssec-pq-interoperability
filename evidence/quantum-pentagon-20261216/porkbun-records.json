@@ -1,0 +1,60 @@
+{
+  "domain": "postquantum.love",
+  "name": "quantum-pentagon",
+  "records": [
+    {
+      "id": "611717767",
+      "name": "quantum-pentagon.postquantum.love",
+      "type": "DS",
+      "content": "20667 17 2 b85e2be9a1c9a72536e9670ab391b354f02dba91782b9906bc61f860c5083a70",
+      "ttl": "300",
+      "prio": "0",
+      "notes": ""
+    },
+    {
+      "id": "611717772",
+      "name": "quantum-pentagon.postquantum.love",
+      "type": "DS",
+      "content": "26092 18 2 fe6b3c35d2aadcd397dc5073e494dd5a82dbd82b294a898a391463c8875d46f9",
+      "ttl": "300",
+      "prio": "0",
+      "notes": ""
+    },
+    {
+      "id": "611717621",
+      "name": "quantum-pentagon.postquantum.love",
+      "type": "DS",
+      "content": "26098 13 2 fcc782bcbf03f860b19d30b9cd2ff098568f796ee286913f6630c214d7888a5f",
+      "ttl": "300",
+      "prio": "0",
+      "notes": ""
+    },
+    {
+      "id": "611717781",
+      "name": "quantum-pentagon.postquantum.love",
+      "type": "DS",
+      "content": "32289 23 2 9164db26b5f39df9031fe49683d5d0c8f9c1ea27a9afe26a9e7496a7ead2c7d1",
+      "ttl": "300",
+      "prio": "0",
+      "notes": ""
+    },
+    {
+      "id": "611717776",
+      "name": "quantum-pentagon.postquantum.love",
+      "type": "DS",
+      "content": "43329 19 2 d4ccd848d5da7f4622e4166b75f169c2956590d9585fda5974bfd430f1f5e5d0",
+      "ttl": "300",
+      "prio": "0",
+      "notes": ""
+    },
+    {
+      "id": "611717614",
+      "name": "quantum-pentagon.postquantum.love",
+      "type": "NS",
+      "content": "ns.postquantum.love.",
+      "ttl": "300",
+      "prio": "0",
+      "notes": ""
+    }
+  ]
+}

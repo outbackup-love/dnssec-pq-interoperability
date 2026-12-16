@@ -1,0 +1,4 @@
+# python3 ZonedUp --require-all quantum-pentagon.postquantum.love.signed
+ZONEMD serial=2026121601 scheme=1 hash=sha384 VALID digest=ed48d66d375ee32ce967c4e2333ff22355f108d1b29393aba1986c5a0c641f3b8113aea80ea6971c4a0a646e94d28db6
+ZONEMD serial=2026121601 scheme=1 hash=sha512 VALID digest=6c9f7c51f19d396c13887d743e2b1ff2f0008f0b2275761be8dba7f2bfa321b96a8c188f940ad44cc4891654e94009ee9a6248ffd1d7da44e0cd4c35ac0fc7f4
+zonemd_records=2 valid=2 payload_bytes=58200

@@ -1,0 +1,36 @@
+Porkbun child DS digest types on postquantum.love, observed 2026-12-16
+
+The Porkbun DNS API /dns/create endpoint accepts child DS records in the
+postquantum.love zone only with digest types 1, 2 and 4:
+
+  POST /api/json/v3/dns/create/postquantum.love
+  {"name":"quantum-pentagon","type":"DS","content":"26098 13 2 <sha256>","ttl":300}
+  -> SUCCESS, id 611717621
+
+  POST /api/json/v3/dns/create/postquantum.love
+  {"name":"quantum-pentagon","type":"DS","content":"20667 17 6 <sm3>","ttl":300}
+  -> HTTP 400, code CREATE_ERROR_THE_DS_DIGEST_TYPE_MUST_BE_1_SHA1_2_SHA256_OR_4_SHA384,
+     message "Create error: The DS digest type must be 1 (SHA-1), 2 (SHA-256), or 4 (SHA-384)."
+     requestId 01a27eaa-5f13-7b22-8e5e-a8ce4a7ca676
+
+  POST /api/json/v3/dns/create/postquantum.love
+  {"name":"dtypecheck5","type":"DS","content":"12345 23 5 <gost12-256>","ttl":300}
+  -> HTTP 400, same error and code,
+     requestId 01a27eaa-c3ba-79cd-b644-116555da7084
+
+The dryRun flag does not enforce this digest-type policy; actual create does.
+No digest-type probe record was left in the zone.
+
+Fallback used in the live parent: SHA-256 DS digest type 2 for every KSK,
+including algorithm 17 and algorithm 23. The API accepted digest type 2 for
+algorithms 17, 18, 19 and 23:
+
+  20667 17 2 B85E2BE9A1C9A72536E9670AB391B354F02DBA91782B9906BC61F860C5083A70  id 611717767
+  26092 18 2 FE6B3C35D2AADCD397DC5073E494DD5A82DBD82B294A898A391463C8875D46F9  id 611717772
+  26098 13 2 FCC782BCBF03F860B19D30B9CD2FF098568F796EE286913F6630C214D7888A5F  id 611717621
+  32289 23 2 9164DB26B5F39DF9031FE49683D5D0C8F9C1EA27A9AFE26A9E7496A7EAD2C7D1  id 611717781
+  43329 19 2 D4CCD848D5DA7F4622E4166B75F169C2956590D9585FDA5974BFD430F1F5E5D0  id 611717776
+
+The Mint .ds file keeps the native digests: digest type 6 (SM3) for
+algorithm 17 and digest type 5 (GOST R 34.11-2012) for algorithm 23. Assay
+verifies both the native digests and the SHA-256 parent digests.

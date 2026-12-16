@@ -1,0 +1,8 @@
+$ORIGIN quantum-pentagon.postquantum.love.
+$TTL 300
+@ IN SOA ns.postquantum.love. hostmaster.postquantum.love. 2026121601 900 1800 1209600 300
+@ IN NS ns.postquantum.love.
+@ IN A 139.99.227.152
+@ IN AAAA 2402:1f00:8102:100::93f
+www IN A 139.99.227.152
+www IN AAAA 2402:1f00:8102:100::93f
