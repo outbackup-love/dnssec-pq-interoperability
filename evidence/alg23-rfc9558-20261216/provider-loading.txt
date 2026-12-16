@@ -1,0 +1,5 @@
+# Programmatic gostprov loading tests (v2 patch)
+alg23-no-conf: alg=alg23 status=NOERROR flags="qr rd ra ad"
+  log: verify result: sec_status_secure
+alg23-no-provider: alg=alg23 status=NOERROR flags="qr rd ra"
+alg8-no-provider: alg=alg8 status=NOERROR flags="qr rd ra ad"

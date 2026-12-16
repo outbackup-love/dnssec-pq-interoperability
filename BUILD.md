@@ -69,7 +69,7 @@ Committed reports: `fixtures/algorithms/validation-report.json` (100 of 100), `f
 
 Build order: liboqs, MTL, then ldns, NSD and Unbound with the matching include, lib and rpath flags. Patch details and verification notes are in `docs/PATCHES.md`; build evidence is under `evidence/`.
 
-Algorithm 23 fixture validation also uses `patches/alg23-unbound-gost.patch` with OpenSSL `gostprov` (`gost-engine` provider build) and an `OPENSSL_CONF` that activates `default` and `gostprov` and sets `rh-allow-sha1-signatures = yes` for the algorithm 7 fixture pair. Evidence: `evidence/alg23-rfc9558-20261216/`.
+Algorithm 23 fixture validation also uses `patches/alg23-unbound-gost.patch` with the OpenSSL `gostprov` provider module (`gost-engine` provider build). The patch loads `default` and `gostprov` programmatically in a dedicated `OSSL_LIB_CTX`; no provider configuration is required. On Fedora 45, the algorithm 7 fixture pair also needs `rh-allow-sha1-signatures = yes` in `OPENSSL_CONF`; the algorithm 23 tests pass with `OPENSSL_CONF` unset. Evidence: `evidence/alg23-rfc9558-20261216/`.
 
 ## Stock NSD wire test
 

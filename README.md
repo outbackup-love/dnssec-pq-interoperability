@@ -101,7 +101,7 @@ Zone-Codecs covers **45 record types**: 38 accepted as zone input, six DNSSEC re
 - Algorithm 23 is RFC 9558 (Informational). The IETF has not assessed the cryptographic algorithm's suitability; the IANA registry fields are MAY. Algorithm 23 uses the RFC 9558 profile only.
 - Algorithm 7 signing is for test fixtures only.
 - Mint is a lab signer without HSM or production hardening; the patched Verisign forks are proof-of-concept code for public lab zones.
-- The optional Unbound algorithm-23 patch requires the OpenSSL `gostprov` provider and a provider configuration (`OPENSSL_CONF`). Mint and Assay do not require the OpenSSL provider.
+- The optional Unbound algorithm-23 patch requires the OpenSSL `gostprov` provider module. It loads `default` and `gostprov` programmatically in a dedicated `OSSL_LIB_CTX`; `OPENSSL_CONF` is not required. Mint and Assay do not require the OpenSSL provider.
 - Assay checks DNS and DNSSEC correctness offline. Certificate matching, SSH key matching and OpenPGP packet checks are separate application-layer checks.
 - No third-party audit or priority claim is made.
 - Evidence directories retain captured lab paths; portable commands live in the repository root, `tools/` and `tests/`.

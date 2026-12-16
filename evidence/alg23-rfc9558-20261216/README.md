@@ -13,11 +13,17 @@ validator patch. No private production keys or credentials are included.
 - Mint emits DS digest type 5 (GOST R 34.11-2012) for algorithm 23 KSKs;
   Assay verifies SHA-256 and algorithm 23 digest type 5.
 - `patches/alg23-unbound-gost.patch` adds algorithm 23 and DS digest type 5 to
-  Unbound through the OpenSSL `gostprov` provider. The provider decodes the
-  64-octet DNSKEY public key through the RFC 9215 SubjectPublicKeyInfo
-  representation; the patch uses the 32-octet prefix with the OCTET STRING
-  wrapper, `md_gost12_256` via `EVP_MD_fetch`, and RFC 9558 `s||r` signature
-  bytes unchanged.
+  Unbound through the OpenSSL `gostprov` provider. Initialization uses a
+  dedicated `OSSL_LIB_CTX`, loads `default` and `gostprov` programmatically,
+  is serialized with a mutex, probes the actual Streebog digest, RFC 9215 SPKI
+  decode and RFC 9558 signature verification operations, and releases the
+  provider, digest and library context from `daemon_delete` on shutdown.
+  `OPENSSL_CONF` is not required; the provider module must be installed in
+  the OpenSSL module directory (or made findable with `OPENSSL_MODULES`).
+  The provider decodes the 64-octet DNSKEY public key through the RFC 9215
+  SubjectPublicKeyInfo representation; the patch uses the 32-octet prefix with
+  the OCTET STRING wrapper, `md_gost12_256` via `EVP_MD_fetch` in the dedicated
+  library context, and RFC 9558 `s||r` signature bytes unchanged.
 
 ## Independent checks
 
@@ -34,10 +40,18 @@ validator patch. No private production keys or credentials are included.
   reconstruction and every RRSIG in the algorithm 23 vector zone.
 - Algorithm fixture validation with NSD 4.10.1 and patched Unbound 1.21.0
   built with `patches/alg23-unbound-gost.patch` and the OpenSSL 4.0.4
-  `gostprov` provider: 100 scenarios, 0 failed checks. Algorithm 23 valid,
-  NSEC3 and wildcard scenarios validate with AD; expired, future, corrupted
-  RRSIG and wrong DS scenarios are bogus. Summary: `fixture-validation.txt`;
-  full report: `fixtures/algorithms/validation-report.json`.
+  `gostprov` provider: 100 scenarios, 0 failed checks against the committed
+  `fixtures/algorithms` tree. Algorithm 23 valid, NSEC3 and wildcard scenarios
+  validate with AD; expired, future, corrupted RRSIG and wrong DS scenarios
+  are bogus. Summary: `fixture-validation.txt`; full report:
+  `fixtures/algorithms/validation-report.json`. The full run used an
+  `OPENSSL_CONF` containing only Fedora's `rh-allow-sha1-signatures = yes`
+  property for the algorithm 7 fixture pair and no `gostprov` entry.
+- Programmatic provider loading tests on Kenzie (`provider-loading.txt`):
+  with `OPENSSL_CONF` unset and the provider module path supplied only for the
+  lab build, algorithm 23 validates with AD and logs
+  `verify result: sec_status_secure`; with no provider available algorithm 23
+  is insecure (no AD) while algorithm 8 still validates with AD.
 
 ## Files
 
@@ -45,3 +59,4 @@ validator patch. No private production keys or credentials are included.
   zone with OpenSSL `gostprov` and the RFC 9215 SPKI wrapper.
 - `openssl-provider.txt`: captured OpenSSL 4.0.4 provider outputs.
 - `fixture-validation.txt`: 100-scenario summary from the patched Unbound run.
+- `provider-loading.txt`: programmatic provider loading and fallback checks.

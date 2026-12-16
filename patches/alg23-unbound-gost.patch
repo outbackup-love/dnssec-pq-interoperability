@@ -53,30 +53,180 @@ diff --git a/src/sldns/keyraw.c b/src/sldns/keyraw.c
 diff --git a/src/validator/val_secalgo.c b/src/validator/val_secalgo.c
 --- a/src/validator/val_secalgo.c
 +++ b/src/validator/val_secalgo.c
-@@ -80,6 +80,48 @@
+@@ -80,6 +80,200 @@
  #ifdef HAVE_OPENSSL_ENGINE_H
  #include <openssl/engine.h>
  #endif
 +#include <openssl/evp.h>
 +#include <openssl/x509.h>
++#include <openssl/provider.h>
++#include <pthread.h>
++#include <string.h>
 +
-+/* GOST R 34.10-2012 / Streebog-256 (RFC 9558) via the OpenSSL gostprov provider. */
-+static EVP_MD*
-+gost12_md256(void)
++/*
++ * GOST R 34.10-2012 / Streebog-256 (RFC 9558) via the OpenSSL gostprov
++ * provider. A dedicated OSSL_LIB_CTX keeps provider loading and fetched
++ * digest objects away from the host application's default OpenSSL context.
++ *
++ * Initialization is serialized and probes the required operations (Streebog
++ * digest output, RFC 9215 SPKI decoding and RFC 9558 signature verification)
++ * before algorithm 23 or DS digest type 5 is advertised.
++ */
++static pthread_mutex_t gost12_lock = PTHREAD_MUTEX_INITIALIZER;
++static OSSL_LIB_CTX* gost12_libctx = NULL;
++static OSSL_PROVIDER* gost12_default_provider = NULL;
++static OSSL_PROVIDER* gost12_gost_provider = NULL;
++static EVP_MD* gost12_md256 = NULL;
++static int gost12_state = 0; /* 0 = uninitialised, 1 = ready, 2 = unavailable */
++
++static int
++gost12_probe(OSSL_LIB_CTX* libctx, EVP_MD* md)
 +{
-+	static EVP_MD* md = NULL;
-+	if(!md)
-+		md = EVP_MD_fetch(NULL, "md_gost12_256", NULL);
-+	return md;
++	static const unsigned char m1[63] = {
++		0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x30, 0x31,
++		0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x30, 0x31, 0x32, 0x33,
++		0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x30, 0x31, 0x32, 0x33, 0x34, 0x35,
++		0x36, 0x37, 0x38, 0x39, 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37,
++		0x38, 0x39, 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39,
++		0x30, 0x31, 0x32
++	};
++	static const unsigned char m1_digest[32] = {
++		0x9d, 0x15, 0x1e, 0xef, 0xd8, 0x59, 0x0b, 0x89, 0xda, 0xa6, 0xba, 0x6c,
++		0xb7, 0x4a, 0xf9, 0x27, 0x5d, 0xd0, 0x51, 0x02, 0x6b, 0xb1, 0x49, 0xa4,
++		0x52, 0xfd, 0x84, 0xe5, 0xe5, 0x7b, 0x55, 0x00
++	};
++	static const unsigned char msg[62] = {
++		0x00, 0x0f, 0x17, 0x01, 0x00, 0x00, 0x02, 0x58, 0x63, 0x63, 0xb4, 0xde,
++		0x63, 0x3e, 0xca, 0xde, 0xb8, 0xfb, 0x07, 0x65, 0x78, 0x61, 0x6d, 0x70,
++		0x6c, 0x65, 0x00, 0x07, 0x65, 0x78, 0x61, 0x6d, 0x70, 0x6c, 0x65, 0x00,
++		0x00, 0x0f, 0x00, 0x01, 0x00, 0x00, 0x02, 0x58, 0x00, 0x10, 0x00, 0x0a,
++		0x04, 0x6d, 0x61, 0x69, 0x6c, 0x07, 0x65, 0x78, 0x61, 0x6d, 0x70, 0x6c,
++		0x65, 0x00
++	};
++	static const unsigned char sig[64] = {
++		0x12, 0xe2, 0xce, 0xd1, 0x0a, 0x67, 0xeb, 0x34, 0xf5, 0xa7, 0x38, 0xfd,
++		0x4f, 0x61, 0xf9, 0x01, 0x68, 0xdc, 0x83, 0x37, 0xe6, 0x8c, 0xd8, 0x8a,
++		0xfe, 0xf8, 0xfc, 0xd7, 0x56, 0xc4, 0xc5, 0xad, 0x15, 0x1c, 0xc3, 0x95,
++		0x0f, 0xd9, 0x9a, 0xf2, 0xba, 0x5f, 0xd0, 0x1f, 0x83, 0xf9, 0x5e, 0x10,
++		0xd0, 0x25, 0xae, 0xd4, 0x0c, 0xb3, 0xbb, 0xe1, 0xff, 0x4b, 0x29, 0xdd,
++		0x9c, 0xe5, 0x86, 0xc7
++	};
++	static const unsigned char spki[96] = {
++		0x30, 0x5e, 0x30, 0x17, 0x06, 0x08, 0x2a, 0x85, 0x03, 0x07, 0x01, 0x01,
++		0x01, 0x01, 0x30, 0x0b, 0x06, 0x09, 0x2a, 0x85, 0x03, 0x07, 0x01, 0x02,
++		0x01, 0x01, 0x01, 0x03, 0x43, 0x00, 0x04, 0x40, 0x5c, 0x68, 0xa2, 0x1e,
++		0x52, 0x94, 0x25, 0xde, 0x5f, 0x49, 0xe0, 0x0a, 0xe4, 0xed, 0xcb, 0xe2,
++		0xd5, 0x0d, 0x08, 0xfc, 0x6c, 0xe2, 0x91, 0xaa, 0xba, 0x6e, 0xb0, 0x29,
++		0xba, 0xa3, 0x76, 0x4a, 0xae, 0x21, 0x0f, 0x27, 0x39, 0x7a, 0xe2, 0x95,
++		0x76, 0x7d, 0x1d, 0xc6, 0x3c, 0x6f, 0x60, 0x04, 0x4e, 0x45, 0xab, 0xb5,
++		0x61, 0xdf, 0xc2, 0xf2, 0x43, 0xe2, 0xdc, 0x0f, 0x3c, 0x91, 0x50, 0x48
++	};
++	unsigned char out[32];
++	unsigned int outlen = 0;
++	const unsigned char* p = spki;
++	EVP_PKEY* key = NULL;
++	EVP_MD_CTX* mctx = NULL;
++	int ok = 0;
++
++	if(!EVP_Digest(m1, sizeof(m1), out, &outlen, md, NULL) ||
++	   outlen != sizeof(m1_digest) || memcmp(out, m1_digest, sizeof(m1_digest)) != 0)
++		return 0;
++	key = d2i_PUBKEY_ex(NULL, &p, (long)sizeof(spki), libctx, NULL);
++	if(!key)
++		return 0;
++	mctx = EVP_MD_CTX_new();
++	if(mctx &&
++	   EVP_DigestVerifyInit_ex(mctx, NULL, "md_gost12_256", libctx, NULL, key, NULL) == 1 &&
++	   EVP_DigestVerifyUpdate(mctx, msg, sizeof(msg)) == 1 &&
++	   EVP_DigestVerifyFinal(mctx, sig, sizeof(sig)) == 1)
++		ok = 1;
++	EVP_MD_CTX_free(mctx);
++	EVP_PKEY_free(key);
++	return ok;
++}
++
++static int
++gost12_init(void)
++{
++	int ok = 0;
++
++	pthread_mutex_lock(&gost12_lock);
++	if(gost12_state != 0) {
++		ok = (gost12_state == 1);
++		pthread_mutex_unlock(&gost12_lock);
++		return ok;
++	}
++	gost12_libctx = OSSL_LIB_CTX_new();
++	if(!gost12_libctx)
++		goto fail;
++	gost12_default_provider = OSSL_PROVIDER_load(gost12_libctx, "default");
++	if(!gost12_default_provider)
++		goto fail;
++	gost12_gost_provider = OSSL_PROVIDER_load(gost12_libctx, "gostprov");
++	if(!gost12_gost_provider)
++		goto fail;
++	gost12_md256 = EVP_MD_fetch(gost12_libctx, "md_gost12_256", NULL);
++	if(!gost12_md256)
++		goto fail;
++	if(!gost12_probe(gost12_libctx, gost12_md256))
++		goto fail;
++	ok = 1;
++	goto done;
++fail:
++	if(gost12_md256) {
++		EVP_MD_free(gost12_md256);
++		gost12_md256 = NULL;
++	}
++	if(gost12_gost_provider) {
++		OSSL_PROVIDER_unload(gost12_gost_provider);
++		gost12_gost_provider = NULL;
++	}
++	if(gost12_default_provider) {
++		OSSL_PROVIDER_unload(gost12_default_provider);
++		gost12_default_provider = NULL;
++	}
++	if(gost12_libctx) {
++		OSSL_LIB_CTX_free(gost12_libctx);
++		gost12_libctx = NULL;
++	}
++done:
++	gost12_state = ok ? 1 : 2;
++	pthread_mutex_unlock(&gost12_lock);
++	return ok;
++}
++
++void
++secalgo_gost12_cleanup(void)
++{
++	pthread_mutex_lock(&gost12_lock);
++	if(gost12_md256) {
++		EVP_MD_free(gost12_md256);
++		gost12_md256 = NULL;
++	}
++	if(gost12_gost_provider) {
++		OSSL_PROVIDER_unload(gost12_gost_provider);
++		gost12_gost_provider = NULL;
++	}
++	if(gost12_default_provider) {
++		OSSL_PROVIDER_unload(gost12_default_provider);
++		gost12_default_provider = NULL;
++	}
++	if(gost12_libctx) {
++		OSSL_LIB_CTX_free(gost12_libctx);
++		gost12_libctx = NULL;
++	}
++	gost12_state = 0;
++	pthread_mutex_unlock(&gost12_lock);
 +}
 +
 +static int
 +gost12_ds_digest(unsigned char* data, size_t len, unsigned char* dest)
 +{
-+	EVP_MD* md = gost12_md256();
 +	unsigned char out[EVP_MAX_MD_SIZE];
 +	unsigned int outlen = 0;
-+	if(!md || !EVP_Digest(data, len, out, &outlen, md, NULL) || outlen != 32)
++	if(gost12_state != 1 || !gost12_md256)
++		return 0;
++	if(!EVP_Digest(data, len, out, &outlen, gost12_md256, NULL) || outlen != 32)
 +		return 0;
 +	memmove(dest, out, 32);
 +	return 1;
@@ -93,62 +243,96 @@ diff --git a/src/validator/val_secalgo.c b/src/validator/val_secalgo.c
 +	};
 +	unsigned char der[32 + 64];
 +	const unsigned char* p = der;
-+	if(len != 64)
++
++	if(gost12_state != 1 || !gost12_libctx || len != 64)
 +		return NULL;
 +	memmove(der, prefix, sizeof(prefix));
 +	memmove(der + sizeof(prefix), key, 64);
-+	return d2i_PUBKEY(NULL, &p, (long)sizeof(der));
++	return d2i_PUBKEY_ex(NULL, &p, (long)sizeof(der), gost12_libctx, NULL);
 +}
++
  
  #if defined(HAVE_OPENSSL_DSA_H) && defined(USE_DSA)
  #include <openssl/dsa.h>
-@@ -257,6 +299,8 @@
+@@ -257,6 +451,8 @@
  				return 32;
  			else	return 0;
  #endif
 +		case LDNS_HASH_GOST12:
-+			return gost12_md256() ? 32 : 0;
++			return gost12_init() ? 32 : 0;
  #ifdef USE_ECDSA
  		case LDNS_SHA384:
  			return SHA384_DIGEST_LENGTH;
-@@ -311,6 +355,10 @@
+@@ -311,6 +507,10 @@
  				return 1;
  			break;
  #endif
 +		case LDNS_HASH_GOST12:
-+			if(gost12_ds_digest(buf, len, res))
++			if(gost12_init() && gost12_ds_digest(buf, len, res))
 +				return 1;
 +			break;
  #ifdef USE_ECDSA
  		case LDNS_SHA384:
  #ifdef OPENSSL_FIPS
-@@ -397,6 +445,8 @@
+@@ -397,6 +597,8 @@
  		/* we support GOST if it can be loaded */
  		return sldns_key_EVP_load_gost_id();
  #endif
 +	case LDNS_ECC_GOST12:
-+		return gost12_md256() != NULL;
++		return gost12_init();
  	default:
  		return 0;
  	}
-@@ -643,6 +693,20 @@
+@@ -643,6 +845,20 @@
  			}
  			break;
  #endif
 +		case LDNS_ECC_GOST12:
++			if(!gost12_init()) {
++				verbose(VERB_QUERY, "verify: "
++					"gostprov initialization failed");
++				return 0;
++			}
 +			*evp_key = gost12_pkey_raw(key, keylen);
 +			if(!*evp_key) {
 +				verbose(VERB_QUERY, "verify: "
 +					"gost12_pkey_raw failed");
 +				return 0;
 +			}
-+			*digest_type = gost12_md256();
-+			if(!*digest_type) {
-+				verbose(VERB_QUERY, "verify: "
-+					"EVP_MD_fetch md_gost12_256 failed");
-+				return 0;
-+			}
++			*digest_type = gost12_md256;
 +			break;
  #ifdef USE_ECDSA
  		case LDNS_ECDSAP256SHA256:
  			*evp_key = sldns_ecdsa2pkey_raw(key, keylen,
+diff --git a/src/validator/val_secalgo.h b/src/validator/val_secalgo.h
+--- a/src/validator/val_secalgo.h
++++ b/src/validator/val_secalgo.h
+@@ -130,6 +130,9 @@
+ /** return true if DNSKEY algorithm id is supported */
+ int dnskey_algo_id_is_supported(int id);
+ 
++/** Release algorithm-23 OpenSSL provider resources at shutdown. */
++void secalgo_gost12_cleanup(void);
++
+ /**
+  * Check a canonical sig+rrset and signature against a dnskey
+  * @param buf: buffer with data to verify, the first rrsig part and the
+diff --git a/src/daemon/daemon.c b/src/daemon/daemon.c
+--- a/src/daemon/daemon.c
++++ b/src/daemon/daemon.c
+@@ -91,6 +91,7 @@
+ #include "util/tube.h"
+ #include "util/net_help.h"
+ #include "sldns/keyraw.h"
++#include "validator/val_secalgo.h"
+ #include "respip/respip.h"
+ #include "iterator/iter_fwd.h"
+ #include "iterator/iter_hints.h"
+@@ -945,6 +946,7 @@
+ 	free(daemon->pidfile);
+ 	free(daemon->env);
+ #ifdef HAVE_SSL
++	secalgo_gost12_cleanup();
+ 	listen_sslctx_delete_ticket_keys();
+ 	SSL_CTX_free((SSL_CTX*)daemon->listen_sslctx);
+ 	SSL_CTX_free((SSL_CTX*)daemon->connect_sslctx);
