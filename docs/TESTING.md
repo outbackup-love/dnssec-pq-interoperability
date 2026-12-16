@@ -15,6 +15,7 @@ The repository is built around repeatable tests and archived evidence bundles. C
 | Policy fixtures | `python3 mint/validate-policy-fixtures.py --nsd <patched-nsd> --unbound <patched-unbound> --work-dir ./work/policy --report ./policy-report.json` | 11 scenarios, 0 failed | Mixed algorithms with `harden-algo-downgrade` on and off. |
 | Rollover fixtures | `python3 mint/rollover-lab/validate-rollover-stages.py --nsd <stock-nsd> --unbound <patched-unbound> --work-dir ./work/rollover --report ./rollover-report.json` | 6 stages, 0 failed | KSK rollover stages `s0` to `s5`. |
 | Differential checks | `python3 tests/differential.py --work-dir ./work/diff --bind-bin <bind-root> --liboqs <liboqs.so> --ldns-verify <ldns-verify-zone>` | 21 when all optional tools are supplied | cryptography, liboqs, BIND and patched ldns comparisons. |
+| Operational suite | `python3 tests/operational-suite.py --work-dir <work> --nsd <patched-nsd> --unbound <patched-unbound> --stock-unbound <stock-unbound>` | 129 local checks with 13+18+19 | Real NSD + validating Unbound: every supported type over TCP with AD and RRSIG, independent DNS wire client and hand-built wire bytes, stock Unbound alg13 path, UDP truncation/TCP fallback, NSEC NXDOMAIN and per-type corrupt RRSIG. |
 | CI | `.github/workflows/ci.yml` | — | Builds pinned OpenSSL 3.5.3, runs vectors, regression checks, service-auth tests, new-record tests, RFC 9980 fixture checks and mixed-algorithm signing/verification. |
 
 ## Vector workflow
@@ -88,6 +89,10 @@ Zone names use `.suite.sk8scott.love.` so Unbound does not answer them from its 
 `mint/compact-fixtures/` holds committed RFC 9824 NSEC and NSEC3 compact-denial response fixtures for `nothere.compact.test.`. Verify them with `assay/verify-mtl19.py --compact-denial nothere.compact.test.`.
 
 `mint/openpgp-rfc9980/` holds the RFC 9980 Appendix A.3.2 ML-DSA-65+Ed25519 public key and an algorithm-19 signed `OPENPGPKEY` fixture. `tests/test-openpgp-rfc9980.py` checks the OpenPGP packet structure and DNSSEC signature.
+
+## Operational showme suite
+
+`mint/gen-showme-zone.py` emits the full 38-input-type showme zone; `mint/to-nsd-generic.py` converts non-structural RRsets to RFC 3597 generic presentation for NSD 4.10.1 so the signed wire RDATA is served unchanged (NSD 4.10.1 re-encodes APL presentation). `tests/operational-suite.py` signs it with 13+18+19, starts real patched NSD and validating Unbound plus stock Unbound, queries every type over TCP with an independent DNS wire client, checks AD and RRSIG presence, exact wire bytes for new types, UDP/512 and UDP/4096 truncation with TCP fallback for the large OPENPGPKEY RRset, NSEC NXDOMAIN AD, and a per-type corrupt LOC RRSIG negative control.
 
 ## Evidence layout
 

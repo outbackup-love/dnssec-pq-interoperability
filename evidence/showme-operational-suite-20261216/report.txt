@@ -1,0 +1,47 @@
+signed zone 688613 bytes, DS lines 3
+NSD generic conversion complete
+PASS A www.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS AAAA www.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS AMTRELAY relay1.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS APL apl.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS CAA showme.sk8scott.love. auth+ad+rrsig+wire
+PASS CDNSKEY showme.sk8scott.love. auth+ad+rrsig+wire
+PASS CDS showme.sk8scott.love. auth+ad+rrsig+wire
+PASS CERT cert.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS CNAME alias.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS CSYNC showme.sk8scott.love. auth+ad+rrsig+wire
+PASS DELEG deleg.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS DELEGPARAM delegparam.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS DHCID dhcid.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS DNAME dname.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS DNSKEY showme.sk8scott.love. auth+ad+rrsig+wire
+PASS DS dsdemo.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS DSYNC _dsync.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS EUI48 eui48.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS EUI64 eui64.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS HINFO hinfo.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS HIP hip.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS HTTPS www.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS IPSECKEY ipsec.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS LOC loc.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS MX showme.sk8scott.love. auth+ad+rrsig+wire
+PASS NAPTR nap.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS NS showme.sk8scott.love. auth+ad+rrsig+wire
+PASS NSEC showme.sk8scott.love. auth+ad+rrsig+wire
+PASS OPENPGPKEY pqc._openpgpkey.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS PTR ptr.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS RESINFO resolver.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS RP admin.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS SMIMEA _443._tcp.mail.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS SOA showme.sk8scott.love. auth+ad+rrsig+wire
+PASS SRV _service._tcp.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS SSHFP host.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS SVCB http.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS TLSA _443._tcp.www.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS TXT text.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS URI _ftp._tcp.showme.sk8scott.love. auth+ad+rrsig+wire
+PASS ZONEMD showme.sk8scott.love. auth+ad+rrsig+wire
+PASS stock-unbound validated 41 type queries via alg13
+PASS OPENPGPKEY UDP512 tc=True size=65 UDP4096 tc=True size=65 TCP size=19093
+PASS NXDOMAIN AD with NSEC authority
+PASS per-type corrupt LOC RRSIG: Unbound SERVFAIL, healthy A secure

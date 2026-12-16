@@ -19,6 +19,7 @@ No production keys, credentials or customer data are in this repository. Test-on
 | **Differential tests** | `tests/differential.py` | Compare Mint and Assay against Python cryptography, liboqs, BIND `dnssec-verify` and patched ldns. |
 | **Service-auth tests** | `tests/test-service-auth.py` | Sign and verify zones carrying TLSA, SMIMEA, SSHFP, OPENPGPKEY, CERT, DNAME, NAPTR, URI, HINFO, RP, HTTPS and SVCB records; check exact wire bytes and malformed input rejection. |
 | **New-record tests** | `tests/test-new-records.py`, `tests/test-openpgp-rfc9980.py` | Exact wire and signing/verification checks for RFC 9824 `NXNAME`, CSYNC, DSYNC, DELEG/DELEGPARAM, LOC, APL, IPSECKEY, HIP, DHCID, EUI48/EUI64, RESINFO and AMTRELAY; RFC 9980 OpenPGP v6 packet and `OPENPGPKEY` fixture checks. |
+| **Operational suite** | `tests/operational-suite.py`, `mint/gen-showme-zone.py`, `mint/to-nsd-generic.py` | Sign the full showme record set, serve it through real NSD and validating Unbound over UDP/TCP, query every type with an independent wire client, test truncation/TCP fallback and per-type corrupt-signature rejection. |
 
 ## Quick start
 
@@ -123,7 +124,7 @@ See `docs/RECORD-COVERAGE.md` for wire details and validation scope, and `docs/N
 | `mint/policy-fixtures/` | Mixed-algorithm policy fixtures. |
 | `mint/rollover-lab/` | Local KSK rollover stages. |
 | `mint/rollover/` | Rollover controllers, stage validator and cached-recovery probe. |
-| `mint/gen-*.py`, `mint/validate-*.py`, `mint/verify-vectors.py` | Generators and validators. |
+| `mint/gen-*.py`, `mint/validate-*.py`, `mint/verify-vectors.py` | Generators and validators, including `gen-showme-zone.py` for the full record suite and `to-nsd-generic.py` for RFC 3597 serving on NSD 4.10.1. |
 | `assay/verify-mtl19.py` | Offline zone/RRSIG/denial verifier. |
 | `assay/verify-chain.py` | Live root-to-child chain verifier. |
 | `assay/verify-zonemd.py` | RFC 8976 ZONEMD verifier. |

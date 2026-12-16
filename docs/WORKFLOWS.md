@@ -236,3 +236,20 @@ python3 tests/test-openpgp-rfc9980.py --work-dir ./work/openpgp-rfc9980
 ```
 
 See `docs/NEW-STANDARDS.md` for record formats, status and limits.
+
+## 12. Run the real NSD/Unbound operational suite
+
+Build the full showme zone, serve it through patched NSD, and validate every
+record type through patched Unbound and stock Unbound:
+
+```sh
+python3 tests/operational-suite.py --work-dir ./work/operational \
+  --nsd /path/to/patched-nsd --unbound /path/to/patched-unbound \
+  --stock-unbound /path/to/stock-unbound
+```
+
+The suite checks AD, RRSIG coverage, exact wire bytes for new record types,
+UDP truncation and TCP fallback for the large OPENPGPKEY RRset, NSEC NXDOMAIN,
+and per-type corrupt-signature rejection. `mint/gen-showme-zone.py` builds the
+zone; `mint/to-nsd-generic.py` prepares RFC 3597 generic presentation for older
+NSD parsers.

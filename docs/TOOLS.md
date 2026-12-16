@@ -156,6 +156,12 @@ python3 assay/verify-zonemd.py --require-all zone.signed
 
 Output reports each record as `VALID` or `INVALID` with reasons, followed by record and valid counts. Exit status is 0 when at least one ZONEMD record is valid and 1 otherwise; `--require-all` also requires every apex ZONEMD record to be supported and valid.
 
+## Showme helper scripts
+
+- `mint/gen-showme-zone.py --origin <apex> -o <zone>` generates the full record-suite unsigned zone (all 38 input types, RFC 9980 OPENPGPKEY payload).
+- `mint/to-nsd-generic.py <signed-zone> -o <nsd-zone>` converts non-structural RRsets to RFC 3597 `TYPE<code> \# <len> <hex>` presentation for NSD 4.10.1, preserving exact signed wire RDATA; RRSIG covered types and NSEC/NSEC3 bitmaps use `TYPE<code>` only for types NSD does not know.
+- `tests/operational-suite.py --nsd <patched-nsd> --unbound <patched-unbound> [--stock-unbound <stock-unbound>] --work-dir <work>` runs the real NSD/Unbound suite.
+
 ## RDATA codec — direct use
 
 `dns_rdata.py` exposes the same canonical wire encoding used by Mint, Assay and ZONEMD:
