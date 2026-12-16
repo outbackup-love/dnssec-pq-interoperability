@@ -1,17 +1,17 @@
 # Public test zones
 
-The `sk8scott.love` test family is served by patched NSD on Kenzie (IPv4, IPv6 and tailnet) and delegated through Porkbun to `ns-mtl.sk8scott.love.` with TTL 300. Every zone publishes RFC 8976 ZONEMD SIMPLE SHA-384 and SHA-512 records signed by its ZSKs. Baseline zones are re-signed by the weekly signer except `rollover19`, which is held for its stage contract; feature and failure zones are static fixtures.
+The `sk8scott.love` test family is served by patched NSD on Kenzie (IPv4, IPv6 and tailnet) and delegated through Porkbun to `ns-mtl.sk8scott.love.` with TTL 300. Every zone publishes RFC 8976 ZONEMD SIMPLE SHA-384 and SHA-512 records signed by its ZSKs. Baseline zones carry the full showme record suite (all supported zone-input record types) and are re-signed by the weekly signer; feature and failure zones are static fixtures. `rollover19.sk8scott.love` was retired on 2026-12-16.
 
 ## Baseline zones
 
 | Zone | Algorithms | Role | Keys / notes |
 |---|---|---|---|
-| `quanta-classic.sk8scott.love` | 13+18+19 | Triple-algorithm baseline | Three KSK/ZSK pairs; all three resolver paths. |
-| `quantum-jewels.sk8scott.love` | 18+19 | Dual post-quantum baseline | DS 18 and DS 19; Cloudflare uses alg 18. |
-| `nineteen.sk8scott.love` | 19 | Algorithm-19-only baseline | KSK `52625`, ZSK `46255`. |
-| `eighteen.sk8scott.love` | 18 | Algorithm-18-only baseline | KSK `8449`, ZSK `31530`. |
-| `3teen-9teen.sk8scott.love` | 13+19 | Classical + post-quantum baseline | KSK/ZSK `22257`/`61585`, `64905`/`38278`. |
-| `rollover19.sk8scott.love` | 19 | KSK rollover zone | Active KSK `22027`, ZSK `33421`; DS2 `22027`; rollback key retained. |
+| `thirteen.sk8scott.love` | 13 | Algorithm-13 record suite | KSK `16561`, ZSK `800`; DS `16561 13 2 35b0…fadf`. |
+| `quanta-classic.sk8scott.love` | 13+18+19 | Triple-algorithm record suite | Three KSK/ZSK pairs; all three resolver paths. |
+| `quantum-jewels.sk8scott.love` | 18+19 | Dual post-quantum record suite | DS 18 and DS 19; Cloudflare uses alg 18. |
+| `nineteen.sk8scott.love` | 19 | Algorithm-19-only record suite | KSK `52625`, ZSK `46255`. |
+| `eighteen.sk8scott.love` | 18 | Algorithm-18-only record suite | KSK `8449`, ZSK `31530`. |
+| `3teen-9teen.sk8scott.love` | 13+19 | Classical + algorithm-19 record suite | KSK/ZSK `22257`/`61585`, `64905`/`38278`. |
 
 ## Feature zones
 

@@ -74,7 +74,11 @@ only in NSEC/NSEC3 type bitmaps.
 - **Assay** `verify-mtl19.py` strictly parses one canonical RR per line,
   rejects malformed or unsupported input with file and line, verifies every
   RRSIG and DS digest, validates DNSKEY/RRSIG fields and verifies NSEC/NSEC3
-  denial chains and bitmaps.
+  denial chains and bitmaps. It accepts RFC 3597 generic presentation
+  (`TYPE<code> \# <len> <hex>`) for supported type codes, maps `TYPE<code>`
+  tokens in RRSIG covered types and NSEC/NSEC3 bitmaps, and does not require
+  an RRSIG for unsigned delegation NS records at a non-apex name carrying DS.
+  `verify-zonemd.py` hashes the same generic wire bytes.
 - **Compact denial:** `assay/verify-mtl19.py --compact-denial QNAME` checks
   the RFC 9824 NSEC bitmap (`RRSIG NSEC NXNAME`), the `\000.qname` successor,
   the NSEC3 sole `NXNAME` bitmap, hash coverage, hash + 1 next hash and

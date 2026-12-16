@@ -160,6 +160,7 @@ Output reports each record as `VALID` or `INVALID` with reasons, followed by rec
 
 - `mint/gen-showme-zone.py --origin <apex> -o <zone>` generates the full record-suite unsigned zone (all 38 input types, RFC 9980 OPENPGPKEY payload).
 - `mint/to-nsd-generic.py <signed-zone> -o <nsd-zone>` converts non-structural RRsets to RFC 3597 `TYPE<code> \# <len> <hex>` presentation for NSD 4.10.1, preserving exact signed wire RDATA; RRSIG covered types and NSEC/NSEC3 bitmaps use `TYPE<code>` only for types NSD does not know.
+- `mint/to-ldns-input.py <named-unsigned-zone> -o <zone>` converts a named unsigned zone into RFC 3597 generic input for patched `ldns-signzone`, keeping SOA/NS/CNAME/DNAME native. Assay and ZONEMD parse generic `TYPE<code> \# ...` records produced by ldns-signzone. `gen-showme-zone.py --ldns-ksk <key>` computes apex CDS/CDNSKEY from ldns/BIND `.key` KSK files.
 - `tests/operational-suite.py --nsd <patched-nsd> --unbound <patched-unbound> [--stock-unbound <stock-unbound>] --work-dir <work>` runs the real NSD/Unbound suite.
 
 ## RDATA codec — direct use

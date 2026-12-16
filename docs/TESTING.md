@@ -110,4 +110,5 @@ Zone names use `.suite.sk8scott.love.` so Unbound does not answer them from its 
 | `evidence/algorithm-support-20261216/`, `cds-cdnskey-20261215/` | Algorithm vectors/fixtures and CDS/CDNSKEY offline/lab checks. |
 | `evidence/differential-20261216/`, `denial-proofs-20261216/` | Differential suite, service-auth tests and NSEC/NSEC3 denial verification. |
 | `evidence/new-record-standards-20261216/` | New-record wire/signing checks, compact-denial tests and RFC 9980 `OPENPGPKEY` fixture checks. |
+| `evidence/showme-operational-suite-20261216/`, `showme-existing-suite-20261216/` | Local 129-check NSD/Unbound operational suite; live 276-check suite on existing `sk8scott.love` zones with patched Unbound and public resolver classes. |
 | `evidence/verifier-fixes-20261215/`, `verifier-trust-hardening-20261215/`, `ldns-ladder-cache-20261215/` | Assay hardening and ldns ladder-cache reproduction. |

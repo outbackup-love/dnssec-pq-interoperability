@@ -37,16 +37,8 @@ Recovery rule: pre-publish/double-sign avoids bogus transitions; for immediate l
 
 ## Public rollover zone
 
-`rollover19.sk8scott.love` is a held-out algorithm-19 KSK rollover zone under `sk8scott.love`.
-
-| Role | Tag | State |
-|---|---:|---|
-| K1 old KSK | `12597` | Retained for rollback; absent from final DNSKEY. |
-| K2 active KSK | `22027` | Signs DNSKEY; parent DS2. |
-| Z1 active ZSK | `33421` | Signs zone data. |
-
-- Parent DS2: `22027 19 2 64EAF2B29B9AA30058DB3F6614AA009E68C8375E89666115D1390D7626D26487`.
-- Final zone: DNSKEY tags `22027`/`33421`, ZONEMD SHA-384 and SHA-512, serial `2026121505`, NS `ns-mtl.sk8scott.love.` TTL 300.
-- `run_public_rollover19.py --wait` runs S1 pre-publish K2, S2 double-DS, S3 activate K2, S4 remove DS1, S5 retire K1 with Porkbun DS edits, Kenzie signing, resolver checks and evidence capture.
-
-Evidence bundles: `evidence/alg19-rollover-lab-20261215/`, `evidence/alg19-polkadot-rollover-20261215/`, `evidence/alg19-cached-unbound-recovery-20261215/`, `evidence/alg19-rollover19-public-20261215/`, `evidence/alg19-rollover19-cycle-20261215/`.
+`rollover19.sk8scott.love` was retired on 2026-12-16; its NS and DS records
+were removed from the parent and the Kenzie NSD zone was archived. The
+rollover controllers remain available for lab rehearsals, and retired cycle
+evidence is under `evidence/alg19-rollover19-public-20261215/` and
+`evidence/alg19-rollover19-cycle-20261215/`.
