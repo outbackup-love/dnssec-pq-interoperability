@@ -224,6 +224,36 @@ def tokenize_zone_line(line):
     return tokens
 
 
+def type_name_from_token(token):
+    """Return the canonical mnemonic for a name or RFC 3597 TYPE<code> token."""
+    up = str(token).upper()
+    if up in TYPE_CODES:
+        return up
+    m = re.fullmatch(r'TYPE([0-9]+)', up)
+    if m:
+        code = int(m.group(1))
+        if code in CODE_TYPES:
+            return CODE_TYPES[code]
+    raise RdataError(f'unsupported type token {token!r}')
+
+
+def parse_generic_rdata(tokens):
+    """Parse RFC 3597 generic RDATA tokens into wire bytes."""
+    if len(tokens) < 3 or tokens[0] not in ('\\#', '#'):
+        raise RdataError('generic RDATA must be \\# length hex')
+    try:
+        length = int(tokens[1])
+    except ValueError as exc:
+        raise RdataError(f'bad generic RDATA length: {exc}')
+    hx = ''.join(tokens[2:])
+    if len(hx) % 2 or not re.fullmatch(r'[0-9A-Fa-f]*', hx):
+        raise RdataError('generic RDATA hex is malformed')
+    data = bytes.fromhex(hx)
+    if len(data) != length:
+        raise RdataError(f'generic RDATA length {len(data)} != declared {length}')
+    return data
+
+
 def type_bitmap(type_names):
     types = []
     for name in type_names:
@@ -913,7 +943,13 @@ def rdata_wire(t, r, origin=None):
     if t == 'OPENPGPKEY':
         return base64.b64decode(''.join(r), validate=True)
     if t == 'CERT':
-        return (struct.pack('>HHB', int(r[0]), int(r[1]), int(r[2])) +
+        cert_types = {
+            'PKIX': 1, 'SPKI': 2, 'PGP': 3, 'IPKIX': 4, 'ISPKI': 5,
+            'IPGP': 6, 'ACPKIX': 7, 'IACPKIX': 8, 'URI': 253, 'OID': 254,
+        }
+        ctok = str(r[0]).upper()
+        ctype = cert_types[ctok] if ctok in cert_types else int(r[0])
+        return (struct.pack('>HHB', ctype, int(r[1]), int(r[2])) +
                 base64.b64decode(''.join(r[3:]), validate=True))
     if t == 'NAPTR':
         return (struct.pack('>HH', int(r[0]), int(r[1])) +

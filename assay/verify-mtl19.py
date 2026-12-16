@@ -202,7 +202,10 @@ def parse_zone(path):
         ttl = int(p[1])
         if p[2] != 'IN':
             fail(lineno, f'class {p[2]!r} is not IN')
-        rtype = p[3].upper()
+        try:
+            rtype = _rdata.type_name_from_token(p[3])
+        except Exception as exc:
+            fail(lineno, f'unsupported RR type {p[3]}: {exc}')
         if rtype not in TYPE_CODES:
             fail(lineno, f'unsupported RR type {rtype}')
         if rtype not in RDATA_TYPES:
@@ -211,7 +214,10 @@ def parse_zone(path):
             if rtype == 'RRSIG':
                 if len(p) != 13:
                     fail(lineno, 'RRSIG requires exactly 13 fields')
-                covered = p[4].upper()
+                try:
+                    covered = _rdata.type_name_from_token(p[4])
+                except Exception:
+                    covered = p[4].upper()
                 if covered not in TYPE_CODES or covered == 'RRSIG':
                     fail(lineno, f'unsupported RRSIG covered type {covered}')
                 alg, labels, ottl = int(p[5]), int(p[6]), int(p[7])
@@ -231,6 +237,14 @@ def parse_zone(path):
                             'inc': inc, 'tag': tag, 'signer': signer, 'sig': sig})
                 continue
             r = p[4:]
+            if r and r[0] in ('\\#', '#'):
+                try:
+                    wire = _rdata.parse_generic_rdata(r)
+                except Exception as exc:
+                    fail(lineno, f'malformed generic {rtype} RDATA: {exc}')
+                rrs.append({'owner': owner, 'ttl': ttl, 'type': rtype,
+                            'rdata': [], 'wire': wire})
+                continue
             if rtype == 'A':
                 if len(r) != 1:
                     fail(lineno, 'A requires one address')
@@ -276,8 +290,10 @@ def parse_zone(path):
             elif rtype == 'NSEC':
                 if len(r) < 2 or not r[0].endswith('.'):
                     fail(lineno, 'NSEC requires absolute next name and type list')
-                for token in r[1:]:
-                    if token.upper() not in TYPE_CODES:
+                for idx, token in enumerate(r[1:], 1):
+                    try:
+                        r[idx] = _rdata.type_name_from_token(token)
+                    except Exception:
                         fail(lineno, f'unsupported NSEC type {token}')
             elif rtype == 'NSEC3':
                 if len(r) < 6:
@@ -288,8 +304,10 @@ def parse_zone(path):
                         fail(lineno, 'NSEC3 salt is not hex')
                 if not re.fullmatch(r'[0-9A-Va-v]+', r[4]):
                     fail(lineno, 'NSEC3 next hash is not base32hex')
-                for token in r[5:]:
-                    if token.upper() not in TYPE_CODES:
+                for idx, token in enumerate(r[5:], 5):
+                    try:
+                        r[idx] = _rdata.type_name_from_token(token)
+                    except Exception:
                         fail(lineno, f'unsupported NSEC3 type {token}')
             elif rtype == 'NSEC3PARAM':
                 if len(r) != 4:
@@ -320,9 +338,10 @@ def parse_zone(path):
             elif rtype == 'CERT':
                 if len(r) < 4:
                     fail(lineno, 'CERT requires type key tag algorithm and certificate')
-                int(r[0]), int(r[1]), int(r[2])
-                if not base64.b64decode(''.join(r[3:]), validate=True):
-                    fail(lineno, 'CERT data is empty or invalid base64')
+                try:
+                    _rdata.rdata_wire('CERT', r)
+                except Exception as exc:
+                    fail(lineno, f'CERT record invalid: {exc}')
             elif rtype == 'NAPTR':
                 if len(r) != 6 or not r[5].endswith('.'):
                     fail(lineno, 'NAPTR requires order preference flags services regexp and absolute replacement')
@@ -395,6 +414,8 @@ def b32hex_decode(text):
 
 
 def rdata_wire(rr):
+    if rr.get('wire') is not None:
+        return rr['wire']
     return _rdata.rdata_wire(rr['type'], rr['rdata'])
 
 def rrsig_rdata_wo_sig(rr, sig_override=None):
@@ -701,7 +722,10 @@ for err in key_errors:
 print('evaluation_time_utc:', datetime.datetime.fromtimestamp(
     EVAL_TIME, datetime.timezone.utc).strftime('%Y%m%d%H%M%S'))
 
-all_rrsets = set(by_type.keys())
+delegation_ns = {owner for (t, owner) in by_type
+                 if t == 'DS' and owner != apex and ('NS', owner) in by_type}
+all_rrsets = {(t, o) for (t, o) in by_type
+              if not (t == 'NS' and o in delegation_ns)}
 valid_rrsets_by_alg = {alg: set() for alg in SUPPORTED_ALGORITHMS}
 valid_dnskey_signers = set()
 crypto_ok = not key_errors

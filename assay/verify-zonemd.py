@@ -93,6 +93,8 @@ def b32hex_decode(text):
 
 
 def rdata_wire(rr, origin=None):
+    if rr.get('wire') is not None:
+        return rr['wire']
     return _rdata.rdata_wire(rr['type'], rr['rdata'], origin)
 
 def strip_paren_join(text):
@@ -218,15 +220,32 @@ def parse_zone(path):
             tokens.pop(0)
         if not tokens:
             raise ValueError(f'missing type: {line}')
-        rtype = tokens.pop(0).upper()
+        try:
+            rtype = _rdata.type_name_from_token(tokens.pop(0))
+        except Exception as exc:
+            raise ValueError(f'unsupported RR type: {line} ({exc})')
         if rtype not in TYPE_CODES:
             raise ValueError(f'unsupported RR type {rtype}: {line}')
+        wire = None
+        if tokens and tokens[0] in ('\\#', '#'):
+            wire = _rdata.parse_generic_rdata(tokens)
+            tokens = []
         if rtype == 'RRSIG' and len(tokens) >= 9:
+            tokens[0] = _rdata.type_name_from_token(tokens[0])
             tokens[7] = abs_name(tokens[7], origin)
+        if rtype == 'NSEC':
+            for i in range(1, len(tokens)):
+                tokens[i] = _rdata.type_name_from_token(tokens[i])
+        if rtype == 'NSEC3':
+            for i in range(5, len(tokens)):
+                tokens[i] = _rdata.type_name_from_token(tokens[i])
         if rtype == 'SOA' and apex is None:
             apex = owner
-        records.append({'owner': owner, 'ttl': ttl, 'type': rtype,
-                        'rdata': tokens, 'origin': origin})
+        rec = {'owner': owner, 'ttl': ttl, 'type': rtype,
+               'rdata': tokens, 'origin': origin}
+        if wire is not None:
+            rec['wire'] = wire
+        records.append(rec)
     if apex is None:
         raise ValueError('no SOA found')
     return records, apex
