@@ -1,17 +1,5 @@
-diff --git a/common/scheduler/task.c b/common/scheduler/task.c
-index 6b8442e..b806519 100644
---- a/common/scheduler/task.c
-+++ b/common/scheduler/task.c
-@@ -40,6 +40,7 @@
- #include "duration.h"
- #include "file.h"
- #include "log.h"
-+#include "utilities.h"
- 
- static const char* task_str = "task";
- static pthread_mutex_t worklock = PTHREAD_MUTEX_INITIALIZER;
 diff --git a/enforcer/src/hsmkey/hsm_key_factory.c b/enforcer/src/hsmkey/hsm_key_factory.c
-index e8225dd..d37dd3d 100644
+index e8225dd87..d37dd3d9e 100644
 --- a/enforcer/src/hsmkey/hsm_key_factory.c
 +++ b/enforcer/src/hsmkey/hsm_key_factory.c
 @@ -264,6 +264,10 @@ hsm_key_factory_generate(engine_type* engine, const db_connection_t* connection,
@@ -25,20 +13,8 @@ index e8225dd..d37dd3d 100644
  #if (LDNS_REVISION >= ((1<<16)|(7<<8)|(0)))
              case LDNS_ED25519:
                  key = hsm_generate_eddsa_key(hsm_ctx, policy_key_repository(policy_key), "edwards25519");
-diff --git a/enforcer/src/utils/kaspcheck.c b/enforcer/src/utils/kaspcheck.c
-index 9bac3b7..fcdb36d 100644
---- a/enforcer/src/utils/kaspcheck.c
-+++ b/enforcer/src/utils/kaspcheck.c
-@@ -25,6 +25,7 @@
- 
- #define _GNU_SOURCE
- #include <stdio.h>
-+#include <stdlib.h>
- #include <getopt.h>
- #include <string.h>
- #include <syslog.h>
 diff --git a/libhsm/src/bin/hsmutil.c b/libhsm/src/bin/hsmutil.c
-index b6a3ae6..97f9f08 100644
+index b6a3ae621..97f9f081d 100644
 --- a/libhsm/src/bin/hsmutil.c
 +++ b/libhsm/src/bin/hsmutil.c
 @@ -71,7 +71,7 @@ usage ()
@@ -80,7 +56,7 @@ index b6a3ae6..97f9f08 100644
          case LDNS_SIGN_ED25519:
              if (strcmp(key_info->algorithm_name, "EDDSA") != 0) {
 diff --git a/libhsm/src/lib/cryptoki_compat/pkcs11.h b/libhsm/src/lib/cryptoki_compat/pkcs11.h
-index 9831dc2..fed7951 100644
+index 9831dc23c..fed7951aa 100644
 --- a/libhsm/src/lib/cryptoki_compat/pkcs11.h
 +++ b/libhsm/src/lib/cryptoki_compat/pkcs11.h
 @@ -358,6 +358,7 @@ typedef unsigned long ck_key_type_t;
@@ -110,7 +86,7 @@ index 9831dc2..fed7951 100644
  #define	CKM_DSA				(0x11)
  #define CKM_DSA_SHA1			(0x12)
 diff --git a/libhsm/src/lib/libhsm.c b/libhsm/src/lib/libhsm.c
-index 5a2ec17..b11cd26 100644
+index 5a2ec1758..b11cd2625 100644
 --- a/libhsm/src/lib/libhsm.c
 +++ b/libhsm/src/lib/libhsm.c
 @@ -1275,6 +1275,9 @@ hsm_get_key_size(hsm_ctx_t *ctx, const hsm_session_t *session,
@@ -565,7 +541,7 @@ index 5a2ec17..b11cd26 100644
              CHECKALLOC(key_info->algorithm_name = malloc(HSM_MAX_ALGONAME));
              snprintf(key_info->algorithm_name, HSM_MAX_ALGONAME,
 diff --git a/libhsm/src/lib/libhsm.h b/libhsm/src/lib/libhsm.h
-index 2a46064..a937d3e 100644
+index 2a46064a8..a937d3e20 100644
 --- a/libhsm/src/lib/libhsm.h
 +++ b/libhsm/src/lib/libhsm.h
 @@ -46,11 +46,19 @@

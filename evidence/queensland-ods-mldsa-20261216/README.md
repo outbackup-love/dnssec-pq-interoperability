@@ -31,8 +31,8 @@ OpenDNSSEC 2.1.14 service and `/var/opendnssec` are untouched.
   - The signer produces a new single-leaf node set per RRset (draft section
     7.2 allows a new node set per response); every RRSIG in the test zone has
     a distinct SID and KSK/ZSK signatures have distinct SIDs.
-- GCC 16 build fixes (`utilities.h` include in `task.c`, `stdlib.h` in
-  `kaspcheck.c`).
+The patch contains only ML-DSA changes; the Queensland build additionally used
+the Fedora/GCC 16 include fixes tracked in upstream PRs #867 and #854.
 
 Build used the same configure line as the first run:
 
