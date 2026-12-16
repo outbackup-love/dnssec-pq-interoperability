@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate generated algorithm 18/19 fixtures with patched NSD and Unbound."""
+"""Validate generated algorithm 7-23 failure fixtures with NSD and patched Unbound."""
 import argparse
 import json
 import os

@@ -1,6 +1,6 @@
-# DNSSEC toolkit 0.3
+# DNSSEC toolkit 0.3.1
 
-Independent DNSSEC signing, offline verification, chain verification, ZONEMD verification and record codecs for classical and post-quantum algorithms. The tools are Python programs using OpenSSL. Mint, Assay, Chain-ganger, ZonedUp and Zone-Codecs contain no Verisign MTL, ldns, NSD or Unbound code.
+Independent DNSSEC signing, offline verification, chain verification, ZONEMD verification and record codecs for classical, post-quantum and GOST algorithms. Mint, Assay, Chain-ganger and ZonedUp use Python with OpenSSL for RSA, ECDSA, EdDSA and ML-DSA-44; algorithm 23 uses the pure-Python `gost12.py` module. Mint, Assay, Chain-ganger, ZonedUp and Zone-Codecs contain no Verisign MTL, ldns, NSD or Unbound code.
 
 No production keys, credentials or customer data are in this repository. Test keys and seeds in `fixtures/` and `tools/test_*_keys.py` are public test material.
 
@@ -8,13 +8,13 @@ No production keys, credentials or customer data are in this repository. Test ke
 
 | Tool | Entry point | Role |
 |---|---|---|
-| **Mint** | `Mint` | Sign zones for algorithms 7, 8, 10, 13, 14, 15, 16, 18 and 19 with KSK/ZSK or CSK, mixed algorithms, NSEC or NSEC3, DS/CDS/CDNSKEY, ZONEMD, rollover key states and injected faults. |
-| **Assay** | `Assay` | Verify signatures, DS digests, DNSKEY and RRSIG fields, canonical input, NSEC/NSEC3 denial chains and RFC 9824 compact-denial fixtures. |
+| **Mint** | `Mint` | Sign zones for algorithms 7, 8, 10, 13, 14, 15, 16, 18, 19 and 23 with KSK/ZSK or CSK, mixed algorithms, NSEC or NSEC3, DS/CDS/CDNSKEY, ZONEMD, rollover key states and injected faults. |
+| **Assay** | `Assay` | Verify signatures for algorithms 7, 8, 10, 13, 14, 15, 16, 18, 19 and 23, expected DS digests (SHA-256 for every KSK and GOST R 34.11-2012 type 5 for algorithm 23 KSKs), DNSKEY and RRSIG fields, canonical input, NSEC/NSEC3 denial chains and RFC 9824 compact-denial fixtures. |
 | **Chain-ganger** | `Chain-ganger` | Walk live DNS from root trust anchors through parent zones to a child zone, bind DS records to DNSKEY RDATA and verify the child with Assay. |
 | **ZonedUp** | `ZonedUp` | Recompute RFC 8976 SIMPLE SHA-384 and SHA-512 ZONEMD digests and validate apex ZONEMD records. |
 | **Zone-Codecs** | `Zone-Codecs` | Canonical DNS wire codec for 45 record types, shared by the tools and tests. |
 
-All five entry points run directly (`./Mint --help`) or through Python (`python3 Mint --help`).
+All five entry points run directly (`./Mint --help`) or through Python (`python3 Mint --help`). `gost12.py` is the shared pure-Python GOST R 34.11-2012 and GOST R 34.10-2012 module used for algorithm 23.
 
 ## Quick start
 
@@ -49,7 +49,17 @@ python3 Chain-ganger child.signed --json
 
 ## Supported algorithms
 
-Algorithms **7, 8, 10, 13, 14, 15, 16, 18 and 19** are implemented. Algorithms 17 and 23 are not implemented. Details and references are in `docs/ALGORITHMS.md`.
+Algorithms **7, 8, 10, 13, 14, 15, 16, 18, 19 and 23** are implemented. Algorithm 17 (SM2/SM3) is not implemented. Details and references are in `docs/ALGORITHMS.md`.
+
+## Status
+
+- **Mint and Assay:** algorithms 7, 8, 10, 13, 14, 15, 16, 18, 19 and 23; `DS` (43), `CDS` (59) and `CDNSKEY` (60) RRsets; NSEC/NSEC3; ZONEMD SHA-384/SHA-512; mixed algorithm zones; rollover states.
+- **Algorithm 23:** GOST R 34.10-2012 256-bit signatures with TC26 2012 parameter set A and Streebog-256 per RFC 9558, in the shared pure-Python `gost12.py` module. Mint emits DS digest type 5 for algorithm 23 KSKs; Assay checks digest types 2 and 5. Vectors cover RFC 6986, RFC 7091, RFC 9558 and deterministic test nonces (67 checks).
+- **Tests:** 67 vector checks for algorithm 23, 87 for algorithms 18/19, 39 for algorithm 8 and 35 for algorithm 13; 100 symmetric fixture scenarios (10 per algorithm for 7, 8, 10, 13, 14, 15, 16, 18, 19 and 23); 11 mixed policy scenarios; `tests/test-assay.py` runs 37 checks.
+- **Wire validation:** Mint zones are served by NSD 4.10.1 and validated by patched Unbound 1.21.0 with `MTL signature (19) - Full Signature Verification SUCCESS!` for algorithm 19 and with the OpenSSL `gostprov` provider for algorithm 23. All 100 algorithm fixture scenarios pass.
+- **Rollover:** 16/16 loopback lab stages, 8/8 live `.polkadot` stages with rollback/restore, 9/9 cached-Unbound recovery checks, and public `rollover19.sk8scott.love` cycle S0–S5 (5/5 stages PASS). Final public tags: K2 `22027`, Z1 `33421`; DS2 `22027`; K1 `12597` retired and retained for rollback.
+- **Public zones:** 25 `sk8scott.love` test zones (10 valid, 15 failure/policy) with RFC 8976 ZONEMD SHA-384/SHA-512; `cccp19` is the corrupted-RRSIG control. Resolver matrix covers seven resolvers. Details: `docs/TEST-ZONES.md` and `evidence/alg19-resolver-matrix-20261215-refresh/`.
+- **CDS/CDNSKEY:** public offline evidence in `evidence/cds-cdnskey-20261215/`.
 
 ## Supported records
 
@@ -60,12 +70,13 @@ Zone-Codecs covers **45 record types**: 38 accepted as zone input, six DNSSEC re
 | Path | Contents |
 |---|---|
 | `Mint`, `Assay`, `Chain-ganger`, `ZonedUp`, `Zone-Codecs` | Main tools. |
+| `gost12.py` | Shared pure-Python GOST R 34.11-2012 and GOST R 34.10-2012 module. |
 | `root-anchors.txt` | Root trust anchors for Chain-ganger. |
 | `fixtures/` | Vectors, algorithm failure fixtures, policy fixtures, compact-denial fixtures, RFC 9980 OpenPGP key, showme profile and rollover stages. |
 | `tools/` | Generators, validators, showme helpers, resolver matrix, rollover controllers and test key modules. |
 | `tests/` | Offline regression, differential, operational and live checks. |
 | `docs/` | Tool reference, workflows, algorithms, records, standards, testing, zones, rollover, ZONEMD and patches. |
-| `patches/` | Verisign MTL, ldns, NSD and Unbound fork patches for the public lab stack. |
+| `patches/` | Verisign MTL, ldns, NSD and Unbound fork patches and the algorithm-23 Unbound patch for the lab stack. |
 | `evidence/` | Archived captures, signed zones, queries, logs, reports and SHA-256 manifests. |
 | `LICENSE`, `LICENSES/` | BSD 3-Clause licence plus upstream notices. |
 
@@ -80,15 +91,17 @@ Zone-Codecs covers **45 record types**: 38 accepted as zone input, six DNSSEC re
 - `docs/TEST-ZONES.md`: public `sk8scott.love` zones, application endpoints and resolver classes.
 - `docs/ROLLOVER.md`: rollover scenarios, cache behaviour and retired public zone.
 - `docs/ZONEMD.md`: RFC 8976 support and commands.
-- `docs/PATCHES.md`: Verisign fork patch details and verification notes.
+- `docs/PATCHES.md`: MTL, ldns, NSD, Unbound and algorithm-23 patch details and verification notes.
 - `BUILD.md`: build and validation instructions.
 - `CLAIMS.md`: capabilities and explicit non-claims.
 
 ## Limits
 
 - Algorithms 18 and 19 are Internet-Draft code points; algorithm 19 follows `draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05`.
+- Algorithm 23 is RFC 9558 (Informational). The IETF has not assessed the cryptographic algorithm's suitability; the IANA registry fields are MAY. Algorithm 23 uses the RFC 9558 profile only.
 - Algorithm 7 signing is for test fixtures only.
 - Mint is a lab signer without HSM or production hardening; the patched Verisign forks are proof-of-concept code for public lab zones.
+- The optional Unbound algorithm-23 patch requires the OpenSSL `gostprov` provider and a provider configuration (`OPENSSL_CONF`). Mint and Assay do not require the OpenSSL provider.
 - Assay checks DNS and DNSSEC correctness offline. Certificate matching, SSH key matching and OpenPGP packet checks are separate application-layer checks.
 - No third-party audit or priority claim is made.
 - Evidence directories retain captured lab paths; portable commands live in the repository root, `tools/` and `tests/`.

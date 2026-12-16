@@ -219,8 +219,8 @@ ns1 IN A 192.0.2.53
         expect_fail(res, ['CRYPTO FAIL'], 'corrupt CDNSKEY RRSIG')
         checks += 1
 
-        # New algorithm vectors: 7, 10, 14, 15, 16 verify and return JSON.
-        for alg in (7, 10, 14, 15, 16):
+        # New algorithm vectors: 7, 10, 14, 15, 16, 23 verify and return JSON.
+        for alg in (7, 10, 14, 15, 16, 23):
             zpath = os.path.join(VECTORS, f'vector.test.alg{alg}.signed')
             dspath = os.path.join(VECTORS, f'vector.test.alg{alg}.ds')
             ds_val = next(line.split()[6] for line in open(dspath)
@@ -235,6 +235,20 @@ ns1 IN A 192.0.2.53
                     and obj.get('ds_ok') and obj.get('dnskey_signers_ok')):
                 raise AssertionError(f'alg{alg} JSON result bad: {obj}')
             checks += 1
+
+        # Algorithm 23: corrupt a GOST signature and reject it.
+        z23 = os.path.join(VECTORS, 'vector.test.alg23.signed')
+        ds23 = next(line.split()[6] for line in open(
+            os.path.join(VECTORS, 'vector.test.alg23.ds'))
+            if len(line.split()) >= 7 and line.split()[4] == '23')
+        bad23 = os.path.join(td, 'alg23-bad-sig.zone')
+        mutate_rrsig(z23, bad23,
+                     lambda f: f[0] == 'A' and f[1] == '23',
+                     8, lambda v: ('B' if v[0] != 'B' else 'C') + v[1:])
+        res = run_verify(bad23, os.path.join(td, 'v-alg23-bad'), ds23,
+                         '--at-time', '20261220000000', '--require-algorithms', '23')
+        expect_fail(res, ['CRYPTO FAIL'], 'corrupt alg23 signature')
+        checks += 1
 
         # ZONEMD verifier: a trailing $ORIGIN change must not replace the SOA apex.
         zmd_zone = os.path.join(td, 'zonemd-origin.zone')

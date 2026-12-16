@@ -1,6 +1,6 @@
 # Patches for the Verisign lab stack
 
-Mint, Assay, Chain-ganger, ZonedUp and Zone-Codecs are independent tools. The files in `patches/` modify the Verisign MTL, ldns, NSD and Unbound forks used to serve and validate the public algorithm-19 lab zones.
+Mint, Assay, Chain-ganger, ZonedUp and Zone-Codecs are independent tools. The files in `patches/` modify the Verisign MTL, ldns, NSD and Unbound forks used to serve and validate the public algorithm-19 lab zones, and add algorithm 23 support to Unbound for the algorithm fixture suite.
 
 | Patch | Target | Change |
 |---|---|---|
@@ -10,6 +10,7 @@ Mint, Assay, Chain-ganger, ZonedUp and Zone-Codecs are independent tools. The fi
 | `alg19-unbound-19.patch` | `mtl-mode-unbound` `15e5744` | Adds algorithm 19 to the validator dispatch table. |
 | `alg19-unbound-openssl4.patch` | `mtl-mode-unbound` `15e5744` | Replaces direct `ASN1_BIT_STRING` field access in `unbound-anchor.c` with OpenSSL accessors for OpenSSL 4 builds. |
 | `alg19-namingo.patch` | Namingo registry | Adds algorithm 19 handling to the DS codec and UI; stores DS rows only, with no RRSIG validation claim. |
+| `alg23-unbound-gost.patch` | `mtl-mode-unbound` `15e5744` | Adds algorithm 23 (`ECC-GOST12`) and DS digest type 5 (`GOST R 34.11-2012`) through the OpenSSL `gostprov` provider: `md_gost12_256`, RFC 9215 SubjectPublicKeyInfo reconstruction from the 64-octet DNSKEY wire key, and `s||r` signature bytes unchanged. Requires `OPENSSL_CONF` with `default` and `gostprov` active. |
 
 ## Signature path
 
@@ -22,4 +23,5 @@ Mint, Assay, Chain-ganger, ZonedUp and Zone-Codecs are independent tools. The fi
 
 - Upstream `mtltest` at `fa19f72` with the cSHAKE patch passes 91 checks with liboqs 0.16.0. Primitive differential checks against pycryptodome cover 276 cases, 135 long-customization cases and 60 hash-node cases with zero mismatches; NIST cSHAKE128 and cSHAKE256 samples match; ASan and UBSan are clean.
 - `ldns-verify-zone` can print `OQS_SIG_verify - Failed!` for a corrupted zone and still exit 0 with `Zone is verified and complete`. Its ladder cache keys on SID and leaf rung span and can reuse a valid ladder after a corrupted signed ladder for the same span. Assay and patched Unbound validate full ladder bytes and reject those zones.
-- Build order and tool versions are in `BUILD.md`. Evidence bundles: `evidence/alg19-audit-20261214/` and `evidence/alg19-cshake-review-20261215/`.
+- Algorithm 23 patch validation: OpenSSL 4.0.4 `gostprov` verifies the RFC 9558 MX signature, derives the RFC 9558 public keys and computes the DS digest type 5 value. Patched Unbound validates the alg23 valid, NSEC3 and wildcard fixtures and returns bogus for each negative fixture; the combined 100-scenario run records 0 failed checks. Evidence: `evidence/alg23-rfc9558-20261216/`.
+- Build order and tool versions are in `BUILD.md`. Evidence bundles: `evidence/alg19-audit-20261214/`, `evidence/alg19-cshake-review-20261215/` and `evidence/alg23-rfc9558-20261216/`.

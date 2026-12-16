@@ -34,6 +34,9 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_loader('zone_codecs', importlib.machinery.SourceFileLoader('zone_codecs', os.path.join(_HERE, 'Zone-Codecs')))
 _rdata = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_rdata)
+_gost_spec = importlib.util.spec_from_loader('gost12', importlib.machinery.SourceFileLoader('gost12', os.path.join(_HERE, 'gost12.py')))
+_gost = importlib.util.module_from_spec(_gost_spec)
+_gost_spec.loader.exec_module(_gost)
 
 # ---------- Keccak / cSHAKE128 (SP 800-185) ----------
 MASK = (1 << 64) - 1
@@ -349,7 +352,7 @@ def der_tlv(data, off):
     return tag, data[off:off + l], off + l
 
 
-SUPPORTED_ALGORITHMS = (7, 8, 10, 13, 14, 15, 16, 18, 19)
+SUPPORTED_ALGORITHMS = (7, 8, 10, 13, 14, 15, 16, 18, 19, 23)
 ALGORITHM_NAMES = {
     7: 'RSA/SHA-1 NSEC3-SHA1',
     8: 'RSA/SHA-256',
@@ -360,6 +363,7 @@ ALGORITHM_NAMES = {
     16: 'Ed448',
     18: 'ML-DSA-44',
     19: 'MTL-ML-DSA-44',
+    23: 'GOST R 34.10-2012',
 }
 RSA_SIGN_HASH = {7: 'sha1', 8: 'sha256', 10: 'sha512'}
 ECDSA_SIGN = {13: ('sha256', 32), 14: ('sha384', 48)}
@@ -421,9 +425,22 @@ def parse_rsa_dnskey(pub):
     return e, n, len(nb)
 
 
+def load_gost_private(path):
+    raw = open(path, 'rb').read()
+    if raw.lstrip().startswith(b'-----'):
+        try:
+            text = raw.decode('ascii')
+        except UnicodeDecodeError as exc:
+            raise ValueError(f'{path}: GOST private key PEM is not ASCII: {exc}')
+        return _gost.gost_private_from_pem(text)
+    return _gost.gost_private_from_der(raw)
+
+
 def load_key(path, algorithm=19):
     if algorithm not in SUPPORTED_ALGORITHMS:
         raise ValueError(f'unsupported algorithm {algorithm}')
+    if algorithm == 23:
+        return _gost.gost_public_key(load_gost_private(path))
     p = subprocess.run(['openssl', 'pkey', '-in', path, '-pubout', '-outform', 'DER'],
                        capture_output=True)
     if p.returncode != 0:
@@ -500,7 +517,9 @@ class SignerKey:
         self.path = path
         self.flags = flags
         self.algorithm = algorithm
-        self.pub = load_key(path, algorithm)
+        self.gost_d = load_gost_private(path) if algorithm == 23 else None
+        self.pub = (_gost.gost_public_key(self.gost_d) if algorithm == 23
+                    else load_key(path, algorithm))
         self.rdata = struct.pack('>HBB', flags, 3, algorithm) + self.pub
         self.tag = key_tag(self.rdata)
         self.dnskey = {
@@ -510,7 +529,26 @@ class SignerKey:
             'rdata': [str(flags), '3', str(algorithm), base64.b64encode(self.pub).decode('ascii')],
         }
 
-    def sign(self, msg, workdir, deterministic=False):
+    def sign(self, msg, workdir, deterministic=False, seed=None):
+        if self.algorithm == 23:
+            digest = _gost.streebog(msg, 32)
+            if deterministic:
+                base = seed or b''
+                counter = 0
+                while True:
+                    material = (base + b'GOST23-K' + struct.pack('>H', self.tag) +
+                                struct.pack('>I', counter) + msg)
+                    k = (int.from_bytes(hashlib.shake_128(material).digest(64), 'big')
+                         % (_gost.GOST_Q - 1)) + 1
+                    sig = _gost.gost_sign_digest(digest, self.gost_d, k)
+                    if sig is not None:
+                        return sig
+                    counter += 1
+            while True:
+                k = secrets.randbelow(_gost.GOST_Q - 1) + 1
+                sig = _gost.gost_sign_digest(digest, self.gost_d, k)
+                if sig is not None:
+                    return sig
         with tempfile.TemporaryDirectory(prefix='mtl19-sign-', dir=workdir) as td:
             mf = os.path.join(td, 'msg.bin')
             sf = os.path.join(td, 'sig.bin')
@@ -726,14 +764,15 @@ def fault_matches(faults, name, alg):
 
 
 def main():
-    ap = argparse.ArgumentParser(description='Independent DNSSEC algorithms 7/8/10/13/14/15/16/18/19 signer')
+    ap = argparse.ArgumentParser(description='Independent DNSSEC algorithms 7/8/10/13/14/15/16/18/19/23 signer')
     ap.add_argument('zone', help='unsigned input zone file')
     ap.add_argument('--ksk', help='private key PEM for the KSK (single-algorithm mode)')
     ap.add_argument('--zsk', help='private key PEM for the ZSK (default: same as KSK)')
     ap.add_argument('--algorithm', type=int, choices=SUPPORTED_ALGORITHMS, default=19,
                     help='7 = RSA/SHA-1 NSEC3, 8 = RSA/SHA-256, 10 = RSA/SHA-512, '
                          '13 = ECDSA P-256, 14 = ECDSA P-384, 15 = Ed25519, '
-                         '16 = Ed448, 18 = ML-DSA-44, 19 = MTL-ML-DSA-44 (default: 19)')
+                         '16 = Ed448, 18 = ML-DSA-44, 19 = MTL-ML-DSA-44, '
+                         '23 = GOST R 34.10-2012 (default: 19)')
     ap.add_argument('--alg-key', action='append', metavar='ALG:KSK[:ZSK]',
                     help='add or combine an algorithm key set; repeat for multi-algorithm')
     ap.add_argument('--extra-ksk', action='append', default=[], metavar='ALG:PATH[:sign]',
@@ -748,8 +787,8 @@ def main():
     ap.add_argument('--validity-days', type=int, default=30, help='validity if expiration omitted')
     ap.add_argument('--work-dir', help='directory for OpenSSL temporary files')
     ap.add_argument('--deterministic', action='store_true',
-                    help='use OpenSSL deterministic ML-DSA signing (test use)')
-    ap.add_argument('--seed-hex', help='hex seed for fixed test SID/randomizers')
+                    help='use deterministic ML-DSA or seeded GOST test signing')
+    ap.add_argument('--seed-hex', help='hex seed for fixed test SID/randomizers and GOST nonces')
     ap.add_argument('--nsec3', action='store_true', help='emit NSEC3 and NSEC3PARAM')
     ap.add_argument('--nsec3-iterations', type=int, default=0)
     ap.add_argument('--nsec3-salt-hex', default='')
@@ -994,7 +1033,8 @@ def main():
             for item in items:
                 item['rrsig']['sig'] = key.sign(
                     item['msg'], workdir,
-                    deterministic=args.deterministic if key.algorithm == 18 else False)
+                    deterministic=args.deterministic if key.algorithm in (18, 23) else False,
+                    seed=seed)
             summary.append({'algorithm': key.algorithm, 'tag': tag, 'flags': key.flags,
                             'messages': len(items),
                             'sid': '-', 'rungs': [], 'ladder_len': 0,
@@ -1082,7 +1122,8 @@ def main():
             else:
                 item['rrsig']['sig'] = key.sign(
                     item['msg'], workdir,
-                    deterministic=args.deterministic if key.algorithm == 18 else False)
+                    deterministic=args.deterministic if key.algorithm in (18, 23) else False,
+                    seed=seed)
         for s in summary:
             count = len([x for x in zonemd_pending if x['key'].algorithm == s['algorithm']
                          and x['key'].tag == s['tag']])
@@ -1109,8 +1150,12 @@ def main():
     ds_lines = []
     for key in keys:
         if key.flags == 257:
-            digest = hashlib.sha256(wire_name(apex) + key.rdata).hexdigest().upper()
-            ds_lines.append(f"{apex}\tIN\tDS\t{key.tag} {key.algorithm} 2 {digest}")
+            if key.algorithm == 23:
+                digest = _gost.streebog(wire_name(apex) + key.rdata, 32).hex().upper()
+                ds_lines.append(f"{apex}\tIN\tDS\t{key.tag} {key.algorithm} 5 {digest}")
+            else:
+                digest = hashlib.sha256(wire_name(apex) + key.rdata).hexdigest().upper()
+                ds_lines.append(f"{apex}\tIN\tDS\t{key.tag} {key.algorithm} 2 {digest}")
     ds_text = '\n'.join(ds_lines) + '\n'
 
     if args.out:

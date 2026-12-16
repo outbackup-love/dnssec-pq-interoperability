@@ -5,16 +5,18 @@ Verifies:
   root DNSKEY (RSA/SHA-256, alg 8) against root-anchors.txt trust anchors
   love. DS/DNSKEY (alg 13 ECDSA P-256)
   sk8scott.love. DS/DNSKEY (alg 13)
-  child DS RRset and child DNSKEY DS digest matches (7/8/10/13/14/15/16/18/19)
-  child zone signatures by Assay (7/8/10/13/14/15/16/18/19)
+  child DS RRset and child DNSKEY DS digest matches (7/8/10/13/14/15/16/18/19/23)
+  child zone signatures by Assay (7/8/10/13/14/15/16/18/19/23)
 
-Uses live authoritative DNS via `dig`, OpenSSL for RSA/ECDSA, and has no
-Verisign/Mtl/Unbound code.
+Uses live authoritative DNS via `dig`, OpenSSL for RSA/ECDSA, pure-Python GOST
+for algorithm 23, and has no Verisign/Mtl/Unbound code.
 """
 import argparse
 import base64
 import datetime
 import hashlib
+import importlib.machinery
+import importlib.util
 import json
 import os
 import struct
@@ -23,6 +25,10 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+_gost_spec = importlib.util.spec_from_loader('gost12', importlib.machinery.SourceFileLoader('gost12', os.path.join(HERE, 'gost12.py')))
+_gost = importlib.util.module_from_spec(_gost_spec)
+_gost_spec.loader.exec_module(_gost)
+
 ap = argparse.ArgumentParser(description='Independent DNSSEC chain verifier')
 ap.add_argument('zone', nargs='?', default=os.path.join(
     HERE, "evidence", "alg19-testzones-20261214", "zone",
@@ -372,7 +378,9 @@ def verify_sigs(rrset, sigs, keys, label, expected_signer=None,
         msg = signed_message(rrset, rsig)
         matched = set()
         for k in candidates:
-            if k["alg"] in ECDSA_VERIFY:
+            if k["alg"] == 23:
+                good, out = _gost.gost_verify(msg, k["key"], rsig["sig"])
+            elif k["alg"] in ECDSA_VERIFY:
                 hash_name, size = ECDSA_VERIFY[k["alg"]]
                 good, out = ecdsa_verify(msg, k["key"], rsig["sig"],
                                          hash_name=hash_name, size=size)
@@ -428,6 +436,8 @@ def matching_ds(child_apex, child_keys, ds_rrset):
                 exp = hashlib.sha1(wire_name(child_apex) + k["rdata"]).hexdigest().upper()
             elif dt == 4:
                 exp = hashlib.sha384(wire_name(child_apex) + k["rdata"]).hexdigest().upper()
+            elif dt == 5:
+                exp = _gost.streebog(wire_name(child_apex) + k["rdata"], 32).hex().upper()
             else:
                 exp = "UNSUPPORTED"
             if exp == digest:

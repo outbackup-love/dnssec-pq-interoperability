@@ -1,0 +1,40 @@
+# OpenSSL GOST provider cross-check (algorithm 23, RFC 9558)
+# Host: kenzie; date UTC: 2026-12-16T07:21:29Z
+
+== openssl version ==
+OpenSSL 4.0.4 1 Dec 2026 (Library: OpenSSL 4.0.4 1 Dec 2026)
+
+== providers ==
+Providers:
+  default
+    name: OpenSSL Default Provider
+    version: 4.0.4
+    status: active
+  gostprov
+    name: OpenSSL GOST Provider
+    status: active
+
+== RFC 6986 Streebog-256 (standard byte order; RFC prints reversed) ==
+md_gost12_256(m1.bin)= 9d151eefd8590b89daa6ba6cb74af9275dd051026bb149a452fd84e5e57b5500
+md_gost12_256(m2.bin)= 9dd2fe4e90409e5da87f53976d7405b0c0cac628fc669a741d50063c557e8f50
+
+== RFC 9558 private key and public key ==
+SPKI from RFC 9558 private key matches RFC 9558 DNSKEY wire key
+
+== RFC 9558 section 3.1 MX RRSIG ==
+Verified OK
+
+== RFC 9558 section 4.1 KSK and DS digest type 5 ==
+KSK key tag: 29468
+md_gost12_256(ds-input.bin)= 6033725b0ccfc05d1e9d844d49c6cf890b13d5eac9439189947d5db6c8d1c1ec
+RFC 9558 DS digest: 6033725b0ccfc05d1e9d844d49c6cf890b13d5eac9439189947d5db6c8d1c1ec
+
+== Mint-signed algorithm 23 vector zone ==
+PASS A vector.test. tag=51256 alg23 keyid=43f63a9d0626f39c
+PASS NS vector.test. tag=51256 alg23 keyid=43f63a9d0626f39c
+PASS SOA vector.test. tag=51256 alg23 keyid=43f63a9d0626f39c
+PASS NSEC vector.test. tag=51256 alg23 keyid=43f63a9d0626f39c
+PASS DNSKEY vector.test. tag=57478 alg23 keyid=312f522585ba3f08
+PASS A www.vector.test. tag=51256 alg23 keyid=43f63a9d0626f39c
+PASS NSEC www.vector.test. tag=51256 alg23 keyid=43f63a9d0626f39c
+7 algorithm 23 RRSIGs verified with OpenSSL gostprov

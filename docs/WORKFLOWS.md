@@ -41,6 +41,20 @@ python3 Mint ./work/example.zone \
   --alg-key 19:./work/k19-ksk.pem:./work/k19-zsk.pem \
   --nsec3 --out ./work/mixed.signed --ds-out ./work/mixed.ds
 python3 Assay ./work/mixed.signed --require-algorithms 13,18,19
+
+# Algorithm 23 uses the public test keys from tools/test_gost_keys.py.
+python3 - <<'PYKEY'
+import sys
+sys.path.insert(0, 'tools')
+import test_gost_keys
+open('./work/gost-ksk.pem', 'w').write(test_gost_keys.GOST_KSK_PEM)
+open('./work/gost-zsk.pem', 'w').write(test_gost_keys.GOST_ZSK_PEM)
+PYKEY
+python3 Mint ./work/example.zone --algorithm 23 \
+  --ksk ./work/gost-ksk.pem --zsk ./work/gost-zsk.pem \
+  --out ./work/gost.signed --ds-out ./work/gost.ds
+python3 Assay ./work/gost.signed "$(awk '$5==23 {print $7}' ./work/gost.ds)" \
+  --require-algorithms 23 --json
 ```
 
 Policy fixtures for downgrade behaviour:
@@ -77,7 +91,7 @@ python3 tools/validate-fixtures.py \
   --work-dir ./work/fixtures --report ./work/fixtures-report.json
 ```
 
-Expected: 90 scenarios, 0 failed.
+Expected: 100 scenarios, 0 failed.
 
 ## CDS and CDNSKEY
 
@@ -144,14 +158,14 @@ Expected: 21 checks with every optional tool supplied.
 ## Vectors
 
 ```sh
-for alg in 7 8 10 13 14 15 16 19; do
+for alg in 7 8 10 13 14 15 16 19 23; do
   python3 tools/verify-vectors.py "fixtures/vectors/alg${alg}-vectors.json" --work-dir ./work
 done
 python3 tools/gen-vectors.py --out-dir ./work/vectors-new --work-dir ./work
 python3 tools/verify-vectors.py ./work/vectors-new/alg19-vectors.json --work-dir ./work
 ```
 
-Algorithm 7, 8, 10, 15, 16, 18 and 19 outputs regenerate byte for byte. ECDSA 13 and 14 signatures are randomised and verified. `tools/verify-vectors.py` refuses Python `-O`.
+Algorithm 7, 8, 10, 15, 16, 18, 19 and 23 outputs regenerate byte for byte. Algorithm 23 vector signing uses the deterministic test nonce. ECDSA 13 and 14 signatures are randomised and verified. `tools/verify-vectors.py` refuses Python `-O`.
 
 ## Public resolver matrix
 

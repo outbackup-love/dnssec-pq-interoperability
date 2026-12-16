@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Independent verifier for DNSSEC algorithms 7, 8, 10, 13, 14, 15, 16, 18 and 19.
+"""Independent verifier for DNSSEC algorithms 7, 8, 10, 13, 14, 15, 16, 18, 19 and 23.
 
 Does not use the Verisign forks, mtllib or unbound: cSHAKE128 is implemented
 from SP 800-185, the Merkle path is walked from draft-kaiser-05 sections 5.1
-and 5.2, and RSA/SHA-1/256/512, ECDSA P-256/P-384, Ed25519/Ed448 and
-ML-DSA-44 signatures are checked with OpenSSL.
+and 5.2, RSA/SHA-1/256/512, ECDSA P-256/P-384, Ed25519/Ed448 and ML-DSA-44
+signatures are checked with OpenSSL, and algorithm 23 (GOST R 34.10-2012) with
+Streebog-256 (RFC 9558) is implemented in gost12.py.
 """
 import argparse
 import base64
@@ -26,9 +27,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 _spec = importlib.util.spec_from_loader('zone_codecs', importlib.machinery.SourceFileLoader('zone_codecs', os.path.join(HERE, 'Zone-Codecs')))
 _rdata = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_rdata)
+_gost_spec = importlib.util.spec_from_loader('gost12', importlib.machinery.SourceFileLoader('gost12', os.path.join(HERE, 'gost12.py')))
+_gost = importlib.util.module_from_spec(_gost_spec)
+_gost_spec.loader.exec_module(_gost)
 
-ap = argparse.ArgumentParser(description='Independent DNSSEC verifier for algorithms 7/8/10/13/14/15/16/18/19')
-SUPPORTED_ALGORITHMS = (7, 8, 10, 13, 14, 15, 16, 18, 19)
+ap = argparse.ArgumentParser(description='Independent DNSSEC verifier for algorithms 7/8/10/13/14/15/16/18/19/23')
+SUPPORTED_ALGORITHMS = (7, 8, 10, 13, 14, 15, 16, 18, 19, 23)
 RSA_VERIFY_HASH = {7: 'sha1', 8: 'sha256', 10: 'sha512'}
 ECDSA_VERIFY = {13: ('sha256', 32), 14: ('sha384', 48)}
 EDDSA_VERIFY = {15: 32, 16: 57}
@@ -583,6 +587,10 @@ def eddsa_verify(msg, pub, sig, alg):
     return p.returncode == 0, p.stdout.strip() + p.stderr.strip()
 
 
+def gost_verify(msg, pub, sig):
+    return _gost.gost_verify(msg, pub, sig)
+
+
 def rsa_dnskey_parts(pub):
     if not pub:
         raise ValueError('empty RSA DNSKEY')
@@ -795,6 +803,9 @@ for rsig in rrsigs:
             elif alg in EDDSA_VERIFY:
                 sig_ok, out = eddsa_verify(msg, candidate['key'], rsig['sig'], alg)
                 path_ok = True
+            elif alg == 23:
+                sig_ok, out = gost_verify(msg, candidate['key'], rsig['sig'])
+                path_ok = True
             elif alg in RSA_VERIFY_HASH:
                 sig_ok, out = rsa_verify(msg, candidate['key'], rsig['sig'],
                                          hash_name=RSA_VERIFY_HASH[alg])
@@ -861,6 +872,11 @@ for tag, ksk in sorted(ksks, key=lambda x: (x[1]['alg'], x[0])):
         print(f'DS sha256 (tag {tag}, alg {ksk["alg"]}): {ds}')
     if expected_matched is not None and ds == expected_matched:
         expected_matched = None
+    if ksk['alg'] == 23:
+        gost_ds = _gost.streebog(wire_name(apex) + ksk['rdata'], 32).hex().upper()
+        print(f'DS gost12-256 (tag {tag}, alg 23): {gost_ds}')
+        if expected_matched is not None and gost_ds == expected_matched:
+            expected_matched = None
 if expected_matched is not None:
     print('FAIL: expected DS digest did not match any KSK')
     ds_ok = False

@@ -3,15 +3,16 @@
 ## Requirements
 
 - Python 3.10+ and OpenSSL 3.5+ with ML-DSA-44. Verified with OpenSSL 3.5.3; the lab stack also builds with 4.0.4.
+- Algorithm 23 needs Python only. The optional Unbound algorithm-23 patch needs the OpenSSL `gostprov` provider and an OpenSSL configuration that activates it.
 - Patched NSD 4.10.1 and patched Unbound 1.21.0 for fixture validation and live lab-zone checks.
 - Optional differential tools: Python cryptography, liboqs shared library, BIND 9.21 `dnssec-verify` and patched `ldns-verify-zone`.
 
-Mint, Assay, Chain-ganger, ZonedUp and Zone-Codecs require Python and OpenSSL. Test commands and result counts are in `docs/TESTING.md`.
+Mint, Assay, Chain-ganger, ZonedUp and Zone-Codecs require Python; RSA, ECDSA, EdDSA and ML-DSA-44 operations use OpenSSL. Test commands and result counts are in `docs/TESTING.md`.
 
 ## Offline checks
 
 ```sh
-for alg in 7 8 10 13 14 15 16 19; do
+for alg in 7 8 10 13 14 15 16 19 23; do
   python3 tools/verify-vectors.py "fixtures/vectors/alg${alg}-vectors.json" --work-dir ./work
 done
 python3 tools/gen-vectors.py --out-dir ./vectors-new --work-dir ./work
@@ -56,7 +57,7 @@ python3 tools/rollover-lab/validate-rollover-stages.py \
   --work-dir ./work/rollover --report ./rollover-validation.json
 ```
 
-Committed reports: `fixtures/algorithms/validation-report.json` (90 of 90), `fixtures/policy/validation-report.json` (11 of 11) and `fixtures/rollover-lab/validation-report.json` (6 stages, 0 failed).
+Committed reports: `fixtures/algorithms/validation-report.json` (100 of 100), `fixtures/policy/validation-report.json` (11 of 11) and `fixtures/rollover-lab/validation-report.json` (6 stages, 0 failed).
 
 ## Patched Verisign stack for public lab zones
 
@@ -67,6 +68,8 @@ Committed reports: `fixtures/algorithms/validation-report.json` (90 of 90), `fix
 - `mtl-mode-unbound` `15e5744` plus `patches/alg19-unbound-19.patch` and `patches/alg19-unbound-openssl4.patch`.
 
 Build order: liboqs, MTL, then ldns, NSD and Unbound with the matching include, lib and rpath flags. Patch details and verification notes are in `docs/PATCHES.md`; build evidence is under `evidence/`.
+
+Algorithm 23 fixture validation also uses `patches/alg23-unbound-gost.patch` with OpenSSL `gostprov` (`gost-engine` provider build) and an `OPENSSL_CONF` that activates `default` and `gostprov` and sets `rh-allow-sha1-signatures = yes` for the algorithm 7 fixture pair. Evidence: `evidence/alg23-rfc9558-20261216/`.
 
 ## Stock NSD wire test
 

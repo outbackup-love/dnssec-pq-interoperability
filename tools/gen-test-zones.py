@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate per-algorithm 7/8/10/13/14/15/16/18/19 failure-zone fixtures with Mint."""
+"""Generate per-algorithm 7/8/10/13/14/15/16/18/19/23 failure-zone fixtures with Mint."""
 import argparse
 import hashlib
 import importlib.machinery
@@ -19,6 +19,7 @@ from test_ec_keys import (
     EC_P256_KSK_PEM, EC_P256_ZSK_PEM, EC_P384_KSK_PEM, EC_P384_ZSK_PEM,
     ED25519_KSK_PEM, ED25519_ZSK_PEM, ED448_KSK_PEM, ED448_ZSK_PEM,
 )
+from test_gost_keys import GOST_KSK_PEM, GOST_ZSK_PEM
 
 
 def load_signer():
@@ -127,7 +128,8 @@ def main():
         for alg, ksk_pem, zsk_pem in (
                 (14, EC_P384_KSK_PEM, EC_P384_ZSK_PEM),
                 (15, ED25519_KSK_PEM, ED25519_ZSK_PEM),
-                (16, ED448_KSK_PEM, ED448_ZSK_PEM)):
+                (16, ED448_KSK_PEM, ED448_ZSK_PEM),
+                (23, GOST_KSK_PEM, GOST_ZSK_PEM)):
             kp = os.path.join(td, f'alg{alg}-ksk.pem')
             zp = os.path.join(td, f'alg{alg}-zsk.pem')
             with open(kp, 'w') as f:
@@ -136,8 +138,8 @@ def main():
                 f.write(zsk_pem)
             extra_keys[alg] = (kp, zp)
         manifest = {
-            'description': 'Per-algorithm DNSSEC 7/8/10/13/14/15/16/18/19 failure-zone fixtures',
-            'warning': 'Test-only RSA, ECDSA P-256/P-384, Ed25519, Ed448 and ML-DSA-44 keys; not for production use.',
+            'description': 'Per-algorithm DNSSEC 7/8/10/13/14/15/16/18/19/23 failure-zone fixtures',
+            'warning': 'Test-only RSA, ECDSA P-256/P-384, Ed25519, Ed448, ML-DSA-44 and GOST R 34.10-2012 keys; not for production use.',
             'base_time': args.base_time,
             'inception': inc,
             'expiration': exp,
@@ -145,7 +147,7 @@ def main():
             'signer_sha256': hashlib.sha256(open(SIGNER, 'rb').read()).hexdigest(),
             'scenarios': {},
         }
-        for alg in (7, 8, 10, 13, 14, 15, 16, 18, 19):
+        for alg in (7, 8, 10, 13, 14, 15, 16, 18, 19, 23):
             alg_dir = os.path.join(args.out_dir, f'alg{alg}')
             os.makedirs(alg_dir, exist_ok=True)
             if alg in (7, 8, 10):
@@ -170,7 +172,7 @@ def main():
                        '--inception', inc, '--expiration', exp,
                        '--now', args.base_time,
                        '--work-dir', td]
-                if alg in (18, 19):
+                if alg in (18, 19, 23):
                     cmd += ['--deterministic', '--seed-hex', TREE_SEED]
                 cmd += ['--quiet']
                 if 'fault' in opts:

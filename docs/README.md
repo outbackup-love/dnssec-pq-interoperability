@@ -13,6 +13,6 @@ Start with [`../README.md`](../README.md) for the tools and quick start.
 | [`TEST-ZONES.md`](TEST-ZONES.md) | Public `sk8scott.love` zones, live application records and resolver classes. |
 | [`ROLLOVER.md`](ROLLOVER.md) | Rollover tools, stage model, cache behaviour and retired zone. |
 | [`ZONEMD.md`](ZONEMD.md) | RFC 8976 ZONEMD support and commands. |
-| [`PATCHES.md`](PATCHES.md) | Verisign fork patches and verification notes. |
+| [`PATCHES.md`](PATCHES.md) | MTL, ldns, NSD, Unbound and algorithm-23 patches and verification notes. |
 | [`../BUILD.md`](../BUILD.md) | Requirements, build steps and patched-stack commands. |
 | [`../CLAIMS.md`](../CLAIMS.md) | Demonstrated capabilities and explicit non-claims. |

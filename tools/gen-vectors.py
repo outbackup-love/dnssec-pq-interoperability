@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generate deterministic algorithm 18/19 known-answer vectors.
+"""Generate known-answer vectors for algorithms 7, 8, 10, 13-16, 18, 19 and 23.
 
-Uses a fixed test-only ML-DSA-44 key seed and OpenSSL deterministic signing.
-The test key seed and signing seed are public test material; do not use them
-for any real zone.
+Uses fixed test-only ML-DSA-44 and GOST key material, OpenSSL deterministic
+ML-DSA signing and seeded test nonces for algorithm 23. The test keys and
+signing seeds are public test material; do not use them for any real zone.
 """
 import argparse
 import base64
@@ -26,6 +26,7 @@ from test_ec_keys import (
     EC_P256_KSK_PEM, EC_P256_ZSK_PEM, EC_P384_KSK_PEM, EC_P384_ZSK_PEM,
     ED25519_KSK_PEM, ED25519_ZSK_PEM, ED448_KSK_PEM, ED448_ZSK_PEM,
 )
+from test_gost_keys import GOST_KSK_PEM, GOST_ZSK_PEM
 
 
 def load_signer():
@@ -640,6 +641,162 @@ def main():
                       'DNSSEC algorithm 16 (Ed448) known-answer vectors',
                       'Test-only Ed448 private keys in tools/test_ec_keys.py; not for production use.',
                       ['RFC 8080', 'RFC 8032'], ED448_KSK_PEM, ED448_ZSK_PEM)
+
+        # Algorithm 23 (GOST R 34.10-2012 / Streebog-256, RFC 9558).
+        gost_kp = os.path.join(td2, 'alg23-ksk.pem')
+        gost_zp = os.path.join(td2, 'alg23-zsk.pem')
+        open(gost_kp, 'w').write(GOST_KSK_PEM)
+        open(gost_zp, 'w').write(GOST_ZSK_PEM)
+        gost_signed = os.path.join(args.out_dir, 'vector.test.alg23.signed')
+        gost_ds = os.path.join(args.out_dir, 'vector.test.alg23.ds')
+        run([sys.executable, SIGNER, zone_path, '--algorithm', '23',
+             '--ksk', gost_kp, '--zsk', gost_zp,
+             '--out', gost_signed, '--ds-out', gost_ds,
+             '--inception', INCEPTION, '--expiration', EXPIRATION,
+             '--work-dir', td2, '--deterministic', '--seed-hex', TREE_SEED,
+             '--quiet'])
+        recs23, sigs23 = parse_signed_zone(gost_signed)
+        gost_keys = {}
+        for role, path, flags in [('ksk', gost_kp, 257), ('zsk', gost_zp, 256)]:
+            pub = mod.load_key(path, 23)
+            rdata = struct.pack('>HBB', flags, 3, 23) + pub
+            gost_keys[role] = {
+                'role': role, 'flags': flags,
+                'public_key_hex': pub.hex(),
+                'public_key_base64': base64.b64encode(pub).decode('ascii'),
+                'dnskey_rdata_hex': rdata.hex(),
+                'key_tag': mod.key_tag(rdata),
+                'ds_sha256_hex': hashlib.sha256(
+                    mod.wire_name('vector.test.') + rdata).hexdigest().upper(),
+                'ds_gost12_256_hex': mod._gost.streebog(
+                    mod.wire_name('vector.test.') + rdata, 32).hex().upper(),
+            }
+        # RFC 6986 vectors are printed least-significant byte first; the
+        # standard library/OpenSSL byte order is the byte reverse of the RFC
+        # message and digest display.
+        rfc6986_m1_rfc = ('32313039383736353433323130393837'
+                          '36353433323130393837363534333231'
+                          '30393837363534333231303938373635'
+                          '343332313039383736353433323130')
+        rfc6986_m2_rfc = ('fbe2e5f0eee3c820fbeafaebef20fffb'
+                          'f0e1e0f0f520e0ed20e8ece0ebe5f0f2'
+                          'f120fff0eeec20f120faf2fee5e2202c'
+                          'e8f6f3ede220e8e6eee1e8f0f2d1202c'
+                          'e8f0f2e5e220e5d1')
+        m1 = bytes.fromhex(rfc6986_m1_rfc)[::-1]
+        m2 = bytes.fromhex(rfc6986_m2_rfc)[::-1]
+        rfc6986 = {
+            'note': 'RFC 6986 prints vectors least-significant byte first; standard output is the byte reverse of the printed hash.',
+            'm1_standard_hex': m1.hex(),
+            'm1_256_standard_hex': mod._gost.streebog(m1, 32).hex(),
+            'm1_256_rfc_printed_hex': mod._gost.streebog(m1, 32)[::-1].hex(),
+            'm1_512_standard_hex': mod._gost.streebog(m1, 64).hex(),
+            'm1_512_rfc_printed_hex': mod._gost.streebog(m1, 64)[::-1].hex(),
+            'm2_standard_hex': m2.hex(),
+            'm2_256_standard_hex': mod._gost.streebog(m2, 32).hex(),
+            'm2_256_rfc_printed_hex': mod._gost.streebog(m2, 32)[::-1].hex(),
+            'm2_512_standard_hex': mod._gost.streebog(m2, 64).hex(),
+            'm2_512_rfc_printed_hex': mod._gost.streebog(m2, 64)[::-1].hex(),
+        }
+        # RFC 7091 section 7 test example (512-bit test curve, decimal/hex).
+        rfc7091 = {
+            'reference': 'RFC 7091 section 7',
+            'p_hex': '8000000000000000000000000000000000000000000000000000000000000431',
+            'a_hex': '07',
+            'b_hex': '5fbff498aa938ce739b8e022fbafef40563f6e6a3472fc2a514c0ce9dae23b7e',
+            'q_hex': '8000000000000000000000000000000150fe8a1892976154c59cfc193accf5b3',
+            'px_hex': '02',
+            'py_hex': '8e2a8a0e65147d4bd6316030e16d19c85c97f0a9ca267122b96abbcea7e8fc8',
+            'd_hex': '7a929ade789bb9be10ed359dd39a72c11b60961f49397eee1d19ce9891ec3b28',
+            'qx_hex': '7f2b49e270db6d90d8595bec458b50c58585ba1d4e9b788f6689dbd8e56fd80b',
+            'qy_hex': '26f1b489d6701dd185c8413a977b3cbbaf64d1c593d26627dffb101a87ff77da',
+            'e_hex': '2dfbc1b372d89a1188c09c52e0eec61fce52032ab1022e8e67ece6672b043ee5',
+            'k_hex': '77105c9b20bcd3122823c8cf6fcc7b956de33814e95b7fe64fed924594dceab3',
+            'cx_hex': '41aa28d2f1ab148280cd9ed56feda41974053554a42767b83ad043fd39dc0493',
+            'cy_hex': '489c375a9941a3049e33b34361dd204172ad98c3e5916de27695d22a61fae46e',
+            'r_hex': '41aa28d2f1ab148280cd9ed56feda41974053554a42767b83ad043fd39dc0493',
+            's_hex': '1456c64ba4642a1653c235a98a60249bcd6d3f746b631df928014f6c5bf9c40',
+        }
+        # RFC 9558 sections 2.2, 3.1 and 4.1.
+        rfc9558_priv_b64 = ('MD4CAQAwFwYIKoUDBwEBAQEwCwYJKoUDBwECAQEBBCD/Mw9o6R5lQHJ13'
+                            'jz0W+C1tdsS4W7RJn04rk9MGJq3Hg==')
+        rfc9558_priv_der = base64.b64decode(rfc9558_priv_b64)
+        rfc9558_pub_b64 = ('XGiiHlKUJd5fSeAK5O3L4tUNCPxs4pGqum6wKbqjdkqu'
+                           'IQ8nOXrilXZ9HcY8b2AETkWrtWHfwvJD4twPPJFQSA==')
+        rfc9558_ksk_b64 = ('p8Req8DLJOfPymO5vExuK4gCcihF5N1YL7veCJ47av+w'
+                           'h/qs9yJpD064k02rYUHfWnr7IjvJlbn3Z0sTZe9GRQ==')
+        rfc9558_pub = base64.b64decode(rfc9558_pub_b64)
+        rfc9558_sig_b64 = ('EuLO0Qpn6zT1pzj9T2H5AWjcgzfmjNiK/vj811bExa0V'
+                           'HMOVD9ma8rpf0B+D+V4Q0CWu1Ayzu+H/SyndnOWGxw==')
+        rfc9558_sig = base64.b64decode(rfc9558_sig_b64)
+        rfc9558_rr = {'owner': 'example.', 'ttl': 600, 'type': 'MX',
+                      'rdata': ['10', 'mail.example.']}
+        rfc9558_rsig = {
+            'owner': 'example.', 'ttl': 600, 'type': 'RRSIG',
+            'covered': 'MX', 'alg': 23, 'labels': 1, 'ottl': 600,
+            'exp': mod.parse_time('20221103123230'),
+            'inc': mod.parse_time('20221006123230'),
+            'tag': 47355, 'signer': 'example.',
+        }
+        rfc9558_msg = mod.signed_message([rfc9558_rr], rfc9558_rsig)
+        rfc9558_ksk_rdata = struct.pack('>HBB', 257, 3, 23) + base64.b64decode(rfc9558_ksk_b64)
+        rfc9558_zsk_rdata = struct.pack('>HBB', 256, 3, 23) + rfc9558_pub
+        rfc9558 = {
+            'reference': 'RFC 9558 sections 2.2, 3.1 and 4.1',
+            'private_key_base64': rfc9558_priv_b64,
+            'private_key_der_hex': rfc9558_priv_der.hex(),
+            'zsk_public_key_base64': rfc9558_pub_b64,
+            'zsk_public_key_hex': rfc9558_pub.hex(),
+            'zsk_key_tag': mod.key_tag(rfc9558_zsk_rdata),
+            'ksk_public_key_base64': rfc9558_ksk_b64,
+            'ksk_key_tag': mod.key_tag(rfc9558_ksk_rdata),
+            'ds_digest_type': 5,
+            'ds_digest_hex': mod._gost.streebog(
+                mod.wire_name('example.') + rfc9558_ksk_rdata, 32).hex(),
+            'owner': 'example.',
+            'type_covered': 'MX',
+            'rdata': '10 mail.example.',
+            'original_ttl': 600,
+            'algorithm': 23,
+            'labels': 1,
+            'inception': mod.parse_time('20221006123230'),
+            'expiration': mod.parse_time('20221103123230'),
+            'key_tag': 47355,
+            'signer': 'example.',
+            'rrsig_rdata_wo_sig_hex': mod.make_rrsig_rdata_wo_sig(rfc9558_rsig).hex(),
+            'signed_message_hex': rfc9558_msg.hex(),
+            'streebog_digest_hex': mod._gost.streebog(rfc9558_msg, 32).hex(),
+            'nonce_hex': '08BBD0CE7CAF3FC1C2503DF30D13ED5DB75EEC44060FA22FB7E29628407C1E34',
+            'signature_base64': rfc9558_sig_b64,
+            'signature_hex': rfc9558_sig.hex(),
+            'signature_s_hex': rfc9558_sig[:32].hex(),
+            'signature_r_hex': rfc9558_sig[32:].hex(),
+        }
+        alg23_vectors = {
+            'format': 'alg23-vectors-v1',
+            'description': 'DNSSEC algorithm 23 (GOST R 34.10-2012 / Streebog-256) known-answer vectors',
+            'generated': '2026-12-16',
+            'warning': 'Test-only GOST R 34.10-2012 private keys in tools/test_gost_keys.py; not for production use. Vector signing uses a deterministic test nonce.',
+            'references': ['RFC 9558', 'RFC 7091', 'RFC 6986', 'RFC 7836', 'RFC 9215'],
+            'openssl': subprocess.run(['openssl', 'version'], capture_output=True,
+                                      text=True).stdout.strip(),
+            'zone': vectors['zone'],
+            'keys': gost_keys,
+            'algorithm23': {
+                'signed_zone': os.path.basename(gost_signed),
+                'ds_file': os.path.basename(gost_ds),
+                'ds_text': open(gost_ds).read(),
+                'rrsigs': [make_vector_rrsig(recs23, r) for r in sigs23 if r['alg'] == 23],
+            },
+            'rfc6986': rfc6986,
+            'rfc7091': rfc7091,
+            'rfc9558': rfc9558,
+        }
+        out_alg23 = os.path.join(args.out_dir, 'alg23-vectors.json')
+        with open(out_alg23, 'w') as f:
+            json.dump(alg23_vectors, f, indent=2, sort_keys=True)
+            f.write('\n')
+        print(out_alg23)
 
 
 if __name__ == '__main__':

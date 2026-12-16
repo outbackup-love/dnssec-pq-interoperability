@@ -1,0 +1,154 @@
+diff --git a/src/sldns/rrdef.h b/src/sldns/rrdef.h
+--- a/src/sldns/rrdef.h
++++ b/src/sldns/rrdef.h
+@@ -399,6 +399,7 @@
+         LDNS_SLH_DSA_SHAKE_128s = PQC_ALGO_SLH_DSA_SHAKE,
+ #endif
+         LDNS_INDIRECT           = 252,
++        LDNS_ECC_GOST12         = 23,  /* RFC 9558 */
+         LDNS_PRIVATEDNS         = 253,
+         LDNS_PRIVATEOID         = 254
+ };
+@@ -412,7 +413,8 @@
+         LDNS_SHA1               = 1,  /* RFC 4034 */
+         LDNS_SHA256             = 2,  /* RFC 4509 */
+         LDNS_HASH_GOST          = 3,  /* RFC 5933 */
+-        LDNS_SHA384             = 4   /* RFC 6605 */
++        LDNS_SHA384             = 4,  /* RFC 6605 */
++        LDNS_HASH_GOST12        = 5   /* RFC 9558 */
+ };
+ typedef enum sldns_enum_hash sldns_hash;
+ 
+diff --git a/src/sldns/wire2str.c b/src/sldns/wire2str.c
+--- a/src/sldns/wire2str.c
++++ b/src/sldns/wire2str.c
+@@ -46,6 +46,7 @@
+ 	{ LDNS_RSASHA256, "RSASHA256"},
+ 	{ LDNS_RSASHA512, "RSASHA512"},
+ 	{ LDNS_ECC_GOST, "ECC-GOST"},
++	{ LDNS_ECC_GOST12, "ECC-GOST12"},
+ 	{ LDNS_ECDSAP256SHA256, "ECDSAP256SHA256"},
+ 	{ LDNS_ECDSAP384SHA384, "ECDSAP384SHA384"},
+ 	{ LDNS_ED25519, "ED25519"},
+@@ -63,6 +64,7 @@
+ 	{ LDNS_SHA256, "SHA256" },
+ 	{ LDNS_HASH_GOST, "HASH-GOST" },
+ 	{ LDNS_SHA384, "SHA384" },
++	{ LDNS_HASH_GOST12, "GOST12-256" },
+ 	{ 0, NULL }
+ };
+ sldns_lookup_table* sldns_hashes = sldns_hashes_data;
+diff --git a/src/sldns/keyraw.c b/src/sldns/keyraw.c
+--- a/src/sldns/keyraw.c
++++ b/src/sldns/keyraw.c
+@@ -97,6 +97,8 @@
+ 	case LDNS_ECC_GOST:
+ 		return 512;
+ #endif
++	case LDNS_ECC_GOST12:
++		return 512;
+ #ifdef USE_ECDSA
+         case LDNS_ECDSAP256SHA256:
+                 return 256;
+diff --git a/src/validator/val_secalgo.c b/src/validator/val_secalgo.c
+--- a/src/validator/val_secalgo.c
++++ b/src/validator/val_secalgo.c
+@@ -80,6 +80,48 @@
+ #ifdef HAVE_OPENSSL_ENGINE_H
+ #include <openssl/engine.h>
+ #endif
++#include <openssl/evp.h>
++#include <openssl/x509.h>
++
++/* GOST R 34.10-2012 / Streebog-256 (RFC 9558) via the OpenSSL gostprov provider. */
++static EVP_MD*
++gost12_md256(void)
++{
++	static EVP_MD* md = NULL;
++	if(!md)
++		md = EVP_MD_fetch(NULL, "md_gost12_256", NULL);
++	return md;
++}
++
++static int
++gost12_ds_digest(unsigned char* data, size_t len, unsigned char* dest)
++{
++	EVP_MD* md = gost12_md256();
++	unsigned char out[EVP_MAX_MD_SIZE];
++	unsigned int outlen = 0;
++	if(!md || !EVP_Digest(data, len, out, &outlen, md, NULL) || outlen != 32)
++		return 0;
++	memmove(dest, out, 32);
++	return 1;
++}
++
++static EVP_PKEY*
++gost12_pkey_raw(unsigned char* key, size_t len)
++{
++	static const unsigned char prefix[32] = {
++		0x30, 0x5e, 0x30, 0x17, 0x06, 0x08, 0x2a, 0x85,
++		0x03, 0x07, 0x01, 0x01, 0x01, 0x01, 0x30, 0x0b,
++		0x06, 0x09, 0x2a, 0x85, 0x03, 0x07, 0x01, 0x02,
++		0x01, 0x01, 0x01, 0x03, 0x43, 0x00, 0x04, 0x40
++	};
++	unsigned char der[32 + 64];
++	const unsigned char* p = der;
++	if(len != 64)
++		return NULL;
++	memmove(der, prefix, sizeof(prefix));
++	memmove(der + sizeof(prefix), key, 64);
++	return d2i_PUBKEY(NULL, &p, (long)sizeof(der));
++}
+ 
+ #if defined(HAVE_OPENSSL_DSA_H) && defined(USE_DSA)
+ #include <openssl/dsa.h>
+@@ -257,6 +299,8 @@
+ 				return 32;
+ 			else	return 0;
+ #endif
++		case LDNS_HASH_GOST12:
++			return gost12_md256() ? 32 : 0;
+ #ifdef USE_ECDSA
+ 		case LDNS_SHA384:
+ 			return SHA384_DIGEST_LENGTH;
+@@ -311,6 +355,10 @@
+ 				return 1;
+ 			break;
+ #endif
++		case LDNS_HASH_GOST12:
++			if(gost12_ds_digest(buf, len, res))
++				return 1;
++			break;
+ #ifdef USE_ECDSA
+ 		case LDNS_SHA384:
+ #ifdef OPENSSL_FIPS
+@@ -397,6 +445,8 @@
+ 		/* we support GOST if it can be loaded */
+ 		return sldns_key_EVP_load_gost_id();
+ #endif
++	case LDNS_ECC_GOST12:
++		return gost12_md256() != NULL;
+ 	default:
+ 		return 0;
+ 	}
+@@ -643,6 +693,20 @@
+ 			}
+ 			break;
+ #endif
++		case LDNS_ECC_GOST12:
++			*evp_key = gost12_pkey_raw(key, keylen);
++			if(!*evp_key) {
++				verbose(VERB_QUERY, "verify: "
++					"gost12_pkey_raw failed");
++				return 0;
++			}
++			*digest_type = gost12_md256();
++			if(!*digest_type) {
++				verbose(VERB_QUERY, "verify: "
++					"EVP_MD_fetch md_gost12_256 failed");
++				return 0;
++			}
++			break;
+ #ifdef USE_ECDSA
+ 		case LDNS_ECDSAP256SHA256:
+ 			*evp_key = sldns_ecdsa2pkey_raw(key, keylen,

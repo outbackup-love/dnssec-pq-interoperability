@@ -1,0 +1,25 @@
+alg23-nsec3.suite.sk8scott.love.	300	IN	SOA	ns1.alg23-nsec3.suite.sk8scott.love. hostmaster.alg23-nsec3.suite.sk8scott.love. 2026121501 300 60 86400 300
+alg23-nsec3.suite.sk8scott.love.	300	IN	NS	ns1.alg23-nsec3.suite.sk8scott.love.
+alg23-nsec3.suite.sk8scott.love.	300	IN	A	192.0.2.10
+alg23-nsec3.suite.sk8scott.love.	300	IN	AAAA	2001:db8::10
+alg23-nsec3.suite.sk8scott.love.	300	IN	TXT	"suite fixture"
+ns1.alg23-nsec3.suite.sk8scott.love.	300	IN	A	192.0.2.53
+www.alg23-nsec3.suite.sk8scott.love.	300	IN	A	192.0.2.80
+alg23-nsec3.suite.sk8scott.love.	300	IN	DNSKEY	257 3 23 dsPvQNvPbgl4maW8IAzX+hREfYNKeXBUVCPQr79i3q8YAIBXfNdM6hoS9iorlGjR4u2jm6ZFxk0dU+Po7lodSQ==
+alg23-nsec3.suite.sk8scott.love.	300	IN	DNSKEY	256 3 23 mzz1hB0HGjzJ3yXxZLX1ZW5oiGRMiWDJvORXulICh3BZMdSnI/u1knzDcuLPgPBVglJoR4xUUjDiepgNeGytBw==
+0ebm8529js2nh9j3k0jpt7ba3jjp2o0v.alg23-nsec3.suite.sk8scott.love.	300	IN	NSEC3	1 0 0 - t52vqj35qce33tme2756n0k7bpqrbmo5 A NS SOA TXT AAAA RRSIG DNSKEY NSEC3PARAM
+t52vqj35qce33tme2756n0k7bpqrbmo5.alg23-nsec3.suite.sk8scott.love.	300	IN	NSEC3	1 0 0 - tfushlfuerid18tee89qhpikkq00fu45 A RRSIG
+tfushlfuerid18tee89qhpikkq00fu45.alg23-nsec3.suite.sk8scott.love.	300	IN	NSEC3	1 0 0 - 0ebm8529js2nh9j3k0jpt7ba3jjp2o0v A RRSIG
+alg23-nsec3.suite.sk8scott.love.	300	IN	NSEC3PARAM	1 0 0 -
+alg23-nsec3.suite.sk8scott.love.	300	IN	RRSIG	A 23 4 300 20270114000000 20261215000000 51256 alg23-nsec3.suite.sk8scott.love. AVr7lNhvbgmK1+At1Fu6QfJrVZWhKRx5obTQGj7sbngkvMC3a7eShm0d5r1XoPLxS/wRbPaU7XhxBS0SJKchQg==
+alg23-nsec3.suite.sk8scott.love.	300	IN	RRSIG	NS 23 4 300 20270114000000 20261215000000 51256 alg23-nsec3.suite.sk8scott.love. FvlSNDilZchOULdZ0GqD5hCh6Ma66sGy7VST3OEuPZMt7pdtOddUlwSQUCtyYGpikYKFNVxzofFc5tgiM7t/OQ==
+alg23-nsec3.suite.sk8scott.love.	300	IN	RRSIG	SOA 23 4 300 20270114000000 20261215000000 51256 alg23-nsec3.suite.sk8scott.love. FMf1sbNrmTICGv0Hyd6GMsqFOA1c0MbqfZTQaEVAGasrW6oQzymnMWmpfBWxQ0wnzXbpq4BxtYdgHS2eR4Wvog==
+alg23-nsec3.suite.sk8scott.love.	300	IN	RRSIG	TXT 23 4 300 20270114000000 20261215000000 51256 alg23-nsec3.suite.sk8scott.love. P1ZB97Bbe0IFPSFiWCPStU752H9jQatWmck2nCadZDkcNyZJbIqJdb/qDu/McjRMkASzY5sAZ2nuDGAOsAeTCw==
+alg23-nsec3.suite.sk8scott.love.	300	IN	RRSIG	AAAA 23 4 300 20270114000000 20261215000000 51256 alg23-nsec3.suite.sk8scott.love. EPrFVJsbhgybUrafXotlnjTCLymh6Tyf+NH4N4J8rowgHDrGSIk/bw/oNS2s4tzqZdq11gLWuCfoHKeTH12W4w==
+alg23-nsec3.suite.sk8scott.love.	300	IN	RRSIG	DNSKEY 23 4 300 20270114000000 20261215000000 57478 alg23-nsec3.suite.sk8scott.love. Ax9dyWqOdFvucO4noOp3fvVnw0qZB5QI30cSmYvcypAx5g+DqnkQFS0N58duTP/2rgBoC6pN9yVScbjXs4Gmbw==
+alg23-nsec3.suite.sk8scott.love.	300	IN	RRSIG	NSEC3PARAM 23 4 300 20270114000000 20261215000000 51256 alg23-nsec3.suite.sk8scott.love. HfYiJpIquZG+M4nfhzyg7d4SN8vX+779M7t91a7uh2MsKQaWuSN63FgofZTo9RLUuY2ubTj8QFOGpo36Wm4HEg==
+0ebm8529js2nh9j3k0jpt7ba3jjp2o0v.alg23-nsec3.suite.sk8scott.love.	300	IN	RRSIG	NSEC3 23 5 300 20270114000000 20261215000000 51256 alg23-nsec3.suite.sk8scott.love. H1k1mMFbWPy0JdvE5fvCVrza7YaUx8yoCuOyFOOVEAAUhkr3JShM8yt61JULkbsRi7lnuZkzwMpABx47rI7kBw==
+ns1.alg23-nsec3.suite.sk8scott.love.	300	IN	RRSIG	A 23 5 300 20270114000000 20261215000000 51256 alg23-nsec3.suite.sk8scott.love. L6ps9CJ3n6Ia/h60Hg+H2Rw4/LVC6P0bCca1EvkpW+422LYaU9aidjS9pPL2vNppoehia97yJhkYrjcanDbuQQ==
+t52vqj35qce33tme2756n0k7bpqrbmo5.alg23-nsec3.suite.sk8scott.love.	300	IN	RRSIG	NSEC3 23 5 300 20270114000000 20261215000000 51256 alg23-nsec3.suite.sk8scott.love. BNjgd0GXVQ65fzKi5yFfVUbhso7r+RCfqUzObGSX0W8OblLaZutrqY1iFfXF38Tg/7eUU6BtC+HHYtMZlHGJpw==
+tfushlfuerid18tee89qhpikkq00fu45.alg23-nsec3.suite.sk8scott.love.	300	IN	RRSIG	NSEC3 23 5 300 20270114000000 20261215000000 51256 alg23-nsec3.suite.sk8scott.love. MaWYTKkmywLRu9OnOFep6X7MLII/cM9NsKDL9YGHB9s8kk3zuukEBDw09NvoB++Zvfhw2JfF3AdRXY0yFKfd3g==
+www.alg23-nsec3.suite.sk8scott.love.	300	IN	RRSIG	A 23 5 300 20270114000000 20261215000000 51256 alg23-nsec3.suite.sk8scott.love. FWTgs6CgvEkk3Q/eKskoXurcKVBD6QnYd/h+AemnUHk0nDAmLzqzIMpP5jyoW2tPeleSERHgBwRcCdU05nXHxg==

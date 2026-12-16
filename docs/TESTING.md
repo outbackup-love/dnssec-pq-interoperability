@@ -6,24 +6,24 @@ Commands run from the repository root and write only to the supplied `--work-dir
 
 | Suite | Command | Result | Scope |
 |---|---|---|---|
-| Vectors | `python3 tools/verify-vectors.py fixtures/vectors/alg<N>-vectors.json --work-dir ./work` | Per-algorithm counts in `docs/ALGORITHMS.md` | Keys, DNSKEY/DS, cSHAKE and Merkle paths, every RRSIG. |
-| Assay regression | `python3 tests/test-assay.py --work-dir ./work/assay-tests` | 35 checks | Strict parser rejection, DNSKEY/RRSIG semantics, coverage, key-id binding, CDS/CDNSKEY round trip, ZONEMD apex handling, NSEC/NSEC3 denial chains, RFC 9824 compact denial. |
+| Vectors | `python3 tools/verify-vectors.py fixtures/vectors/alg<N>-vectors.json --work-dir ./work` | Per-algorithm counts in `docs/ALGORITHMS.md` | Keys, DNSKEY/DS, cSHAKE, Merkle paths, RFC vectors and every RRSIG. |
+| Assay regression | `python3 tests/test-assay.py --work-dir ./work/assay-tests` | 37 checks | Strict parser rejection, DNSKEY/RRSIG semantics, coverage, key-id binding, CDS/CDNSKEY round trip, ZONEMD apex handling, NSEC/NSEC3 denial chains, RFC 9824 compact denial. |
 | Service-auth records | `python3 tests/test-service-auth.py --work-dir ./work/service-auth` | 28 base; 29 with `--bind-bin`; 30 with `--bind-bin` and `--ldns-verify` | TLSA, SMIMEA, SSHFP, OPENPGPKEY, CERT, DNAME, NAPTR, URI, HINFO, RP, HTTPS, SVCB; exact wire bytes and malformed input rejection. |
 | New and operational records | `python3 tests/test-new-records.py --work-dir ./work/new-records` | 46 checks | LOC, APL, IPSECKEY, HIP, DHCID, CSYNC, DSYNC, DELEG/DELEGPARAM, RESINFO, AMTRELAY, EUI48/EUI64 and compact denial. |
 | RFC 9980 OpenPGPKEY | `python3 tests/test-openpgp-rfc9980.py --work-dir ./work/openpgp-rfc9980` | 6 checks | OpenPGP v6 packet versions, RFC 9980 algorithm IDs, key lengths, fingerprints, issuer fingerprints and signed fixture. |
-| Algorithm fixtures | `python3 tools/validate-fixtures.py --nsd <patched-nsd> --unbound <patched-unbound> --work-dir ./work/fixtures --report ./fixtures-report.json` | 90 scenarios, 0 failed | Ten failure scenarios for each of 7, 8, 10, 13, 14, 15, 16, 18 and 19. |
+| Algorithm fixtures | `python3 tools/validate-fixtures.py --nsd <patched-nsd> --unbound <patched-unbound> --work-dir ./work/fixtures --report ./fixtures-report.json` | 100 scenarios, 0 failed | Ten failure scenarios for each of 7, 8, 10, 13, 14, 15, 16, 18, 19 and 23. |
 | Policy fixtures | `python3 tools/validate-policy-fixtures.py --nsd <patched-nsd> --unbound <patched-unbound> --work-dir ./work/policy --report ./policy-report.json` | 11 scenarios, 0 failed | Mixed algorithms with `harden-algo-downgrade` on and off. |
 | Rollover fixtures | `python3 tools/rollover-lab/validate-rollover-stages.py --nsd <stock-nsd> --unbound <patched-unbound> --work-dir ./work/rollover --report ./rollover-report.json` | 6 stages, 0 failed | KSK rollover stages `s0` to `s5`. |
 | Differential checks | `python3 tests/differential.py --work-dir ./work/diff --bind-bin <bind-root> --liboqs <liboqs.so> --ldns-verify <ldns-verify-zone>` | 21 checks with all optional tools | Python cryptography, liboqs, BIND and patched ldns comparisons. |
 | Operational suite | `python3 tests/operational-suite.py --work-dir ./work/operational --nsd <patched-nsd> --unbound <patched-unbound> --stock-unbound <stock-unbound>` | 129 local checks | Real NSD and validating Unbound with algorithms 13+18+19: every type over TCP with AD and RRSIG, wire bytes, stock Unbound algorithm-13 path, UDP truncation and TCP fallback, NSEC NXDOMAIN, corrupt LOC RRSIG negative control. |
 | Live application checks | `python3 tests/live-application-checks.py --work-dir ./work/live-app --report ./live-app.txt` | 122 checks | Live suite zones through patched Unbound: AD and RRSIG, HTTPS/SMTP/IMAPS DANE and certificate SPKI, MX/CAA/HTTPS, SSHFP against ssh-keyscan, SMIMEA against S/MIME certificate, OPENPGPKEY with `sq`, GnuPG DANE lookup, OpenSSH VerifyHostKeyDNS. |
 | Live compact denial | `python3 tests/live-nxname-checks.py --report ./nxname.txt` | 13 checks | `nxname.thirteen.sk8scott.love`: authoritative compact NSEC NXNAME response, resolver AD for parent DS, DNSKEY, SOA, positive A and compact NODATA, explicit NXNAME FORMERR, public resolver observations captured in the report. |
-| CI | `.github/workflows/ci.yml` | Offline jobs | Builds pinned OpenSSL 3.5.3, runs vectors, regression checks, service-auth, new-record, RFC 9980 and mixed-algorithm checks. |
+| CI | `.github/workflows/ci.yml` | Offline jobs | Builds pinned OpenSSL 3.5.3, runs vectors for all supported algorithms including algorithm 23, regression checks, service-auth, new-record, RFC 9980 and mixed-algorithm checks. |
 
 ## Fixtures
 
 - `fixtures/vectors/`: known-answer vectors and signed vector zones. See `fixtures/vectors/README.md`.
-- `fixtures/algorithms/`: ten per-algorithm failure scenarios across algorithms 7, 8, 10, 13, 14, 15, 16, 18 and 19. See `fixtures/algorithms/README.md`.
+- `fixtures/algorithms/`: ten per-algorithm failure scenarios across algorithms 7, 8, 10, 13, 14, 15, 16, 18, 19 and 23. See `fixtures/algorithms/README.md`.
 - `fixtures/policy/`: 11 mixed-algorithm policy scenarios. See `fixtures/policy/README.md`.
 - `fixtures/rollover-lab/`: six KSK rollover stages and validation report. See `tools/rollover-lab/README.md`.
 - `fixtures/compact-denial/`: RFC 9824 NSEC and NSEC3 response fixtures. See `fixtures/compact-denial/README.md`.
@@ -44,6 +44,7 @@ Zone names use `.suite.sk8scott.love.` so Unbound does not answer from its built
 | `evidence/alg19-resolver-matrix-20261215/`, `alg19-resolver-matrix-20261215-refresh/` | Resolver matrices. |
 | `evidence/alg19-rollover19-public-20261215/`, `alg19-rollover19-cycle-20261215/` | Retired rollover19 baseline and S1 to S5 capture. |
 | `evidence/alg19-zonemd-20261215/`, `alg19-public-fixtures-zonemd-20261215/` | ZONEMD checks and signed fixture snapshots. |
+| `evidence/alg23-rfc9558-20261216/` | Algorithm 23 RFC vectors, OpenSSL `gostprov` cross-check, patched Unbound validation and fixture count. |
 | `evidence/algorithm-support-20261216/`, `cds-cdnskey-20261215/` | Algorithm vectors and fixtures; CDS/CDNSKEY offline and lab checks. |
 | `evidence/differential-20261216/`, `denial-proofs-20261216/` | Differential suite, service-auth tests and denial verification. |
 | `evidence/new-record-standards-20261216/` | New-record checks, compact-denial tests and RFC 9980 fixture checks. |

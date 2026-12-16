@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the deterministic algorithm 18/19 vector file with OpenSSL."""
+"""Verify known-answer vectors for algorithms 7, 8, 10, 13-16, 18, 19 and 23."""
 import argparse
 import base64
 import hashlib
@@ -113,6 +113,147 @@ def eddsa_verify(pub, msg, sig, td, alg):
     p = subprocess.run(['openssl', 'pkeyutl', '-verify', '-pubin', '-inkey', pp,
                         '-rawin', '-in', mf, '-sigfile', sf], capture_output=True)
     return p.returncode == 0
+
+
+
+def verify_alg23(d, args, td):
+    g = mod._gost
+    checks = 0
+    for role, k in d['keys'].items():
+        pub = bytes.fromhex(k['public_key_hex'])
+        assert len(pub) == 64
+        assert base64.b64decode(k['public_key_base64']) == pub
+        g.gost_public_point(pub)
+        rdata = struct.pack('>HBB', k['flags'], 3, 23) + pub
+        assert rdata.hex() == k['dnskey_rdata_hex']
+        assert mod.key_tag(rdata) == k['key_tag']
+        ds_sha = hashlib.sha256(mod.wire_name(d['zone']['apex']) + rdata).hexdigest().upper()
+        assert ds_sha == k['ds_sha256_hex']
+        ds_gost = g.streebog(mod.wire_name(d['zone']['apex']) + rdata, 32).hex().upper()
+        assert ds_gost == k['ds_gost12_256_hex']
+        checks += 7
+
+    # RFC 6986 sections 10.1 and 10.2 (printed least-significant byte first).
+    rfc6986 = d['rfc6986']
+    rfc_printed = {
+        'm1_256_rfc_printed_hex': '00557be5e584fd52a449b16b0251d05d27f94ab76cbaa6da890b59d8ef1e159d',
+        'm1_512_rfc_printed_hex': ('486f64c1917879417fef082b3381a4e211c324f074654c38823a7b76f830ad00'
+                                   'fa1fbae42b1285c0352f227524bc9ab16254288dd6863dccd5b9f54a1ad0541b'),
+        'm2_256_rfc_printed_hex': '508f7e553c06501d749a66fc28c6cac0b005746d97537fa85d9e40904efed29d',
+        'm2_512_rfc_printed_hex': ('28fbc9bada033b1460642bdcddb90c3fb3e56c497ccd0f62b8a2ad4935e85f03'
+                                   '7613966de4ee00531ae60f3b5a47f8dae06915d5f2f194996fcabf2622e6881e'),
+    }
+    for mkey, size, outkey in (
+            ('m1_standard_hex', 32, 'm1_256_rfc_printed_hex'),
+            ('m1_standard_hex', 64, 'm1_512_rfc_printed_hex'),
+            ('m2_standard_hex', 32, 'm2_256_rfc_printed_hex'),
+            ('m2_standard_hex', 64, 'm2_512_rfc_printed_hex')):
+        digest = g.streebog(bytes.fromhex(rfc6986[mkey]), size)
+        assert digest[::-1].hex() == rfc_printed[outkey]
+        assert rfc6986[outkey] == rfc_printed[outkey]
+        checks += 1
+
+    # RFC 7091 section 7 test curve and signature example.
+    r71 = d['rfc7091']
+    p = int(r71['p_hex'], 16)
+    a = int(r71['a_hex'], 16)
+    b = int(r71['b_hex'], 16)
+    q = int(r71['q_hex'], 16)
+    px = int(r71['px_hex'], 16)
+    py = int(r71['py_hex'], 16)
+    dval = int(r71['d_hex'], 16)
+    qx = int(r71['qx_hex'], 16)
+    qy = int(r71['qy_hex'], 16)
+    e = int(r71['e_hex'], 16)
+    k = int(r71['k_hex'], 16)
+    assert g._point_on_curve(px, py, p, a, b)
+    assert g._point_affine(g._point_mul(dval, (px, py), p, a), p) == (qx, qy)
+    cx, cy = g._point_affine(g._point_mul(k, (px, py), p, a), p)
+    assert (cx, cy) == (int(r71['cx_hex'], 16), int(r71['cy_hex'], 16))
+    r = cx % q
+    ss = (r * dval + k * e) % q
+    assert r == int(r71['r_hex'], 16)
+    assert ss == int(r71['s_hex'], 16)
+    v = pow(e, -1, q)
+    z1 = ss * v % q
+    z2 = (-r * v) % q
+    c = g._point_affine(g._point_add(g._point_mul(z1, (px, py), p, a),
+                                      g._point_mul(z2, (qx, qy), p, a), p, a), p)
+    assert c[0] % q == r
+    checks += 6
+
+    # RFC 9558 sections 2.2, 3.1, 4.1 and RFC 6986 DS digest type 5.
+    r95 = d['rfc9558']
+    rfc9558_pub_b64 = ('XGiiHlKUJd5fSeAK5O3L4tUNCPxs4pGqum6wKbqjdkqu'
+                       'IQ8nOXrilXZ9HcY8b2AETkWrtWHfwvJD4twPPJFQSA==')
+    rfc9558_ksk_b64 = ('p8Req8DLJOfPymO5vExuK4gCcihF5N1YL7veCJ47av+w'
+                       'h/qs9yJpD064k02rYUHfWnr7IjvJlbn3Z0sTZe9GRQ==')
+    rfc9558_sig_b64 = ('EuLO0Qpn6zT1pzj9T2H5AWjcgzfmjNiK/vj811bExa0V'
+                       'HMOVD9ma8rpf0B+D+V4Q0CWu1Ayzu+H/SyndnOWGxw==')
+    rfc9558_msg_hex = ('000f1701000002586363b4de633ecadeb8fb076578616d706c6500'
+                       '076578616d706c6500000f0001000002580010000a046d61696c076578616d706c6500')
+    assert r95['private_key_base64'] == ('MD4CAQAwFwYIKoUDBwEBAQEwCwYJKoUDBwECAQEBBCD/Mw9o6R5lQHJ13'
+                                         'jz0W+C1tdsS4W7RJn04rk9MGJq3Hg==')
+    d_priv = g.gost_private_from_der(bytes.fromhex(r95['private_key_der_hex']))
+    pub = g.gost_public_key(d_priv)
+    assert base64.b64encode(pub).decode('ascii') == rfc9558_pub_b64
+    assert r95['zsk_public_key_base64'] == rfc9558_pub_b64
+    zsk_rdata = struct.pack('>HBB', 256, 3, 23) + pub
+    assert mod.key_tag(zsk_rdata) == 47355 == r95['zsk_key_tag']
+    ksk_pub = base64.b64decode(rfc9558_ksk_b64)
+    ksk_rdata = struct.pack('>HBB', 257, 3, 23) + ksk_pub
+    assert mod.key_tag(ksk_rdata) == 29468 == r95['ksk_key_tag']
+    assert r95['ksk_public_key_base64'] == rfc9558_ksk_b64
+    ds = g.streebog(mod.wire_name('example.') + ksk_rdata, 32).hex()
+    assert ds == '6033725b0ccfc05d1e9d844d49c6cf890b13d5eac9439189947d5db6c8d1c1ec'
+    assert r95['ds_digest_hex'] == ds and r95['ds_digest_type'] == 5
+    checks += 6
+    rr = {'owner': r95['owner'], 'ttl': r95['original_ttl'], 'type': 'MX',
+          'rdata': r95['rdata'].split()}
+    rsig = {
+        'owner': r95['owner'], 'ttl': r95['original_ttl'], 'type': 'RRSIG',
+        'covered': r95['type_covered'], 'alg': r95['algorithm'],
+        'labels': r95['labels'], 'ottl': r95['original_ttl'],
+        'exp': r95['expiration'], 'inc': r95['inception'],
+        'tag': r95['key_tag'], 'signer': r95['signer'],
+    }
+    msg = mod.signed_message([rr], rsig)
+    assert mod.make_rrsig_rdata_wo_sig(rsig).hex() == r95['rrsig_rdata_wo_sig_hex']
+    assert msg.hex() == rfc9558_msg_hex == r95['signed_message_hex']
+    digest = g.streebog(msg, 32)
+    assert digest.hex() == 'dcb6fb2142ca449cfbfeacd745feca204f9b0f8e5c8a9b898f1b5df7204a9b00'
+    assert digest.hex() == r95['streebog_digest_hex']
+    rfc_k = int('8BBD0CE7CAF3FC1C2503DF30D13ED5DB75EEC44060FA22FB7E29628407C1E34', 16)
+    assert int(r95['nonce_hex'], 16) == rfc_k
+    exact_sig = g.gost_sign_digest(digest, d_priv, rfc_k)
+    assert exact_sig is not None
+    assert exact_sig.hex() == r95['signature_hex']
+    assert base64.b64encode(exact_sig).decode('ascii') == rfc9558_sig_b64
+    assert r95['signature_s_hex'] == exact_sig[:32].hex()
+    assert r95['signature_r_hex'] == exact_sig[32:].hex()
+    ok, out = g.gost_verify(msg, pub, exact_sig)
+    assert ok, out
+    bad, _ = g.gost_verify(msg, pub, exact_sig[32:] + exact_sig[:32])
+    assert not bad
+    checks += 9
+
+    pub_by_role = {role: bytes.fromhex(k['public_key_hex'])
+                   for role, k in d['keys'].items()}
+    for r in d['algorithm23']['rrsigs']:
+        role = 'ksk' if r['type_covered'] == 'DNSKEY' else 'zsk'
+        pub = pub_by_role[role]
+        msg = bytes.fromhex(r['signed_message_hex'])
+        rrsig_rdata = bytes.fromhex(r['rrsig_rdata_wo_sig_hex'])
+        assert msg.startswith(rrsig_rdata)
+        sig = base64.b64decode(r['signature_base64'])
+        assert r['algorithm'] == 23
+        assert sig.hex() == r['signature_hex']
+        assert len(sig) == 64
+        ok, out = g.gost_verify(msg, pub, sig)
+        assert ok, f"alg23 signature failed: {r['owner']} {r['type_covered']}: {out}"
+        checks += 4
+    print(f'PASS {checks} checks: {args.vectors}')
+    return 0
 
 
 def verify_alg13(d, args, td):
@@ -418,6 +559,8 @@ def main():
         td_obj = tempfile.TemporaryDirectory(prefix='alg13-verify-', dir=args.work_dir)
         with td_obj as td:
             return verify_alg13(d, args, td)
+    if d.get('format') == 'alg23-vectors-v1':
+        return verify_alg23(d, args, None)
     if d.get('format') in ('alg7-vectors-v1', 'alg10-vectors-v1'):
         td_obj = tempfile.TemporaryDirectory(prefix='alg-rsa-verify-', dir=args.work_dir)
         with td_obj as td:
