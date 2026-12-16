@@ -158,7 +158,8 @@ Output reports each record as `VALID` or `INVALID` with reasons, followed by rec
 
 ## Showme helper scripts
 
-- `mint/gen-showme-zone.py --origin <apex> -o <zone>` generates the full record-suite unsigned zone (all 38 input types, RFC 9980 OPENPGPKEY payload).
+- `mint/gen-showme-zone.py --origin <apex> -o <zone>` generates the full record-suite unsigned zone (all 38 input types, RFC 9980 OPENPGPKEY payload). `--app-profile <json>` appends application records and supports `replace` by `OWNER TYPE` and per-zone `zone_lines`.
+- `mint/compact-auth-server.py --zone-file <signed> --zsk <pem> --origin <apex> [--address <ip>] [--port 53]` runs an RFC 9824 compact-denial NSEC authoritative responder with on-demand ZSK signing; explicit NXNAME queries return FORMERR.
 - `mint/to-nsd-generic.py <signed-zone> -o <nsd-zone>` converts non-structural RRsets to RFC 3597 `TYPE<code> \# <len> <hex>` presentation for NSD 4.10.1, preserving exact signed wire RDATA; RRSIG covered types and NSEC/NSEC3 bitmaps use `TYPE<code>` only for types NSD does not know.
 - `mint/to-ldns-input.py <named-unsigned-zone> -o <zone>` converts a named unsigned zone into RFC 3597 generic input for patched `ldns-signzone`, keeping SOA/NS/CNAME/DNAME native. Assay and ZONEMD parse generic `TYPE<code> \# ...` records produced by ldns-signzone. `gen-showme-zone.py --ldns-ksk <key>` computes apex CDS/CDNSKEY from ldns/BIND `.key` KSK files.
 - `tests/operational-suite.py --nsd <patched-nsd> --unbound <patched-unbound> [--stock-unbound <stock-unbound>] --work-dir <work>` runs the real NSD/Unbound suite.

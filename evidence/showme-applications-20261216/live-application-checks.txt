@@ -1,0 +1,45 @@
+PASS thirteen.sk8scott.love A/MX/CAA/HTTPS AD+RRSIG
+PASS thirteen.sk8scott.love TLSA 3 1 1 matches live HTTPS SPKI; openssl DANE ok; TLS=TLSv1.3
+PASS thirteen.sk8scott.love TLSA _25/_465/_993 match live SMTP/IMAPS cert; openssl DANE ok
+PASS thirteen.sk8scott.love smtplib STARTTLS verified cert + MAIL/RCPT/DATA accepted
+PASS thirteen.sk8scott.love SSHFP 3 host keys match live ssh-keyscan
+PASS thirteen.sk8scott.love SMIMEA 3 0 1 / 3 1 1 match S/MIME cert and SAN
+PASS thirteen.sk8scott.love OPENPGPKEY standard + RFC 9980 bytes and sq packet parse
+PASS eighteen.sk8scott.love A/MX/CAA/HTTPS AD+RRSIG
+PASS eighteen.sk8scott.love TLSA 3 1 1 matches live HTTPS SPKI; openssl DANE ok; TLS=TLSv1.3
+PASS eighteen.sk8scott.love TLSA _25/_465/_993 match live SMTP/IMAPS cert; openssl DANE ok
+PASS eighteen.sk8scott.love smtplib STARTTLS verified cert + MAIL/RCPT/DATA accepted
+PASS eighteen.sk8scott.love SSHFP 3 host keys match live ssh-keyscan
+PASS eighteen.sk8scott.love SMIMEA 3 0 1 / 3 1 1 match S/MIME cert and SAN
+PASS eighteen.sk8scott.love OPENPGPKEY standard + RFC 9980 bytes and sq packet parse
+PASS nineteen.sk8scott.love A/MX/CAA/HTTPS AD+RRSIG
+PASS nineteen.sk8scott.love TLSA 3 1 1 matches live HTTPS SPKI; openssl DANE ok; TLS=TLSv1.3
+PASS nineteen.sk8scott.love TLSA _25/_465/_993 match live SMTP/IMAPS cert; openssl DANE ok
+PASS nineteen.sk8scott.love smtplib STARTTLS verified cert + MAIL/RCPT/DATA accepted
+PASS nineteen.sk8scott.love SSHFP 3 host keys match live ssh-keyscan
+PASS nineteen.sk8scott.love SMIMEA 3 0 1 / 3 1 1 match S/MIME cert and SAN
+PASS nineteen.sk8scott.love OPENPGPKEY standard + RFC 9980 bytes and sq packet parse
+PASS 3teen-9teen.sk8scott.love A/MX/CAA/HTTPS AD+RRSIG
+PASS 3teen-9teen.sk8scott.love TLSA 3 1 1 matches live HTTPS SPKI; openssl DANE ok; TLS=TLSv1.3
+PASS 3teen-9teen.sk8scott.love TLSA _25/_465/_993 match live SMTP/IMAPS cert; openssl DANE ok
+PASS 3teen-9teen.sk8scott.love smtplib STARTTLS verified cert + MAIL/RCPT/DATA accepted
+PASS 3teen-9teen.sk8scott.love SSHFP 3 host keys match live ssh-keyscan
+PASS 3teen-9teen.sk8scott.love SMIMEA 3 0 1 / 3 1 1 match S/MIME cert and SAN
+PASS 3teen-9teen.sk8scott.love OPENPGPKEY standard + RFC 9980 bytes and sq packet parse
+PASS quanta-classic.sk8scott.love A/MX/CAA/HTTPS AD+RRSIG
+PASS quanta-classic.sk8scott.love TLSA 3 1 1 matches live HTTPS SPKI; openssl DANE ok; TLS=TLSv1.3
+PASS quanta-classic.sk8scott.love TLSA _25/_465/_993 match live SMTP/IMAPS cert; openssl DANE ok
+PASS quanta-classic.sk8scott.love smtplib STARTTLS verified cert + MAIL/RCPT/DATA accepted
+PASS quanta-classic.sk8scott.love SSHFP 3 host keys match live ssh-keyscan
+PASS quanta-classic.sk8scott.love SMIMEA 3 0 1 / 3 1 1 match S/MIME cert and SAN
+PASS quanta-classic.sk8scott.love OPENPGPKEY standard + RFC 9980 bytes and sq packet parse
+PASS quantum-jewels.sk8scott.love A/MX/CAA/HTTPS AD+RRSIG
+PASS quantum-jewels.sk8scott.love TLSA 3 1 1 matches live HTTPS SPKI; openssl DANE ok; TLS=TLSv1.3
+PASS quantum-jewels.sk8scott.love TLSA _25/_465/_993 match live SMTP/IMAPS cert; openssl DANE ok
+PASS quantum-jewels.sk8scott.love smtplib STARTTLS verified cert + MAIL/RCPT/DATA accepted
+PASS quantum-jewels.sk8scott.love SSHFP 3 host keys match live ssh-keyscan
+PASS quantum-jewels.sk8scott.love SMIMEA 3 0 1 / 3 1 1 match S/MIME cert and SAN
+PASS quantum-jewels.sk8scott.love OPENPGPKEY standard + RFC 9980 bytes and sq packet parse
+PASS GnuPG --auto-key-locate dane located showme@thirteen.sk8scott.love (Ed25519)
+PASS OpenSSH VerifyHostKeyDNS found 3 secure fingerprints for ssh.thirteen.sk8scott.love
+PASS 122 application-layer checks

@@ -11,6 +11,8 @@
 - DS output and input `DS`, `CDS`, `CDNSKEY` records; signatures cover all RRsets.
 - RFC 8976 ZONEMD with `--zonemd sha384` and/or `--zonemd sha512`.
 - RFC 9824 compact-denial response fixtures with `--compact-denial QNAME` and `NXNAME` (NSEC or NSEC3 with `--nsec3`).
+- `compact-auth-server.py` — authoritative NSEC compact-denial responder with on-demand ZSK signing.
+- `gen-showme-zone.py --app-profile` — append live application records to the showme zone.
 - Fault injection for tests: `expired-a`, `future-a`, `expired-dnskey`, `future-dnskey`, `bad-a`, `bad-dnskey`, `omit-a`, `omit-dnskey`, `bad-www-a`, `omit-www-a`, optionally with `:ALG`.
 - Shared canonical RDATA codec `../dns_rdata.py` for DNSSEC and service-authentication records.
 

@@ -13,6 +13,27 @@ The `sk8scott.love` test family is served by patched NSD on Kenzie (IPv4, IPv6 a
 | `eighteen.sk8scott.love` | 18 | Algorithm-18-only record suite | KSK `8449`, ZSK `31530`. |
 | `3teen-9teen.sk8scott.love` | 13+19 | Classical + algorithm-19 record suite | KSK/ZSK `22257`/`61585`, `64905`/`38278`. |
 
+## Application endpoints and compact denial
+
+The six baseline zones also carry the application profile from
+`mint/showme-app-profile.json` (`gen-showme-zone.py --app-profile`):
+
+- `app.<zone>` — A/AAAA and HTTPS for the showme test endpoint server; the
+  Let's Encrypt certificate issued under the zone CAA (`letsencrypt.org`);
+  `_443._tcp.app.<zone>` TLSA `3 1 1` matches the live SPKI.
+- `smtp.<zone>` — A/AAAA, `MX 10 smtp`, SMTP 25 STARTTLS plus 465/993 TLS
+  listeners; `_25._tcp`, `_465._tcp`, `_993._tcp` TLSA `3 1 1` match the live
+  SPKI.
+- `ssh.<zone>` — A/AAAA and three SSHFP SHA-256 records matching the live
+  OpenSSH host keys.
+- RFC 7929/8162 hashed owners for `showme@<zone>` carry SMIMEA `3 0 1`/`3 1 1`
+  and OPENPGPKEY; the RFC 9980 key is also published at its hashed owner.
+
+`nxname.thirteen.sk8scott.love` is delegated from `thirteen` with its DS in
+the `thirteen` zone. The authoritative responder `mint/compact-auth-server.py`
+signs RFC 9824 compact NSEC NODATA responses on demand with `NXNAME` and
+returns FORMERR for explicit NXNAME queries.
+
 ## Feature zones
 
 All are static fixtures signed with the Mint signer; these zones are valid.

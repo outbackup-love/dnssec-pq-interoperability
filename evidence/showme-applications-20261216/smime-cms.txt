@@ -1,0 +1,8 @@
+CMS Verification successful
+SMIME cert SAN:
+X509v3 Subject Alternative Name: 
+    email:showme@thirteen.sk8scott.love, email:showme@eighteen.sk8scott.love, email:showme@nineteen.sk8scott.love, email:showme@3teen-9teen.sk8scott.love, email:showme@quanta-classic.sk8scott.love, email:showme@quantum-jewels.sk8scott.love
+SMIMEA 3 0 1 cert SHA-256:
+64031ea6d2b42b251408c1ec48ab152bffd4ae0a4760465de39b03e0633f0c77  -
+SMIMEA 3 1 1 SPKI SHA-256:
+67e56cb7c410c3a3356f47564b33eec2fe64354025d3557ada8f9fd375b64e5b  -

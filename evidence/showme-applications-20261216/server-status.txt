@@ -1,0 +1,20 @@
+showme
+uid=1000(ubuntu) gid=1000(ubuntu) groups=1000(ubuntu)
+sudo-ok
+active
+active
+active
+ls: cannot access '/etc/letsencrypt/live/showme-app/': Permission denied
+===
+LISTEN 0      100                      0.0.0.0:993       0.0.0.0:*    users:(("python3",pid=29975,fd=10))                     
+LISTEN 0      100                      0.0.0.0:465       0.0.0.0:*    users:(("python3",pid=29975,fd=8))                      
+LISTEN 0      100                      0.0.0.0:443       0.0.0.0:*    users:(("python3",pid=29975,fd=12))                     
+LISTEN 0      100                      0.0.0.0:25        0.0.0.0:*    users:(("python3",pid=29975,fd=6))                      
+LISTEN 0      100                         [::]:993          [::]:*    users:(("python3",pid=29975,fd=11))                     
+LISTEN 0      100                         [::]:465          [::]:*    users:(("python3",pid=29975,fd=9))                      
+LISTEN 0      100                         [::]:443          [::]:*    users:(("python3",pid=29975,fd=13))                     
+LISTEN 0      100                         [::]:25           [::]:*    users:(("python3",pid=29975,fd=7))                      
+UNCONN 0      0                 139.99.222.241:53        0.0.0.0:*    users:(("python3",pid=42185,fd=3))         
+UNCONN 0      0                     127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=38876,fd=16))
+UNCONN 0      0                  127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=38876,fd=14))
+UNCONN 0      0      [2402:1f00:8102:100::8f8]:53           [::]:*    users:(("python3",pid=42185,fd=6))         

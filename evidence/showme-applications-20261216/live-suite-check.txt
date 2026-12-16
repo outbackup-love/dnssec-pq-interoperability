@@ -1,0 +1,30 @@
+PASS thirteen.sk8scott.love 41 types patched-Unbound AD+RRSIG+wire
+PASS thirteen.sk8scott.love DS+NXDOMAIN
+PASS eighteen.sk8scott.love 41 types patched-Unbound AD+RRSIG+wire
+PASS eighteen.sk8scott.love DS+NXDOMAIN
+PASS nineteen.sk8scott.love 41 types patched-Unbound AD+RRSIG+wire
+PASS nineteen.sk8scott.love DS+NXDOMAIN
+PASS 3teen-9teen.sk8scott.love 41 types patched-Unbound AD+RRSIG+wire
+PASS 3teen-9teen.sk8scott.love DS+NXDOMAIN
+PASS quanta-classic.sk8scott.love 41 types patched-Unbound AD+RRSIG+wire
+PASS quanta-classic.sk8scott.love DS+NXDOMAIN
+PASS quantum-jewels.sk8scott.love 41 types patched-Unbound AD+RRSIG+wire
+PASS quantum-jewels.sk8scott.love DS+NXDOMAIN
+1.1.1.1 loc.thirteen.sk8scott.love. rcode=0 ad=True expected_ad=True
+1.1.1.1 loc.eighteen.sk8scott.love. rcode=0 ad=True expected_ad=True
+1.1.1.1 loc.nineteen.sk8scott.love. rcode=0 ad=False expected_ad=False
+1.1.1.1 loc.3teen-9teen.sk8scott.love. rcode=0 ad=True expected_ad=True
+1.1.1.1 loc.quanta-classic.sk8scott.love. rcode=0 ad=True expected_ad=True
+1.1.1.1 loc.quantum-jewels.sk8scott.love. rcode=0 ad=True expected_ad=True
+8.8.8.8 loc.thirteen.sk8scott.love. rcode=0 ad=True expected_ad=True
+8.8.8.8 loc.eighteen.sk8scott.love. rcode=0 ad=False expected_ad=False
+8.8.8.8 loc.nineteen.sk8scott.love. rcode=0 ad=False expected_ad=False
+8.8.8.8 loc.3teen-9teen.sk8scott.love. rcode=0 ad=True expected_ad=True
+8.8.8.8 loc.quanta-classic.sk8scott.love. rcode=0 ad=True expected_ad=True
+8.8.8.8 loc.quantum-jewels.sk8scott.love. rcode=0 ad=False expected_ad=False
+9.9.9.9 loc.thirteen.sk8scott.love. rcode=0 ad=True expected_ad=True
+9.9.9.9 loc.eighteen.sk8scott.love. rcode=0 ad=False expected_ad=False
+9.9.9.9 loc.nineteen.sk8scott.love. rcode=0 ad=False expected_ad=False
+9.9.9.9 loc.3teen-9teen.sk8scott.love. rcode=0 ad=True expected_ad=True
+9.9.9.9 loc.quanta-classic.sk8scott.love. rcode=0 ad=True expected_ad=True
+9.9.9.9 loc.quantum-jewels.sk8scott.love. rcode=0 ad=False expected_ad=False

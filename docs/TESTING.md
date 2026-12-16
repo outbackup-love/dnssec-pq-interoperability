@@ -17,6 +17,8 @@ The repository is built around repeatable tests and archived evidence bundles. C
 | Differential checks | `python3 tests/differential.py --work-dir ./work/diff --bind-bin <bind-root> --liboqs <liboqs.so> --ldns-verify <ldns-verify-zone>` | 21 when all optional tools are supplied | cryptography, liboqs, BIND and patched ldns comparisons. |
 | Operational suite | `python3 tests/operational-suite.py --work-dir <work> --nsd <patched-nsd> --unbound <patched-unbound> --stock-unbound <stock-unbound>` | 129 local checks with 13+18+19 | Real NSD + validating Unbound: every supported type over TCP with AD and RRSIG, independent DNS wire client and hand-built wire bytes, stock Unbound alg13 path, UDP truncation/TCP fallback, NSEC NXDOMAIN and per-type corrupt RRSIG. |
 | CI | `.github/workflows/ci.yml` | — | Builds pinned OpenSSL 3.5.3, runs vectors, regression checks, service-auth tests, new-record tests, RFC 9980 fixture checks and mixed-algorithm signing/verification. |
+| Live application checks | `python3 tests/live-application-checks.py --work-dir ./work/live-app --report ./live-app.txt` | 122 | Queries live suite zones through patched Unbound (AD+RRSIG), checks HTTPS/SMTP/IMAPS DANE and certificate SPKI, MX/CAA/HTTPS, SSHFP vs ssh-keyscan, SMIMEA vs S/MIME cert, OPENPGPKEY with `sq`, GnuPG DANE lookup, OpenSSH VerifyHostKeyDNS. |
+| Live compact denial | `python3 tests/live-nxname-checks.py --report ./nxname.txt` | 13 | Authoritative and validating-resolver checks on `nxname.thirteen.sk8scott.love`: compact NSEC NXNAME bitmap, dynamic NODATA for missing names, positive records, FORMERR for explicit NXNAME, public resolver observations (Cloudflare AD; Google/Quad9 SERVFAIL). |
 
 ## Vector workflow
 
@@ -111,4 +113,5 @@ Zone names use `.suite.sk8scott.love.` so Unbound does not answer them from its 
 | `evidence/differential-20261216/`, `denial-proofs-20261216/` | Differential suite, service-auth tests and NSEC/NSEC3 denial verification. |
 | `evidence/new-record-standards-20261216/` | New-record wire/signing checks, compact-denial tests and RFC 9980 `OPENPGPKEY` fixture checks. |
 | `evidence/showme-operational-suite-20261216/`, `showme-existing-suite-20261216/` | Local 129-check NSD/Unbound operational suite; live 276-check suite on existing `sk8scott.love` zones with patched Unbound and public resolver classes. |
+| `evidence/showme-applications-20261216/` | Live application endpoints: certificate issuance, 122-check application report, S/MIME/OpenPGP material, compact-denial child checks and console proof. |
 | `evidence/verifier-fixes-20261215/`, `verifier-trust-hardening-20261215/`, `ldns-ladder-cache-20261215/` | Assay hardening and ldns ladder-cache reproduction. |

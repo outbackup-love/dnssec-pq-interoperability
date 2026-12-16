@@ -9,6 +9,7 @@ with mint/to-nsd-generic.py for NSD 4.10.1.
 import argparse
 import base64
 import hashlib
+import json
 import struct
 import importlib.util
 import os
@@ -79,7 +80,7 @@ def compute_cds_from_ldns_keys(origin, key_paths):
 def render_zone(origin, ns='ns-mtl.sk8scott.love.',
                 contact='hostmaster.sk8scott.love.',
                 serial=2026121601, ttl=300, openpgp_asc=DEFAULT_ASC,
-                ksk_specs=None, ldns_ksks=None):
+                ksk_specs=None, ldns_ksks=None, app_profile=None):
     origin = origin.rstrip('.') + '.'
     ns = ns.rstrip('.') + '.'
     contact = contact.rstrip('.') + '.'
@@ -152,6 +153,20 @@ def render_zone(origin, ns='ns-mtl.sk8scott.love.',
         'relay3 IN AMTRELAY 128 1 3 amtrelays.example.com.',
         'resolver IN RESINFO qnamemin exterr=15-17 infourl=https://resolver.example.com/guide',
     ]
+    if app_profile:
+        prof = json.load(open(app_profile)) if isinstance(app_profile, str) else app_profile
+        for key in prof.get('replace', []):
+            token = key.split()
+            if len(token) != 2:
+                raise SystemExit(f'app-profile replace key must be OWNER TYPE: {key!r}')
+            owner, rtype = token
+            lines = [line for line in lines
+                     if not (line.split()[:3] == [owner, 'IN', rtype])]
+        lines.extend(prof.get('lines', []))
+        per_zone = prof.get('zone_lines', {})
+        for key, extra in per_zone.items():
+            if key.rstrip('.').lower() + '.' == origin.lower():
+                lines.extend(extra)
     return '\n'.join(lines) + '\n'
 
 
@@ -195,6 +210,8 @@ def main():
                     help='compute matching CDS/CDNSKEY lines from KSK PEM(s)')
     ap.add_argument('--ldns-ksk', action='append', default=[], metavar='PATH',
                     help='compute matching CDS/CDNSKEY lines from ldns/BIND .key KSK file(s)')
+    ap.add_argument('--app-profile', metavar='JSON',
+                    help='append application records from JSON profile; replace keys of form "OWNER TYPE"')
     ap.add_argument('--rewrite', metavar='ZONEFILE',
                     help='rewrite CDS/CDNSKEY lines in an existing zone in place')
     ap.add_argument('-o', '--out', help='output unsigned zone file (default stdout)')
@@ -205,7 +222,8 @@ def main():
     if not args.origin:
         ap.error('--origin is required unless --rewrite is used')
     text = render_zone(args.origin, args.ns, args.contact, args.serial,
-                       args.ttl, args.openpgp_asc, args.ksk, args.ldns_ksk)
+                       args.ttl, args.openpgp_asc, args.ksk, args.ldns_ksk,
+                       args.app_profile)
     if args.out:
         with open(args.out, 'w') as f:
             f.write(text)

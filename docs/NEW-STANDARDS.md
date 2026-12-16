@@ -28,9 +28,11 @@ Rules checked:
 - The QNAME must not appear as an existing owner in the fixture.
 
 The repository covers signing and verification of compact-denial response
-fixtures. Online authoritative response generation, dynamic signing keys and
-the optional EDNS Compact Answers OK flag (Section 5.1 of RFC 9824) belong to
-authoritative server and resolver implementations.
+fixtures and `mint/compact-auth-server.py` serves dynamic NSEC compact NODATA
+responses with a zone ZSK. The live child `nxname.thirteen.sk8scott.love`
+exercises the responder through patched Unbound and public resolvers. The
+optional EDNS Compact Answers OK flag (Section 5.1 of RFC 9824) is not
+implemented.
 
 ## Delegation synchronisation — CSYNC, DSYNC
 

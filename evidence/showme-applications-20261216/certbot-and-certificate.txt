@@ -1,0 +1,20 @@
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Found the following matching certs:
+  Certificate Name: showme-app
+    Serial Number: 5f03dcc569ae13cd64a466d569ebf268c7d
+    Key Type: ECDSA
+    Domains: app.thirteen.sk8scott.love app.3teen-9teen.sk8scott.love app.eighteen.sk8scott.love app.nineteen.sk8scott.love app.quanta-classic.sk8scott.love app.quantum-jewels.sk8scott.love smtp.3teen-9teen.sk8scott.love smtp.eighteen.sk8scott.love smtp.nineteen.sk8scott.love smtp.quanta-classic.sk8scott.love smtp.quantum-jewels.sk8scott.love smtp.thirteen.sk8scott.love
+    Expiry Date: 2027-03-16 03:01:14+00:00 (VALID: 89 days)
+    Certificate Path: /etc/letsencrypt/live/showme-app/fullchain.pem
+    Private Key Path: /etc/letsencrypt/live/showme-app/privkey.pem
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+===
+subject=CN = app.thirteen.sk8scott.love
+issuer=C = US, O = Let's Encrypt, CN = YE1
+notBefore=Dec 16 03:01:15 2026 GMT
+notAfter=Mar 16 03:01:14 2027 GMT
+serial=05F03DCC569AE13CD64A466D569EBF268C7D
+X509v3 Subject Alternative Name: 
+    DNS:app.3teen-9teen.sk8scott.love, DNS:app.eighteen.sk8scott.love, DNS:app.nineteen.sk8scott.love, DNS:app.quanta-classic.sk8scott.love, DNS:app.quantum-jewels.sk8scott.love, DNS:app.thirteen.sk8scott.love, DNS:smtp.3teen-9teen.sk8scott.love, DNS:smtp.eighteen.sk8scott.love, DNS:smtp.nineteen.sk8scott.love, DNS:smtp.quanta-classic.sk8scott.love, DNS:smtp.quantum-jewels.sk8scott.love, DNS:smtp.thirteen.sk8scott.love

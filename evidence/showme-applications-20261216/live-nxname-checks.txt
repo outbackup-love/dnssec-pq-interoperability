@@ -1,0 +1,14 @@
+PASS auth nothere.nxname.thirteen.sk8scott.love A NOERROR AA NSEC+RRSIG NXNAME bitmap
+PASS validator nxname.thirteen.sk8scott.love. 43 parent DS AD+RRSIG
+PASS validator nxname.thirteen.sk8scott.love. 48 child DNSKEY AD+RRSIG
+PASS validator nxname.thirteen.sk8scott.love. 6 child SOA AD+RRSIG
+PASS validator www.nxname.thirteen.sk8scott.love. 1 positive A AD+RRSIG
+PASS validator nothere.nxname.thirteen.sk8scott.love. 1 NOERROR NODATA AD compact NSEC+RRSIG
+PASS validator anything.nxname.thirteen.sk8scott.love. 1 NOERROR NODATA AD compact NSEC+RRSIG
+PASS validator another.nxname.thirteen.sk8scott.love. 28 NOERROR NODATA AD compact NSEC+RRSIG
+PASS validator missing.deep.nxname.thirteen.sk8scott.love. 16 NOERROR NODATA AD compact NSEC+RRSIG
+PASS validator explicit NXNAME (128) query returns FORMERR
+OBSERVE public 1.1.1.1 nothere.nxname.thirteen.sk8scott.love. A rcode=0 ad=True nsec=True
+OBSERVE public 8.8.8.8 nothere.nxname.thirteen.sk8scott.love. A rcode=2 ad=False nsec=False
+OBSERVE public 9.9.9.9 nothere.nxname.thirteen.sk8scott.love. A rcode=2 ad=False nsec=False
+PASS 13 compact-denial/authentication checks
