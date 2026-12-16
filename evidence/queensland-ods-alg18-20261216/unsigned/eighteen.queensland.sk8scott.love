@@ -1,0 +1,7 @@
+$ORIGIN eighteen.queensland.sk8scott.love.
+$TTL 300
+@ IN SOA ns1.eighteen.queensland.sk8scott.love. hostmaster.eighteen.queensland.sk8scott.love. 2026121601 900 1800 1209600 300
+@ IN NS ns1.eighteen.queensland.sk8scott.love.
+@ IN A 148.113.54.179
+ns1 IN A 148.113.54.179
+www IN A 148.113.54.179

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ZoneList>
+ <Zone name="eighteen.queensland.sk8scott.love">
+  <Policy>lab18</Policy>
+  <SignerConfiguration>/var/opendnssec-mldsa/opendnssec/signconf/eighteen.queensland.sk8scott.love.xml</SignerConfiguration>
+  <Adapters>
+   <Input><Adapter type="File">/var/opendnssec-mldsa/opendnssec/unsigned/eighteen.queensland.sk8scott.love</Adapter></Input>
+   <Output><Adapter type="File">/var/opendnssec-mldsa/opendnssec/signed/eighteen.queensland.sk8scott.love</Adapter></Output>
+  </Adapters>
+ </Zone>
+</ZoneList>

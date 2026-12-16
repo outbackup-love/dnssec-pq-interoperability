@@ -1,0 +1,7 @@
+--- generate ML-DSA-44 key
+Generating an ML-DSA-44 key in repository: SoftHSMMLDSA
+Key generation successful: d4cc7248efa7ff732701ff7070812333
+--- dnskey algorithm 18
+eighteen.queensland.sk8scott.love. 3600 IN DNSKEY 257 3 18 base64_len=1752
+--- remove temporary key
+Key remove successful.
