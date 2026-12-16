@@ -8,6 +8,8 @@ the committed algorithm-19 signed OPENPGPKEY zone fixture with Assay.
 import argparse
 import base64
 import hashlib
+import importlib.machinery
+import importlib.util
 import json
 import os
 import subprocess
@@ -15,12 +17,12 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-if REPO not in sys.path:
-    sys.path.insert(0, REPO)
-import dns_rdata
+_spec = importlib.util.spec_from_loader('zone_codecs', importlib.machinery.SourceFileLoader('zone_codecs', os.path.join(REPO, 'Zone-Codecs')))
+zone_codecs = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(zone_codecs)
 
-VERIFY = os.path.join(REPO, 'assay', 'verify-mtl19.py')
-FIXTURE = os.path.join(REPO, 'mint', 'openpgp-rfc9980')
+VERIFY = os.path.join(REPO, 'Assay')
+FIXTURE = os.path.join(REPO, 'fixtures', 'openpgp-rfc9980')
 ASC = os.path.join(FIXTURE, 'rfc9980-mldsa65-ed25519.pub.asc')
 SIGNED = os.path.join(FIXTURE, 'openpgp-rfc9980.signed')
 DS = os.path.join(FIXTURE, 'openpgp-rfc9980.ds')
@@ -225,14 +227,14 @@ def main():
         raise AssertionError('fixture zone has no OPENPGPKEY record')
     if base64.b64decode(zone_b64, validate=True) != raw:
         raise AssertionError('OPENPGPKEY fixture base64 does not match RFC 9980 key')
-    if dns_rdata.rdata_wire('OPENPGPKEY', [zone_b64]) != raw:
+    if zone_codecs.rdata_wire('OPENPGPKEY', [zone_b64]) != raw:
         raise AssertionError('OPENPGPKEY wire differs from RFC 9980 key bytes')
     checks += 1
 
     # Committed algorithm-19 signed fixture verifies with Assay.
     ds = next(line.split()[6] for line in open(DS)
               if len(line.split()) >= 7 and line.split()[4] == '19')
-    env = {**os.environ, 'MTL19_WORK': os.path.join(args.work_dir, 'assay')}
+    env = {**os.environ, 'ASSAY_WORK': os.path.join(args.work_dir, 'assay')}
     p = subprocess.run([sys.executable, VERIFY, SIGNED, ds, '--at-time', '20261220000000',
                         '--require-algorithms', '19', '--json'],
                        capture_output=True, text=True, env=env)

@@ -29,6 +29,6 @@ test endpoint `showme` (139.99.222.241, 2402:1f00:8102:100::8f8).
   sign/verify result.
 - `server-status.txt`: running services and listening ports on the test server.
 
-Profile and public certificate are in `mint/showme-app-profile.json` and
-`mint/showme-app-smime-cert.pem`. The private keys, deploy key and console
+Profile and public certificate are in `fixtures/showme/showme-app-profile.json` and
+`fixtures/showme/showme-app-smime-cert.pem`. The private keys, deploy key and console
 password are in the private repository.

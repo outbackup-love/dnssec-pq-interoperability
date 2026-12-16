@@ -26,13 +26,14 @@ from cryptography.hazmat.primitives.asymmetric.utils import (
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-if os.path.join(REPO, 'mint') not in sys.path:
-    sys.path.insert(0, os.path.join(REPO, 'mint'))
+TOOLS = os.path.join(REPO, 'tools')
+if TOOLS not in sys.path:
+    sys.path.insert(0, TOOLS)
 import test_ec_keys
 import test_rsa_keys
 
-VERIFY = os.path.join(REPO, 'assay', 'verify-mtl19.py')
-VECTORS = os.path.join(REPO, 'mint', 'vectors')
+VERIFY = os.path.join(REPO, 'Assay')
+VECTORS = os.path.join(REPO, 'fixtures', 'vectors')
 
 
 def run(cmd, env=None):
@@ -119,7 +120,7 @@ def assay_zone(zone, alg, work, td):
         raise RuntimeError(f'missing DS for {zone}')
     ds = next(line.split()[6] for line in open(ds_path)
               if len(line.split()) >= 7 and line.split()[4] == str(alg))
-    env = {**os.environ, 'MTL19_WORK': os.path.join(td, f'v{alg}')}
+    env = {**os.environ, 'ASSAY_WORK': os.path.join(td, f'v{alg}')}
     p = run([sys.executable, VERIFY, zone, ds, '--at-time', '20261220000000',
              '--require-algorithms', str(alg), '--json'], env=env)
     if p.returncode != 0:

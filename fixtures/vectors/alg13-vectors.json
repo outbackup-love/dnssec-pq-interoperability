@@ -1,0 +1,169 @@
+{
+  "algorithm13": {
+    "ds_file": "vector.test.alg13.ds",
+    "ds_text": "vector.test.\tIN\tDS\t38527 13 2 5763E5EEF037C44F868C289D4B189C2BEC38258F84694077C1B682EC73CAC8CB\n",
+    "rrsigs": [
+      {
+        "algorithm": 13,
+        "expiration": 1799884800,
+        "inception": 1797292800,
+        "key_tag": 35037,
+        "labels": 2,
+        "original_ttl": 300,
+        "owner": "vector.test.",
+        "rrsig_rdata_wo_sig_hex": "00010d020000012c6b4810006b20830088dd06766563746f72047465737400",
+        "signature_base64": "/FhcNZErHQVENYvXNx0dWJqq9PKNHOitqY3fkFHP/w4S6TXgD5K1rCnpe9FQmZdGJ7jO0axeE3J2Ut0msy1v4g==",
+        "signature_hex": "fc585c35912b1d0544358bd7371d1d589aaaf4f28d1ce8ada98ddf9051cfff0e12e935e00f92b5ac29e97bd15099974627b8ced1ac5e13727652dd26b32d6fe2",
+        "signed_message_hex": "00010d020000012c6b4810006b20830088dd06766563746f7204746573740006766563746f72047465737400000100010000012c0004c000020a",
+        "signer": "vector.test.",
+        "type_covered": "A"
+      },
+      {
+        "algorithm": 13,
+        "expiration": 1799884800,
+        "inception": 1797292800,
+        "key_tag": 35037,
+        "labels": 2,
+        "original_ttl": 300,
+        "owner": "vector.test.",
+        "rrsig_rdata_wo_sig_hex": "00020d020000012c6b4810006b20830088dd06766563746f72047465737400",
+        "signature_base64": "CAAfuN1jXJkM8AMhZK+XleZGQLGwosLxeEJRgqsgfEPm6TwuSRApFXhTfrAN04nRzW2bdOeIhZTx891lJIVZ6A==",
+        "signature_hex": "08001fb8dd635c990cf0032164af9795e64640b1b0a2c2f178425182ab207c43e6e93c2e4910291578537eb00dd389d1cd6d9b74e7888594f1f3dd65248559e8",
+        "signed_message_hex": "00020d020000012c6b4810006b20830088dd06766563746f7204746573740006766563746f72047465737400000200010000012c000d06766563746f72047465737400",
+        "signer": "vector.test.",
+        "type_covered": "NS"
+      },
+      {
+        "algorithm": 13,
+        "expiration": 1799884800,
+        "inception": 1797292800,
+        "key_tag": 35037,
+        "labels": 2,
+        "original_ttl": 300,
+        "owner": "vector.test.",
+        "rrsig_rdata_wo_sig_hex": "00060d020000012c6b4810006b20830088dd06766563746f72047465737400",
+        "signature_base64": "qcRA6utmLreKoMSn90J2L4QB989abL0+HOGibvjkIOvE7GUnc7CI1WFL45S+XOzYHXMdO7kXuXHhSVkzs0Zvlw==",
+        "signature_hex": "a9c440eaeb662eb78aa0c4a7f742762f8401f7cf5a6cbd3e1ce1a26ef8e420ebc4ec652773b088d5614be394be5cecd81d731d3bb917b971e1495933b3466f97",
+        "signed_message_hex": "00060d020000012c6b4810006b20830088dd06766563746f7204746573740006766563746f72047465737400000600010000012c003906766563746f720474657374000a686f73746d617374657206766563746f7204746573740078c4291d0000012c0000003c000151800000012c",
+        "signer": "vector.test.",
+        "type_covered": "SOA"
+      },
+      {
+        "algorithm": 13,
+        "expiration": 1799884800,
+        "inception": 1797292800,
+        "key_tag": 35037,
+        "labels": 2,
+        "original_ttl": 300,
+        "owner": "vector.test.",
+        "rrsig_rdata_wo_sig_hex": "002f0d020000012c6b4810006b20830088dd06766563746f72047465737400",
+        "signature_base64": "H04AL8obWXm46chMxL6Q/4SKVCp77gtgNFcjZvP+sZZFuKQQCFw5ApYtweuGeezECKRo5M5EY62pQR1X09y+jw==",
+        "signature_hex": "1f4e002fca1b5979b8e9c84cc4be90ff848a542a7bee0b6034572366f3feb19645b8a410085c3902962dc1eb8679ecc408a468e4ce4463ada9411d57d3dcbe8f",
+        "signed_message_hex": "002f0d020000012c6b4810006b20830088dd06766563746f7204746573740006766563746f72047465737400002f00010000012c001a0377777706766563746f72047465737400000762000000000380",
+        "signer": "vector.test.",
+        "type_covered": "NSEC"
+      },
+      {
+        "algorithm": 13,
+        "expiration": 1799884800,
+        "inception": 1797292800,
+        "key_tag": 38527,
+        "labels": 2,
+        "original_ttl": 300,
+        "owner": "vector.test.",
+        "rrsig_rdata_wo_sig_hex": "00300d020000012c6b4810006b208300967f06766563746f72047465737400",
+        "signature_base64": "gMofcJIr8TJtGo2/RRcFMH1IgZV+RZrJRsvHjpKH6hVG6FR0OO9pihMA5JGKEGEakcvoYPVZPe7NOR6tOVFPyw==",
+        "signature_hex": "80ca1f70922bf1326d1a8dbf451705307d4881957e459ac946cbc78e9287ea1546e8547438ef698a1300e4918a10611a91cbe860f5593deecd391ead39514fcb",
+        "signed_message_hex": "00300d020000012c6b4810006b208300967f06766563746f7204746573740006766563746f72047465737400003000010000012c00440100030d01ae9419e1cea496ad8f87110c439977f38cbb685c4e4a6495a5f62ce22682f4394b5a2d748936629dae0d060de6f08c88bd03891035fadfcdd8060debe908fa06766563746f72047465737400003000010000012c00440101030d2f249f661ad9b509aaea3e5531724ebcf46c1cad1b29ed0e8dd1303ccc82f17227257f192ed11d7de96fd45efcc7713affcc954f214007242365a7a6614fed05",
+        "signer": "vector.test.",
+        "type_covered": "DNSKEY"
+      },
+      {
+        "algorithm": 13,
+        "expiration": 1799884800,
+        "inception": 1797292800,
+        "key_tag": 35037,
+        "labels": 3,
+        "original_ttl": 300,
+        "owner": "www.vector.test.",
+        "rrsig_rdata_wo_sig_hex": "00010d030000012c6b4810006b20830088dd06766563746f72047465737400",
+        "signature_base64": "WiWr/64sBAhOofFoyrc4ngXC/KPB/obPy/Ngh7yxFFE5djWzsvGlpnErZ3yL3cKhEKB38Pa8/UpOVPZK830Ocw==",
+        "signature_hex": "5a25abffae2c04084ea1f168cab7389e05c2fca3c1fe86cfcbf36087bcb11451397635b3b2f1a5a6712b677c8bddc2a110a077f0f6bcfd4a4e54f64af37d0e73",
+        "signed_message_hex": "00010d030000012c6b4810006b20830088dd06766563746f720474657374000377777706766563746f72047465737400000100010000012c0004c0000250",
+        "signer": "vector.test.",
+        "type_covered": "A"
+      },
+      {
+        "algorithm": 13,
+        "expiration": 1799884800,
+        "inception": 1797292800,
+        "key_tag": 35037,
+        "labels": 3,
+        "original_ttl": 300,
+        "owner": "www.vector.test.",
+        "rrsig_rdata_wo_sig_hex": "002f0d030000012c6b4810006b20830088dd06766563746f72047465737400",
+        "signature_base64": "Z6EXDMS+037mJ+MEYvFjgeUuJtgz69C3/BspzYnBEo9qZTn7mJFl+WRjIjCOH3djJwc8Q8mZywRVaMigPrWrbg==",
+        "signature_hex": "67a1170cc4bed37ee627e30462f16381e52e26d833ebd0b7fc1b29cd89c1128f6a6539fb989165f9646322308e1f776327073c43c999cb045568c8a03eb5ab6e",
+        "signed_message_hex": "002f0d030000012c6b4810006b20830088dd06766563746f720474657374000377777706766563746f72047465737400002f00010000012c001506766563746f720474657374000006400000000003",
+        "signer": "vector.test.",
+        "type_covered": "NSEC"
+      }
+    ],
+    "signed_zone": "vector.test.alg13.signed"
+  },
+  "description": "DNSSEC algorithm 13 (ECDSA P-256/SHA-256) known-answer vectors",
+  "format": "alg13-vectors-v1",
+  "generated": "2026-12-15",
+  "keys": {
+    "ksk": {
+      "dnskey_rdata_hex": "0101030d2f249f661ad9b509aaea3e5531724ebcf46c1cad1b29ed0e8dd1303ccc82f17227257f192ed11d7de96fd45efcc7713affcc954f214007242365a7a6614fed05",
+      "ds_sha256_hex": "5763E5EEF037C44F868C289D4B189C2BEC38258F84694077C1B682EC73CAC8CB",
+      "flags": 257,
+      "key_tag": 38527,
+      "public_key_base64": "LySfZhrZtQmq6j5VMXJOvPRsHK0bKe0OjdEwPMyC8XInJX8ZLtEdfelv1F78x3E6/8yVTyFAByQjZaemYU/tBQ==",
+      "public_key_hex": "2f249f661ad9b509aaea3e5531724ebcf46c1cad1b29ed0e8dd1303ccc82f17227257f192ed11d7de96fd45efcc7713affcc954f214007242365a7a6614fed05",
+      "role": "ksk"
+    },
+    "zsk": {
+      "dnskey_rdata_hex": "0100030d01ae9419e1cea496ad8f87110c439977f38cbb685c4e4a6495a5f62ce22682f4394b5a2d748936629dae0d060de6f08c88bd03891035fadfcdd8060debe908fa",
+      "ds_sha256_hex": "790F27653C0428E2F679715D2A56B925552355A57AB84DDF51F709D1B82A85A1",
+      "flags": 256,
+      "key_tag": 35037,
+      "public_key_base64": "Aa6UGeHOpJatj4cRDEOZd/OMu2hcTkpklaX2LOImgvQ5S1otdIk2Yp2uDQYN5vCMiL0DiRA1+t/N2AYN6+kI+g==",
+      "public_key_hex": "01ae9419e1cea496ad8f87110c439977f38cbb685c4e4a6495a5f62ce22682f4394b5a2d748936629dae0d060de6f08c88bd03891035fadfcdd8060debe908fa",
+      "role": "zsk"
+    }
+  },
+  "openssl": "OpenSSL 3.5.3 16 Sep 2025 (Library: OpenSSL 3.5.3 16 Sep 2025)",
+  "references": [
+    "RFC 6605"
+  ],
+  "rfc6605": {
+    "algorithm": 13,
+    "expiration": 1284026679,
+    "inception": 1281607479,
+    "key_tag": 55648,
+    "labels": 3,
+    "original_ttl": 3600,
+    "owner": "www.example.net.",
+    "public_key_base64": "GojIhhXUN/u4v54ZQqGSnyhWJwaubCvTmeexv7bR6edbkrSqQpF64cYbcB7wNcP+e+MAnLr+Wi9xMWyQLc8NAA==",
+    "public_key_hex": "1a88c88615d437fbb8bf9e1942a1929f28562706ae6c2bd399e7b1bfb6d1e9e75b92b4aa42917ae1c61b701ef035c3fe7be3009cbafe5a2f71316c902dcf0d00",
+    "rdata": "192.0.2.1",
+    "reference": "RFC 6605 section 6.1",
+    "rrsig_rdata_wo_sig_hex": "00010d0300000e104c88b1374c63c737d960076578616d706c65036e657400",
+    "signature_base64": "qx6wLYqmh+l9oCKTN6qIc+bw6ya+KJ8oMz0YP107epXAyGmt+3SNruPFKG7tZoLBLlUzGGus7ZwmwWep666VCw==",
+    "signature_hex": "ab1eb02d8aa687e97da0229337aa8873e6f0eb26be289f28333d183f5d3b7a95c0c869adfb748daee3c5286eed6682c12e5533186baced9c26c167a9ebae950b",
+    "signed_message_hex": "00010d0300000e104c88b1374c63c737d960076578616d706c65036e65740003777777076578616d706c65036e6574000001000100000e100004c0000201",
+    "signer": "example.net.",
+    "type_covered": "A"
+  },
+  "warning": "Test-only ECDSA P-256 private keys in tools/test_ec_keys.py; not for production use. Signatures are randomised, so regeneration is not byte-identical.",
+  "zone": {
+    "apex": "vector.test.",
+    "expiration": "20270114000000",
+    "expiration_epoch": 1799884800,
+    "inception": "20261215000000",
+    "inception_epoch": 1797292800,
+    "origin_text": "$ORIGIN vector.test.\n$TTL 300\n@ IN SOA @ hostmaster.vector.test. 2026121501 300 60 86400 300\n@ IN NS @\n@ IN A 192.0.2.10\nwww IN A 192.0.2.80\n"
+  }
+}

@@ -120,9 +120,9 @@ def main():
     ap.add_argument('--report')
     args = ap.parse_args()
     os.makedirs(args.work_dir, exist_ok=True)
-    prof = json.load(open(os.path.join(REPO, 'mint', 'showme-app-profile.json')))
+    prof = json.load(open(os.path.join(REPO, 'fixtures', 'showme', 'showme-app-profile.json')))
     prof_lines = prof['lines']
-    smime_cert_path = os.path.join(REPO, 'mint', 'showme-app-smime-cert.pem')
+    smime_cert_path = os.path.join(REPO, 'fixtures', 'showme', 'showme-app-smime-cert.pem')
     smime_der = open(smime_cert_path, 'rb').read()
     smime_der = subprocess.run(['openssl', 'x509', '-in', smime_cert_path, '-outform', 'der'],
                                capture_output=True, check=True).stdout
@@ -130,10 +130,10 @@ def main():
     smime_spki_sha = tlsa_spki_hex(smime_cert_path)
     rfc9980_raw = subprocess.run(
         ['openssl', 'enc', '-d', '-base64', '-A',
-         os.path.join(REPO, 'mint', 'openpgp-rfc9980', 'rfc9980-mldsa65-ed25519.pub.asc')],
+         os.path.join(REPO, 'fixtures', 'openpgp-rfc9980', 'rfc9980-mldsa65-ed25519.pub.asc')],
         capture_output=True)
     # simpler base64 decode of armor
-    armor = open(os.path.join(REPO, 'mint', 'openpgp-rfc9980', 'rfc9980-mldsa65-ed25519.pub.asc')).read().splitlines()
+    armor = open(os.path.join(REPO, 'fixtures', 'openpgp-rfc9980', 'rfc9980-mldsa65-ed25519.pub.asc')).read().splitlines()
     rfc9980_raw = base64.b64decode(''.join(l for l in armor if not l.startswith('-----')))
     pgp_raw = None
     for line in prof_lines:

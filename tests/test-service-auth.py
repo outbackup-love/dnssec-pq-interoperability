@@ -3,13 +3,15 @@
 
 Signs a zone containing TLSA, SMIMEA, SSHFP, OPENPGPKEY, CERT, DNAME, NAPTR,
 URI, HINFO, RP, HTTPS and SVCB records with Mint, verifies it with Assay and
-verify-zonemd, checks exact wire bytes against hand-built expectations, and
+ZonedUp, checks exact wire bytes against hand-built expectations, and
 rejects malformed presentations. Optional --bind-bin / --ldns-verify run the
 same signed zone through those independent verifiers.
 """
 import argparse
 import base64
 import hashlib
+import importlib.machinery
+import importlib.util
 import ipaddress
 import json
 import os
@@ -21,20 +23,20 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-if REPO not in sys.path:
-    sys.path.insert(0, REPO)
-if os.path.join(REPO, 'mint') not in sys.path:
-    sys.path.insert(0, os.path.join(REPO, 'mint'))
-import dns_rdata
+if os.path.join(REPO, 'tools') not in sys.path:
+    sys.path.insert(0, os.path.join(REPO, 'tools'))
 import test_ec_keys
+_spec = importlib.util.spec_from_loader('zone_codecs', importlib.machinery.SourceFileLoader('zone_codecs', os.path.join(REPO, 'Zone-Codecs')))
+zone_codecs = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(zone_codecs)
 
-SIGNER = os.path.join(REPO, 'mint', 'sign-mtl19.py')
-VERIFY = os.path.join(REPO, 'assay', 'verify-mtl19.py')
-VERIFY_ZONEMD = os.path.join(REPO, 'assay', 'verify-zonemd.py')
+SIGNER = os.path.join(REPO, 'Mint')
+VERIFY = os.path.join(REPO, 'Assay')
+VERIFY_ZONEMD = os.path.join(REPO, 'ZonedUp')
 
 
 def dn(name):
-    return dns_rdata.wire_name(name)
+    return zone_codecs.wire_name(name)
 
 
 def char(s):
@@ -136,7 +138,7 @@ def main():
             raise AssertionError(f'Mint failed on service-auth zone\n{p.stdout}\n{p.stderr}')
         checks += 1
 
-        env = {**os.environ, 'MTL19_WORK': os.path.join(td, 'assay-work')}
+        env = {**os.environ, 'ASSAY_WORK': os.path.join(td, 'assay-work')}
         p = run([sys.executable, VERIFY, signed, '--at-time', '20261220000000',
                  '--require-algorithms', '15', '--json'], env=env)
         if p.returncode != 0:
@@ -162,7 +164,7 @@ def main():
                 tokens = p[4:]
                 # Strip DNSSEC-signed formatting only where needed: master-file
                 # tokens for these types are already unquoted by the signer.
-                got = dns_rdata.rdata_wire(rtype, tokens)
+                got = zone_codecs.rdata_wire(rtype, tokens)
                 if got != expected[rtype]:
                     raise AssertionError(
                         f'{rtype} wire mismatch: {got.hex()} != {expected[rtype].hex()}')

@@ -21,18 +21,18 @@ import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-if os.path.join(REPO, 'mint') not in sys.path:
-    sys.path.insert(0, os.path.join(REPO, 'mint'))
+if os.path.join(REPO, 'tools') not in sys.path:
+    sys.path.insert(0, os.path.join(REPO, 'tools'))
+import importlib.machinery
 import importlib.util  # noqa: E402
-_spec = importlib.util.spec_from_file_location(
-    'gen_showme_zone', os.path.join(REPO, 'mint', 'gen-showme-zone.py'))
+_spec = importlib.util.spec_from_loader('gen_showme_zone', importlib.machinery.SourceFileLoader('gen_showme_zone', os.path.join(REPO, 'tools', 'gen-showme-zone.py')))
 gen_showme_zone = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(gen_showme_zone)
 
-SIGNER = os.path.join(REPO, 'mint', 'sign-mtl19.py')
-CONVERT = os.path.join(REPO, 'mint', 'to-nsd-generic.py')
-VERIFY = os.path.join(REPO, 'assay', 'verify-mtl19.py')
-VERIFY_ZONEMD = os.path.join(REPO, 'assay', 'verify-zonemd.py')
+SIGNER = os.path.join(REPO, 'Mint')
+CONVERT = os.path.join(REPO, 'tools', 'to-nsd-generic.py')
+VERIFY = os.path.join(REPO, 'Assay')
+VERIFY_ZONEMD = os.path.join(REPO, 'ZonedUp')
 
 Q = {
     'SOA': ('@', 6), 'NS': ('@', 2), 'A': ('www', 1), 'AAAA': ('www', 28),
@@ -311,7 +311,7 @@ def main():
              '--work-dir', os.path.join(td, 'sign'), '--quiet'])
         note(f'signed zone {os.path.getsize(signed)} bytes, DS lines {sum(1 for _ in open(ds_path))}')
         checks += 1
-        env = {**os.environ, 'MTL19_WORK': os.path.join(td, 'verify')}
+        env = {**os.environ, 'ASSAY_WORK': os.path.join(td, 'verify')}
         p = run([sys.executable, VERIFY, signed, '--at-time', '20261220000000',
                  '--require-algorithms', '13,18,19', '--json'], env=env, check=False)
         if p.returncode != 0 or '"ok": true' not in p.stdout:

@@ -8,6 +8,8 @@ hand-built expectations and rejects malformed presentations.
 """
 import argparse
 import base64
+import importlib.machinery
+import importlib.util
 import os
 import struct
 import subprocess
@@ -16,19 +18,19 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-if REPO not in sys.path:
-    sys.path.insert(0, REPO)
-if os.path.join(REPO, 'mint') not in sys.path:
-    sys.path.insert(0, os.path.join(REPO, 'mint'))
-import dns_rdata
+if os.path.join(REPO, 'tools') not in sys.path:
+    sys.path.insert(0, os.path.join(REPO, 'tools'))
 import test_ec_keys
+_spec = importlib.util.spec_from_loader('zone_codecs', importlib.machinery.SourceFileLoader('zone_codecs', os.path.join(REPO, 'Zone-Codecs')))
+zone_codecs = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(zone_codecs)
 
-SIGNER = os.path.join(REPO, 'mint', 'sign-mtl19.py')
-VERIFY = os.path.join(REPO, 'assay', 'verify-mtl19.py')
+SIGNER = os.path.join(REPO, 'Mint')
+VERIFY = os.path.join(REPO, 'Assay')
 
 
 def dn(name):
-    return dns_rdata.wire_name(name)
+    return zone_codecs.wire_name(name)
 
 
 def char(s):
@@ -136,7 +138,7 @@ def main():
             raise AssertionError(f'Mint failed on new-record zone\n{p.stdout}\n{p.stderr}')
         checks += 1
 
-        env = {**os.environ, 'MTL19_WORK': os.path.join(td, 'assay')}
+        env = {**os.environ, 'ASSAY_WORK': os.path.join(td, 'assay')}
         p = run([sys.executable, VERIFY, signed, '--at-time', '20261220000000',
                  '--require-algorithms', '15', '--json'], env=env)
         if p.returncode != 0:
@@ -173,7 +175,7 @@ def main():
                 key = (parts[0], parts[3])
                 if key in owner_type_to_expected:
                     tokens = parts[4].split()
-                    got = dns_rdata.rdata_wire(parts[3], tokens)
+                    got = zone_codecs.rdata_wire(parts[3], tokens)
                     if got != owner_type_to_expected[key]:
                         raise AssertionError(f'{key} wire mismatch: {got.hex()} != {owner_type_to_expected[key].hex()}')
                     seen.add(key)
@@ -235,7 +237,7 @@ www IN A 192.0.2.80
                      '--work-dir', os.path.join(td, 'sign-' + mode), '--quiet'])
             if p.returncode != 0:
                 raise AssertionError(f'compact {mode} signing failed\n{p.stdout}\n{p.stderr}')
-            env_c = {**os.environ, 'MTL19_WORK': os.path.join(td, 'assay-' + mode)}
+            env_c = {**os.environ, 'ASSAY_WORK': os.path.join(td, 'assay-' + mode)}
             p = run([sys.executable, VERIFY, cpath, '--at-time', '20261220000000',
                      '--require-algorithms', '15', '--compact-denial',
                      'nothere.compact.test.', '--json'], env=env_c)
@@ -252,7 +254,7 @@ www IN A 192.0.2.80
             open(bad_path, 'w').writelines(lines)
             p = run([sys.executable, VERIFY, bad_path, '--at-time', '20261220000000',
                      '--require-algorithms', '15', '--compact-denial',
-                     'nothere.compact.test.'], env={**os.environ, 'MTL19_WORK': os.path.join(td, 'assay-' + mode + '-bad')})
+                     'nothere.compact.test.'], env={**os.environ, 'ASSAY_WORK': os.path.join(td, 'assay-' + mode + '-bad')})
             if p.returncode == 0 or 'DENIAL FAIL' not in p.stdout:
                 raise AssertionError(f'compact {mode} tamper was accepted\n{p.stdout}')
             checks += 1
