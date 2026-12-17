@@ -34,6 +34,9 @@ _gost_spec.loader.exec_module(_gost)
 _sm2_spec = importlib.util.spec_from_loader('sm2', importlib.machinery.SourceFileLoader('sm2', os.path.join(HERE, 'sm2.py')))
 _sm2 = importlib.util.module_from_spec(_sm2_spec)
 _sm2_spec.loader.exec_module(_sm2)
+_pq_spec = importlib.util.spec_from_loader('mldsa44', importlib.machinery.SourceFileLoader('mldsa44', os.path.join(HERE, 'mldsa44.py')))
+_pq = importlib.util.module_from_spec(_pq_spec)
+_pq_spec.loader.exec_module(_pq)
 
 ap = argparse.ArgumentParser(description='Independent DNSSEC verifier for algorithms 7/8/10/13/14/15/16/17/18/19/23')
 SUPPORTED_ALGORITHMS = (7, 8, 10, 13, 14, 15, 16, 17, 18, 19, 23)
@@ -445,77 +448,7 @@ def signed_message(rrset, rrsig):
 
 # ---------- MTL verification per draft-kaiser-05 ----------
 def mtl_verify(msg, sig, pubkey):
-    if not sig or sig[0] != 1:
-        return False, False, 'not full (0x01)'
-    b = sig[1:]
-    if len(b) < 76:
-        return False, False, 'signature too short'
-    flags, sid = struct.unpack('>H', b[0:2])[0], b[2:34]
-    if flags != 0:
-        return False, False, 'condensed flags not zero'
-    randomizer = b[34:50]
-    leaf = struct.unpack('>Q', b[50:58])[0]
-    rung_left = struct.unpack('>Q', b[58:66])[0]
-    rung_right = struct.unpack('>Q', b[66:74])[0]
-    sibs = struct.unpack('>H', b[74:76])[0]
-    if sibs > 64:
-        return False, False, 'sibling hash count too large'
-    expected_size = 1 << sibs
-    if rung_right < rung_left or (rung_right - rung_left + 1) != expected_size:
-        return False, False, 'rung size does not match sibling count'
-    if (leaf & ~(expected_size - 1)) != rung_left:
-        return False, False, 'rung left index does not contain leaf'
-    siblings = [b[76 + 16 * i:76 + 16 * (i + 1)] for i in range(sibs)]
-    off = 76 + 16 * sibs
-    if len(b) < off + 38:
-        return False, False, 'signature too short for ladder'
-    lflags, lsid = struct.unpack('>H', b[off:off + 2])[0], b[off + 2:off + 34]
-    if lflags != 0 or lsid != sid:
-        return False, False, 'ladder flags/SID mismatch'
-    rcount = struct.unpack('>H', b[off + 34:off + 36])[0]
-    if rcount == 0:
-        return False, False, 'empty ladder'
-    roff = off + 36
-    if len(b) < roff + 32 * rcount + 4:
-        return False, False, 'truncated ladder'
-    rungs = {}
-    for _ in range(rcount):
-        l, r = struct.unpack('>QQ', b[roff:roff + 16])
-        rungs[(l, r)] = b[roff + 16:roff + 32]
-        roff += 32
-    signed_ladder = b[off:roff]
-    siglen = struct.unpack('>I', b[roff:roff + 4])[0]
-    if roff + 4 + siglen != len(b):
-        return False, False, 'trailing bytes or truncated inner signature'
-    inner_sig = b[roff + 4:roff + 4 + siglen]
-
-    # leaf hash: SID | randomizer | leaf_index | len(ctx=0) | msg
-    leaf_data = sid + randomizer + struct.pack('>Q', leaf) + b'\x00' + msg
-    h = cshake128(leaf_data, 16, s=b'MTLLEAF')
-    matched = False
-    if sibs == 0:
-        if (leaf, leaf) != (rung_left, rung_right):
-            return False, False, 'zero-sibling path has wrong rung'
-        matched = h == rungs.get((rung_left, rung_right))
-    else:
-        for i in range(1, sibs + 1):
-            li = leaf & ~((1 << i) - 1)
-            ri = li + (1 << i) - 1
-            mid = li + (1 << (i - 1))
-            sib = siblings[i - 1]
-            data = sid + struct.pack('>QQ', li, ri)
-            data += (h + sib) if leaf < mid else (sib + h)
-            h = cshake128(data, 16, s=b'MTLINT')
-            if i == sibs:
-                if (li, ri) != (rung_left, rung_right):
-                    return False, False, 'path did not end at target rung'
-                matched = (h == rungs.get((rung_left, rung_right)))
-    if not matched:
-        return False, False, 'Merkle path mismatch'
-
-    # OpenSSL ML-DSA-44 verify over the signed ladder
-    ok, out = mldsa_verify(signed_ladder, pubkey, inner_sig)
-    return matched, ok, out
+    return _pq.mtl_verify(msg, sig, pubkey, WORK)
 
 
 def der_len(n):
@@ -526,19 +459,7 @@ def der_len(n):
 
 
 def mldsa_verify(msg, pub, sig):
-    oid = bytes.fromhex('0609608648016503040311')  # id-ml-dsa-44
-    algid = bytes.fromhex('300b') + oid
-    bitstr = b'\x03' + der_len(len(pub) + 1) + b'\x00' + pub
-    spki = b'\x30' + der_len(len(algid) + len(bitstr)) + algid + bitstr
-    open(f'{WORK}/pub.der', 'wb').write(spki)
-    open(f'{WORK}/msg.bin', 'wb').write(msg)
-    open(f'{WORK}/sig.bin', 'wb').write(sig)
-    subprocess.run(['openssl', 'pkey', '-pubin', '-inform', 'DER', '-in', f'{WORK}/pub.der',
-                    '-out', f'{WORK}/pub.pem'], check=True, capture_output=True)
-    p = subprocess.run(['openssl', 'pkeyutl', '-verify', '-pubin', '-inkey', f'{WORK}/pub.pem',
-                        '-rawin', '-in', f'{WORK}/msg.bin', '-sigfile', f'{WORK}/sig.bin'],
-                       capture_output=True, text=True)
-    return p.returncode == 0, p.stdout.strip() + p.stderr.strip()
+    return _pq.mldsa_verify(msg, pub, sig, WORK)
 
 
 def der_int(x):
