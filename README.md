@@ -1,6 +1,8 @@
-# DNSSEC toolkit 0.3.19
+# DNSSEC toolkit 0.3.20
 
 Independent DNSSEC signing, offline verification, chain verification, ZONEMD verification and record codecs for classical, post-quantum, SM2 and GOST algorithms. Mint, Assay, Chain-ganger and ZonedUp use Python with OpenSSL for RSA, ECDSA, EdDSA and ML-DSA-44; algorithm 17 uses the pure-Python `sm2.py` module and algorithm 23 uses the pure-Python `gost12.py` module. Mint, Assay, Chain-ganger, ZonedUp and Zone-Codecs contain no Verisign MTL, ldns, NSD or Unbound code.
+
+Current release: `v0.3.20` (`VERSION` `0.3.20`). Each version has a Git tag and a GitHub Release; see `docs/RELEASING.md`.
 
 No production keys, credentials or customer data are in this repository. Test keys and seeds in `fixtures/` and `tools/test_*_keys.py` are public test material.
 
@@ -107,6 +109,7 @@ Zone-Codecs covers **45 record types**: 38 accepted as zone input, six DNSSEC re
 - `docs/TOOLS.md`: command reference for the five tools and helpers.
 - `docs/WORKFLOWS.md`: signing, verification, fixtures, rollover, CDS/CDNSKEY and compact denial.
 - `docs/ALGORITHMS.md`: algorithm formats, vectors and limits.
+- `docs/RELEASING.md`: version, tag and GitHub Release convention and checklist.
 - `docs/MTL-DRAFT-07.md`: draft 07 migration plan, release steps and zone/server rules.
 - `docs/RECORD-COVERAGE.md`: record types, wire details and validation scope.
 - `docs/NEW-STANDARDS.md`: RFC 9824, CSYNC/DSYNC, DELEG/DELEGPARAM and RFC 9980.
