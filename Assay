@@ -739,10 +739,25 @@ for err in key_errors:
 print('evaluation_time_utc:', datetime.datetime.fromtimestamp(
     EVAL_TIME, datetime.timezone.utc).strftime('%Y%m%d%H%M%S'))
 
-delegation_ns = {owner for (t, owner) in by_type
-                 if t == 'DS' and owner != apex and ('NS', owner) in by_type}
-all_rrsets = {(t, o) for (t, o) in by_type
-              if not (t == 'NS' and o in delegation_ns)}
+zone_cuts = {owner for (t, owner) in by_type
+             if t == 'NS' and owner != apex}
+occluded_owners = {owner for (t, owner) in by_type
+                   if any(owner != cut and owner.endswith('.' + cut)
+                          for cut in zone_cuts)}
+
+
+def _is_non_authoritative(t, owner):
+    if owner in occluded_owners:
+        return True
+    if t == 'NS' and owner in zone_cuts:
+        return True
+    if owner in zone_cuts and t not in ('NS', 'DS', 'NSEC'):
+        return True
+    return False
+
+
+non_authoritative_rrsets = {(t, o) for (t, o) in by_type if _is_non_authoritative(t, o)}
+all_rrsets = {(t, o) for (t, o) in by_type if (t, o) not in non_authoritative_rrsets}
 valid_rrsets_by_alg = {alg: set() for alg in SUPPORTED_ALGORITHMS}
 valid_dnskey_signers = set()
 crypto_ok = not key_errors
@@ -759,6 +774,11 @@ for rsig in rrsigs:
         continue
     if not rrset:
         print(f'MISSING RRset for {label} {rsig["covered"]} {rsig["owner"]} tag={rsig["tag"]}')
+        crypto_ok = False
+        continue
+    if key_ident in non_authoritative_rrsets:
+        print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: '
+              f'covers non-authoritative delegation or glue data')
         crypto_ok = False
         continue
     if rsig['covered'] not in TYPE_CODES or rsig['covered'] == 'RRSIG':
@@ -1062,7 +1082,9 @@ def verify_denial(by_type, valid_rrsets_by_alg, apex):
         return None, []
     errors = []
     signed_rrsets = set().union(*valid_rrsets_by_alg.values())
-    all_owners = {o for (t, o) in by_type}
+    all_owners = {o for (t, o) in by_type
+                  if o not in occluded_owners
+                  and not (o in zone_cuts and t not in ('NS', 'DS', 'NSEC'))}
     if nsec_owners:
         if nsec_owners != all_owners:
             missing = sorted(all_owners - nsec_owners)
@@ -1090,7 +1112,13 @@ def verify_denial(by_type, valid_rrsets_by_alg, apex):
             unknown = sorted(types - set(TYPE_CODES))
             if unknown:
                 errors.append(f'NSEC at {owner}: unknown bitmap types {unknown}')
-            expected = {t for (t, o) in by_type if o == owner} | {'RRSIG'}
+            if owner in occluded_owners:
+                expected = set()
+            elif owner in zone_cuts:
+                expected = {t for (t, o) in by_type
+                            if o == owner and t in ('NS', 'DS', 'NSEC')} | {'RRSIG'}
+            else:
+                expected = {t for (t, o) in by_type if o == owner} | {'RRSIG'}
             if types != expected:
                 errors.append(f'NSEC at {owner}: bitmap mismatch missing={sorted(expected - types)} '
                               f'extra={sorted(types - expected)}')
@@ -1160,7 +1188,9 @@ def verify_denial(by_type, valid_rrsets_by_alg, apex):
         entries[owner_hash] = {'owner': owner, 'next': next_hash, 'types': types}
     if errors and any('unsupported' in e or 'outside' in e or 'malformed' in e for e in errors):
         return False, errors
-    original_owners = {o for (t, o) in by_type if t != 'NSEC3'}
+    original_owners = {o for (t, o) in by_type
+                       if t != 'NSEC3' and o not in occluded_owners
+                       and not (o in zone_cuts and t not in ('NS', 'DS', 'NSEC'))}
     ent_owners = set()
     for name in original_owners:
         ent_owners.update(_nsec3_ent_ancestors(name, apex))
@@ -1190,8 +1220,12 @@ def verify_denial(by_type, valid_rrsets_by_alg, apex):
             orig = hash_to_name[h]
             if orig in ent_owners:
                 expected = set()
+            elif orig in zone_cuts and ('DS', orig) not in by_type:
+                expected = {'NS'}
             else:
-                expected = {t for (t, o) in by_type if o == orig} | {'RRSIG'}
+                expected = {t for (t, o) in by_type
+                            if o == orig and t != 'NSEC3'
+                            and not (orig in zone_cuts and t not in ('NS', 'DS', 'NSEC'))} | {'RRSIG'}
             if entry['types'] != expected:
                 errors.append(f'NSEC3 for {orig}: bitmap mismatch '
                               f'missing={sorted(expected - entry["types"])} '

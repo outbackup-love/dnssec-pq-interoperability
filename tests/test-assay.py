@@ -450,6 +450,128 @@ a.b IN A 192.0.2.1
             expect_fail(res, ['DENIAL FAIL'], 'missing ENT NSEC3')
             checks += 1
 
+        # Delegation boundaries: delegation NS and glue are not signed; DS is
+        # signed; glue-only names stay out of the NSEC3 chain. Repeat across all
+        # supported algorithms, plus an NSEC parent check.
+        delegation_zone = os.path.join(td, 'deleg.test.zone')
+        with open(delegation_zone, 'w') as f:
+            f.write('''$ORIGIN deleg.test.
+$TTL 300
+@ IN SOA ns1.deleg.test. hostmaster.deleg.test. 2026121501 300 60 86400 300
+@ IN NS ns1.deleg.test.
+ns1 IN A 192.0.2.53
+www IN A 192.0.2.80
+a.b IN A 192.0.2.81
+leaf IN NS ns.leaf.deleg.test.
+leaf IN DS 12345 8 2 0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF
+ns.leaf IN A 192.0.2.1
+deleg IN NS ns.deleg.deleg.test.
+ns.deleg IN A 192.0.2.2
+''')
+
+        def wire_name_simple(name):
+            out = b''
+            for label in name.rstrip('.').split('.'):
+                out += bytes([len(label)]) + label.encode()
+            return out + b'\x00'
+
+        def n3hash(name):
+            return base64.b32hexencode(hashlib.sha1(wire_name_simple(name)).digest()).decode().rstrip('=').lower()
+
+        def sign_parent(alg, nsec3):
+            ksk_path = os.path.join(td, f'ent-alg{alg}-ksk.pem')
+            zsk_path = os.path.join(td, f'ent-alg{alg}-zsk.pem')
+            signed = os.path.join(td, f'deleg-alg{alg}-{"n3" if nsec3 else "n"}.signed')
+            ds_path = os.path.join(td, f'deleg-alg{alg}-{"n3" if nsec3 else "n"}.ds')
+            cmd = [sys.executable, SIGNER, delegation_zone, '--algorithm', str(alg),
+                   '--ksk', ksk_path, '--zsk', zsk_path, '--out', signed,
+                   '--ds-out', ds_path, '--inception', '20261215000000',
+                   '--expiration', '20270114000000', '--work-dir',
+                   os.path.join(td, f'deleg-sign-{alg}'), '--quiet']
+            if alg in (17, 18, 19, 23):
+                cmd += ['--deterministic', '--seed-hex',
+                        'b0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecf']
+            if nsec3:
+                cmd += ['--nsec3']
+            p = subprocess.run(cmd, capture_output=True, text=True)
+            if p.returncode != 0:
+                raise RuntimeError(f'delegation signing alg {alg} failed\n{p.stdout}\n{p.stderr}')
+            return signed, ds_path
+
+        for alg in (7, 8, 10, 13, 14, 15, 16, 17, 18, 19, 23):
+            signed, ds_path = sign_parent(alg, True)
+            text = open(signed).read()
+            lines = text.splitlines()
+            if any('\tRRSIG\tNS ' in ln and ln.startswith(('leaf.deleg.test.', 'deleg.deleg.test.'))
+                   for ln in lines):
+                raise AssertionError(f'alg {alg}: delegation NS was signed')
+            if any('\tRRSIG\t' in ln and ln.startswith(('ns.leaf.deleg.test.', 'ns.deleg.deleg.test.'))
+                   for ln in lines):
+                raise AssertionError(f'alg {alg}: glue RRset was signed')
+            if not any('\tRRSIG\tDS ' in ln and ln.startswith('leaf.deleg.test.') for ln in lines):
+                raise AssertionError(f'alg {alg}: delegation DS was not signed')
+            n3lines = {ln.split('\t')[0].split('.')[0].lower(): ln.split('\t')[4].split()
+                       for ln in lines if '\tNSEC3\t' in ln}
+            for glue in ('ns.leaf.deleg.test.', 'ns.deleg.deleg.test.'):
+                if n3hash(glue) in n3lines:
+                    raise AssertionError(f'alg {alg}: glue-only name in NSEC3 chain')
+            leaf_types = set(n3lines.get(n3hash('leaf.deleg.test.'), [])[5:])
+            deleg_types = set(n3lines.get(n3hash('deleg.deleg.test.'), [])[5:])
+            if not ({'NS', 'DS', 'RRSIG'} <= leaf_types):
+                raise AssertionError(f'alg {alg}: signed delegation bitmap {leaf_types}')
+            if deleg_types != {'NS'}:
+                raise AssertionError(f'alg {alg}: unsigned delegation bitmap {deleg_types}')
+            ds_val = next(line.split()[6] for line in open(ds_path)
+                          if len(line.split()) >= 7 and line.split()[4] == str(alg))
+            res = run_verify(signed, os.path.join(td, f'v-deleg-{alg}'), ds_val,
+                             '--at-time', '20261220000000', '--require-algorithms', str(alg),
+                             '--json')
+            if res.returncode != 0 or 'DENIAL PASS' not in res.stdout:
+                raise AssertionError(f'alg {alg}: delegation zone should pass\n{res.stdout}')
+            obj = json.loads(res.stdout.strip().splitlines()[-1])
+            if not obj.get('ok'):
+                raise AssertionError(f'alg {alg}: delegation JSON bad: {obj}')
+            checks += 1
+        # Algorithm 18 uses the same ML-DSA-44 path and is covered by the ENT
+        # loop; verify the NSEC parent path with algorithm 8.
+        signed, ds_path = sign_parent(8, False)
+        lines = open(signed).read().splitlines()
+        if any('\tRRSIG\tNS ' in ln and ln.startswith(('leaf.deleg.test.', 'deleg.deleg.test.'))
+               for ln in lines):
+            raise AssertionError('NSEC: delegation NS was signed')
+        if any('\tRRSIG\t' in ln and ln.startswith(('ns.leaf.deleg.test.', 'ns.deleg.deleg.test.'))
+               for ln in lines):
+            raise AssertionError('NSEC: glue RRset was signed')
+        if any('\tNSEC\t' in ln and ln.startswith(('ns.leaf.deleg.test.', 'ns.deleg.deleg.test.'))
+               for ln in lines):
+            raise AssertionError('NSEC: glue-only name in NSEC chain')
+        ds_val = next(line.split()[6] for line in open(ds_path)
+                      if len(line.split()) >= 7 and line.split()[4] == '8')
+        res = run_verify(signed, os.path.join(td, 'v-deleg-nsec'), ds_val,
+                         '--at-time', '20261220000000', '--require-algorithms', '8')
+        if res.returncode != 0 or 'DENIAL PASS' not in res.stdout:
+            raise AssertionError(f'NSEC delegation zone should pass\n{res.stdout}')
+        checks += 1
+        bad_signed = os.path.join(td, 'deleg-ns-signed.zone')
+        bad_lines = []
+        injected = False
+        for ln in open(os.path.join(td, 'deleg-alg8-n3.signed')).read().splitlines():
+            if not injected and '\tRRSIG\tDS ' in ln and ln.startswith('leaf.deleg.test.'):
+                parts = ln.split('\t')
+                fields = parts[4].split()
+                fields[0] = 'NS'
+                bad_lines.append('\t'.join(parts[:4] + [' '.join(fields)]))
+                injected = True
+            else:
+                bad_lines.append(ln)
+        if not injected:
+            raise AssertionError('could not inject delegation NS RRSIG')
+        open(bad_signed, 'w').write('\n'.join(bad_lines) + '\n')
+        res = run_verify(bad_signed, os.path.join(td, 'v-deleg-bad'),
+                         '--at-time', '20261220000000', '--require-algorithms', '8')
+        expect_fail(res, ['non-authoritative delegation or glue data'], 'signed delegation NS')
+        checks += 1
+
         # RFC 9824 compact-denial fixtures: NSEC and NSEC3 pass; tampering fails.
         compact_dir = os.path.join(REPO, 'fixtures', 'compact-denial')
         for mode in ('nsec', 'nsec3'):

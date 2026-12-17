@@ -717,15 +717,41 @@ def full_mtl_signatures(messages, key, workdir, sid=None, randomizers=None, dete
 
 
 # ---------- zone signing ----------
-def build_nsec(records, apex, ttl):
+def zone_cuts(records, apex):
+    apex = _rdata.canonical_name(apex)
+    return {_rdata.canonical_name(r['owner']) for r in records
+            if r['type'] == 'NS' and _rdata.canonical_name(r['owner']) != apex}
+
+
+def below_zone_cut(owner, cuts):
+    owner = _rdata.canonical_name(owner)
+    return any(owner != cut and owner.endswith('.' + cut) for cut in cuts)
+
+
+def authoritative_owner_types(records, apex):
+    """Owner -> authoritative RR types; delegation NS and glue excluded."""
+    apex = _rdata.canonical_name(apex)
+    cuts = zone_cuts(records, apex)
     owners = {}
     for r in records:
-        if r['type'] in ('RRSIG', 'NSEC'):
+        if r['type'] in ('RRSIG', 'NSEC', 'NSEC3', 'NSEC3PARAM'):
             continue
-        owners.setdefault(r['owner'], set()).add(r['type'])
+        owner = _rdata.canonical_name(r['owner'])
+        if below_zone_cut(owner, cuts):
+            continue
+        if owner in cuts:
+            if r['type'] in ('NS', 'DS'):
+                owners.setdefault(owner, set()).add(r['type'])
+        else:
+            owners.setdefault(owner, set()).add(r['type'])
     owners.setdefault(apex, set())
     owners[apex].add('SOA')
     owners[apex].add('NS')
+    return owners, cuts
+
+
+def build_nsec(records, apex, ttl):
+    owners, cuts = authoritative_owner_types(records, apex)
     order = sorted(owners, key=canonical_owner_key)
     nsecs = []
     for idx, owner in enumerate(order):
@@ -772,14 +798,8 @@ def nsec3_ent_ancestors(owner, apex):
 
 
 def build_nsec3(records, apex, ttl, iterations=0, salt=b''):
-    owners = {}
-    for r in records:
-        if r['type'] in ('RRSIG', 'NSEC', 'NSEC3', 'NSEC3PARAM'):
-            continue
-        owners.setdefault(r['owner'], set()).add(r['type'])
+    owners, cuts = authoritative_owner_types(records, apex)
     owners.setdefault(apex, set())
-    owners[apex].add('SOA')
-    owners[apex].add('NS')
     owners[apex].add('NSEC3PARAM')
     # RFC 5155 section 7.2.1: every empty non-terminal between an owner and
     # the apex is represented by an NSEC3 with an empty type bitmap.
@@ -790,7 +810,13 @@ def build_nsec3(records, apex, ttl, iterations=0, salt=b''):
     entries = []
     for owner, types in owners.items():
         h = nsec3_hash(owner, salt, iterations)
-        bitmap_types = (types | {'RRSIG'}) if types else set()
+        if not types:
+            bitmap_types = set()
+        elif owner in cuts and 'DS' not in types:
+            # Delegation NS is unsigned and carries no RRSIG at the cut.
+            bitmap_types = {'NS'}
+        else:
+            bitmap_types = types | {'RRSIG'}
         entries.append((h, owner, bitmap_types))
     entries.sort(key=lambda x: x[0])
     salt_token = salt.hex() if salt else '-'
@@ -1023,10 +1049,16 @@ def main():
         groups.setdefault((r['owner'], r['type']), []).append(r)
     ordered_groups = sorted(groups.items(),
                             key=lambda kv: (canonical_owner_key(kv[0][0]), TYPE_BY_NAME[kv[0][1]]))
+    cuts = zone_cuts(records, apex)
 
     pending = []
     zonemd_rrset = None
     for (owner, rtype), rrset in ordered_groups:
+        if owner != apex:
+            if below_zone_cut(owner, cuts):
+                continue
+            if owner in cuts and rtype not in ('DS', 'NSEC'):
+                continue
         rrset_sorted = sorted(rrset, key=rdata_wire)
         if rtype == 'ZONEMD':
             zonemd_rrset = rrset_sorted

@@ -5,7 +5,7 @@ Scope is limited to this repository and its archived lab captures. No priority, 
 ## Demonstrated capabilities
 
 - **Mint** (`Mint`) signs algorithms 7 (test-only), 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23 without Verisign MTL, ldns, NSD or Unbound code. It supports KSK/ZSK or CSK, mixed algorithms, NSEC or NSEC3, `DS`, `CDS`, `CDNSKEY`, ZONEMD and rollover DNSKEY states.
-- **Assay** (`Assay`) independently verifies every RRSIG, an expected DS digest when supplied (SHA-256 and, for algorithm 17, SM3 type 6 and, for algorithm 23, GOST R 34.11-2012 type 5), NSEC and NSEC3 denial chains and bitmaps, DNSKEY protocol, flags and revocation, RRSIG signer, labels, covered type and validity window, with strict canonical input and structured `--json` output.
+- **Assay** (`Assay`) independently verifies every RRSIG, an expected DS digest when supplied (SHA-256 and, for algorithm 17, SM3 type 6 and, for algorithm 23, GOST R 34.11-2012 type 5), NSEC and NSEC3 denial chains and bitmaps (including empty non-terminals), delegation boundaries and glue exclusion, DNSKEY protocol, flags and revocation, RRSIG signer, labels, covered type and validity window, with strict canonical input and structured `--json` output.
 - **Chain-ganger** (`Chain-ganger`) verifies the chain from root anchors to a child zone, binds DS matches to exact DNSKEY RDATA and consumes child Assay JSON.
 - **ZonedUp** (`ZonedUp`) implements RFC 8976 SIMPLE SHA-384 and SHA-512 and tracks the SOA apex across `$ORIGIN` changes.
 - **Zone-Codecs** (`Zone-Codecs`) covers 45 record types: DNSSEC, service authentication, RFC 9824 `NXNAME`, CSYNC and DSYNC, experimental DELEG and DELEGPARAM, LOC, APL, IPSECKEY, HIP, DHCID, EUI48, EUI64, RESINFO and AMTRELAY.
