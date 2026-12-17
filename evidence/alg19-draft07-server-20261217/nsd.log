@@ -1,0 +1,5 @@
+[2026-12-17 20:01:32.636] nsd[3190802]: notice: nsd starting (NSD 4.10.1)
+[2026-12-17 20:01:32.636] nsd[3190802]: info: xfrd: No TLS 1.3 support - XFR-over-TLS not available
+[2026-12-17 20:01:32.637] nsd[3190804]: info: zone draft05.suite.sk8scott.love read with success
+[2026-12-17 20:01:32.637] nsd[3190804]: info: zone draft07.suite.sk8scott.love read with success
+[2026-12-17 20:01:32.639] nsd[3190804]: notice: nsd started (NSD 4.10.1), pid 3190802

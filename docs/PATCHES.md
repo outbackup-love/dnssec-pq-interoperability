@@ -23,7 +23,7 @@ These files are separate from the draft 05 patches and apply to the same base co
 | `draft07/alg19-mtl-cshake.patch` | Same cSHAKE128/256 implementation as draft 05; draft 07 section 5.2 hash and customization strings are unchanged. |
 | `draft07/alg19-ldns-19.patch` | Maps algorithm 19; full signatures only; omits the leading MTL-Type `0x01` octet. |
 | `draft07/alg19-nsd-19.patch` | Maps algorithm 19; removes condensed and full wire conversion so NSD serves stored draft 07 RRSIG bytes unchanged. |
-| `draft07/alg19-unbound-19.patch` | Maps algorithm 19; starts parsing at the condensed Flags field; detects a full signature by comparing signature length with the condensed length; removes the one-byte offset from ladder parsing. |
+| `draft07/alg19-unbound-19.patch` | Maps algorithm 19; starts parsing at the condensed Flags field; detects a full signature by comparing signature length with the condensed length; removes the one-byte offset from ladder parsing. Validated with stock NSD serving a Mint draft 07 zone; draft 05 control returned SERVFAIL. Evidence: `evidence/alg19-draft07-server-20261217/`. |
 | `draft07/opendnssec-mldsa.patch` | Adds ML-DSA-44 algorithms 18 and 19; draft 07 algorithm-19 signatures omit `0x01`, use a 2568-byte full signature buffer, and keep the cSHAKE128 `MTLLEAF`/`MTLINT` construction. |
 
 ## Signature path

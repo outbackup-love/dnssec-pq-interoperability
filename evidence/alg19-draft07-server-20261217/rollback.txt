@@ -1,0 +1,4 @@
+unbound pid=3190808 stopped rc=0
+unbound port 15491 open after stop: False
+nsd pid=3190802 stopped rc=0
+nsd port 15490 open after stop: False

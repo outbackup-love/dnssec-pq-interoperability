@@ -1,6 +1,6 @@
 # MTL-ML-DSA draft 07 migration plan
 
-Status: 2026-12-17 at toolkit 0.3.11. Draft 05 remains the default and
+Status: 2026-12-17 at toolkit 0.3.12. Draft 05 remains the default and
 the live baseline. Draft 07 work proceeds in small steps. Each completed code
 change increments the version by 0.0.1 and keeps the draft 05 vectors and
 evidence frozen.
@@ -36,8 +36,8 @@ the default until the cutover row.
 | 0.3.8 | Chain-ganger gains `--mtl-draft 05/07`; intermediate DNSKEY/DS and child verification use the selected full-signature framing; draft 07 chain round trip added. | Done in 0.3.8 |
 | 0.3.9 | Separate draft 07 known-answer vectors and signed fixture are added; draft 05 `alg19-vectors.json` and vector zone stay frozen. | Done in 0.3.9 |
 | 0.3.10 | Assay verifies draft 07 condensed signatures by reusing a verified signed ladder from an earlier RRSIG with the same SID and key; Mint `--mtl-dedup` emits the first full RRSIG and later condensed RRSIGs for a node set; missing-ladder, malformed trailing-octet and draft 05 rejection tests are added. | Done in 0.3.10 |
-| 0.3.11 | Draft 07 copies of the Verisign MTL, ldns, NSD and Unbound patches and the OpenDNSSEC patch are added under `patches/draft07/`; the draft 05 patch files keep their names and behaviour. | Done in this release |
-| 0.3.12 | Isolated server step: a Mint draft 07 test zone is served without deduplication by NSD or BIND and validated by a draft 07 patched Unbound; resolver output and rollback are captured. No live zone changes. | Planned |
+| 0.3.11 | Draft 07 copies of the Verisign MTL, ldns, NSD and Unbound patches and the OpenDNSSEC patch are added under `patches/draft07/`; the draft 05 patch files keep their names and behaviour. | Done in 0.3.11 |
+| 0.3.12 | Isolated server step: a Mint draft 07 test zone is served without deduplication by stock NSD and validated by a draft 07 patched Unbound; the draft 05 control is rejected; resolver output, binaries and rollback are captured. No live zone changes. | Done in this release |
 | 0.3.13 | Lab zone step: draft 07 zones are created beside the draft 05 lab zones, or a selected lab zone is stepped with a recorded draft 05 rollback. NS-Global receives non-deduplicated transfers; monitor, expiry, serial parity and resolver matrix are captured. | Planned |
 | 0.3.14 | Live cutover step for the chosen zones and servers: one zone at a time, draft 05 snapshots and keys retained for rollback, evidence and public records updated. | Planned |
 
