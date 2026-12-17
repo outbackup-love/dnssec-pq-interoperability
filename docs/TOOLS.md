@@ -82,7 +82,7 @@ python3 Assay zone.signed [expected-ds-digest] \
 
 `--mtl-draft` selects the algorithm 19 signature framing: `05` (default) expects the leading `0x01` MTL-Type octet; `07` expects the condensed signature first with Flags `0x0000` and no type octet. For draft 07, Assay accepts full signatures and condensed signatures that reuse a verified signed ladder from an earlier RRSIG for the same SID and key, and rejects malformed trailing octets or a condensed signature with no ladder. Full and condensed-signature steps are recorded in `docs/MTL-DRAFT-07.md`.
 
-`--profile crypto` requires every examined signature to verify. `--profile complete` (the default) adds full authoritative RRset coverage and valid NSEC/NSEC3 denial; without `--require-algorithms`, every usable DNSKEY algorithm must cover every authoritative RRset. `--profile authenticated` adds an expected DS digest bound to the exact DNSKEY KSK that signed the DNSKEY RRset; a DS for KSK A with only KSK B signing DNSKEY fails this profile. `--require-dnskey-signers` uses an ALL policy: every listed `ALG:TAG[:RDATA_SHA256]` identity must sign the DNSKEY RRset. `--require-algorithms` requires every listed algorithm to cover every RRset. `expected-ds-digest` matches a SHA-256 digest for any KSK, an SM3 digest type 6 for an algorithm 17 KSK and a GOST R 34.11-2012 digest type 5 for an algorithm 23 KSK.
+`--profile crypto` requires every examined signature to verify. `--profile complete` (the default when no expected DS is supplied) adds full authoritative RRset coverage and valid NSEC/NSEC3 denial; without `--require-algorithms`, every usable DNSKEY algorithm must cover every authoritative RRset. `--profile authenticated` adds an expected DS digest bound to the exact DNSKEY KSK that signed the DNSKEY RRset; a DS for KSK A with only KSK B signing DNSKEY fails this profile. Supplying an expected DS digest selects `authenticated` automatically. An explicit `--profile crypto` or `--profile complete` with an expected DS is rejected with exit status 2. A supplied DS that matches no KSK, or matches a KSK that did not sign DNSKEY, fails authentication and exits 1. `--require-dnskey-signers` uses an ALL policy: every listed `ALG:TAG[:RDATA_SHA256]` identity must sign the DNSKEY RRset. `--require-algorithms` requires every listed algorithm to cover every RRset. `expected-ds-digest` matches a SHA-256 digest for any KSK, an SM3 digest type 6 for an algorithm 17 KSK and a GOST R 34.11-2012 digest type 5 for an algorithm 23 KSK.
 
 Status lines report `PROFILE`, `CRYPTO`, `COVERAGE`, `DS`, `AUTH`, `DENIAL`, `CHAIN NOT_CHECKED`, `ZONEMD NOT_CHECKED` and final `PASS` or `FAIL`. `--json` appends:
 
@@ -91,7 +91,7 @@ Status lines report `PROFILE`, `CRYPTO`, `COVERAGE`, `DS`, `AUTH`, `DENIAL`, `CH
  "dnskey_signers_ok": true, "ds_ok": true, "ok": true, "profile": "authenticated"}
 ```
 
-Exit status is 0 for pass and 1 for fail. `ASSAY_WORK` sets the workspace directory.
+Exit status is 0 for pass, 1 for fail and 2 for usage errors such as an incompatible `--profile` with an expected DS. `ASSAY_WORK` sets the workspace directory.
 
 ## Chain-ganger
 

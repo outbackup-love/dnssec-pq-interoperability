@@ -48,9 +48,10 @@ EDDSA_VERIFY = {15: 32, 16: 57}
 ap.add_argument('zone', nargs='?', default=os.path.join(
     HERE, 'fixtures', 'vectors', 'vector.test.alg19.signed'))
 ap.add_argument('expected_ds', nargs='?')
-ap.add_argument('--profile', choices=('crypto', 'complete', 'authenticated'), default='complete',
+ap.add_argument('--profile', choices=('crypto', 'complete', 'authenticated'), default=None,
                 help='verification profile: crypto (signatures), complete (coverage and denial), '
-                     'authenticated (complete plus expected DS bound to a DNSKEY signer)')
+                     'authenticated (complete plus expected DS bound to a DNSKEY signer); '
+                     'an expected DS selects authenticated and rejects crypto/complete')
 ap.add_argument('--verify-present', action='store_true',
                 help='verify every supplied signature (default mode)')
 ap.add_argument('--require-algorithms', default='',
@@ -67,6 +68,14 @@ ap.add_argument('--mtl-draft', choices=('05', '07'), default='05',
 ap.add_argument('--json', action='store_true',
                 help='append a JSON result object as the final stdout line')
 args = ap.parse_args()
+if args.expected_ds is not None:
+    if args.profile is None:
+        args.profile = 'authenticated'
+    elif args.profile != 'authenticated':
+        ap.error('--profile %s is incompatible with an expected DS digest; omit --profile or use '
+                 '--profile authenticated' % args.profile)
+elif args.profile is None:
+    args.profile = 'complete'
 ZONE = args.zone
 WORK = os.environ.get("ASSAY_WORK") or os.path.join(os.getcwd(), "assay-work")
 os.makedirs(WORK, exist_ok=True)

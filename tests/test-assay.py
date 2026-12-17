@@ -751,8 +751,9 @@ www IN A 192.0.2.80
         for prof in ('crypto', 'complete'):
             res = run_verify(profile_signed, os.path.join(td, 'v-prof-' + prof), ds_a,
                              '--profile', prof, '--at-time', '20261220000000')
-            if res.returncode != 0 or 'PASS' not in res.stdout:
-                raise AssertionError(f'profile {prof} should pass with DS A\n{res.stdout}')
+            if res.returncode != 2 or 'incompatible' not in res.stderr:
+                raise AssertionError(f'profile {prof} with DS A should be rejected\n'
+                                     f'rc={res.returncode}\n{res.stdout}\n{res.stderr}')
             checks += 1
         res = run_verify(profile_signed, os.path.join(td, 'v-prof-auth-bad'), ds_a,
                          '--profile', 'authenticated', '--at-time', '20261220000000',
@@ -767,6 +768,28 @@ www IN A 192.0.2.80
                          '--json')
         if res.returncode != 0 or 'AUTH PASS' not in res.stdout:
             raise AssertionError(f'authenticated DS B should pass\n{res.stdout}')
+        checks += 1
+        # Supplying an expected DS selects authenticated verification.
+        res = run_verify(profile_signed, os.path.join(td, 'v-prof-ds-good'), ds_b,
+                         '--at-time', '20261220000000', '--json')
+        if (res.returncode != 0 or 'PROFILE authenticated' not in res.stdout
+                or 'AUTH PASS' not in res.stdout):
+            raise AssertionError(f'correct DS should auto-select authenticated\n{res.stdout}')
+        obj = json.loads(res.stdout.strip().splitlines()[-1])
+        if (not obj.get('ok') or not obj.get('auth_ok') or not obj.get('ds_ok')
+                or obj.get('profile') != 'authenticated'):
+            raise AssertionError(f'correct DS auto-auth JSON bad: {obj}')
+        checks += 1
+        # A deliberately incorrect DS digest must fail under the default profile.
+        bad_ds = ds_b[:-1] + ('0' if ds_b[-1] != '0' else '1')
+        res = run_verify(profile_signed, os.path.join(td, 'v-prof-ds-bad'), bad_ds,
+                         '--at-time', '20261220000000', '--json')
+        expect_fail(res, ['DS FAIL', 'AUTH FAIL', 'expected DS digest did not match any KSK'],
+                    'incorrect DS auto-auth')
+        obj = json.loads(res.stdout.strip().splitlines()[-1])
+        if (obj.get('ok') or obj.get('auth_ok') or obj.get('ds_ok')
+                or obj.get('profile') != 'authenticated'):
+            raise AssertionError(f'incorrect DS auto-auth JSON bad: {obj}')
         checks += 1
 
         # profile separation: omitted RRSIG fails coverage/complete, not crypto.
@@ -800,14 +823,12 @@ www IN A 192.0.2.80
                 continue
             kept.append(line)
         open(no_denial, 'w').writelines(kept)
-        ds8 = next(line.split()[6] for line in open(os.path.join(VECTORS, 'vector.test.alg8.ds'))
-                   if len(line.split()) >= 7 and line.split()[4] == '8')
-        res = run_verify(no_denial, os.path.join(td, 'v-no-denial-crypto'), ds8,
+        res = run_verify(no_denial, os.path.join(td, 'v-no-denial-crypto'),
                          '--profile', 'crypto', '--at-time', '20261220000000')
         if res.returncode != 0 or 'CRYPTO PASS' not in res.stdout:
             raise AssertionError(f'crypto profile should pass missing denial\n{res.stdout}')
-        res = run_verify(no_denial, os.path.join(td, 'v-no-denial-complete'), ds8,
-                         '--profile', 'complete', '--at-time', '20261220000000')
+        res = run_verify(no_denial, os.path.join(td, 'v-no-denial-complete'),
+                         '--at-time', '20261220000000')
         expect_fail(res, ['DENIAL NOT_CHECKED'], 'complete profile missing denial')
         checks += 1
 

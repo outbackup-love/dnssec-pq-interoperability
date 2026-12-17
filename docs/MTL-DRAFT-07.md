@@ -1,6 +1,6 @@
 # MTL-ML-DSA draft 07 migration plan
 
-Status: 2026-12-17 at toolkit 0.3.14. Draft 05 remains the default and
+Status: 2026-12-17 at toolkit 0.3.15. Draft 05 remains the default and
 the live baseline. Draft 07 work proceeds in small steps. Each completed code
 change increments the version by 0.0.1 and keeps the draft 05 vectors and
 evidence frozen.
@@ -39,7 +39,8 @@ the default until the cutover row.
 | 0.3.11 | Draft 07 copies of the Verisign MTL, ldns, NSD and Unbound patches and the OpenDNSSEC patch are added under `patches/draft07/`; the draft 05 patch files keep their names and behaviour. | Done in 0.3.11 |
 | 0.3.12 | Isolated server step: a Mint draft 07 test zone is served without deduplication by stock NSD and validated by a draft 07 patched Unbound; the draft 05 control is rejected; resolver output, binaries and rollback are captured. No live zone changes. | Done in 0.3.12 |
 | 0.3.13 | Lab zone step: `draft07.postquantum.love` is created beside the eleven draft 05 children, served by Onesies BIND without deduplication, delegated through NS-Global and Porkbun, and checked by the draft 07 monitor, expiry, serial parity and resolver matrix; existing draft 05 zones stay live. | Done in 0.3.13 |
-| 0.3.14 | Live cutover step: `nineteen.postquantum.love` re-signed to draft 07 with serial `2026121703`, same keys and DS; draft 05 snapshot and keys retained; NS-Global pass-through parity confirmed; draft 07 Unbound returns `ad`, draft 05 Unbound rejects; monitor passes and evidence is captured. | Done in this release |
+| 0.3.14 | Live cutover step: `nineteen.postquantum.love` re-signed to draft 07 with serial `2026121703`, same keys and DS; draft 05 snapshot and keys retained; NS-Global pass-through parity confirmed; draft 07 Unbound returns `ad`, draft 05 Unbound rejects; monitor passes and evidence is captured. | Done in 0.3.14 |
+| 0.3.15 | Assay profile guard: expected DS selects `authenticated`; explicit `crypto`/`complete` with a DS exits 2; wrong DS exits 1; regression covers correct and incorrect DS. | Done in this release |
 
 ## Zone and server rules for the steps
 
