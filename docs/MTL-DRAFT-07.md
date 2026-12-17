@@ -1,6 +1,6 @@
 # MTL-ML-DSA draft 07 migration plan
 
-Status: 2026-12-17 at toolkit 0.3.15. Draft 05 remains the default and
+Status: 2026-12-17 at toolkit 0.3.16. Draft 05 remains the default and
 the live baseline. Draft 07 work proceeds in small steps. Each completed code
 change increments the version by 0.0.1 and keeps the draft 05 vectors and
 evidence frozen.
@@ -18,12 +18,18 @@ evidence frozen.
 ## Wire boundary
 
 - Draft 05 signature field: `MTL-Type (0x01) || condensed signature || signed ladder`.
-- Draft 07 signature field: `condensed signature`, optionally followed by one
-  `signed ladder`. The signature starts with the two-octet condensed Flags
-  field, which is `0x0000`.
+- Draft 07 signature field: `condensed signature`, optionally followed by
+  exactly one `signed ladder`. The signature starts with the two-octet
+  condensed Flags field, which MUST be `0x0000`; the signed ladder Flags MUST
+  also be `0x0000`, its SID matches the condensed SID, rung_count is positive,
+  rung indexes are ordered, and the inner ML-DSA-44 signature is 2420 octets.
+  Any octets after the condensed signature that do not form exactly one signed
+  ladder make the RRSIG malformed.
 - Draft 07 responses and transfers may deduplicate a shared signed ladder.
   Servers that do not deduplicate still send full signatures. A secondary
   without deduplication support must not receive a deduplicated transfer.
+  Deduplication is per response or transfer; `Mint --mtl-dedup` output is a
+  verifier fixture and is not a serving format.
 
 ## Release steps
 
@@ -40,7 +46,8 @@ the default until the cutover row.
 | 0.3.12 | Isolated server step: a Mint draft 07 test zone is served without deduplication by stock NSD and validated by a draft 07 patched Unbound; the draft 05 control is rejected; resolver output, binaries and rollback are captured. No live zone changes. | Done in 0.3.12 |
 | 0.3.13 | Lab zone step: `draft07.postquantum.love` is created beside the eleven draft 05 children, served by Onesies BIND without deduplication, delegated through NS-Global and Porkbun, and checked by the draft 07 monitor, expiry, serial parity and resolver matrix; existing draft 05 zones stay live. | Done in 0.3.13 |
 | 0.3.14 | Live cutover step: `nineteen.postquantum.love` re-signed to draft 07 with serial `2026121703`, same keys and DS; draft 05 snapshot and keys retained; NS-Global pass-through parity confirmed; draft 07 Unbound returns `ad`, draft 05 Unbound rejects; monitor passes and evidence is captured. | Done in 0.3.14 |
-| 0.3.15 | Assay profile guard: expected DS selects `authenticated`; explicit `crypto`/`complete` with a DS exits 2; wrong DS exits 1; regression covers correct and incorrect DS. | Done in this release |
+| 0.3.15 | Assay profile guard: expected DS selects `authenticated`; explicit `crypto`/`complete` with a DS exits 2; wrong DS exits 1; regression covers correct and incorrect DS. | Done in 0.3.15 |
+| 0.3.16 | Draft 07 Unbound strict validation: condensed Flags `0x0000`, ladder Flags `0x0000`, ladder SID and rung fields, exact single-ladder length and 2420-byte inner signature; server check adds dedup positive and trailing-octet, nonzero-Flags and truncated-signature controls. No live zone changes. | Done in this release |
 
 ## Zone and server rules for the steps
 

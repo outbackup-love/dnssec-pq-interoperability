@@ -1,0 +1,18 @@
+
+; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15491 www.truncated.suite.sk8scott.love. A +dnssec +tcp +time=5 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 28554
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;www.truncated.suite.sk8scott.love. IN	A
+
+;; Query time: 3 msec
+;; SERVER: 127.0.0.1#15491(127.0.0.1) (TCP)
+;; WHEN: Thu Dec 17 22:41:45 AEST 2026
+;; MSG SIZE  rcvd: 62
+

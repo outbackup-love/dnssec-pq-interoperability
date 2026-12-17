@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""Isolated draft 07 server check: stock NSD serves Mint draft 07 and draft 05 zones to patched Unbound.
+"""Isolated draft 07 server check: stock NSD serves draft 07 zones to patched Unbound.
 
 Runs only on loopback high ports in the supplied work and evidence directories.
-The draft 07 zone must validate with AD; the draft 05 zone must fail under the
-draft 07 parser. Both servers are stopped before the script returns.
+The valid draft 07 zone and a deduplicated negative response must validate with
+AD. Draft 05, trailing-octet, nonzero-Flags and truncated signature controls must
+fail under the draft 07 validator. Both servers are stopped before the script
+returns.
 """
 import argparse
+import base64
 import hashlib
 import os
 import shutil
 import socket
+import struct
 import subprocess
 import sys
 import time
@@ -22,6 +26,7 @@ ZSK_SEED = bytes(range(0x20, 0x40)).hex()
 SIGN_SEED = bytes(range(0xa0, 0xe0)).hex()
 INCEPTION = '20261217000000'
 EXPIRATION = '20270116000000'
+SUITE = 'suite.sk8scott.love.'
 
 
 def run(cmd, **kw):
@@ -46,18 +51,104 @@ www IN A 192.0.2.80
 '''
 
 
-def sign_zone(work, apex, draft, ksk, zsk):
+def sign_zone(work, apex, draft, ksk, zsk, dedup=False):
     zone = os.path.join(work, f'{apex}zone')
     signed = os.path.join(work, f'{apex}signed')
     ds = os.path.join(work, f'{apex}ds')
     open(zone, 'w').write(zone_text(apex))
-    run([sys.executable, MINT, zone, '--algorithm', '19',
-         '--ksk', ksk, '--zsk', zsk, '--mtl-draft', draft,
-         '--inception', INCEPTION, '--expiration', EXPIRATION,
-         '--deterministic', '--seed-hex', SIGN_SEED,
-         '--out', signed, '--ds-out', ds,
-         '--work-dir', os.path.join(work, 'mint-' + draft), '--quiet'])
+    cmd = [sys.executable, MINT, zone, '--algorithm', '19',
+           '--ksk', ksk, '--zsk', zsk, '--mtl-draft', draft,
+           '--inception', INCEPTION, '--expiration', EXPIRATION,
+           '--deterministic', '--seed-hex', SIGN_SEED,
+           '--out', signed, '--ds-out', ds,
+           '--work-dir', os.path.join(work, 'mint-' + draft + ('-dedup' if dedup else '')),
+           '--quiet']
+    if dedup:
+        cmd.append('--mtl-dedup')
+    run(cmd)
     return zone, signed, ds
+
+
+def decode_sig(lines, covered, owner):
+    for line in lines:
+        p = line.split()
+        if (len(p) >= 13 and p[3] == 'RRSIG' and p[5] == '19'
+                and p[4] == covered and p[0] == owner):
+            return p, base64.b64decode(p[-1])
+    raise RuntimeError(f'missing RRSIG {covered} {owner}')
+
+
+def rewrite_sig(src, dst, mutate):
+    out = []
+    changed = 0
+    for line in open(src):
+        p = line.rstrip('\n').split()
+        if (len(p) >= 13 and p[3] == 'RRSIG' and p[5] == '19'
+                and p[4] == 'A' and p[0].startswith('www.')):
+            raw = base64.b64decode(p[-1])
+            raw2, did = mutate(raw)
+            if did:
+                p[-1] = base64.b64encode(raw2).decode('ascii')
+                line = '\t'.join(p[:4] + [' '.join(p[4:])]) + '\n'
+                changed += 1
+        out.append(line)
+    if changed != 1:
+        raise RuntimeError(f'expected one www A RRSIG change, got {changed}')
+    open(dst, 'w').writelines(out)
+
+
+def marked_trailing(raw):
+    return raw + b'\x00', True
+
+
+def marked_flags(raw):
+    b = bytearray(raw)
+    b[0] = 0
+    b[1] = 1
+    return bytes(b), True
+
+
+def marked_truncated(raw):
+    return raw[:-1], True
+
+
+def condensed_len(raw):
+    sib = struct.unpack('>H', raw[74:76])[0]
+    return 76 + 16 * sib
+
+
+def build_dedup_response_zone(src, dst, apex):
+    """Put the shared signed ladder on the apex NSEC RRSIG and leave SOA condensed."""
+    lines = open(src).readlines()
+    nsec_p, nsec_raw = decode_sig(lines, 'NSEC', apex)
+    nsec_tag = nsec_p[10]
+    nsec_sid = nsec_raw[2:34]
+    carrier = None
+    for line in lines:
+        p = line.split()
+        if (len(p) >= 13 and p[3] == 'RRSIG' and p[5] == '19'
+                and p[0] == apex and p[10] == nsec_tag):
+            raw = base64.b64decode(p[-1])
+            if len(raw) > condensed_len(raw) and raw[2:34] == nsec_sid:
+                carrier = raw
+                break
+    if carrier is None:
+        raise RuntimeError('dedup zone has no full ladder carrier for NSEC')
+    tail = carrier[condensed_len(carrier):]
+    out = []
+    changed = False
+    for line in lines:
+        p = line.rstrip('\n').split()
+        if (len(p) >= 13 and p[3] == 'RRSIG' and p[5] == '19'
+                and p[4] == 'NSEC' and p[0] == apex):
+            raw, _ = decode_sig([line], 'NSEC', apex)
+            p[-1] = base64.b64encode(nsec_raw + tail).decode('ascii')
+            line = '\t'.join(p[:4] + [' '.join(p[4:])]) + '\n'
+            changed = True
+        out.append(line)
+    if not changed:
+        raise RuntimeError('could not rewrite NSEC RRSIG')
+    open(dst, 'w').writelines(out)
 
 
 def wait_dig(port, name, want_status='NOERROR'):
@@ -78,6 +169,32 @@ def port_open(port):
         return s.connect_ex(('127.0.0.1', port)) == 0
 
 
+def query(port, name, qtype='A'):
+    p = subprocess.run(['dig', '@127.0.0.1', '-p', str(port), name, qtype,
+                        '+dnssec', '+tcp', '+time=5', '+tries=1'],
+                       capture_output=True, text=True)
+    return p.stdout + p.stderr
+
+
+def status_of(out):
+    for line in out.splitlines():
+        if 'status:' in line:
+            return line.strip()
+    return ''
+
+
+def has_ad(out):
+    return any('flags:' in l and ' ad' in l for l in out.splitlines())
+
+
+def read_log_since(path, offset):
+    with open(path, 'r', errors='replace') as f:
+        f.seek(offset)
+        text = f.read()
+        end = f.tell()
+    return text, end
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--nsd', required=True)
@@ -96,13 +213,41 @@ def main():
     zsk = os.path.join(w, 'draft07-zsk.pem')
     gen_key(ksk, KSK_SEED)
     gen_key(zsk, ZSK_SEED)
-    apex07 = 'draft07.suite.sk8scott.love.'
-    apex05 = 'draft05.suite.sk8scott.love.'
+    apex07 = 'draft07.' + SUITE
+    apex05 = 'draft05.' + SUITE
+    apex_trail = 'trailing.' + SUITE
+    apex_flags = 'flags.' + SUITE
+    apex_trunc = 'truncated.' + SUITE
+    apex_dedup = 'dedup.' + SUITE
     z07, signed07, ds07 = sign_zone(w, apex07, '07', ksk, zsk)
     z05, signed05, ds05 = sign_zone(w, apex05, '05', ksk, zsk)
+    ztr, signed_tr, ds_tr = sign_zone(w, apex_trail, '07', ksk, zsk)
+    zfl, signed_fl, ds_fl = sign_zone(w, apex_flags, '07', ksk, zsk)
+    ztc, signed_tc, ds_tc = sign_zone(w, apex_trunc, '07', ksk, zsk)
+    zd, signed_dedup, ds_dedup = sign_zone(w, apex_dedup, '07', ksk, zsk, dedup=True)
+    trailing_zone = os.path.join(w, 'trailing.signed')
+    flags_zone = os.path.join(w, 'flags.signed')
+    truncated_zone = os.path.join(w, 'truncated.signed')
+    dedup_zone = os.path.join(w, 'dedup-response.signed')
+    rewrite_sig(signed_tr, trailing_zone, marked_trailing)
+    rewrite_sig(signed_fl, flags_zone, marked_flags)
+    rewrite_sig(signed_tc, truncated_zone, marked_truncated)
+    build_dedup_response_zone(signed_dedup, dedup_zone, apex_dedup)
 
     os.makedirs(os.path.join(w, 'nsd-xfrd'), exist_ok=True)
     nsd_conf = os.path.join(w, 'nsd.conf')
+    zones = (
+        (apex07, signed07),
+        (apex05, signed05),
+        (apex_trail, trailing_zone),
+        (apex_flags, flags_zone),
+        (apex_trunc, truncated_zone),
+        (apex_dedup, dedup_zone),
+    )
+    zone_conf = '\n'.join(f'''zone:
+    name: "{apex.rstrip('.')}"
+    zonefile: "{path}"
+''' for apex, path in zones)
     open(nsd_conf, 'w').write(f'''server:
     ip-address: 127.0.0.1@{args.nsd_port}
     username: ""
@@ -115,15 +260,13 @@ def main():
     logfile: "{w}/nsd.log"
     verbosity: 1
     hide-version: yes
-zone:
-    name: "{apex07.rstrip('.')}"
-    zonefile: "{signed07}"
-zone:
-    name: "{apex05.rstrip('.')}"
-    zonefile: "{signed05}"
-''')
+{zone_conf}''')
     ds07_line = open(ds07).read().strip()
     ds05_line = open(ds05).read().strip()
+    ds_tr_line = open(ds_tr).read().strip()
+    ds_fl_line = open(ds_fl).read().strip()
+    ds_tc_line = open(ds_tc).read().strip()
+    ds_dedup_line = open(ds_dedup).read().strip()
     ub_conf = os.path.join(w, 'unbound.conf')
     open(ub_conf, 'w').write(f'''server:
     interface: 127.0.0.1
@@ -141,12 +284,12 @@ zone:
     access-control: 127.0.0.1/32 allow
     trust-anchor: "{ds07_line}"
     trust-anchor: "{ds05_line}"
+    trust-anchor: "{ds_tr_line}"
+    trust-anchor: "{ds_fl_line}"
+    trust-anchor: "{ds_tc_line}"
+    trust-anchor: "{ds_dedup_line}"
 forward-zone:
-    name: "{apex07}"
-    forward-addr: 127.0.0.1@{args.nsd_port}
-    forward-tcp-upstream: yes
-forward-zone:
-    name: "{apex05}"
+    name: "{SUITE}"
     forward-addr: 127.0.0.1@{args.nsd_port}
     forward-tcp-upstream: yes
 ''')
@@ -155,6 +298,9 @@ forward-zone:
     ub_log = open(os.path.join(w, 'unbound.stdout'), 'w')
     nsd = None
     ub = None
+    checks = []
+    log_path = os.path.join(w, 'unbound.log')
+    log_pos = 0
     try:
         nsd = subprocess.Popen([args.nsd, '-d', '-c', nsd_conf], stdout=nsd_log,
                                stderr=subprocess.STDOUT)
@@ -163,33 +309,57 @@ forward-zone:
                               stderr=subprocess.STDOUT)
         wait_dig(args.unbound_port, 'www.' + apex07, 'NOERROR')
 
-        q07 = subprocess.run(['dig', '@127.0.0.1', '-p', str(args.unbound_port),
-                              'www.' + apex07, 'A', '+dnssec', '+tcp', '+time=5',
-                              '+tries=1'], capture_output=True, text=True)
-        open(os.path.join(e, 'draft07-query.txt'), 'w').write(q07.stdout + q07.stderr)
-        if 'status: NOERROR' not in q07.stdout or not any('flags:' in l and ' ad' in l for l in q07.stdout.splitlines()):
-            raise AssertionError('draft 07 query did not return NOERROR with ad\n' + q07.stdout)
-        if 'RRSIG\tA 19 ' not in q07.stdout and 'RRSIG A 19 ' not in q07.stdout:
-            raise AssertionError('draft 07 query missing algorithm 19 RRSIG\n' + q07.stdout)
+        def record(name, out, check_fn, log_markers=()):
+            nonlocal log_pos
+            open(os.path.join(e, name + '-query.txt'), 'w').write(out)
+            check_fn(out)
+            time.sleep(0.4)
+            segment, log_pos = read_log_since(log_path, log_pos)
+            open(os.path.join(e, name + '-log.txt'), 'w').write(segment)
+            for marker in log_markers:
+                if marker not in segment:
+                    raise AssertionError(f'{name} log missing {marker!r}\n{segment[-3000:]}')
+            checks.append('PASS ' + name)
 
-        q05 = subprocess.run(['dig', '@127.0.0.1', '-p', str(args.unbound_port),
-                              'www.' + apex05, 'A', '+dnssec', '+tcp', '+time=5',
-                              '+tries=1'], capture_output=True, text=True)
-        open(os.path.join(e, 'draft05-under-draft07-query.txt'), 'w').write(q05.stdout + q05.stderr)
-        if 'status: SERVFAIL' not in q05.stdout:
-            raise AssertionError('draft 05 zone was not rejected by draft 07 validator\n' + q05.stdout)
+        q07 = query(args.unbound_port, 'www.' + apex07, 'A')
+        record('draft07', q07,
+               lambda out: (_ for _ in ()).throw(AssertionError('bad draft07 query')) if (
+                   'status: NOERROR' not in out or not has_ad(out)
+                   or ('RRSIG\tA 19 ' not in out and 'RRSIG A 19 ' not in out))
+               else None,
+               ('MTL signature (19) - Full Signature Verification SUCCESS!',))
 
-        qn = subprocess.run(['dig', '@127.0.0.1', '-p', str(args.nsd_port),
-                             'www.' + apex07, 'A', '+dnssec', '+tcp', '+time=5',
-                             '+tries=1'], capture_output=True, text=True)
-        open(os.path.join(e, 'nsd-draft07-query.txt'), 'w').write(qn.stdout + qn.stderr)
+        q05 = query(args.unbound_port, 'www.' + apex05, 'A')
+        record('draft05-under-draft07', q05,
+               lambda out: (_ for _ in ()).throw(AssertionError('draft05 zone was not rejected')) if 'status: SERVFAIL' not in out else None)
 
-        # Give Unbound time to write the log lines.
-        time.sleep(0.5)
-        log_text = open(os.path.join(w, 'unbound.log')).read()
+        for label, apex in (('trailing', apex_trail), ('flags', apex_flags), ('truncated', apex_trunc)):
+            out = query(args.unbound_port, 'www.' + apex, 'A')
+            record(label, out,
+                   lambda o, label=label: (_ for _ in ()).throw(
+                       AssertionError(f'{label} zone was not rejected\n{o}')) if 'status: SERVFAIL' not in o else None,
+                   ('Draft 07 signature format invalid',))
+
+        qd_direct = subprocess.run(['dig', '@127.0.0.1', '-p', str(args.nsd_port),
+                                    'nothere.' + apex_dedup, 'SOA', '+dnssec', '+tcp',
+                                    '+time=5', '+tries=1'], capture_output=True, text=True)
+        open(os.path.join(e, 'nsd-dedup-query.txt'), 'w').write(qd_direct.stdout + qd_direct.stderr)
+        qd = query(args.unbound_port, 'nothere.' + apex_dedup, 'SOA')
+        record('dedup', qd,
+               lambda out: (_ for _ in ()).throw(AssertionError('dedup negative response failed')) if (
+                   'status: NXDOMAIN' not in out or not has_ad(out)
+                   or ('RRSIG\tNSEC 19 ' not in out and 'RRSIG NSEC 19 ' not in out)
+                   or ('RRSIG\tSOA 19 ' not in out and 'RRSIG SOA 19 ' not in out))
+               else None,
+               ('Full Signature Verification SUCCESS!',
+                'MTL signature (19) - No Full Signature',
+                'Condensed Signature Verification SUCCESS!'))
+
+        qn = query(args.nsd_port, 'www.' + apex07, 'A')
+        open(os.path.join(e, 'nsd-draft07-query.txt'), 'w').write(qn)
+
+        log_text = open(log_path).read()
         open(os.path.join(e, 'unbound.log'), 'w').write(log_text)
-        if 'MTL signature (19) - Full Signature Verification SUCCESS!' not in log_text:
-            raise AssertionError('draft 07 Unbound log missing full-signature success line\n' + log_text[-4000:])
 
         nsd_version = subprocess.run([args.nsd, '-v'], capture_output=True, text=True)
         ub_version = subprocess.run([args.unbound, '-V'], capture_output=True, text=True)
@@ -208,6 +378,7 @@ unbound_sha256: {sha(args.unbound)}
 {ub_version.stdout}{ub_version.stderr}
 '''
         open(os.path.join(e, 'build.txt'), 'w').write(build)
+        open(os.path.join(e, 'checks.txt'), 'w').write('\n'.join(checks) + '\n')
 
         for name, src in (
             ('draft07.suite.sk8scott.love.zone', z07),
@@ -216,6 +387,15 @@ unbound_sha256: {sha(args.unbound)}
             ('draft05.suite.sk8scott.love.zone', z05),
             ('draft05.suite.sk8scott.love.signed', signed05),
             ('draft05.suite.sk8scott.love.ds', ds05),
+            ('trailing.signed', trailing_zone),
+            ('trailing.ds', ds_tr),
+            ('flags.signed', flags_zone),
+            ('flags.ds', ds_fl),
+            ('truncated.signed', truncated_zone),
+            ('truncated.ds', ds_tc),
+            ('dedup-zone.signed', signed_dedup),
+            ('dedup-response.signed', dedup_zone),
+            ('dedup-zone.ds', ds_dedup),
             ('nsd.conf', nsd_conf),
             ('unbound.conf', ub_conf),
             ('nsd.log', os.path.join(w, 'nsd.log')),
@@ -244,7 +424,7 @@ unbound_sha256: {sha(args.unbound)}
             if proc is not None and proc.poll() is None:
                 proc.kill()
 
-    print('PASS draft 07 server check')
+    print(f'PASS draft 07 server check ({len(checks)} checks)')
     return 0
 
 

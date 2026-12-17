@@ -1,60 +1,184 @@
 diff --git a/src/validator/val_pqalgo.c b/src/validator/val_pqalgo.c
-index d4c1a32..3479ed2 100644
+index d4c1a32..5a08877 100644
 --- a/src/validator/val_pqalgo.c
 +++ b/src/validator/val_pqalgo.c
-@@ -138,29 +138,39 @@ pqalgo_get_pqc_key_size(int algo)
+@@ -137,30 +137,160 @@ pqalgo_get_pqc_key_size(int algo)
+     return 0;
  }
  
++static uint16_t
++pqalgo_mtl_be16(const unsigned char *p)
++{
++    return (uint16_t)(((uint16_t)p[0] << 8) | p[1]);
++}
++
++static uint32_t
++pqalgo_mtl_be32(const unsigned char *p)
++{
++    return ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) |
++           ((uint32_t)p[2] << 8) | (uint32_t)p[3];
++}
++
++static uint64_t
++pqalgo_mtl_be64(const unsigned char *p)
++{
++    return ((uint64_t)pqalgo_mtl_be32(p) << 32) |
++           (uint64_t)pqalgo_mtl_be32(p + 4);
++}
++
  /**
 - * Check if the MTL signature is a full signature
-+ * Check if the draft 07 MTL signature includes a signed ladder
++ * Validate the draft 07 MTL signature wire structure.
   * @param sig: the RRSIG data buffer with the signature
 - * @return 1 if it is and 0 if it is not
 + * @param siglen: length of the signature buffer
 + * @param hash_size: MTL hash size for the algorithm
-+ * @return 1 if a signed ladder follows the condensed signature, 0 otherwise
++ * @param expected_inner_len: expected inner ML-DSA signature length, or 0
++ * @return -1 malformed, 0 condensed signature only, 1 full signature
   */
- uint8_t
+-uint8_t
 -pqalgo_verify_mtl_full_signature(unsigned char *sig)
-+pqalgo_verify_mtl_full_signature(unsigned char *sig, size_t siglen,
-+                                 uint16_t hash_size)
++static int
++pqalgo_mtl_signature_kind(unsigned char *sig, size_t siglen,
++                          uint16_t hash_size, uint32_t expected_inner_len)
  {
 -    if (sig == NULL)
 +    size_t off;
-+    uint16_t sib_count;
 +    size_t condensed_len;
++    size_t tail_len;
++    size_t ladder_len;
++    size_t rung_off;
++    size_t inner_off;
++    uint16_t sib_count;
++    uint16_t ladder_flags;
++    uint16_t rung_count;
++    uint16_t i;
++    uint32_t inner_len;
++    uint64_t left_index;
++    uint64_t right_index;
 +
-+    if (sig == NULL || hash_size == 0 ||
-+        siglen < 2 + 3 * (size_t)hash_size + 24 + 2)
++    if (sig == NULL || hash_size == 0 || siglen < 2)
      {
-         return 0;
+-        return 0;
++        return -1;
      }
 -    switch (sig[0])
++    /* Draft 07 condensed Flags MUST be 0x0000. */
 +    if (sig[0] != 0 || sig[1] != 0)
++    {
++        return -1;
++    }
++    if (siglen < 2 + 3 * (size_t)hash_size + 24 + 2)
++    {
++        return -1;
++    }
++    /* Flags (2) + SID (2*hash) + Randomizer (hash) + 3 indexes (24). */
++    off = 2 + 3 * (size_t)hash_size + 24;
++    sib_count = pqalgo_mtl_be16(sig + off);
++    off += 2;
++    if ((size_t)sib_count > ((size_t)-1 - off) / hash_size)
++    {
++        return -1;
++    }
++    condensed_len = off + (size_t)sib_count * hash_size;
++    if (siglen < condensed_len)
++    {
++        return -1;
++    }
++    if (siglen == condensed_len)
      {
 -    case 1:
 -        return 1;
 -        break;
 -    case 0:
-         return 0;
+-        return 0;
 -        break;
 -    default:
 -        // This is a invalid signature...
-+    }
-+    /* Flags (2) + SID (2*hash) + Randomizer (hash) + 3 indexes (24). */
-+    off = 2 + 3 * (size_t)hash_size + 24;
-+    sib_count = (uint16_t)((sig[off] << 8) | sig[off + 1]);
-+    off += 2;
-+    condensed_len = off + (size_t)sib_count * hash_size;
-+    if (condensed_len < off || siglen < condensed_len)
-+    {
          return 0;
      }
-+    return siglen > condensed_len;
++
++    /* Any octets after the condensed signature MUST form exactly one ladder. */
++    tail_len = siglen - condensed_len;
++    if (tail_len < 2 + 2 * (size_t)hash_size + 2 + 4)
++    {
++        return -1;
++    }
++    ladder_flags = pqalgo_mtl_be16(sig + condensed_len);
++    if (ladder_flags != 0)
++    {
++        return -1;
++    }
++    if (memcmp(sig + 2, sig + condensed_len + 2,
++               2 * (size_t)hash_size) != 0)
++    {
++        return -1;
++    }
++    rung_count = pqalgo_mtl_be16(sig + condensed_len + 2 +
++                                 2 * (size_t)hash_size);
++    if (rung_count == 0)
++    {
++        return -1;
++    }
++    if ((size_t)rung_count > (((size_t)-1 - (2 + 2 * (size_t)hash_size + 2)) /
++                              (16 + (size_t)hash_size)))
++    {
++        return -1;
++    }
++    ladder_len = 2 + 2 * (size_t)hash_size + 2 +
++                 (size_t)rung_count * (16 + (size_t)hash_size);
++    if (tail_len < ladder_len + 4)
++    {
++        return -1;
++    }
++    rung_off = condensed_len + 2 + 2 * (size_t)hash_size + 2;
++    for (i = 0; i < rung_count; i++)
++    {
++        left_index = pqalgo_mtl_be64(sig + rung_off);
++        right_index = pqalgo_mtl_be64(sig + rung_off + 8);
++        if (left_index > right_index)
++        {
++            return -1;
++        }
++        rung_off += 16 + (size_t)hash_size;
++    }
++    inner_off = condensed_len + ladder_len;
++    inner_len = pqalgo_mtl_be32(sig + inner_off);
++    if (inner_len == 0)
++    {
++        return -1;
++    }
++    if (expected_inner_len != 0 && inner_len != expected_inner_len)
++    {
++        return -1;
++    }
++    if ((size_t)inner_len > siglen - inner_off - 4)
++    {
++        return -1;
++    }
++    if (inner_off + 4 + (size_t)inner_len != siglen)
++    {
++        return -1;
++    }
++    return 1;
++}
++
++/**
++ * Check if the draft 07 MTL signature includes a valid signed ladder.
++ * @param sig: the RRSIG data buffer with the signature
++ * @param siglen: length of the signature buffer
++ * @param hash_size: MTL hash size for the algorithm
++ * @return 1 if a valid signed ladder follows the condensed signature, 0 otherwise
++ */
++uint8_t
++pqalgo_verify_mtl_full_signature(unsigned char *sig, size_t siglen,
++                                 uint16_t hash_size)
++{
++    return pqalgo_mtl_signature_kind(sig, siglen, hash_size, 0) == 1;
  }
  
  #ifdef PQC_ALGO_MTL_ENABLED
-@@ -231,7 +241,7 @@ pqalgo_verify_rrsig_mtl_raw(unsigned char *sig, size_t siglen,
+@@ -231,7 +361,7 @@ pqalgo_verify_rrsig_mtl_raw(unsigned char *sig, size_t siglen,
          return LDNS_STATUS_CRYPTO_BOGUS;
      }
  
@@ -63,7 +187,7 @@ index d4c1a32..3479ed2 100644
          return LDNS_STATUS_MEM_ERR;
      }
      if (mtllib_sig_buffer_get_sid(auth_buffer, hash_size, &sid) != MTLLIB_OK) {
-@@ -314,10 +324,10 @@ pqalgo_verify_rrsig_mtl_ladder(unsigned char *sig, size_t siglen,
+@@ -314,10 +444,10 @@ pqalgo_verify_rrsig_mtl_ladder(unsigned char *sig, size_t siglen,
          return LDNS_STATUS_CRYPTO_BOGUS;
      }
  
@@ -76,7 +200,7 @@ index d4c1a32..3479ed2 100644
      if (mtllib_sig_buffer_get_sid(auth_buffer, hash_size, &sid) != MTLLIB_OK) {
          return LDNS_STATUS_MEM_ERR;
      }
-@@ -340,7 +350,7 @@ pqalgo_verify_rrsig_mtl_ladder(unsigned char *sig, size_t siglen,
+@@ -340,7 +470,7 @@ pqalgo_verify_rrsig_mtl_ladder(unsigned char *sig, size_t siglen,
      // extend the mtllib_buffer to change the starting point
      mtllib_buffer_free(auth_buffer);
      
@@ -85,16 +209,35 @@ index d4c1a32..3479ed2 100644
      if (mtllib_buffer_initialize(&ladder_buffer, siglen-ladder_offset, &sig[ladder_offset]) != MTLLIB_OK) {
          return LDNS_STATUS_MEM_ERR;
      }
-@@ -453,7 +463,8 @@ uint8_t pqalgo_verify_rrsig(sldns_buffer *buf, unsigned char *sig,
+@@ -451,9 +581,19 @@ uint8_t pqalgo_verify_rrsig(sldns_buffer *buf, unsigned char *sig,
+     else if (pqalgo_is_mtl_mode_algorithm(algo))
+     {
          #ifdef PQC_ALGO_MTL_ENABLED
++            {
++            uint32_t expected_inner_len = (algo == 19) ? 2420 : 0;
++            int sig_kind = pqalgo_mtl_signature_kind(
++                sig, siglen, pqalgo_get_mtl_sec_param(algo),
++                expected_inner_len);
++            if (sig_kind < 0)
++            {
++                log_info("MTL signature (%d) - Draft 07 signature format invalid, signature BOGUS.", algo);
++                return sec_status_bogus;
++            }
              // If this is a full signature verify the ladder
              //    (if it is not already in cache) and cache it
 -            if (pqalgo_verify_mtl_full_signature(sig))
-+            if (pqalgo_verify_mtl_full_signature(sig, siglen,
-+                                                  pqalgo_get_mtl_sec_param(algo)))
++            if (sig_kind == 1)
              {
                  signer_name = pqalgo_get_rrsig_signers_name(buf);
  
+@@ -471,6 +611,7 @@ uint8_t pqalgo_verify_rrsig(sldns_buffer *buf, unsigned char *sig,
+             {
+                 log_info("MTL signature (%d) - No Full Signature", algo);
+             }
++            }
+ 
+             status = pqalgo_verify_rrsig_mtl_raw(sig, siglen, buf,
+                                                     key, keylen, algo, env);
 diff --git a/src/validator/val_pqalgo.h b/src/validator/val_pqalgo.h
 index aff40db..9e78c0e 100644
 --- a/src/validator/val_pqalgo.h
