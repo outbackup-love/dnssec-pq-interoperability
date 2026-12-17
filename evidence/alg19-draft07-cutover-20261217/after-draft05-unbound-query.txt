@@ -1,0 +1,6 @@
+;; communications error to 127.0.0.1#15494: end of file
+
+; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15494 www.nineteen.postquantum.love A +dnssec +tcp +time=8 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; no servers could be reached

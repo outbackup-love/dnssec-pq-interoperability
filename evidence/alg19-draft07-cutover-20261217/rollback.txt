@@ -1,0 +1,9 @@
+Rollback material for nineteen.postquantum.love
+- Before cutover draft 05 snapshot: before-nineteen-draft05.signed
+- Before cutover draft 05 unsigned zone: before-nineteen-draft05.zone
+- DS unchanged: before-nineteen-draft05.ds
+- Private keys retained in NomCertAlles/valkyrie/credentials/postquantum-love/nineteen/{ksk,zsk}.pem
+- Backups also retained at valkyrie/credentials/postquantum-love/nineteen/draft05-backup/
+- Rollback procedure: set nineteen mtl_draft back to 05 in valkyrie/postquantum-love/sign-zones.py, run sign-zones.py --zones nineteen (new higher serial), deploy signed file to Onesies and reload named-onesies, wait for NS-Global serial parity.
+- Snapshot verification: Assay --mtl-draft 05 PASS (see checks.txt).
+- Backups were not deployed during this step; live state remains draft 07 after cutover.

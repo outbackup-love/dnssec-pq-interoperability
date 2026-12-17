@@ -1,0 +1,14 @@
+nineteen.postquantum.love cutover parity — 2026-12-17 10:55:40 UTC
+nineteen.postquantum.love. SOA: MATCH
+nineteen.postquantum.love. NS: MATCH
+nineteen.postquantum.love. DNSKEY: MATCH
+nineteen.postquantum.love. A: MATCH
+www.nineteen.postquantum.love. A: MATCH
+NS-Global www A RRSIG algorithms: 19
+NS-Global www A RRSIG base64 prefix: AABcnhIYpIaH7nWv
+--- Assay draft07 current signed ---
+ZONEMD NOT_CHECKED
+PASS
+--- Assay draft05 rollback snapshot ---
+ZONEMD NOT_CHECKED
+PASS

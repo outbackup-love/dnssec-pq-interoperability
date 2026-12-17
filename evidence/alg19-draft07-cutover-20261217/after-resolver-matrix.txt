@@ -1,0 +1,8 @@
+Resolver matrix after twenty cutover — 2026-12-17 10:52:01 UTC
+Cloudflare: NOERROR | ;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1 | alg19_rrsig=1
+Google: NOERROR | ;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1 | alg19_rrsig=1
+Quad9: NOERROR | ;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1 | alg19_rrsig=1
+Kenzie-draft05: SERVFAIL | ;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1 | alg19_rrsig=0
+Draft07-Unbound: NOERROR | ;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1 | alg19_rrsig=1
+NSGlobal: NOERROR | ;; flags: qr aa rd; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1 | alg19_rrsig=1
+Primary: NOERROR | ;; flags: qr aa rd; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1 | alg19_rrsig=1

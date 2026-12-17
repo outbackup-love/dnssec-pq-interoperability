@@ -106,7 +106,7 @@ Observed resolver classes:
 
 | Resolver | Observed validation | Behaviour summary |
 |---|---|---|
-| Patched Unbound 1.21.0 | 13, 14, 15, 16, 18, 19 | Returns `ad` on all 10 valid sk8scott zones and all 11 draft 05 postquantum.love zones; `SERVFAIL` on all 15 sk8scott failure and policy zones with harden on. The draft 05 build returns `SERVFAIL` for the separate draft 07 child `draft07.postquantum.love`, which validates with `ad` on the draft 07 patched build. |
+| Patched Unbound 1.21.0 | 13, 14, 15, 16, 18, 19 | Returns `ad` on all 10 valid sk8scott zones and all 10 draft 05 postquantum.love zones; `SERVFAIL` on all 15 sk8scott failure and policy zones with harden on. The draft 05 build rejects the two draft 07 zones, `draft07.postquantum.love` and `nineteen.postquantum.love`; both validate with `ad` on the draft 07 patched build. |
 | Cloudflare 1.1.1.1 | 13, 14, 15, 18 | Validates algorithm-13, 14, 15 and 18 paths; algorithm-16 and algorithm-19-only zones return insecure or no AD. |
 | Google 8.8.8.8 | 13, 14, 15 | Returns `ad` for algorithm-13, 14 and 15 paths; no AD for 16, 18 or 19. |
 | Quad9 9.9.9.9 | 13, 14, 15, 16 | Returns `ad` for algorithm-13, 14, 15 and 16 paths; no AD for 18 or 19. |

@@ -1,0 +1,11 @@
+Before cutover, draft 07 patched Unbound rejected the draft 05 nineteen signature.
+[1797504584] unbound[3485438:0] info: MTL signature (19) - Condensed Signature Verification FAILED, signature BOGUS.
+[1797504584] unbound[3485438:0] info: validate keys with anchor(DS): sec_status_bogus
+[1797504585] unbound[3485438:0] info: MTL signature (19) - Condensed Signature Verification FAILED, signature BOGUS.
+[1797504585] unbound[3485438:0] info: validate keys with anchor(DS): sec_status_bogus
+[1797504585] unbound[3485438:0] info: MTL signature (19) - Condensed Signature Verification FAILED, signature BOGUS.
+[1797504585] unbound[3485438:0] info: validate keys with anchor(DS): sec_status_bogus
+[1797504585] unbound[3485438:0] info: MTL signature (19) - Condensed Signature Verification FAILED, signature BOGUS.
+[1797504585] unbound[3485438:0] info: validate keys with anchor(DS): sec_status_bogus
+[1797504586] unbound[3485438:0] info: MTL signature (19) - Condensed Signature Verification FAILED, signature BOGUS.
+[1797504586] unbound[3485438:0] info: validate keys with anchor(DS): sec_status_bogus

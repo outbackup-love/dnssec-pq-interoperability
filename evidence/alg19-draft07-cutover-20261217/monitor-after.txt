@@ -1,0 +1,6 @@
+zone nineteen.postquantum.love now 2026-12-17T10:52:03Z
+OK serial parity 2026121703
+OK RRSIG A 19 expires in 720.0 hours at 2027-01-16T10:50:54Z
+OK parent DS present
+OK draft 07 validator 127.0.0.1:15493 NOERROR ad alg19
+RESULT PASS
