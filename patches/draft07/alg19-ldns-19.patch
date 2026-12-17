@@ -1,0 +1,87 @@
+diff --git a/src/configure.ac b/src/configure.ac
+index 348b61d..973cd2e 100644
+--- a/src/configure.ac
++++ b/src/configure.ac
+@@ -316,7 +316,7 @@ then
+ 	fi
+ 	if [[ "$enable_pqc_algo_ml_dsa" == yes ]]
+ 	then
+-		AC_DEFINE_UNQUOTED([PQC_ALGO_ML_DSA_44_MTL_SHAKE], [118], [Define this to enable zone signing with ML-DSA-MTL-SHAKE signatures])
++		AC_DEFINE_UNQUOTED([PQC_ALGO_ML_DSA_44_MTL_SHAKE], [19], [Define this to enable zone signing with ML-DSA-MTL-SHAKE signatures])
+ 		AC_DEFINE_UNQUOTED([PQC_ALGO_ML_DSA_65_MTL_SHAKE], [110], [Define this to enable zone signing with ML-DSA-MTL-SHAKE signatures])
+ 		AC_DEFINE_UNQUOTED([PQC_ALGO_ML_DSA_87_MTL_SHAKE], [111], [Define this to enable zone signing with ML-DSA-MTL-SHAKE signatures])
+ 	fi
+diff --git a/src/dnssec_sign.c b/src/dnssec_sign.c
+index 65e2157..17dc4ec 100644
+--- a/src/dnssec_sign.c
++++ b/src/dnssec_sign.c
+@@ -1486,7 +1486,6 @@ ldns_dnssec_zone_update_mtl_rrsigs(ldns_rr_list *new_rrs, ldns_key_list *key_lis
+     size_t mtl_rrsig_id_size = 0;
+     uint32_t key_count = 0;
+     ldns_key *current_key = NULL;
+-    bool full_signature = false;
+ 	MTLLIB_BUFFER* signature_buffer = NULL;
+ 
+     // Update the RRSIGs that are merkle based since the batch is now signed
+@@ -1530,52 +1529,21 @@ ldns_dnssec_zone_update_mtl_rrsigs(ldns_rr_list *new_rrs, ldns_key_list *key_lis
+                             if(memcmp(mtl_rrsig_id->sid, mtl_ctx->sid.id, mtl_rrsig_id->sid_len) == 0) { 
+ 								// The key matches the MTL context so use it to sign the record
+ 
+-								full_signature = false;
+-								switch(ldns_rdf2rr_type(ldns_rr_rrsig_typecovered(rr_ptr))) {
+-									case LDNS_RR_TYPE_SOA:
+-										full_signature = true;
+-										break;
+-									case LDNS_RR_TYPE_DNSKEY:
+-										full_signature = true;
+-										break;
+-									case LDNS_RR_TYPE_ZONEMD:
+-										full_signature = true;
+-										break;
+-									default:
+-										full_signature = false;
+-										break;
+-								}
+-
+-
+-								// This key matches the MTL context.  Use mtllib_sign_get_condensed_sig()
++								// Full draft 07 MTL signatures only (no MTL-Type octet).
+ 								ldns_buffer* sign_buf = ldns_buffer_new(LDNS_MAX_PACKETLEN);
+                                 if(sign_buf == NULL) {
+ 									return LDNS_STATUS_MEM_ERR;
+ 								}
+ 
+-								if(!full_signature) {
+-									ldns_buffer_write_u8(sign_buf, 2);
+-									if(mtllib_buffer_initialize(&signature_buffer, mtllib_sign_get_condensed_sig_length(priv_key, mtl_rrsig_id), NULL) != MTLLIB_OK) {
+-										return LDNS_STATUS_INTERNAL_ERR;
+-									}
+-									if(mtllib_sign_get_condensed_sig(priv_key, mtl_rrsig_id, signature_buffer) != MTLLIB_OK) {
+-										mtllib_buffer_free(signature_buffer);										
+-										return LDNS_STATUS_INTERNAL_ERR;
+-									}
+-									ldns_buffer_write(sign_buf, signature_buffer->buffer_data, signature_buffer->buffer_position);
+-									mtllib_buffer_free(signature_buffer);
+-								} else {
+-									ldns_buffer_write_u8(sign_buf, 1);
+-									if(mtllib_buffer_initialize(&signature_buffer, mtllib_sign_get_full_sig_length(priv_key, mtl_rrsig_id), NULL) != MTLLIB_OK) {
+-										return LDNS_STATUS_INTERNAL_ERR;
+-									}
+-									if(mtllib_sign_get_full_sig(priv_key, mtl_rrsig_id, signature_buffer) != MTLLIB_OK) {
+-										mtllib_buffer_free(signature_buffer);										
+-										return LDNS_STATUS_INTERNAL_ERR;
+-									}
+-									ldns_buffer_write(sign_buf, signature_buffer->buffer_data, signature_buffer->buffer_position);
++								if(mtllib_buffer_initialize(&signature_buffer, mtllib_sign_get_full_sig_length(priv_key, mtl_rrsig_id), NULL) != MTLLIB_OK) {
++									return LDNS_STATUS_INTERNAL_ERR;
++								}
++								if(mtllib_sign_get_full_sig(priv_key, mtl_rrsig_id, signature_buffer) != MTLLIB_OK) {
+ 									mtllib_buffer_free(signature_buffer);
+-								}		
++									return LDNS_STATUS_INTERNAL_ERR;
++								}
++								ldns_buffer_write(sign_buf, signature_buffer->buffer_data, signature_buffer->buffer_position);
++								mtllib_buffer_free(signature_buffer);
+ 
+                                 b64rdf = ldns_rdf_new_frm_data(LDNS_RDF_TYPE_B64, ldns_buffer_position(sign_buf), ldns_buffer_begin(sign_buf));
+ 								if(b64rdf == NULL) {

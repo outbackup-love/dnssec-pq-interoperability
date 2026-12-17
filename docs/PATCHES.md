@@ -1,6 +1,6 @@
 # Patches for the Verisign lab stack
 
-Mint, Assay, Chain-ganger, ZonedUp and Zone-Codecs are independent tools. The files in `patches/` modify the Verisign MTL, ldns, NSD and Unbound forks used to serve and validate the public algorithm-19 lab zones, and add algorithm 17 and algorithm 23 support to Unbound for the algorithm fixture suite. The algorithm-19 patches in this directory implement `draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05` full `0x01` signatures; draft 07 patch copies will be added as separate files under `docs/MTL-DRAFT-07.md`.
+Mint, Assay, Chain-ganger, ZonedUp and Zone-Codecs are independent tools. The files in `patches/` modify the Verisign MTL, ldns, NSD and Unbound forks used to serve and validate the public algorithm-19 lab zones, and add algorithm 17 and algorithm 23 support to Unbound for the algorithm fixture suite. The algorithm-19 patches in `patches/` implement `draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05` full `0x01` signatures. Separate draft 07 copies live in `patches/draft07/` and apply to the same base commits.
 
 | Patch | Target | Change |
 |---|---|---|
@@ -13,6 +13,18 @@ Mint, Assay, Chain-ganger, ZonedUp and Zone-Codecs are independent tools. The fi
 | `alg17-unbound-sm2.patch` | `mtl-mode-unbound` `15e5744` after `alg23-unbound-gost.patch` | Adds algorithm 17 (`SM2SM3`) and DS digest type 6 (`SM3`) through the OpenSSL default provider: RFC 9215 SubjectPublicKeyInfo reconstruction from the 64-octet DNSKEY wire key, `EVP_sm3`, DER conversion of the 64-octet `r||s` signature and `EVP_PKEY_CTX_set1_id` with the GM/T default ID `1234567812345678`. SM2/SM3 code is guarded by `OPENSSL_NO_SM2` and `OPENSSL_NO_SM3`. |
 | `alg23-unbound-gost.patch` | `mtl-mode-unbound` `15e5744` | Adds algorithm 23 (`ECC-GOST12`) and DS digest type 5 (`GOST R 34.11-2012`) through the OpenSSL `gostprov` provider: dedicated `OSSL_LIB_CTX`, programmatic `default` and `gostprov` loading with mutex-serialized startup and explicit cleanup, capability probe of Streebog digest, RFC 9215 SPKI decode and RFC 9558 signature verification, `md_gost12_256`, RFC 9215 SubjectPublicKeyInfo reconstruction from the 64-octet DNSKEY wire key, and `s||r` signature bytes unchanged. Requires the `gostprov` module; `OPENSSL_CONF` is not required. |
 | `opendnssec-mldsa.patch` | OpenDNSSEC `2.1/develop` (`b7b69f7`) and `2.1.14` (`1f1bea2`) | Adds ML-DSA-44 algorithm 18 and MTL-ML-DSA-44 algorithm 19 to libhsm/enforcer: PKCS#11 constants, `CKM_ML_DSA_KEY_PAIR_GEN` / `CKP_ML_DSA_44` key generation, `CKA_VALUE` DNSKEY extraction, direct `CKM_ML_DSA` signing with an 8192-byte signature buffer, algorithm-19 full `0x01` MTL signing per draft-kaizer-05 (cSHAKE128 `MTLLEAF`, fresh SID/randomizer, single-leaf rung, inner ML-DSA-44 ladder signature), `ods-hsmutil` ML-DSA generate and DNSKEY checks. Built with SoftHSM `main` `ad79831`; `eighteen.queensland.sk8scott.love` and `nineteen.queensland.sk8scott.love` pass Assay. Submitted upstream as opendnssec/opendnssec#873. |
+
+## Draft 07 patch copies
+
+These files are separate from the draft 05 patches and apply to the same base commits.
+
+| Patch | Draft 07 change |
+|---|---|
+| `draft07/alg19-mtl-cshake.patch` | Same cSHAKE128/256 implementation as draft 05; draft 07 section 5.2 hash and customization strings are unchanged. |
+| `draft07/alg19-ldns-19.patch` | Maps algorithm 19; full signatures only; omits the leading MTL-Type `0x01` octet. |
+| `draft07/alg19-nsd-19.patch` | Maps algorithm 19; removes condensed and full wire conversion so NSD serves stored draft 07 RRSIG bytes unchanged. |
+| `draft07/alg19-unbound-19.patch` | Maps algorithm 19; starts parsing at the condensed Flags field; detects a full signature by comparing signature length with the condensed length; removes the one-byte offset from ladder parsing. |
+| `draft07/opendnssec-mldsa.patch` | Adds ML-DSA-44 algorithms 18 and 19; draft 07 algorithm-19 signatures omit `0x01`, use a 2568-byte full signature buffer, and keep the cSHAKE128 `MTLLEAF`/`MTLINT` construction. |
 
 ## Signature path
 

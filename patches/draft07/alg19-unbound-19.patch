@@ -1,0 +1,125 @@
+diff --git a/src/validator/val_pqalgo.c b/src/validator/val_pqalgo.c
+index d4c1a32..3479ed2 100644
+--- a/src/validator/val_pqalgo.c
++++ b/src/validator/val_pqalgo.c
+@@ -138,29 +138,39 @@ pqalgo_get_pqc_key_size(int algo)
+ }
+ 
+ /**
+- * Check if the MTL signature is a full signature
++ * Check if the draft 07 MTL signature includes a signed ladder
+  * @param sig: the RRSIG data buffer with the signature
+- * @return 1 if it is and 0 if it is not
++ * @param siglen: length of the signature buffer
++ * @param hash_size: MTL hash size for the algorithm
++ * @return 1 if a signed ladder follows the condensed signature, 0 otherwise
+  */
+ uint8_t
+-pqalgo_verify_mtl_full_signature(unsigned char *sig)
++pqalgo_verify_mtl_full_signature(unsigned char *sig, size_t siglen,
++                                 uint16_t hash_size)
+ {
+-    if (sig == NULL)
++    size_t off;
++    uint16_t sib_count;
++    size_t condensed_len;
++
++    if (sig == NULL || hash_size == 0 ||
++        siglen < 2 + 3 * (size_t)hash_size + 24 + 2)
+     {
+         return 0;
+     }
+-    switch (sig[0])
++    if (sig[0] != 0 || sig[1] != 0)
+     {
+-    case 1:
+-        return 1;
+-        break;
+-    case 0:
+         return 0;
+-        break;
+-    default:
+-        // This is a invalid signature...
++    }
++    /* Flags (2) + SID (2*hash) + Randomizer (hash) + 3 indexes (24). */
++    off = 2 + 3 * (size_t)hash_size + 24;
++    sib_count = (uint16_t)((sig[off] << 8) | sig[off + 1]);
++    off += 2;
++    condensed_len = off + (size_t)sib_count * hash_size;
++    if (condensed_len < off || siglen < condensed_len)
++    {
+         return 0;
+     }
++    return siglen > condensed_len;
+ }
+ 
+ #ifdef PQC_ALGO_MTL_ENABLED
+@@ -231,7 +241,7 @@ pqalgo_verify_rrsig_mtl_raw(unsigned char *sig, size_t siglen,
+         return LDNS_STATUS_CRYPTO_BOGUS;
+     }
+ 
+-    if (mtllib_buffer_initialize(&auth_buffer, siglen-1, &sig[1]) != MTLLIB_OK) {
++    if (mtllib_buffer_initialize(&auth_buffer, siglen, sig) != MTLLIB_OK) {
+         return LDNS_STATUS_MEM_ERR;
+     }
+     if (mtllib_sig_buffer_get_sid(auth_buffer, hash_size, &sid) != MTLLIB_OK) {
+@@ -314,10 +324,10 @@ pqalgo_verify_rrsig_mtl_ladder(unsigned char *sig, size_t siglen,
+         return LDNS_STATUS_CRYPTO_BOGUS;
+     }
+ 
+-    if (mtllib_buffer_initialize(&auth_buffer, siglen-1, &sig[1]) != MTLLIB_OK) {
++    if (mtllib_buffer_initialize(&auth_buffer, siglen, sig) != MTLLIB_OK) {
+         return LDNS_STATUS_MEM_ERR;
+     }
+-    auth_buffer->buffer_position = siglen-1;
++    auth_buffer->buffer_position = siglen;
+     if (mtllib_sig_buffer_get_sid(auth_buffer, hash_size, &sid) != MTLLIB_OK) {
+         return LDNS_STATUS_MEM_ERR;
+     }
+@@ -340,7 +350,7 @@ pqalgo_verify_rrsig_mtl_ladder(unsigned char *sig, size_t siglen,
+     // extend the mtllib_buffer to change the starting point
+     mtllib_buffer_free(auth_buffer);
+     
+-    size_t ladder_offset = 1+condensed_len;
++    size_t ladder_offset = condensed_len;
+     if (mtllib_buffer_initialize(&ladder_buffer, siglen-ladder_offset, &sig[ladder_offset]) != MTLLIB_OK) {
+         return LDNS_STATUS_MEM_ERR;
+     }
+@@ -453,7 +463,8 @@ uint8_t pqalgo_verify_rrsig(sldns_buffer *buf, unsigned char *sig,
+         #ifdef PQC_ALGO_MTL_ENABLED
+             // If this is a full signature verify the ladder
+             //    (if it is not already in cache) and cache it
+-            if (pqalgo_verify_mtl_full_signature(sig))
++            if (pqalgo_verify_mtl_full_signature(sig, siglen,
++                                                  pqalgo_get_mtl_sec_param(algo)))
+             {
+                 signer_name = pqalgo_get_rrsig_signers_name(buf);
+ 
+diff --git a/src/validator/val_pqalgo.h b/src/validator/val_pqalgo.h
+index aff40db..9e78c0e 100644
+--- a/src/validator/val_pqalgo.h
++++ b/src/validator/val_pqalgo.h
+@@ -85,7 +85,8 @@ uint8_t pqalgo_verify_rrsig_mtl_ladder(unsigned char *sig, size_t siglen,
+ void pqalgo_mtl_ladder_cache_clear(void);
+ 
+ /* Internal Functions that may be useful elsewhere */
+-uint8_t pqalgo_verify_mtl_full_signature(unsigned char *sig);
++uint8_t pqalgo_verify_mtl_full_signature(unsigned char *sig, size_t siglen,
++                                         uint16_t hash_size);
+ struct domain_name * pqalgo_get_rrsig_signers_name(sldns_buffer *rrset);
+ 
+ #endif /* VALIDATOR_VAL_PQALGO_H */
+\ No newline at end of file
+diff --git a/src/validator/val_pqc_algo.c b/src/validator/val_pqc_algo.c
+index 60460b6..7ca296d 100644
+--- a/src/validator/val_pqc_algo.c
++++ b/src/validator/val_pqc_algo.c
+@@ -8,7 +8,7 @@ PQC_DNSSEC_ALGOS unbound_pqc_val_algos[] = {
+     {"ML-DSA-87",                        101, ALGO_LIBOQS, ENABLED, 2592, 32, "ML-DSA-87"},
+     {"SLH-DSA-SHA2-128s",                102, ALGO_LIBOQS, ENABLED,  128, 16, "SLH_DSA_PURE_SHA2_128S"},
+     {"SLH-DSA-SHAKE-128s",               103, ALGO_LIBOQS, ENABLED,  128, 16, "SLH_DSA_PURE_SHAKE_128S"},
+-    {"ML-DSA-44-MTL-SHAKE-128",          118, ALGO_MTLLIB, ENABLED, 1312, 16, "ML-DSA-44-MTL-SHAKE-128"},
++    {"ML-DSA-44-MTL-SHAKE-128",           19, ALGO_MTLLIB, ENABLED, 1312, 16, "ML-DSA-44-MTL-SHAKE-128"},
+     {"ML-DSA-65-MTL-SHAKE-192",          110, ALGO_MTLLIB, ENABLED, 1952, 24, "ML-DSA-65-MTL-SHAKE-192"},
+     {"ML-DSA-87-MTL-SHAKE-256",          111, ALGO_MTLLIB, ENABLED, 2592, 32, "ML-DSA-87-MTL-SHAKE-256"},
+     {"SLH-DSA-SHA2-128s-MTL-SHA2-128",   112, ALGO_MTLLIB, ENABLED,  128, 16, "SLH-DSA-SHA2-128s-MTL-SHA2-128"},
