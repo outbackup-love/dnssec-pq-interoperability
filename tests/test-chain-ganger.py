@@ -6,6 +6,7 @@ through a fake `dig` on PATH, and runs Chain-ganger for:
   - a mixed chain (root 13, TLD 18, registered 19, child 18)
   - an all-algorithm-18 chain
   - an all-algorithm-19 chain
+  - an all-algorithm-19 chain using draft 07 full-signature framing
 The child apex skips one or more labels below the previous delegation, so
 traversal by DS discovery is required.
 """
@@ -38,7 +39,7 @@ def gen_ml_dsa(path, seed_hex):
          '-pkeyopt', f'hexseed:{seed_hex}', '-out', path])
 
 
-def sign_zone(td, name, alg, zone_text, keys):
+def sign_zone(td, name, alg, zone_text, keys, mtl_draft='05'):
     zone = os.path.join(td, f'{name}.zone')
     signed = os.path.join(td, f'{name}.signed')
     ds = os.path.join(td, f'{name}.ds')
@@ -48,13 +49,15 @@ def sign_zone(td, name, alg, zone_text, keys):
            '--ds-out', ds, '--inception', '20261215000000',
            '--expiration', '20270114000000', '--work-dir',
            os.path.join(td, f'work-{name}'), '--quiet']
+    if alg == 19:
+        cmd += ['--mtl-draft', mtl_draft]
     if alg in (18, 19):
         cmd += ['--deterministic', '--seed-hex', 'c0' * 32]
     run(cmd)
     return signed, ds
 
 
-def make_chain(td, label, root_alg, tld_alg, mid_alg, child_alg, multi=True):
+def make_chain(td, label, root_alg, tld_alg, mid_alg, child_alg, multi=True, mtl_draft='05'):
     key_dir = os.path.join(td, 'keys')
     os.makedirs(key_dir, exist_ok=True)
     keys = {}
@@ -89,7 +92,7 @@ $TTL 300
 ns1 IN A 192.0.2.60
 www IN A 192.0.2.80
 '''
-    child_signed, child_ds = sign_zone(td, f'{label}-child', child_alg, child_zone, keys['child'])
+    child_signed, child_ds = sign_zone(td, f'{label}-child', child_alg, child_zone, keys['child'], mtl_draft)
     child_ds_rdata = open(child_ds).read().strip().split('\t', 3)[3]
 
     if mid_apex is not None:
@@ -102,7 +105,7 @@ ns1 IN A 192.0.2.53
 {child_apex} IN DS {child_ds_rdata}
 ns.{child_apex} IN A 192.0.2.61
 '''
-        mid_signed, mid_ds = sign_zone(td, f'{label}-mid', mid_alg, mid_zone, keys['mid'])
+        mid_signed, mid_ds = sign_zone(td, f'{label}-mid', mid_alg, mid_zone, keys['mid'], mtl_draft)
         mid_ds_rdata = open(mid_ds).read().strip().split('\t', 3)[3]
         parent_apex = mid_apex
         parent_name = 'mid'
@@ -121,7 +124,7 @@ ns1 IN A 192.0.2.52
 {parent_apex} IN DS {parent_ds_rdata}
 ns.{parent_apex} IN A 192.0.2.54
 '''
-    tld_signed, tld_ds = sign_zone(td, f'{label}-tld', tld_alg, tld_zone, keys['tld'])
+    tld_signed, tld_ds = sign_zone(td, f'{label}-tld', tld_alg, tld_zone, keys['tld'], mtl_draft)
     tld_ds_rdata = open(tld_ds).read().strip().split('\t', 3)[3]
 
     root_zone = f'''$ORIGIN .
@@ -133,7 +136,7 @@ ns.root. IN A 192.0.2.1
 {tld_apex} IN DS {tld_ds_rdata}
 ns.{tld_apex} IN A 192.0.2.50
 '''
-    root_signed, _ = sign_zone(td, f'{label}-root', root_alg, root_zone, keys['root'])
+    root_signed, _ = sign_zone(td, f'{label}-root', root_alg, root_zone, keys['root'], mtl_draft)
     root_lines = open(root_signed).read().splitlines()
     ksk_line = next(ln for ln in root_lines
                     if '\tDNSKEY\t' in ln and ln.split('\t')[4].startswith('257 '))
@@ -201,28 +204,36 @@ def main():
     with tempfile.TemporaryDirectory(prefix='chain-ganger-tests-', dir=args.work_dir) as td:
         bin_dir = install_fake_dig(td)
         chains = [
-            ('mixed', 13, 18, 19, 18),
-            ('alg18', 18, 18, None, 18),
-            ('alg19', 19, 19, None, 19),
+            ('mixed', 13, 18, 19, 18, '05'),
+            ('alg18', 18, 18, None, 18, '05'),
+            ('alg19', 19, 19, None, 19, '05'),
+            ('alg19-d07', 19, 19, None, 19, '07'),
         ]
-        for label, root_alg, tld_alg, mid_alg, child_alg in chains:
+        for label, root_alg, tld_alg, mid_alg, child_alg, mtl_draft in chains:
             child_signed, anchor, mapping, _keys = make_chain(
-                td, label, root_alg, tld_alg, mid_alg, child_alg)
+                td, label, root_alg, tld_alg, mid_alg, child_alg, mtl_draft=mtl_draft)
             map_path = os.path.join(td, f'{label}.map.json')
             open(map_path, 'w').write(json.dumps(mapping))
             env = dict(os.environ)
             env['PATH'] = bin_dir + os.pathsep + env.get('PATH', '')
             env['FAKE_DIG_MAP'] = map_path
             env['CHAIN_WORK'] = os.path.join(td, f'chain-{label}')
-            p = subprocess.run([sys.executable, CHAIN, child_signed, anchor,
-                                '--at-time', '20261220000000', '--json'],
-                               capture_output=True, text=True, env=env)
+            cmd = [sys.executable, CHAIN, child_signed, anchor,
+                   '--mtl-draft', mtl_draft, '--at-time', '20261220000000', '--json']
+            p = subprocess.run(cmd, capture_output=True, text=True, env=env)
             if p.returncode != 0 or 'CHAIN PASS' not in p.stdout:
                 raise AssertionError(f'{label}: Chain-ganger failed\n{p.stdout}\n{p.stderr}')
             obj = json.loads(p.stdout.strip().splitlines()[-1])
             if not obj.get('ok') or not obj.get('chain_ok') or not obj.get('coverage_ok'):
                 raise AssertionError(f'{label}: bad JSON result {obj}')
             checks += 1
+            if label == 'alg19-d07':
+                p = subprocess.run([sys.executable, CHAIN, child_signed, anchor,
+                                    '--at-time', '20261220000000', '--json'],
+                                   capture_output=True, text=True, env=env)
+                if p.returncode == 0 or 'CRYPTO FAIL' not in p.stdout:
+                    raise AssertionError(f'draft 07 chain accepted under default draft 05\n{p.stdout}')
+                checks += 1
             if label == 'mixed':
                 # A mismatched intermediate DS must fail the chain while the
                 # root and earlier lookups remain cryptographically valid.

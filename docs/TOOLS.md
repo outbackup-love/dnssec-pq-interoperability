@@ -94,12 +94,13 @@ Exit status is 0 for pass and 1 for fail. `ASSAY_WORK` sets the workspace direct
 
 ## Chain-ganger
 
-`Chain-ganger` walks DNS from `root-anchors.txt` or an optional root-anchor path to a local signed child zone. It discovers each delegation from the DS records present at the parent, so multi-label cuts are followed without assuming every DNS suffix is a zone. Parent and intermediate DNSKEY/DS signatures are verified for algorithms 7/8/10/13/14/15/16/17/18/19/23, including ML-DSA-44 and MTL. In 0.3.7 algorithm 19 chain verification remains on draft 05; a draft selector is the next step in `docs/MTL-DRAFT-07.md`. It binds each DS record to exact child DNSKEY RDATA, requires the Zone Key flag on the matched key (SEP is not required), passes `--require-algorithms` and `--json` to Assay and consumes the child JSON result. `--strict-chain` requires a DS-matched key to sign the child DNSKEY RRset.
+`Chain-ganger` walks DNS from `root-anchors.txt` or an optional root-anchor path to a local signed child zone. It discovers each delegation from the DS records present at the parent, so multi-label cuts are followed without assuming every DNS suffix is a zone. Parent and intermediate DNSKEY/DS signatures are verified for algorithms 7/8/10/13/14/15/16/17/18/19/23, including ML-DSA-44 and MTL. `--mtl-draft` selects algorithm 19 framing for both intermediate and child verification: `05` (default, leading `0x01` MTL-Type octet) or `07` (no type octet; condensed signature starts with Flags `0x0000`). It binds each DS record to exact child DNSKEY RDATA, requires the Zone Key flag on the matched key (SEP is not required), passes `--mtl-draft`, `--require-algorithms` and `--json` to Assay and consumes the child JSON result. `--strict-chain` requires a DS-matched key to sign the child DNSKEY RRset.
 
 ```sh
 python3 Chain-ganger child.signed --json
 python3 Chain-ganger child.signed /path/to/root-anchors.txt \
-  --strict-chain --at-time 20261220000000 --require-algorithms 13,19
+  --strict-chain --at-time 20261220000000 --require-algorithms 13,19 \
+  --mtl-draft 07
 ```
 
 Status lines: `CHAIN`, `CRYPTO`, `COVERAGE`, `DENIAL`, `ZONEMD NOT_CHECKED`, `PASS` or `FAIL`. `--json` appends `chain_ok`, `crypto_ok`, `coverage_ok`, `denial_ok` and `ok`.

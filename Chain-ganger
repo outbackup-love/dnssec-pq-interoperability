@@ -11,6 +11,9 @@ Verifies:
 Zone boundaries are discovered from DS records at each parent, so a delegation
 may skip several DNS labels. Intermediate DNSKEY and DS signatures use the
 same RSA/ECDSA/EdDSA, SM2, GOST, ML-DSA-44 and MTL verification paths as Assay.
+Algorithm 19 follows draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05 by default;
+--mtl-draft 07 selects draft-kaizer-dnsop-ml-dsa-mtl-dnssec-07 full-signature
+framing for both intermediate and child verification.
 
 Uses live authoritative DNS via `dig`, OpenSSL for RSA/ECDSA/ML-DSA-44,
 pure-Python SM2 for algorithm 17, pure-Python GOST for algorithm 23, and has
@@ -51,6 +54,9 @@ ap.add_argument('--require-algorithms', default='',
                 help='optional comma-separated child algorithms for coverage; default from child DNSKEYs')
 ap.add_argument('--at-time', default=None,
                 help='evaluation time as YYYYMMDDHHMMSS or Unix time (default: now)')
+ap.add_argument('--mtl-draft', choices=('05', '07'), default='05',
+                help='algorithm 19 MTL draft framing: 05 (default, leading 0x01 MTL-Type octet) '
+                     'or 07 (no type octet; condensed signature starts with Flags)')
 ap.add_argument('--json', action='store_true',
                 help='append a JSON result object as the final stdout line')
 args = ap.parse_args()
@@ -391,7 +397,8 @@ def verify_sigs(rrset, sigs, keys, label, expected_signer=None,
         for k in candidates:
             path_ok = True
             if k["alg"] == 19:
-                path_ok, sig_ok, out = _pq.mtl_verify(msg, rsig["sig"], k["key"], WORK)
+                path_ok, sig_ok, out = _pq.mtl_verify(
+                    msg, rsig["sig"], k["key"], WORK, draft=args.mtl_draft)
                 good = path_ok and sig_ok
             elif k["alg"] == 18:
                 good, out = _pq.mldsa_verify(msg, k["key"], rsig["sig"], WORK)
@@ -647,7 +654,8 @@ def main():
             req_algs = args.require_algorithms.strip() or ",".join(str(a) for a in child_algs)
             cmd = [sys.executable, VERIFY, ZONE,
                    '--require-dnskey-signers', signer_arg,
-                   '--require-algorithms', req_algs, '--json']
+                   '--require-algorithms', req_algs,
+                   '--mtl-draft', args.mtl_draft, '--json']
             if args.at_time:
                 cmd += ['--at-time', args.at_time]
             p = subprocess.run(cmd, capture_output=True, text=True,

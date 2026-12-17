@@ -1,6 +1,6 @@
 # MTL-ML-DSA draft 07 migration plan
 
-Status: started 2026-12-17 at toolkit 0.3.7. Draft 05 remains the default and
+Status: 2026-12-17 at toolkit 0.3.8. Draft 05 remains the default and
 the live baseline. Draft 07 work proceeds in small steps. Each completed code
 change increments the version by 0.0.1 and keeps the draft 05 vectors and
 evidence frozen.
@@ -32,8 +32,8 @@ the default until the cutover row.
 
 | Version | Change | Status |
 | --- | --- | --- |
-| 0.3.7 | Mint and Assay gain `--mtl-draft 05/07`; draft 07 omits the MTL-Type octet and emits/verifies full signatures starting with Flags `0x0000`; default stays 05; draft 05 fixtures stay unchanged; regression round trip added. | Done in this release |
-| 0.3.8 | Chain-ganger gains `--mtl-draft` and direct draft 07 full-signature chain verification. | Planned |
+| 0.3.7 | Mint and Assay gain `--mtl-draft 05/07`; draft 07 omits the MTL-Type octet and emits/verifies full signatures starting with Flags `0x0000`; default stays 05; draft 05 fixtures stay unchanged; regression round trip added. | Done in 0.3.7 |
+| 0.3.8 | Chain-ganger gains `--mtl-draft 05/07`; intermediate DNSKEY/DS and child verification use the selected full-signature framing; draft 07 chain round trip added. | Done in this release |
 | 0.3.9 | Separate draft 07 known-answer vectors and signed fixture are added; draft 05 `alg19-vectors.json` and vector zone stay frozen. | Planned |
 | 0.3.10 | Condensed signatures and signed-ladder reuse rules for draft 07 responses and transfers are implemented in Assay and the signer options; malformed trailing octets and deduplication tests are added. | Planned |
 | 0.3.11 | Draft 07 copies of the Verisign MTL, ldns, NSD and Unbound patches and the OpenDNSSEC patch are added as separate files; the draft 05 patch files keep their names and behaviour. | Planned |
