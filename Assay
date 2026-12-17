@@ -454,9 +454,10 @@ def signed_message(rrset, rrsig):
     return data
 
 
-# ---------- MTL verification per draft 05 / draft 07 full-signature framing ----------
-def mtl_verify(msg, sig, pubkey):
-    return _pq.mtl_verify(msg, sig, pubkey, WORK, draft=args.mtl_draft)
+# ---------- MTL verification per draft 05 / draft 07 framing with ladder reuse ----------
+def mtl_verify(msg, sig, pubkey, ladder_cache=None):
+    return _pq.mtl_verify(msg, sig, pubkey, WORK, draft=args.mtl_draft,
+                          ladder_cache=ladder_cache)
 
 
 def der_len(n):
@@ -695,6 +696,7 @@ valid_rrsets_by_alg = {alg: set() for alg in SUPPORTED_ALGORITHMS}
 valid_dnskey_signers = set()
 crypto_ok = not key_errors
 coverage_ok = True
+mtl_ladders = {}
 
 for rsig in rrsigs:
     alg = rsig['alg']
@@ -752,7 +754,8 @@ for rsig in rrsigs:
         try:
             msg = signed_message(rrset, rsig)
             if alg == 19:
-                path_ok, sig_ok, out = mtl_verify(msg, rsig['sig'], candidate['key'])
+                path_ok, sig_ok, out = mtl_verify(
+                    msg, rsig['sig'], candidate['key'], ladder_cache=mtl_ladders)
             elif alg == 18:
                 sig_ok, out = mldsa_verify(msg, candidate['key'], rsig['sig'])
                 path_ok = True

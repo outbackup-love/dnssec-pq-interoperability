@@ -646,9 +646,11 @@ class SignerKey:
 
 # ---------- MTL full signature ----------
 def full_mtl_signatures(messages, key, workdir, sid=None, randomizers=None, deterministic=False,
-                        draft='05'):
+                        draft='05', dedup=False):
     if draft not in ('05', '07'):
         raise ValueError(f'unsupported MTL draft {draft}')
+    if dedup and draft != '07':
+        raise ValueError('dedup signatures require MTL draft 07')
     n = len(messages)
     if n < 1:
         raise ValueError('empty node set')
@@ -715,8 +717,12 @@ def full_mtl_signatures(messages, key, workdir, sid=None, randomizers=None, dete
         condensed = (struct.pack('>H', 0) + sid + randomizers[i] +
                      struct.pack('>QQQH', i, rl, rr, len(siblings)) +
                      b''.join(siblings))
-        prefix = b'\x01' if draft == '05' else b''
-        full = prefix + condensed + signed_ladder
+        if draft == '05':
+            full = b'\x01' + condensed + signed_ladder
+        elif dedup and i > 0:
+            full = condensed
+        else:
+            full = condensed + signed_ladder
         results.append({'leaf': i, 'rung': (rl, rr), 'siblings': len(siblings),
                         'sid': sid, 'sig': full})
     return results, rungs, len(signed_ladder)
@@ -906,12 +912,17 @@ def main():
     ap.add_argument('--mtl-draft', choices=('05', '07'), default='05',
                     help='algorithm 19 MTL draft framing: 05 (default, leading 0x01 '
                          'MTL-Type octet) or 07 (no type octet; condensed signature first)')
+    ap.add_argument('--mtl-dedup', action='store_true',
+                    help='draft 07 only: put the signed ladder in the first RRSIG of each '
+                         'node set and emit later RRSIGs as condensed signatures')
     ap.add_argument('--quiet', action='store_true')
     args = ap.parse_args()
     try:
         faults = parse_faults(args.fault)
     except ValueError as exc:
         ap.error(str(exc))
+    if args.mtl_dedup and args.mtl_draft != '07':
+        ap.error('--mtl-dedup requires --mtl-draft 07')
 
     key_specs = []
     if args.alg_key:
@@ -1134,7 +1145,8 @@ def main():
                 ]
             results, rungs, ladder_len = full_mtl_signatures(
                 messages, key, workdir, sid=sid, randomizers=randomizers,
-                deterministic=args.deterministic, draft=args.mtl_draft)
+                deterministic=args.deterministic, draft=args.mtl_draft,
+                dedup=args.mtl_dedup)
             for item, result in zip(items, results):
                 item['rrsig']['sig'] = result['sig']
                 item['result'] = result
@@ -1232,7 +1244,8 @@ def main():
                         seed + b'RND-ZONEMD' + struct.pack('>H', key.tag)).digest(16)]
                 results, _, _ = full_mtl_signatures(
                     [item['msg']], key, workdir, sid=sid, randomizers=randomizers,
-                    deterministic=args.deterministic, draft=args.mtl_draft)
+                    deterministic=args.deterministic, draft=args.mtl_draft,
+                    dedup=args.mtl_dedup)
                 item['rrsig']['sig'] = results[0]['sig']
             else:
                 item['rrsig']['sig'] = key.sign(

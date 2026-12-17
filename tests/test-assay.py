@@ -261,6 +261,106 @@ ns1 IN A 192.0.2.53
         expect_fail(res, ['CRYPTO FAIL', 'not full (0x01)'], 'draft 07 signature under draft 05 framing')
         checks += 1
 
+        # Draft 07 condensed signatures and signed-ladder reuse (deduplicated node set).
+        d07_dedup = os.path.join(td, 'cds-draft07-dedup.signed')
+        p = subprocess.run([sys.executable, SIGNER, cds_zone, '--algorithm', '19',
+                            '--ksk', ksk, '--zsk', zsk, '--mtl-draft', '07',
+                            '--mtl-dedup', '--out', d07_dedup,
+                            '--inception', '20261215000000',
+                            '--expiration', '20270114000000', '--work-dir',
+                            os.path.join(td, 'cds-sign-d07-dedup'), '--deterministic',
+                            '--seed-hex',
+                            'a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf',
+                            '--quiet'], capture_output=True, text=True)
+        if p.returncode != 0:
+            raise AssertionError(f'draft 07 dedup signing failed\n{p.stdout}\n{p.stderr}')
+        dedup_lines = open(d07_dedup).readlines()
+        alg19 = []
+        for idx, line in enumerate(dedup_lines):
+            parts = line.rstrip('\n').split('\t')
+            if len(parts) >= 5 and parts[3] == 'RRSIG':
+                f = parts[4].split()
+                if len(f) >= 9 and f[1] == '19':
+                    raw = base64.b64decode(f[8])
+                    if not raw.startswith(b'\x00\x00'):
+                        raise AssertionError('draft 07 dedup signature loses Flags prefix')
+                    alg19.append((idx, f[6], raw))
+        if not alg19 or max(len(x[2]) for x in alg19) < 2000:
+            raise AssertionError('draft 07 dedup fixture has no full ladder signature')
+        if min(len(x[2]) for x in alg19) >= 500:
+            raise AssertionError('draft 07 dedup fixture has no condensed signatures')
+        res = run_verify(d07_dedup, os.path.join(td, 'v-d07-dedup'), ds_value,
+                         '--at-time', '20261220000000', '--require-algorithms', '19',
+                         '--mtl-draft', '07')
+        if res.returncode != 0 or 'PASS' not in res.stdout:
+            raise AssertionError(f'draft 07 dedup zone should pass with ladder reuse\n{res.stdout}')
+        checks += 1
+        p = subprocess.run([sys.executable, SIGNER, cds_zone, '--algorithm', '19',
+                            '--ksk', ksk, '--zsk', zsk, '--mtl-draft', '05',
+                            '--mtl-dedup', '--out', os.path.join(td, 'bad-dedup.signed'),
+                            '--inception', '20261215000000',
+                            '--expiration', '20270114000000', '--work-dir',
+                            os.path.join(td, 'cds-sign-dedup-bad'), '--quiet'],
+                           capture_output=True, text=True)
+        if p.returncode == 0:
+            raise AssertionError('draft 05 accepted --mtl-dedup')
+        checks += 1
+        # Remove the first full ladder RRSIG for the repeated SID: later
+        # condensed signatures have no ladder in the file.
+        tag_counts = {}
+        for _idx, tag, raw in alg19:
+            tag_counts.setdefault(tag, []).append(len(raw))
+        has_condensed_tag = next((tag for tag, lens in tag_counts.items()
+                                  if len(lens) > 1 and max(lens) > 2000 and min(lens) < 500), None)
+        if has_condensed_tag is None:
+            raise AssertionError('draft 07 dedup fixture has no repeated node-set tag')
+        no_ladder = os.path.join(td, 'cds-draft07-no-ladder.signed')
+        removed = False
+        kept = []
+        for line in dedup_lines:
+            parts = line.rstrip('\n').split('\t')
+            if not removed and len(parts) >= 5 and parts[3] == 'RRSIG':
+                f = parts[4].split()
+                if len(f) >= 9 and f[1] == '19' and f[6] == has_condensed_tag:
+                    raw = base64.b64decode(f[8])
+                    if len(raw) > 2000:
+                        removed = True
+                        continue
+            kept.append(line)
+        if not removed:
+            raise AssertionError('could not remove draft 07 ladder carrier')
+        open(no_ladder, 'w').writelines(kept)
+        res = run_verify(no_ladder, os.path.join(td, 'v-d07-no-ladder'), ds_value,
+                         '--at-time', '20261220000000', '--require-algorithms', '19',
+                         '--mtl-draft', '07')
+        expect_fail(res, ['CRYPTO FAIL', 'condensed signature has no signed ladder'],
+                    'draft 07 condensed signature without ladder')
+        checks += 1
+        # Trailing octets after the signed ladder make the RRSIG malformed.
+        trailing = os.path.join(td, 'cds-draft07-trailing.signed')
+        changed = False
+        out_lines = []
+        for line in open(d07_signed):
+            parts = line.rstrip('\n').split('\t')
+            if not changed and len(parts) >= 5 and parts[3] == 'RRSIG':
+                f = parts[4].split()
+                if len(f) >= 9 and f[1] == '19':
+                    raw = base64.b64decode(f[8])
+                    if len(raw) > 2000:
+                        f[8] = base64.b64encode(raw + b'\x00').decode('ascii')
+                        line = '\t'.join(parts[:4] + [' '.join(f)]) + '\n'
+                        changed = True
+            out_lines.append(line)
+        if not changed:
+            raise AssertionError('could not add trailing octet to draft 07 signature')
+        open(trailing, 'w').writelines(out_lines)
+        res = run_verify(trailing, os.path.join(td, 'v-d07-trailing'), ds_value,
+                         '--at-time', '20261220000000', '--require-algorithms', '19',
+                         '--mtl-draft', '07')
+        expect_fail(res, ['CRYPTO FAIL', 'trailing bytes or truncated inner signature'],
+                    'draft 07 trailing octets')
+        checks += 1
+
         # New algorithm vectors: 7, 10, 14, 15, 16, 17, 23 verify and return JSON.
         for alg in (7, 10, 14, 15, 16, 17, 23):
             zpath = os.path.join(VECTORS, f'vector.test.alg{alg}.signed')

@@ -368,6 +368,7 @@ def verify_sigs(rrset, sigs, keys, label, expected_signer=None,
     for k in keys:
         if key_is_usable(k):
             by_key.setdefault((k["alg"], k["tag"]), []).append(k)
+    mtl_ladders = {}
     for rsig in sigs:
         if expected_signer is not None and rsig["signer"].lower() != expected_signer.lower():
             print(f"  {label}: signer mismatch {rsig['signer']} != {expected_signer}")
@@ -398,7 +399,8 @@ def verify_sigs(rrset, sigs, keys, label, expected_signer=None,
             path_ok = True
             if k["alg"] == 19:
                 path_ok, sig_ok, out = _pq.mtl_verify(
-                    msg, rsig["sig"], k["key"], WORK, draft=args.mtl_draft)
+                    msg, rsig["sig"], k["key"], WORK, draft=args.mtl_draft,
+                    ladder_cache=mtl_ladders)
                 good = path_ok and sig_ok
             elif k["alg"] == 18:
                 good, out = _pq.mldsa_verify(msg, k["key"], rsig["sig"], WORK)
