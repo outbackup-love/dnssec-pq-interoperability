@@ -360,6 +360,36 @@ ns1 IN A 192.0.2.53
         expect_fail(res, ['CRYPTO FAIL', 'trailing bytes or truncated inner signature'],
                     'draft 07 trailing octets')
         checks += 1
+        # Nonzero ladder Flags and reversed rung indexes make the ladder malformed.
+        def _ladder_offset(raw):
+            sib = struct.unpack('>H', raw[74:76])[0]
+            return 76 + 16 * sib
+        def bad_ladder_flags(v):
+            raw = bytearray(base64.b64decode(v))
+            off = _ladder_offset(raw)
+            raw[off:off + 2] = b'\x00\x01'
+            return base64.b64encode(bytes(raw)).decode('ascii')
+        bad_ladder = os.path.join(td, 'cds-draft07-ladder-flags.signed')
+        mutate_rrsig(d07_signed, bad_ladder, lambda f: f[1] == '19', 8, bad_ladder_flags)
+        res = run_verify(bad_ladder, os.path.join(td, 'v-d07-ladder-flags'), ds_value,
+                         '--at-time', '20261220000000', '--require-algorithms', '19',
+                         '--mtl-draft', '07')
+        expect_fail(res, ['CRYPTO FAIL', 'ladder flags/SID mismatch'],
+                    'draft 07 ladder flags')
+        checks += 1
+        def bad_rung_order(v):
+            raw = bytearray(base64.b64decode(v))
+            off = _ladder_offset(raw)
+            raw[off + 36:off + 52] = struct.pack('>QQ', 1, 0)
+            return base64.b64encode(bytes(raw)).decode('ascii')
+        bad_rung = os.path.join(td, 'cds-draft07-rung-order.signed')
+        mutate_rrsig(d07_signed, bad_rung, lambda f: f[1] == '19', 8, bad_rung_order)
+        res = run_verify(bad_rung, os.path.join(td, 'v-d07-rung-order'), ds_value,
+                         '--at-time', '20261220000000', '--require-algorithms', '19',
+                         '--mtl-draft', '07')
+        expect_fail(res, ['CRYPTO FAIL', 'ladder rung indexes reversed'],
+                    'draft 07 ladder rung order')
+        checks += 1
 
         # New algorithm vectors: 7, 10, 14, 15, 16, 17, 23 verify and return JSON.
         for alg in (7, 10, 14, 15, 16, 17, 23):

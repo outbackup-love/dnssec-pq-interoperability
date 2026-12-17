@@ -129,11 +129,15 @@ def _parse_signed_ladder(data, expected_sid):
     rungs = {}
     for _ in range(rcount):
         l, r = struct.unpack('>QQ', data[roff:roff + 16])
+        if l > r:
+            return None, 'ladder rung indexes reversed'
         rungs[(l, r)] = data[roff + 16:roff + 32]
         roff += 32
     signed_ladder = data[:roff]
     siglen = struct.unpack('>I', data[roff:roff + 4])[0]
-    if siglen == 0 or roff + 4 + siglen != len(data):
+    if siglen != 2420:
+        return None, 'inner signature length is not 2420'
+    if roff + 4 + siglen != len(data):
         return None, 'trailing bytes or truncated inner signature'
     inner_sig = data[roff + 4:roff + 4 + siglen]
     return {'signed_ladder': signed_ladder, 'rungs': rungs, 'inner_sig': inner_sig}, None
