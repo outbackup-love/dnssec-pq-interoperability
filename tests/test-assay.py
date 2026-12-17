@@ -219,6 +219,48 @@ ns1 IN A 192.0.2.53
         expect_fail(res, ['CRYPTO FAIL'], 'corrupt CDNSKEY RRSIG')
         checks += 1
 
+        # Draft 07 full-signature framing: omit the draft 05 MTL-Type octet.
+        first05 = None
+        for line in open(cds_signed):
+            parts = line.split()
+            if len(parts) >= 13 and parts[3] == 'RRSIG' and parts[5] == '19':
+                first05 = base64.b64decode(''.join(parts[12:]))
+                break
+        if first05 is None or not first05.startswith(b'\x01\x00\x00'):
+            raise AssertionError('default draft 05 signature should start with 0x01 MTL-Type')
+        d07_signed = os.path.join(td, 'cds-draft07.signed')
+        p = subprocess.run([sys.executable, SIGNER, cds_zone, '--algorithm', '19',
+                            '--ksk', ksk, '--zsk', zsk, '--mtl-draft', '07',
+                            '--out', d07_signed,
+                            '--inception', '20261215000000',
+                            '--expiration', '20270114000000', '--work-dir',
+                            os.path.join(td, 'cds-sign-d07'), '--deterministic',
+                            '--seed-hex',
+                            'a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf',
+                            '--quiet'], capture_output=True, text=True)
+        if p.returncode != 0:
+            raise AssertionError(f'draft 07 signing failed\n{p.stdout}\n{p.stderr}')
+        first07 = None
+        for line in open(d07_signed):
+            parts = line.split()
+            if len(parts) >= 13 and parts[3] == 'RRSIG' and parts[5] == '19':
+                first07 = base64.b64decode(''.join(parts[12:]))
+                break
+        if first07 is None or not first07.startswith(b'\x00\x00'):
+            raise AssertionError('draft 07 signature should start with Flags 0x0000 without type octet')
+        if len(first07) != len(first05) - 1:
+            raise AssertionError(f'draft 07 signature length {len(first07)} != draft 05 length - 1')
+        res = run_verify(d07_signed, os.path.join(td, 'v-d07'), ds_value,
+                         '--at-time', '20261220000000', '--require-algorithms', '19',
+                         '--mtl-draft', '07')
+        if res.returncode != 0 or 'PASS' not in res.stdout:
+            raise AssertionError(f'draft 07 signed zone should pass with selector\n{res.stdout}')
+        checks += 1
+        res = run_verify(d07_signed, os.path.join(td, 'v-d07-as-05'), ds_value,
+                         '--at-time', '20261220000000', '--require-algorithms', '19')
+        expect_fail(res, ['CRYPTO FAIL', 'not full (0x01)'], 'draft 07 signature under draft 05 framing')
+        checks += 1
+
         # New algorithm vectors: 7, 10, 14, 15, 16, 17, 23 verify and return JSON.
         for alg in (7, 10, 14, 15, 16, 17, 23):
             zpath = os.path.join(VECTORS, f'vector.test.alg{alg}.signed')

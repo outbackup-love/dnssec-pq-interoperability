@@ -2,6 +2,9 @@
 
 Used by Assay and Chain-ganger for algorithms 18 and 19.  cSHAKE128 is
 implemented from SP 800-185; ML-DSA-44 verification is delegated to OpenSSL.
+MTL draft 05 is the default and starts the RRSIG signature with the 0x01
+MTL-Type octet.  Draft 07 omits that octet and starts with the condensed
+signature Flags field.
 """
 import hashlib
 import os
@@ -111,10 +114,17 @@ def mldsa_verify(msg, pub, sig, workdir):
     return p.returncode == 0, p.stdout.strip() + p.stderr.strip()
 
 
-def mtl_verify(msg, sig, pubkey, workdir):
-    if not sig or sig[0] != 1:
-        return False, False, 'not full (0x01)'
-    b = sig[1:]
+def mtl_verify(msg, sig, pubkey, workdir, draft='05'):
+    if draft not in ('05', '07'):
+        return False, False, f'unsupported MTL draft {draft}'
+    if draft == '05':
+        if not sig or sig[0] != 1:
+            return False, False, 'not full (0x01)'
+        b = sig[1:]
+    else:
+        if not sig:
+            return False, False, 'empty signature'
+        b = sig
     if len(b) < 76:
         return False, False, 'signature too short'
     flags, sid = struct.unpack('>H', b[0:2])[0], b[2:34]

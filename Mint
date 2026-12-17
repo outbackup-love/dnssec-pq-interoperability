@@ -2,8 +2,10 @@
 """Independent DNSSEC algorithm 7/8/10/13/14/15/16/17/18/19/23 zone signer.
 
 Does not use Verisign's MTL library, patched ldns, patched NSD or patched
-Unbound. Algorithm 19 implements the full-signature (MTL-Type 0x01)
-construction from draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05 in Python and uses
+Unbound. Algorithm 19 implements the draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05
+full-signature construction (leading MTL-Type 0x01) by default; --mtl-draft 07
+omits the MTL-Type octet and emits the draft-kaizer-dnsop-ml-dsa-mtl-dnssec-07
+condensed signature followed by the signed ladder, in Python, and uses
 OpenSSL's ML-DSA-44 implementation for the ladder signature.
 RSA algorithms 7/8/10 use RFC 3110 DNSKEY encoding with SHA-1/256/512;
 algorithm 13/14 are ECDSA P-256/P-384; 15/16 are Ed25519/Ed448;
@@ -643,7 +645,10 @@ class SignerKey:
 
 
 # ---------- MTL full signature ----------
-def full_mtl_signatures(messages, key, workdir, sid=None, randomizers=None, deterministic=False):
+def full_mtl_signatures(messages, key, workdir, sid=None, randomizers=None, deterministic=False,
+                        draft='05'):
+    if draft not in ('05', '07'):
+        raise ValueError(f'unsupported MTL draft {draft}')
     n = len(messages)
     if n < 1:
         raise ValueError('empty node set')
@@ -710,7 +715,8 @@ def full_mtl_signatures(messages, key, workdir, sid=None, randomizers=None, dete
         condensed = (struct.pack('>H', 0) + sid + randomizers[i] +
                      struct.pack('>QQQH', i, rl, rr, len(siblings)) +
                      b''.join(siblings))
-        full = b'\x01' + condensed + signed_ladder
+        prefix = b'\x01' if draft == '05' else b''
+        full = prefix + condensed + signed_ladder
         results.append({'leaf': i, 'rung': (rl, rr), 'siblings': len(siblings),
                         'sid': sid, 'sig': full})
     return results, rungs, len(signed_ladder)
@@ -897,6 +903,9 @@ def main():
                          'optionally :ALG')
     ap.add_argument('--zonemd', action='append', default=[], choices=('sha384', 'sha512'),
                     help='emit RFC 8976 SIMPLE ZONEMD record (repeat for both)')
+    ap.add_argument('--mtl-draft', choices=('05', '07'), default='05',
+                    help='algorithm 19 MTL draft framing: 05 (default, leading 0x01 '
+                         'MTL-Type octet) or 07 (no type octet; condensed signature first)')
     ap.add_argument('--quiet', action='store_true')
     args = ap.parse_args()
     try:
@@ -1125,7 +1134,7 @@ def main():
                 ]
             results, rungs, ladder_len = full_mtl_signatures(
                 messages, key, workdir, sid=sid, randomizers=randomizers,
-                deterministic=args.deterministic)
+                deterministic=args.deterministic, draft=args.mtl_draft)
             for item, result in zip(items, results):
                 item['rrsig']['sig'] = result['sig']
                 item['result'] = result
@@ -1223,7 +1232,7 @@ def main():
                         seed + b'RND-ZONEMD' + struct.pack('>H', key.tag)).digest(16)]
                 results, _, _ = full_mtl_signatures(
                     [item['msg']], key, workdir, sid=sid, randomizers=randomizers,
-                    deterministic=args.deterministic)
+                    deterministic=args.deterministic, draft=args.mtl_draft)
                 item['rrsig']['sig'] = results[0]['sig']
             else:
                 item['rrsig']['sig'] = key.sign(

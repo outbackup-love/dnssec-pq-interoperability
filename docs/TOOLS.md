@@ -19,6 +19,7 @@ Input is a master-format zone with `$ORIGIN`, `$TTL`, `@`, relative or absolute 
 | `--nsec3`, `--nsec3-iterations N`, `--nsec3-salt-hex HEX` | Emit NSEC3 and NSEC3PARAM instead of NSEC. |
 | `--compact-denial QNAME` | Sign an RFC 9824 compact-denial response fixture for a nonexistent name (NSEC, or NSEC3 with `--nsec3`) instead of a zone denial chain. |
 | `--zonemd sha384`, `--zonemd sha512` | Emit RFC 8976 SIMPLE ZONEMD; repeat for both hashes. |
+| `--mtl-draft 05/07` | Algorithm 19 MTL framing: `05` (default, leading `0x01` MTL-Type octet) or `07` (no type octet; condensed signature starts with Flags `0x0000`). 0.3.7 covers full signatures; see `docs/MTL-DRAFT-07.md`. |
 | `--fault NAME[:ALG]` | Inject `expired-a`, `future-a`, `expired-dnskey`, `future-dnskey`, `bad-a`, `bad-dnskey`, `omit-a`, `omit-dnskey`, `bad-www-a` or `omit-www-a`. |
 | `--deterministic`, `--seed-hex HEX` | Deterministic test signing with fixed MTL SID/randomizers and seeded SM2/GOST test nonces. |
 | `--work-dir PATH`, `--quiet` | Temporary OpenSSL workspace and output suppression. |
@@ -74,8 +75,11 @@ python3 Assay zone.signed [expected-ds-digest] \
   [--require-algorithms 13,19] \
   [--require-dnskey-signers 19:65115:<sha256-of-dnskey-rdata>] \
   [--compact-denial QNAME] \
+  [--mtl-draft 05|07] \
   [--at-time YYYYMMDDHHMMSS] [--json]
 ```
+
+`--mtl-draft` selects the algorithm 19 signature framing: `05` (default) expects the leading `0x01` MTL-Type octet; `07` expects the condensed signature first with Flags `0x0000` and no type octet. 0.3.7 supports draft 07 full signatures; condensed-signature and deduplication steps are in `docs/MTL-DRAFT-07.md`.
 
 `--profile crypto` requires every examined signature to verify. `--profile complete` (the default) adds full authoritative RRset coverage and valid NSEC/NSEC3 denial; without `--require-algorithms`, every usable DNSKEY algorithm must cover every authoritative RRset. `--profile authenticated` adds an expected DS digest bound to the exact DNSKEY KSK that signed the DNSKEY RRset; a DS for KSK A with only KSK B signing DNSKEY fails this profile. `--require-dnskey-signers` uses an ALL policy: every listed `ALG:TAG[:RDATA_SHA256]` identity must sign the DNSKEY RRset. `--require-algorithms` requires every listed algorithm to cover every RRset. `expected-ds-digest` matches a SHA-256 digest for any KSK, an SM3 digest type 6 for an algorithm 17 KSK and a GOST R 34.11-2012 digest type 5 for an algorithm 23 KSK.
 
@@ -90,7 +94,7 @@ Exit status is 0 for pass and 1 for fail. `ASSAY_WORK` sets the workspace direct
 
 ## Chain-ganger
 
-`Chain-ganger` walks DNS from `root-anchors.txt` or an optional root-anchor path to a local signed child zone. It discovers each delegation from the DS records present at the parent, so multi-label cuts are followed without assuming every DNS suffix is a zone. Parent and intermediate DNSKEY/DS signatures are verified for algorithms 7/8/10/13/14/15/16/17/18/19/23, including ML-DSA-44 and MTL. It binds each DS record to exact child DNSKEY RDATA, requires the Zone Key flag on the matched key (SEP is not required), passes `--require-algorithms` and `--json` to Assay and consumes the child JSON result. `--strict-chain` requires a DS-matched key to sign the child DNSKEY RRset.
+`Chain-ganger` walks DNS from `root-anchors.txt` or an optional root-anchor path to a local signed child zone. It discovers each delegation from the DS records present at the parent, so multi-label cuts are followed without assuming every DNS suffix is a zone. Parent and intermediate DNSKEY/DS signatures are verified for algorithms 7/8/10/13/14/15/16/17/18/19/23, including ML-DSA-44 and MTL. In 0.3.7 algorithm 19 chain verification remains on draft 05; a draft selector is the next step in `docs/MTL-DRAFT-07.md`. It binds each DS record to exact child DNSKEY RDATA, requires the Zone Key flag on the matched key (SEP is not required), passes `--require-algorithms` and `--json` to Assay and consumes the child JSON result. `--strict-chain` requires a DS-matched key to sign the child DNSKEY RRset.
 
 ```sh
 python3 Chain-ganger child.signed --json

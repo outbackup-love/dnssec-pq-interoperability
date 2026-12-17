@@ -7,6 +7,7 @@ Start with [`../README.md`](../README.md) for the tools and quick start.
 | [`TOOLS.md`](TOOLS.md) | Command reference for Mint, Assay, Chain-ganger, ZonedUp, Zone-Codecs and helpers. |
 | [`WORKFLOWS.md`](WORKFLOWS.md) | Task recipes for signing, verification, fixtures, rollover and live tests. |
 | [`ALGORITHMS.md`](ALGORITHMS.md) | Supported algorithms, key formats, vectors and fixtures. |
+| [`MTL-DRAFT-07.md`](MTL-DRAFT-07.md) | Draft 07 migration plan, release steps and zone/server rules. |
 | [`RECORD-COVERAGE.md`](RECORD-COVERAGE.md) | Record types, wire formats and validation scope. |
 | [`NEW-STANDARDS.md`](NEW-STANDARDS.md) | RFC 9824 compact denial, CSYNC/DSYNC, DELEG/DELEGPARAM and RFC 9980. |
 | [`TESTING.md`](TESTING.md) | Test suites, commands, count summary and evidence layout. |

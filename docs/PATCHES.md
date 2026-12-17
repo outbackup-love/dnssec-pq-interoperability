@@ -1,6 +1,6 @@
 # Patches for the Verisign lab stack
 
-Mint, Assay, Chain-ganger, ZonedUp and Zone-Codecs are independent tools. The files in `patches/` modify the Verisign MTL, ldns, NSD and Unbound forks used to serve and validate the public algorithm-19 lab zones, and add algorithm 17 and algorithm 23 support to Unbound for the algorithm fixture suite.
+Mint, Assay, Chain-ganger, ZonedUp and Zone-Codecs are independent tools. The files in `patches/` modify the Verisign MTL, ldns, NSD and Unbound forks used to serve and validate the public algorithm-19 lab zones, and add algorithm 17 and algorithm 23 support to Unbound for the algorithm fixture suite. The algorithm-19 patches in this directory implement `draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05` full `0x01` signatures; draft 07 patch copies will be added as separate files under `docs/MTL-DRAFT-07.md`.
 
 | Patch | Target | Change |
 |---|---|---|

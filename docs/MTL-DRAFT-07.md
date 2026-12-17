@@ -1,0 +1,50 @@
+# MTL-ML-DSA draft 07 migration plan
+
+Status: started 2026-12-17 at toolkit 0.3.7. Draft 05 remains the default and
+the live baseline. Draft 07 work proceeds in small steps. Each completed code
+change increments the version by 0.0.1 and keeps the draft 05 vectors and
+evidence frozen.
+
+## References
+
+- `draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05`, 19 November 2026: the baseline
+  implemented by the current tools, patches and live algorithm-19 zones.
+- `draft-kaizer-dnsop-ml-dsa-mtl-dnssec-07`, 16 December 2026: removes the
+  one-octet MTL-Type from the RRSIG signature field, makes deduplication of
+  repeated signed ladders a server MAY, and adds explicit AXFR/IXFR notes.
+- Algorithm number 19 and the cSHAKE128 `MTLLEAF`/`MTLINT` Merkle construction
+  are unchanged between draft 05 and draft 07.
+
+## Wire boundary
+
+- Draft 05 signature field: `MTL-Type (0x01) || condensed signature || signed ladder`.
+- Draft 07 signature field: `condensed signature`, optionally followed by one
+  `signed ladder`. The signature starts with the two-octet condensed Flags
+  field, which is `0x0000`.
+- Draft 07 responses and transfers may deduplicate a shared signed ladder.
+  Servers that do not deduplicate still send full signatures. A secondary
+  without deduplication support must not receive a deduplicated transfer.
+
+## Release steps
+
+One row is one small change and one 0.0.1 version increment. Draft 05 remains
+the default until the cutover row.
+
+| Version | Change | Status |
+| --- | --- | --- |
+| 0.3.7 | Mint and Assay gain `--mtl-draft 05/07`; draft 07 omits the MTL-Type octet and emits/verifies full signatures starting with Flags `0x0000`; default stays 05; draft 05 fixtures stay unchanged; regression round trip added. | Done in this release |
+| 0.3.8 | Chain-ganger gains `--mtl-draft` and direct draft 07 full-signature chain verification. | Planned |
+| 0.3.9 | Separate draft 07 known-answer vectors and signed fixture are added; draft 05 `alg19-vectors.json` and vector zone stay frozen. | Planned |
+| 0.3.10 | Condensed signatures and signed-ladder reuse rules for draft 07 responses and transfers are implemented in Assay and the signer options; malformed trailing octets and deduplication tests are added. | Planned |
+| 0.3.11 | Draft 07 copies of the Verisign MTL, ldns, NSD and Unbound patches and the OpenDNSSEC patch are added as separate files; the draft 05 patch files keep their names and behaviour. | Planned |
+| 0.3.12 | Isolated server step: a Mint draft 07 test zone is served without deduplication by NSD or BIND and validated by a draft 07 patched Unbound; resolver output and rollback are captured. No live zone changes. | Planned |
+| 0.3.13 | Lab zone step: draft 07 zones are created beside the draft 05 lab zones, or a selected lab zone is stepped with a recorded draft 05 rollback. NS-Global receives non-deduplicated transfers; monitor, expiry, serial parity and resolver matrix are captured. | Planned |
+| 0.3.14 | Live cutover step for the chosen zones and servers: one zone at a time, draft 05 snapshots and keys retained for rollback, evidence and public records updated. | Planned |
+
+## Zone and server rules for the steps
+
+- Keep draft 05 labels, vectors, signed snapshots and resolver captures.
+- Keep AXFR and IXFR non-deduplicated while any secondary, including
+  NS-Global, does not implement draft 07 ladder reuse.
+- A draft 07 zone uses its own evidence capture and version label.
+- Do not change live zones before the isolated server step passes.

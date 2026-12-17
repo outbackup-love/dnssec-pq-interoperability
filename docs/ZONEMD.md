@@ -4,7 +4,7 @@ The toolkit supports RFC 8976 ZONEMD with SIMPLE scheme (1), SHA-384 hash algori
 
 ## Mint
 
-`Mint --zonemd sha384 --zonemd sha512` emits two apex ZONEMD records, includes the ZONEMD RRset in NSEC or NSEC3 bitmaps before signing, computes the SIMPLE digest over canonical wire zone records excluding apex ZONEMD and its RRSIG, then signs the ZONEMD RRset with each zone ZSK. For algorithm 19, ZONEMD is signed in a second MTL node set with a distinct SID as required by draft-05.
+`Mint --zonemd sha384 --zonemd sha512` emits two apex ZONEMD records, includes the ZONEMD RRset in NSEC or NSEC3 bitmaps before signing, computes the SIMPLE digest over canonical wire zone records excluding apex ZONEMD and its RRSIG, then signs the ZONEMD RRset with each zone ZSK. For algorithm 19, ZONEMD is signed in a second MTL node set with a distinct SID as required by the selected MTL draft (05 and 07 share the ladder and SID rules).
 
 ```sh
 python3 Mint zonefile --algorithm 15 \
