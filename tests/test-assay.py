@@ -572,6 +572,103 @@ ns.deleg IN A 192.0.2.2
         expect_fail(res, ['non-authoritative delegation or glue data'], 'signed delegation NS')
         checks += 1
 
+        # Verification profiles and exact DS-to-DNSKEY binding.
+        # KSK A and KSK B published; DNSKEY RRset signed only by KSK B; DS
+        # digest for KSK A is correct.  crypto and complete pass; authenticated
+        # fails because the DS-matched key A did not sign the DNSKEY RRset.
+        ksk_a = os.path.join(td, 'profile-ksk-a.pem')
+        ksk_b = os.path.join(td, 'profile-ksk-b.pem')
+        open(ksk_a, 'w').write(test_rsa_keys.RSA_KSK_PEM)
+        open(ksk_b, 'w').write(test_rsa_keys.RSA_ZSK_PEM)
+        profile_zone = os.path.join(td, 'profile.test.zone')
+        with open(profile_zone, 'w') as f:
+            f.write('''$ORIGIN profile.test.
+$TTL 300
+@ IN SOA ns1.profile.test. hostmaster.profile.test. 2026121501 300 60 86400 300
+@ IN NS ns1.profile.test.
+ns1 IN A 192.0.2.53
+www IN A 192.0.2.80
+''')
+        profile_signed = os.path.join(td, 'profile.test.signed')
+        profile_ds = os.path.join(td, 'profile.test.ds')
+        p = subprocess.run([sys.executable, SIGNER, profile_zone, '--algorithm', '8',
+                            '--ksk', ksk_b, '--zsk', ksk_b,
+                            '--extra-ksk', f'8:{ksk_a}',
+                            '--out', profile_signed, '--ds-out', profile_ds,
+                            '--inception', '20261215000000',
+                            '--expiration', '20270114000000', '--work-dir',
+                            os.path.join(td, 'profile-sign'), '--quiet'],
+                           capture_output=True, text=True)
+        if p.returncode != 0:
+            raise AssertionError(f'profile signing failed\n{p.stdout}\n{p.stderr}')
+        ds_lines = open(profile_ds).read().splitlines()
+        if len(ds_lines) != 2:
+            raise AssertionError(f'expected two KSK DS lines, got {ds_lines}')
+        ds_b = ds_lines[0].split()[6]
+        ds_a = ds_lines[1].split()[6]
+        for prof in ('crypto', 'complete'):
+            res = run_verify(profile_signed, os.path.join(td, 'v-prof-' + prof), ds_a,
+                             '--profile', prof, '--at-time', '20261220000000')
+            if res.returncode != 0 or 'PASS' not in res.stdout:
+                raise AssertionError(f'profile {prof} should pass with DS A\n{res.stdout}')
+            checks += 1
+        res = run_verify(profile_signed, os.path.join(td, 'v-prof-auth-bad'), ds_a,
+                         '--profile', 'authenticated', '--at-time', '20261220000000',
+                         '--json')
+        expect_fail(res, ['AUTH FAIL', 'exact DS-matched DNSKEY'], 'authenticated DS A')
+        obj = json.loads(res.stdout.strip().splitlines()[-1])
+        if obj.get('ok') or obj.get('auth_ok') or not obj.get('ds_ok') or obj.get('dnskey_signers_ok'):
+            raise AssertionError(f'authenticated DS A JSON bad: {obj}')
+        checks += 1
+        res = run_verify(profile_signed, os.path.join(td, 'v-prof-auth-good'), ds_b,
+                         '--profile', 'authenticated', '--at-time', '20261220000000',
+                         '--json')
+        if res.returncode != 0 or 'AUTH PASS' not in res.stdout:
+            raise AssertionError(f'authenticated DS B should pass\n{res.stdout}')
+        checks += 1
+
+        # profile separation: omitted RRSIG fails coverage/complete, not crypto.
+        omit_signed = os.path.join(td, 'omit-profile.signed')
+        p = subprocess.run([sys.executable, SIGNER, profile_zone, '--algorithm', '8',
+                            '--ksk', ksk_b, '--zsk', ksk_b, '--fault', 'omit-www-a',
+                            '--out', omit_signed, '--inception', '20261215000000',
+                            '--expiration', '20270114000000', '--work-dir',
+                            os.path.join(td, 'profile-omit-sign'), '--quiet'],
+                           capture_output=True, text=True)
+        if p.returncode != 0:
+            raise AssertionError(f'profile omit signing failed\n{p.stdout}\n{p.stderr}')
+        res = run_verify(omit_signed, os.path.join(td, 'v-prof-omit-crypto'),
+                         '--profile', 'crypto', '--at-time', '20261220000000')
+        if res.returncode != 0 or 'CRYPTO PASS' not in res.stdout:
+            raise AssertionError(f'crypto profile should pass omitted RRSIG\n{res.stdout}')
+        res = run_verify(omit_signed, os.path.join(td, 'v-prof-omit-complete'),
+                         '--at-time', '20261220000000')
+        expect_fail(res, ['COVERAGE FAIL', 'MISSING required alg8 RRSIG for A www.profile.test.'],
+                    'complete profile omitted RRSIG')
+        checks += 1
+
+        # complete requires denial-of-existence, crypto does not.
+        no_denial = os.path.join(td, 'no-denial.zone')
+        kept = []
+        for line in open(z8):
+            parts = line.rstrip('\n').split('\t')
+            if len(parts) >= 4 and parts[3] == 'NSEC':
+                continue
+            if len(parts) >= 5 and parts[3] == 'RRSIG' and parts[4].split()[0] == 'NSEC':
+                continue
+            kept.append(line)
+        open(no_denial, 'w').writelines(kept)
+        ds8 = next(line.split()[6] for line in open(os.path.join(VECTORS, 'vector.test.alg8.ds'))
+                   if len(line.split()) >= 7 and line.split()[4] == '8')
+        res = run_verify(no_denial, os.path.join(td, 'v-no-denial-crypto'), ds8,
+                         '--profile', 'crypto', '--at-time', '20261220000000')
+        if res.returncode != 0 or 'CRYPTO PASS' not in res.stdout:
+            raise AssertionError(f'crypto profile should pass missing denial\n{res.stdout}')
+        res = run_verify(no_denial, os.path.join(td, 'v-no-denial-complete'), ds8,
+                         '--profile', 'complete', '--at-time', '20261220000000')
+        expect_fail(res, ['DENIAL NOT_CHECKED'], 'complete profile missing denial')
+        checks += 1
+
         # RFC 9824 compact-denial fixtures: NSEC and NSEC3 pass; tampering fails.
         compact_dir = os.path.join(REPO, 'fixtures', 'compact-denial')
         for mode in ('nsec', 'nsec3'):

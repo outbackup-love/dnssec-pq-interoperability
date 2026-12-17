@@ -46,6 +46,9 @@ EDDSA_VERIFY = {15: 32, 16: 57}
 ap.add_argument('zone', nargs='?', default=os.path.join(
     HERE, 'fixtures', 'vectors', 'vector.test.alg19.signed'))
 ap.add_argument('expected_ds', nargs='?')
+ap.add_argument('--profile', choices=('crypto', 'complete', 'authenticated'), default='complete',
+                help='verification profile: crypto (signatures), complete (coverage and denial), '
+                     'authenticated (complete plus expected DS bound to a DNSKEY signer)')
 ap.add_argument('--verify-present', action='store_true',
                 help='verify every supplied signature (default mode)')
 ap.add_argument('--require-algorithms', default='',
@@ -652,6 +655,10 @@ for rr in dnskey_rrset:
              'usable': usable, 'revoked': bool(flags & 0x0080)}
     dnskey_by_tag.setdefault(tag, []).append(entry)
     dnskey_keyids.add(keyid)
+usable_dns_algs = sorted({k['alg'] for entries in dnskey_by_tag.values()
+                         for k in entries if k['usable']})
+if not usable_dns_algs:
+    key_errors.append('no usable DNSKEY algorithm')
 print('owner:', apex)
 print('DNSKEY tags:', {tag: [(k['flags'], k['alg'], len(k['key'])) for k in keys]
                        for tag, keys in dnskey_by_tag.items()})
@@ -784,6 +791,11 @@ if not any(rsig['alg'] in SUPPORTED_ALGORITHMS for rsig in rrsigs):
     print('no supported RRSIGs found')
     crypto_ok = False
 
+if not required_algs:
+    # Default complete coverage: every usable DNSKEY algorithm must cover
+    # every authoritative RRset.
+    required_algs = list(usable_dns_algs)
+
 for alg in required_algs:
     if alg not in SUPPORTED_ALGORITHMS:
         print(f'FAIL: unsupported required algorithm {alg}')
@@ -814,7 +826,8 @@ for tag, entries in dnskey_by_tag.items():
     for k in entries:
         if k['flags'] == 257:
             ksks.append((tag, k))
-expected_matched = None if args.expected_ds is None else args.expected_ds.upper()
+expected_ds = args.expected_ds.upper() if args.expected_ds is not None else None
+expected_ds_keyids = set()
 ds_ok = True
 for tag, ksk in sorted(ksks, key=lambda x: (x[1]['alg'], x[0])):
     ds = hashlib.sha256(wire_name(apex) + ksk['rdata']).hexdigest().upper()
@@ -822,21 +835,29 @@ for tag, ksk in sorted(ksks, key=lambda x: (x[1]['alg'], x[0])):
         print(f'DS sha256 (tag {tag}): {ds}')
     else:
         print(f'DS sha256 (tag {tag}, alg {ksk["alg"]}): {ds}')
-    if expected_matched is not None and ds == expected_matched:
-        expected_matched = None
+    matched_expected = expected_ds is not None and ds == expected_ds
     if ksk['alg'] == 17:
         sm3_ds = _sm2.sm3(wire_name(apex) + ksk['rdata']).hex().upper()
         print(f'DS sm3 (tag {tag}, alg 17): {sm3_ds}')
-        if expected_matched is not None and sm3_ds == expected_matched:
-            expected_matched = None
+        matched_expected = matched_expected or (expected_ds is not None and sm3_ds == expected_ds)
     if ksk['alg'] == 23:
         gost_ds = _gost.streebog(wire_name(apex) + ksk['rdata'], 32).hex().upper()
         print(f'DS gost12-256 (tag {tag}, alg 23): {gost_ds}')
-        if expected_matched is not None and gost_ds == expected_matched:
-            expected_matched = None
-if expected_matched is not None:
+        matched_expected = matched_expected or (expected_ds is not None and gost_ds == expected_ds)
+    if matched_expected:
+        expected_ds_keyids.add((ksk['alg'], tag, ksk['keyid']))
+if expected_ds is not None and not expected_ds_keyids:
     print('FAIL: expected DS digest did not match any KSK')
     ds_ok = False
+ds_signers_ok = True
+for alg, tag, keyid in sorted(expected_ds_keyids):
+    if (alg, tag, keyid) not in valid_dnskey_signers:
+        print(f'FAIL: exact DS-matched DNSKEY alg={alg} tag={tag} keyid={keyid} '
+              f'did not sign the DNSKEY RRset')
+        ds_signers_ok = False
+dnskey_signers_ok = dnskey_signers_ok and ds_signers_ok
+auth_ok = bool(expected_ds is not None and ds_ok and expected_ds_keyids
+               and ds_signers_ok and dnskey_signers_ok)
 def _denial_key(name):
     return _rdata.canonical_owner_key(name)
 
@@ -1161,9 +1182,24 @@ else:
     denial_ok, denial_errors = verify_denial(by_type, valid_rrsets_by_alg, apex)
 for err in denial_errors:
     print(f'FAIL: denial: {err}')
-ok = crypto_ok and coverage_ok and ds_ok and denial_ok is not False
-print(f"CRYPTO {'PASS' if crypto_ok and ds_ok else 'FAIL'}")
+complete_ok = crypto_ok and coverage_ok and denial_ok is True
+if args.profile == 'crypto':
+    ok = crypto_ok
+elif args.profile == 'complete':
+    ok = complete_ok
+else:
+    ok = complete_ok and auth_ok
+print(f'PROFILE {args.profile}')
+print(f"CRYPTO {'PASS' if crypto_ok else 'FAIL'}")
 print(f"COVERAGE {'PASS' if coverage_ok else 'FAIL'}")
+if expected_ds is None:
+    print('DS NOT_CHECKED')
+else:
+    print(f"DS {'PASS' if ds_ok else 'FAIL'}")
+if args.profile == 'authenticated' or expected_ds is not None:
+    print(f"AUTH {'PASS' if auth_ok else 'FAIL'}")
+else:
+    print('AUTH NOT_CHECKED')
 print('CHAIN NOT_CHECKED')
 if denial_ok is None:
     print('DENIAL NOT_CHECKED')
@@ -1173,9 +1209,11 @@ print('ZONEMD NOT_CHECKED')
 print('PASS' if ok else 'FAIL')
 if args.json:
     print(json.dumps({
-        'crypto_ok': crypto_ok and ds_ok,
+        'profile': args.profile,
+        'crypto_ok': crypto_ok,
         'coverage_ok': coverage_ok,
         'ds_ok': ds_ok,
+        'auth_ok': auth_ok,
         'dnskey_signers_ok': dnskey_signers_ok,
         'denial_ok': denial_ok,
         'ok': ok,

@@ -70,19 +70,20 @@ Checks:
 
 ```sh
 python3 Assay zone.signed [expected-ds-digest] \
+  [--profile crypto|complete|authenticated] \
   [--require-algorithms 13,19] \
   [--require-dnskey-signers 19:65115:<sha256-of-dnskey-rdata>] \
   [--compact-denial QNAME] \
   [--at-time YYYYMMDDHHMMSS] [--json]
 ```
 
-`--require-dnskey-signers` uses an ALL policy: every listed `ALG:TAG[:RDATA_SHA256]` identity must sign the DNSKEY RRset. `--require-algorithms` requires every listed algorithm to cover every RRset. `expected-ds-digest` matches a SHA-256 digest for any KSK, an SM3 digest type 6 for an algorithm 17 KSK and a GOST R 34.11-2012 digest type 5 for an algorithm 23 KSK.
+`--profile crypto` requires every examined signature to verify. `--profile complete` (the default) adds full authoritative RRset coverage and valid NSEC/NSEC3 denial; without `--require-algorithms`, every usable DNSKEY algorithm must cover every authoritative RRset. `--profile authenticated` adds an expected DS digest bound to the exact DNSKEY KSK that signed the DNSKEY RRset; a DS for KSK A with only KSK B signing DNSKEY fails this profile. `--require-dnskey-signers` uses an ALL policy: every listed `ALG:TAG[:RDATA_SHA256]` identity must sign the DNSKEY RRset. `--require-algorithms` requires every listed algorithm to cover every RRset. `expected-ds-digest` matches a SHA-256 digest for any KSK, an SM3 digest type 6 for an algorithm 17 KSK and a GOST R 34.11-2012 digest type 5 for an algorithm 23 KSK.
 
-Status lines report `CRYPTO`, `COVERAGE`, `DENIAL`, `CHAIN NOT_CHECKED`, `ZONEMD NOT_CHECKED` and final `PASS` or `FAIL`. `--json` appends:
+Status lines report `PROFILE`, `CRYPTO`, `COVERAGE`, `DS`, `AUTH`, `DENIAL`, `CHAIN NOT_CHECKED`, `ZONEMD NOT_CHECKED` and final `PASS` or `FAIL`. `--json` appends:
 
 ```json
-{"crypto_ok": true, "coverage_ok": true, "denial_ok": true,
- "dnskey_signers_ok": true, "ds_ok": true, "ok": true}
+{"auth_ok": true, "coverage_ok": true, "crypto_ok": true, "denial_ok": true,
+ "dnskey_signers_ok": true, "ds_ok": true, "ok": true, "profile": "authenticated"}
 ```
 
 Exit status is 0 for pass and 1 for fail. `ASSAY_WORK` sets the workspace directory.
