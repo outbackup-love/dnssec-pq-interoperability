@@ -46,7 +46,7 @@ Mint and Assay support algorithms **7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23*
 
 ## Vectors
 
-`fixtures/vectors/` holds a deterministic signed zone and JSON known-answer vectors for each algorithm. `tools/verify-vectors.py` recomputes keys, DNSKEY RDATA, key tags, DS digests, cSHAKE and Merkle paths and every signature with OpenSSL for OpenSSL-backed algorithms, with `sm2.py` and the OpenSSL CLI for algorithm 17, and with `gost12.py` for algorithm 23.
+`fixtures/vectors/` holds a deterministic signed zone and JSON known-answer vectors for each algorithm. Algorithm 19 has separate draft 05 and draft 07 vector sets: `alg19-vectors.json` and `vector.test.alg19.signed` stay frozen for draft 05, and `alg19-draft07-vectors.json` and `vector.test.alg19-draft07.signed` cover draft 07. `tools/verify-vectors.py` recomputes keys, DNSKEY RDATA, key tags, DS digests, cSHAKE and Merkle paths and every signature with OpenSSL for OpenSSL-backed algorithms, with `sm2.py` and the OpenSSL CLI for algorithm 17, and with `gost12.py` for algorithm 23.
 
 | File | Checks | Content |
 |---|---:|---|

@@ -4,7 +4,9 @@
 Uses fixed test-only ML-DSA-44, SM2 and GOST key material, OpenSSL
 deterministic ML-DSA signing and seeded test nonces for algorithms 17 and 23.
 The test keys and signing seeds are public test material; do not use them for
-any real zone.
+any real zone. Algorithm 19 vectors are generated for both draft 05 (existing
+alg19-vectors.json and vector.test.alg19.signed) and draft 07
+(alg19-draft07-vectors.json and vector.test.alg19-draft07.signed).
 """
 import argparse
 import base64
@@ -88,10 +90,17 @@ def parse_signed_zone(path):
     return records, rrsigs
 
 
-def parse_mtl_signature(sig):
-    if not sig or sig[0] != 1:
-        raise ValueError('not a full MTL signature')
-    b = sig[1:]
+def parse_mtl_signature(sig, draft='05'):
+    if draft not in ('05', '07'):
+        raise ValueError(f'unsupported MTL draft {draft}')
+    if draft == '05':
+        if not sig or sig[0] != 1:
+            raise ValueError('not a full MTL signature')
+        b = sig[1:]
+    else:
+        if not sig:
+            raise ValueError('empty MTL signature')
+        b = sig
     flags = struct.unpack('>H', b[0:2])[0]
     sid = b[2:34]
     randomizer = b[34:50]
@@ -137,7 +146,7 @@ def mtl_path_root(leaf, siblings, leaf_hash, sid):
     return h
 
 
-def make_vector_rrsig(records, rsig):
+def make_vector_rrsig(records, rsig, draft='05'):
     rrset = records.get((rsig['owner'], rsig['covered']))
     if not rrset:
         raise ValueError(f"missing RRset for {rsig['owner']} {rsig['covered']}")
@@ -159,7 +168,7 @@ def make_vector_rrsig(records, rsig):
         'signature_base64': base64.b64encode(rsig['sig']).decode('ascii'),
     }
     if rsig['alg'] == 19:
-        p = parse_mtl_signature(rsig['sig'])
+        p = parse_mtl_signature(rsig['sig'], draft=draft)
         leaf_data = p['sid'] + p['randomizer'] + struct.pack('>Q', p['leaf']) + b'\x00' + msg
         leaf_hash = mod.cshake128(leaf_data, 16, s=b'MTLLEAF')
         rung_hash = mtl_path_root(p['leaf'], p['siblings'], leaf_hash, p['sid'])
@@ -230,6 +239,24 @@ def main():
             }
             with open(ds) as f:
                 alg_results[alg]['ds_text'] = f.read()
+        signed19_d07 = os.path.join(args.out_dir, 'vector.test.alg19-draft07.signed')
+        ds19_d07 = os.path.join(args.out_dir, 'vector.test.alg19-draft07.ds')
+        run([sys.executable, SIGNER, zone_path, '--algorithm', '19',
+             '--ksk', ksk_path, '--zsk', zsk_path,
+             '--mtl-draft', '07',
+             '--out', signed19_d07, '--ds-out', ds19_d07,
+             '--inception', INCEPTION, '--expiration', EXPIRATION,
+             '--work-dir', td, '--deterministic', '--seed-hex', TREE_SEED,
+             '--quiet'])
+        records19_d07, rrsigs19_d07 = parse_signed_zone(signed19_d07)
+        alg19_d07_results = {
+            'signed_zone': os.path.basename(signed19_d07),
+            'ds_file': os.path.basename(ds19_d07),
+            'rrsigs': [make_vector_rrsig(records19_d07, r, draft='07')
+                       for r in rrsigs19_d07 if r['alg'] == 19],
+        }
+        with open(ds19_d07) as f:
+            alg19_d07_results['ds_text'] = f.read()
         keys = {}
         for role, path, flags in [('ksk', ksk_path, 257), ('zsk', zsk_path, 256)]:
             pub = mod.load_key(path)
@@ -395,6 +422,17 @@ def main():
     with open(out_json, 'w') as f:
         json.dump(vectors, f, indent=2, sort_keys=True)
         f.write('\n')
+
+    draft07_vectors = json.loads(json.dumps(vectors))
+    draft07_vectors['description'] = 'Deterministic DNSSEC algorithm 18/19 known-answer vectors under MTL draft 07'
+    draft07_vectors['generated'] = '2026-12-17'
+    draft07_vectors['draft'] = 'draft-kaizer-dnsop-ml-dsa-mtl-dnssec-07'
+    draft07_vectors['algorithm19'] = alg19_d07_results
+    out_d07_json = os.path.join(args.out_dir, 'alg19-draft07-vectors.json')
+    with open(out_d07_json, 'w') as f:
+        json.dump(draft07_vectors, f, indent=2, sort_keys=True)
+        f.write('\n')
+    print(out_d07_json)
 
     rfc_pub_b64 = ('AwEAAcFcGsaxxdgiuuGmCkVImy4h99CqT7jwY3pexPGcnUFtR2Fh36BponcwtkZ4cAgtvd4Qs8P'
                    'kxUdp6p/DlUmObdk=')

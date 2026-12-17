@@ -627,9 +627,14 @@ def mldsa_verify(pub, msg, sig, td):
     return p.returncode == 0
 
 
-def parse_mtl_sig(sig):
-    assert sig[0] == 1, 'MTL-Type must be 0x01'
-    b = sig[1:]
+def parse_mtl_sig(sig, draft='05'):
+    assert draft in ('05', '07'), f'unsupported MTL draft {draft}'
+    if draft == '05':
+        assert sig and sig[0] == 1, 'MTL-Type must be 0x01'
+        b = sig[1:]
+    else:
+        assert sig, 'empty MTL signature'
+        b = sig
     flags = struct.unpack('>H', b[0:2])[0]
     assert flags == 0
     sid = b[2:34]
@@ -732,6 +737,13 @@ def main():
             assert ds == a['ds_sha256_hex']
             checks += 3
 
+    draft_ref = d.get('draft', '')
+    if draft_ref.endswith('-07'):
+        mtl_draft = '07'
+    elif draft_ref.endswith('-05'):
+        mtl_draft = '05'
+    else:
+        raise AssertionError(f"unknown MTL draft reference {draft_ref!r}")
     td_obj = tempfile.TemporaryDirectory(prefix='mtl19-verify-', dir=args.work_dir)
     with td_obj as td:
         pub_by_role = {role: bytes.fromhex(k['public_key_hex']) for role, k in d['keys'].items()}
@@ -745,7 +757,7 @@ def main():
                 sig = base64.b64decode(r['signature_base64'])
                 assert r['algorithm'] == alg
                 if alg == 19:
-                    p = parse_mtl_sig(sig)
+                    p = parse_mtl_sig(sig, draft=mtl_draft)
                     m = r['mtl']
                     assert p['sid'].hex() == m['sid_hex']
                     assert p['rand'].hex() == m['randomizer_hex']
@@ -786,7 +798,8 @@ def main():
                     assert ladder == p['signed_ladder']
                     assert mldsa_verify(pub, p['signed_ladder'], p['inner_sig'], td), \
                         f"inner signature failed: {r['owner']} {r['type_covered']}"
-                    expected_full = (b'\x01' + struct.pack('>H', 0) + p['sid'] + p['rand'] +
+                    prefix = b'\x01' if mtl_draft == '05' else b''
+                    expected_full = (prefix + struct.pack('>H', 0) + p['sid'] + p['rand'] +
                                      struct.pack('>QQQH', p['leaf'], p['rl'], p['rr'],
                                                  len(p['siblings'])) +
                                      b''.join(p['siblings']) + p['signed_ladder'] +

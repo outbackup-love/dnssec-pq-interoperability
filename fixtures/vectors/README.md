@@ -12,18 +12,21 @@ Known-answer vectors and signed vector zones for algorithms 7, 8, 10, 13, 14, 15
 - `alg15-vectors.json`: Ed25519: 38 checks.
 - `alg16-vectors.json`: Ed448: 38 checks.
 - `alg17-vectors.json`: algorithm 17 (SM2/SM3, RFC 9563): 78 checks including SM3 vectors, RFC 9563 key/tag/DS type 6/DNSKEY signature, ZA, digest, deterministic test nonce and every RRSIG.
-- `alg19-vectors.json`: algorithms 18 and 19: 87 checks covering cSHAKE128 samples, leaf/internal hashes, Merkle paths, signed ladders, DNSKEY/DS and every RRSIG.
+- `alg19-vectors.json`: algorithms 18 and 19 under draft 05: 87 checks covering cSHAKE128 samples, leaf/internal hashes, Merkle paths, signed ladders, DNSKEY/DS and every RRSIG. Frozen.
+- `alg19-draft07-vectors.json`: algorithms 18 and 19 under draft 07: 87 checks with the algorithm-19 signatures omitting the MTL-Type octet and starting with Flags `0x0000`. Separate from the draft 05 vectors.
 - `alg23-vectors.json`: algorithm 23 (GOST R 34.10-2012 / Streebog-256): 67 checks including RFC 6986 Streebog vectors, RFC 7091 signature example, RFC 9558 key tags, MX signature, deterministic nonce and DS digest type 5.
 - `vector.test.alg{7,8,10,13,14,15,16,17,18,19,23}.signed` and `.ds`: signed vector zones and DS files.
+- `vector.test.alg19-draft07.signed` and `vector.test.alg19-draft07.ds`: signed draft 07 algorithm-19 vector zone and DS file.
 
 ## Commands
 
 ```sh
 python3 tools/gen-vectors.py --out-dir <scratch> --work-dir <work>
 python3 tools/verify-vectors.py fixtures/vectors/alg19-vectors.json --work-dir <work>
+python3 tools/verify-vectors.py fixtures/vectors/alg19-draft07-vectors.json --work-dir <work>
 for alg in 7 8 10 13 14 15 16 17 19 23; do
   python3 tools/verify-vectors.py "fixtures/vectors/alg${alg}-vectors.json" --work-dir <work>
 done
 ```
 
-Algorithm 7, 8, 10, 15, 16, 17, 18, 19 and 23 vector outputs and signed zones regenerate byte for byte. Algorithm 17 and 23 vector signing uses the deterministic test nonce. ECDSA 13 and 14 signatures are randomised and verified. `tools/verify-vectors.py` refuses Python `-O`.
+Algorithm 7, 8, 10, 15, 16, 17, 18, 19 and 23 vector outputs and signed zones regenerate byte for byte, including the separate draft 07 algorithm-19 files. Algorithm 17 and 23 vector signing uses the deterministic test nonce. ECDSA 13 and 14 signatures are randomised and verified. `tools/verify-vectors.py` refuses Python `-O`.

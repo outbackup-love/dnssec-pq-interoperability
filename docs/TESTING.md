@@ -6,7 +6,7 @@ Commands run from the repository root and write only to the supplied `--work-dir
 
 | Suite | Command | Result | Scope |
 |---|---|---|---|
-| Vectors | `python3 tools/verify-vectors.py fixtures/vectors/alg<N>-vectors.json --work-dir ./work` | Per-algorithm counts in `docs/ALGORITHMS.md` | Keys, DNSKEY/DS, cSHAKE, Merkle paths, SM2/SM3, GOST, RFC vectors and every RRSIG. |
+| Vectors | `python3 tools/verify-vectors.py fixtures/vectors/alg<N>-vectors.json --work-dir ./work` | Per-algorithm counts in `docs/ALGORITHMS.md` | Keys, DNSKEY/DS, cSHAKE, Merkle paths, SM2/SM3, GOST, RFC vectors and every RRSIG; separate draft 07 algorithm-19 vectors. |
 | Assay regression | `python3 tests/test-assay.py --work-dir ./work/assay-tests` | 73 checks | Strict parser rejection, DNSKEY/RRSIG semantics, coverage, key-id binding, profiles and exact DS-to-DNSKEY binding, empty non-terminal NSEC3 and delegation boundaries across all algorithms, algorithm 17/23 vector checks, off-curve SM2 DNSKEY rejection, CDS/CDNSKEY round trip, draft 05 and draft 07 MTL framing round trip, ZONEMD apex handling, NSEC/NSEC3 denial chains, RFC 9824 compact denial. |
 | Chain-ganger regression | `python3 tests/test-chain-ganger.py --work-dir ./work/chain-ganger` | 6 checks | Offline private root/TLD chains through a fake `dig`: multi-label delegation discovery, all-alg18, all-alg19, draft 07 all-alg19, mixed 13/18/19 intermediates, a corrupted intermediate DS and a draft 07 chain rejected under draft 05 framing. |
 | SM2 external validation | `python3 tests/test-sm2-external.py --work-dir ./work/sm2-external --gmssl-libs ./work/gmssl-libs` | 30 checks with gmssl 3.2.2 | SM3 vectors, RFC 9563 signature/DS, all 7 alg17 RRSIGs, fixed-nonce signing agreement, OpenSSL SM2 key parsing, Mint/Assay interoperability, NSEC3 restriction. |
@@ -24,7 +24,7 @@ Commands run from the repository root and write only to the supplied `--work-dir
 
 ## Fixtures
 
-- `fixtures/vectors/`: known-answer vectors and signed vector zones. See `fixtures/vectors/README.md`.
+- `fixtures/vectors/`: known-answer vectors and signed vector zones, including separate algorithm-19 draft 05 and draft 07 sets. See `fixtures/vectors/README.md`.
 - `fixtures/algorithms/`: ten per-algorithm failure scenarios across algorithms 7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23. See `fixtures/algorithms/README.md`.
 - `fixtures/policy/`: 11 mixed-algorithm policy scenarios. See `fixtures/policy/README.md`.
 - `fixtures/rollover-lab/`: six KSK rollover stages and validation report. See `tools/rollover-lab/README.md`.
