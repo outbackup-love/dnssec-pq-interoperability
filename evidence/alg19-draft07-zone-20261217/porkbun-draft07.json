@@ -1,0 +1,33 @@
+{
+  "domain": "postquantum.love",
+  "record_count": 55,
+  "records": [
+    {
+      "id": "611997058",
+      "name": "draft07.postquantum.love",
+      "type": "DS",
+      "content": "60998 19 2 50f92ee8e04c1134fe53601a4fad9763f82f24d7cd5a798860e17de6661bc532",
+      "ttl": "300",
+      "prio": "0",
+      "notes": ""
+    },
+    {
+      "id": "611997375",
+      "name": "draft07.postquantum.love",
+      "type": "NS",
+      "content": "ns-global.kjsl.com.",
+      "ttl": "300",
+      "prio": "0",
+      "notes": ""
+    },
+    {
+      "id": "611997011",
+      "name": "draft07.postquantum.love",
+      "type": "NS",
+      "content": "ns.postquantum.love.",
+      "ttl": "300",
+      "prio": "0",
+      "notes": ""
+    }
+  ]
+}

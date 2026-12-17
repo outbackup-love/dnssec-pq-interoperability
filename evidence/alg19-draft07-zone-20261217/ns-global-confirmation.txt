@@ -1,0 +1,13 @@
+<pre>
+Congrats on the confirmation of your request to update the NS-Global database!
+
+
+Zone: draft07.postquantum.love
+Inserting zone since we don't seem to have it already
+
+Given the list of name server IP addresses you gave...
+  Inserting new NS address in database: 139.99.227.152
+
+These updates will be deployed to the NS-Global servers in the next
+few minutes. Make sure to remember to add ns-global.kjsl.com as an NS
+record for your domain at your registrar!

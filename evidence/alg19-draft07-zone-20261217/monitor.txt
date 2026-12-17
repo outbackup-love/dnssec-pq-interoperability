@@ -1,0 +1,6 @@
+zone draft07.postquantum.love now 2026-12-17T10:33:53Z
+OK serial parity 2026121701
+OK RRSIG A 19 expires in 719.9 hours at 2027-01-16T10:25:57Z
+OK parent DS present
+OK draft 07 validator 127.0.0.1:15492 NOERROR ad alg19
+RESULT PASS

@@ -147,6 +147,7 @@ The module exports `TYPE_CODES`, `META_TYPES`, `RDATA_TYPES`, `rdata_wire(type, 
 | `tools/to-nsd-generic.py` | Convert non-structural RRsets to RFC 3597 generic presentation for NSD 4.10.1, preserving signed wire RDATA. |
 | `tools/compact-auth-server.py` | Authoritative RFC 9824 NSEC compact-denial responder with on-demand ZSK signing; explicit NXNAME queries return FORMERR. |
 | `tools/resolver-matrix.py` | Query the public zone list through configured resolvers and write JSON and Markdown. |
+| `tools/monitor-draft07-zone.py` | Check `draft07.postquantum.love` primary/NS-Global serial parity, algorithm-19 RRSIG lifetime, parent DS and optional draft 07 resolver AD. |
 | `tools/rollover-lab/`, `tools/rollover/` | Rollover fixture generator/validator and lab/live controllers. |
 | `tools/ldns-ladder-cache-test.py` | Reproduce the mtl-mode-ldns ladder-cache ordering behaviour. |
 | `tools/test_ec_keys.py`, `tools/test_rsa_keys.py`, `tools/test_sm2_keys.py`, `tools/test_gost_keys.py` | Public test-only key material for vectors and fixtures. |

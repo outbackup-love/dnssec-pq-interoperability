@@ -1,0 +1,13 @@
+draft07.postquantum.love primary vs NS-Global — 2026-12-17 10:34:57 UTC
+draft07.postquantum.love. SOA: MATCH
+draft07.postquantum.love. NS: MATCH
+draft07.postquantum.love. DNSKEY: MATCH
+draft07.postquantum.love. A: MATCH
+www.draft07.postquantum.love. A: MATCH
+NS-Global www A RRSIG algorithms: 19
+NS-Global www A RRSIG base64 prefix: AAC6tSAVOw+d4B6K
+NS-Global confirmation response:
+Congrats on the confirmation of your request to update the NS-Global database!
+Zone: draft07.postquantum.love
+Inserting zone since we don't seem to have it already
+  Inserting new NS address in database: 139.99.227.152

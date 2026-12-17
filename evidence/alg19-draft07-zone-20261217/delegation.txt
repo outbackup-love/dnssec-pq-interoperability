@@ -1,0 +1,7 @@
+draft07.postquantum.love delegation
+NS-Global request: https://ns-global.zone/cgi/confirmzone?reqid=53b236a9-a6ad-4601-a5e0-ba73cdbc76c3
+Porkbun NS primary: 611997011 ns.postquantum.love.
+Porkbun DS: 611997058 60998 19 2 50f92ee8e04c1134fe53601a4fad9763f82f24d7cd5a798860e17de6661bc532
+Porkbun NS NS-Global: 611997375 ns-global.kjsl.com.
+Primary: 139.99.227.152 (Onesies BIND named-onesies.service)
+NS-Global secondary: ns-global.kjsl.com
