@@ -8,9 +8,13 @@ Verifies:
   child DS RRset and child DNSKEY DS digest matches (7/8/10/13/14/15/16/17/18/19/23)
   child zone signatures by Assay (7/8/10/13/14/15/16/17/18/19/23)
 
-Uses live authoritative DNS via `dig`, OpenSSL for RSA/ECDSA, pure-Python SM2
-for algorithm 17, pure-Python GOST for algorithm 23, and has no
-Verisign/Mtl/Unbound code.
+Zone boundaries are discovered from DS records at each parent, so a delegation
+may skip several DNS labels. Intermediate DNSKEY and DS signatures use the
+same RSA/ECDSA/EdDSA, SM2, GOST, ML-DSA-44 and MTL verification paths as Assay.
+
+Uses live authoritative DNS via `dig`, OpenSSL for RSA/ECDSA/ML-DSA-44,
+pure-Python SM2 for algorithm 17, pure-Python GOST for algorithm 23, and has
+no Verisign/Mtl/Unbound code.
 """
 import argparse
 import base64
@@ -32,6 +36,9 @@ _gost_spec.loader.exec_module(_gost)
 _sm2_spec = importlib.util.spec_from_loader('sm2', importlib.machinery.SourceFileLoader('sm2', os.path.join(HERE, 'sm2.py')))
 _sm2 = importlib.util.module_from_spec(_sm2_spec)
 _sm2_spec.loader.exec_module(_sm2)
+_pq_spec = importlib.util.spec_from_loader('mldsa44', importlib.machinery.SourceFileLoader('mldsa44', os.path.join(HERE, 'mldsa44.py')))
+_pq = importlib.util.module_from_spec(_pq_spec)
+_pq_spec.loader.exec_module(_pq)
 
 ap = argparse.ArgumentParser(description='Independent DNSSEC chain verifier')
 ap.add_argument('zone', nargs='?', default=os.path.join(
@@ -382,7 +389,13 @@ def verify_sigs(rrset, sigs, keys, label, expected_signer=None,
         msg = signed_message(rrset, rsig)
         matched = set()
         for k in candidates:
-            if k["alg"] == 17:
+            path_ok = True
+            if k["alg"] == 19:
+                path_ok, sig_ok, out = _pq.mtl_verify(msg, rsig["sig"], k["key"], WORK)
+                good = path_ok and sig_ok
+            elif k["alg"] == 18:
+                good, out = _pq.mldsa_verify(msg, k["key"], rsig["sig"], WORK)
+            elif k["alg"] == 17:
                 good, out = _sm2.sm2_verify(msg, k["key"], rsig["sig"])
             elif k["alg"] == 23:
                 good, out = _gost.gost_verify(msg, k["key"], rsig["sig"])
@@ -492,6 +505,34 @@ def fetch(servers, name, rtype):
     raise RuntimeError(f"could not fetch {name} {rtype}: {last}")
 
 
+def fetch_ds_if_present(servers, name):
+    """Return ((rrset, sigs), server) for a DS RRset, or None if NODATA/NXDOMAIN."""
+    for srv in servers:
+        try:
+            out = dig_short(srv, name, "DS", dnssec=True)
+            return parse_rrset(out, name, "DS"), srv
+        except Exception:
+            continue
+    return None
+
+
+def path_candidates(apex, prev_name):
+    """Suffixes of apex below prev_name, shortest first; DS decides cuts."""
+    apex = apex.lower().rstrip(".") + "."
+    prev = prev_name.lower().rstrip(".") + "."
+    diff_apex = "." if apex == "." else apex
+    diff_prev = "." if prev == "." else prev
+    labels = [] if diff_apex == "." else diff_apex.rstrip(".").split(".")
+    out = []
+    for i in range(len(labels) - 1, -1, -1):
+        name = ".".join(labels[i:]) + "."
+        if diff_prev == ".":
+            out.append(name)
+        elif name != diff_prev and name.endswith("." + diff_prev):
+            out.append(name)
+    return out
+
+
 def child_dnskeys_from_zone(path):
     keys = []
     apex = None
@@ -559,14 +600,26 @@ def main():
     prev_name = "."
 
     apex, child_keys = child_dnskeys_from_zone(ZONE)
-    labels = apex.rstrip(".").split(".")
-    zones = [".".join(labels[i:]) + "." for i in range(len(labels) - 1, 0, -1)]
-    if not zones or zones[-1] != apex:
-        zones.append(apex)
+    apex_l = apex.lower().rstrip(".") + "."
 
-    for zi, zone in enumerate(zones):
+    while True:
+        candidates = path_candidates(apex_l, prev_name)
+        if not candidates:
+            print(f"FAIL: no delegation path below {prev_name} to {apex_l}")
+            return finish(1, False, crypto_ok, coverage_ok)
+        zone = None
+        ds_found = None
+        for cand in candidates:
+            found = fetch_ds_if_present(prev_servers, cand)
+            if found is not None:
+                zone = cand
+                ds_found = found
+                break
+        if zone is None:
+            print(f"FAIL: no DS delegation found between {prev_name} and {apex_l}")
+            return finish(1, False, crypto_ok, coverage_ok)
+        (ds_rr, ds_sigs), ds_srv = ds_found
         print(f"\n== {zone} ==")
-        (ds_rr, ds_sigs), ds_srv = fetch(prev_servers, zone, "DS")
         print(f"DS from {ds_srv}")
         res = verify_sigs(ds_rr, ds_sigs, prev_keys, f"DS {zone}",
                           expected_signer=prev_name, required_algs=prev_algs)
@@ -576,7 +629,7 @@ def main():
         if not (chain_ok and crypto_ok and coverage_ok):
             return finish(1, chain_ok, crypto_ok, coverage_ok)
 
-        if zi == len(zones) - 1:
+        if zone == apex_l:
             # Final child from local signed zone: match parent DS to exact
             # DNSKEY RDATA, then verify the complete zone with the Assay.
             print("child DNSKEY from signed zone file")

@@ -337,7 +337,7 @@ def parse_zone(path):
         raise ValueError('zone must contain exactly one SOA')
     apex = soa[0]['owner']
     for r in records:
-        if not (r['owner'].endswith('.' + apex) or r['owner'] == apex):
+        if apex != '.' and not (r['owner'].endswith('.' + apex) or r['owner'] == apex):
             raise ValueError(f'owner {r["owner"]} outside apex {apex}')
     return records, apex, default_ttl
 
