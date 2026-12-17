@@ -305,8 +305,8 @@ def parse_zone(path):
                     except Exception:
                         fail(lineno, f'unsupported NSEC type {token}')
             elif rtype == 'NSEC3':
-                if len(r) < 6:
-                    fail(lineno, 'NSEC3 requires hash flags iterations salt next-hash and types')
+                if len(r) < 5:
+                    fail(lineno, 'NSEC3 requires hash flags iterations salt and next-hash (types optional)')
                 int(r[0]), int(r[1]), int(r[2])
                 if r[3] != '-':
                     if len(r[3]) % 2 or not re.fullmatch(r'[0-9A-Fa-f]+', r[3]):
@@ -1035,6 +1035,24 @@ def verify_compact_denial(by_type, valid_rrsets_by_alg, apex, qname):
     return not errors, errors
 
 
+def _nsec3_ent_ancestors(owner, apex):
+    owner = _rdata.canonical_name(owner)
+    apex = _rdata.canonical_name(apex)
+    out = []
+    if apex == '.' or not owner.endswith('.' + apex):
+        return out
+    node = owner
+    while node != apex:
+        parent = node.split('.', 1)[1] if '.' in node else ''
+        if parent:
+            parent = _rdata.canonical_name(parent + ('' if parent.endswith('.') else '.'))
+        if not parent or parent == apex:
+            break
+        out.append(parent)
+        node = parent
+    return out
+
+
 def verify_denial(by_type, valid_rrsets_by_alg, apex):
     nsec_owners = {o for (t, o) in by_type if t == 'NSEC'}
     nsec3_owners = {o for (t, o) in by_type if t == 'NSEC3'}
@@ -1119,7 +1137,7 @@ def verify_denial(by_type, valid_rrsets_by_alg, apex):
         if ('NSEC3', owner) not in signed_rrsets:
             errors.append(f'NSEC3 at {owner}: no valid RRSIG')
         r = rrset[0]['rdata']
-        if len(r) < 6:
+        if len(r) < 5:
             errors.append(f'NSEC3 at {owner}: malformed RDATA')
             continue
         try:
@@ -1143,9 +1161,14 @@ def verify_denial(by_type, valid_rrsets_by_alg, apex):
     if errors and any('unsupported' in e or 'outside' in e or 'malformed' in e for e in errors):
         return False, errors
     original_owners = {o for (t, o) in by_type if t != 'NSEC3'}
+    ent_owners = set()
+    for name in original_owners:
+        ent_owners.update(_nsec3_ent_ancestors(name, apex))
+    ent_owners -= original_owners
+    expected_names = original_owners | ent_owners
     hash_to_name = {}
     name_to_hash = {}
-    for name in original_owners:
+    for name in expected_names:
         h = _nsec3_hash(name, p_salt, p_iter)
         if h in hash_to_name:
             errors.append(f'NSEC3 hash collision for {name} and {hash_to_name[h]}')
@@ -1165,7 +1188,10 @@ def verify_denial(by_type, valid_rrsets_by_alg, apex):
             errors.append(f'NSEC3 at {entry["owner"]}: next hash does not match chain order')
         if h in hash_to_name:
             orig = hash_to_name[h]
-            expected = {t for (t, o) in by_type if o == orig} | {'RRSIG'}
+            if orig in ent_owners:
+                expected = set()
+            else:
+                expected = {t for (t, o) in by_type if o == orig} | {'RRSIG'}
             if entry['types'] != expected:
                 errors.append(f'NSEC3 for {orig}: bitmap mismatch '
                               f'missing={sorted(expected - entry["types"])} '

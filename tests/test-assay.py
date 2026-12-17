@@ -360,6 +360,96 @@ www IN A 192.0.2.80
         expect_fail(res, ['DENIAL FAIL'], 'tampered NSEC3 chain')
         checks += 1
 
+        # NSEC3 empty non-terminals: a.b creates b with an empty type bitmap,
+        # and the same chain must verify across every supported algorithm.
+        import test_rsa_keys, test_ec_keys, test_gost_keys, test_sm2_keys
+        key_map = {
+            7: (test_rsa_keys.RSA_KSK_PEM, test_rsa_keys.RSA_ZSK_PEM),
+            8: (test_rsa_keys.RSA_KSK_PEM, test_rsa_keys.RSA_ZSK_PEM),
+            10: (test_rsa_keys.RSA_KSK_PEM, test_rsa_keys.RSA_ZSK_PEM),
+            13: (test_ec_keys.EC_P256_KSK_PEM, test_ec_keys.EC_P256_ZSK_PEM),
+            14: (test_ec_keys.EC_P384_KSK_PEM, test_ec_keys.EC_P384_ZSK_PEM),
+            15: (test_ec_keys.ED25519_KSK_PEM, test_ec_keys.ED25519_ZSK_PEM),
+            16: (test_ec_keys.ED448_KSK_PEM, test_ec_keys.ED448_ZSK_PEM),
+            17: (test_sm2_keys.SM2_KSK_PEM, test_sm2_keys.SM2_ZSK_PEM),
+            23: (test_gost_keys.GOST_KSK_PEM, test_gost_keys.GOST_ZSK_PEM),
+        }
+        for seed_alg, seed_hex in (
+                (18, '000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f'),
+                (19, '202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f')):
+            kp = os.path.join(td, f'ent-alg{seed_alg}-ksk.pem')
+            zp = os.path.join(td, f'ent-alg{seed_alg}-zsk.pem')
+            for path, seed in ((kp, seed_hex), (zp, seed_hex)):
+                p = subprocess.run(['openssl', 'genpkey', '-algorithm', 'ML-DSA-44',
+                                    '-pkeyopt', f'hexseed:{seed}', '-out', path],
+                                   capture_output=True, text=True)
+                if p.returncode != 0:
+                    raise RuntimeError(f'openssl genpkey failed: {p.stderr}')
+            key_map[seed_alg] = (kp, zp)
+        ent_zone = os.path.join(td, 'ent.test.zone')
+        with open(ent_zone, 'w') as f:
+            f.write('''$ORIGIN ent.test.
+$TTL 300
+@ IN SOA ns1.ent.test. hostmaster.ent.test. 2026121501 300 60 86400 300
+@ IN NS ns1.ent.test.
+ns1 IN A 192.0.2.53
+a.b IN A 192.0.2.1
+* IN A 192.0.2.99
+''')
+        wire_b = b'\x01b\x03ent\x04test\x00'
+        ent_hash = base64.b32hexencode(hashlib.sha1(wire_b).digest()).decode().rstrip('=').lower()
+        ent_zone_out = None
+        for alg in (7, 8, 10, 13, 14, 15, 16, 17, 18, 19, 23):
+            kp, zp = key_map[alg]
+            ksk_path = os.path.join(td, f'ent-alg{alg}-ksk.pem')
+            zsk_path = os.path.join(td, f'ent-alg{alg}-zsk.pem')
+            if not os.path.exists(ksk_path):
+                open(ksk_path, 'w').write(kp)
+                open(zsk_path, 'w').write(zp)
+            signed = os.path.join(td, f'ent-alg{alg}.signed')
+            ds_path = os.path.join(td, f'ent-alg{alg}.ds')
+            cmd = [sys.executable, SIGNER, ent_zone, '--algorithm', str(alg),
+                   '--ksk', ksk_path, '--zsk', zsk_path, '--nsec3',
+                   '--out', signed, '--ds-out', ds_path,
+                   '--inception', '20261215000000', '--expiration', '20270114000000',
+                   '--work-dir', os.path.join(td, f'ent-sign-{alg}'), '--quiet']
+            if alg in (17, 18, 19, 23):
+                cmd += ['--deterministic', '--seed-hex',
+                        'a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf']
+            p = subprocess.run(cmd, capture_output=True, text=True)
+            if p.returncode != 0:
+                raise RuntimeError(f'ENT signing alg {alg} failed\n{p.stdout}\n{p.stderr}')
+            lines = open(signed).read().splitlines()
+            ent_line = next((ln for ln in lines if ln.startswith(ent_hash + '.ent.test.\t') and '\tNSEC3\t' in ln), None)
+            if ent_line is None:
+                raise AssertionError(f'alg {alg}: no NSEC3 for empty non-terminal')
+            fields = ent_line.split('\t')[4].split()
+            if len(fields) != 5:
+                raise AssertionError(f'alg {alg}: ENT NSEC3 bitmap not empty: {fields}')
+            ds_val = next(line.split()[6] for line in open(ds_path)
+                          if len(line.split()) >= 7 and line.split()[4] == str(alg))
+            res = run_verify(signed, os.path.join(td, f'v-ent-{alg}'), ds_val,
+                             '--at-time', '20261220000000', '--require-algorithms', str(alg),
+                             '--json')
+            if res.returncode != 0 or 'DENIAL PASS' not in res.stdout:
+                raise AssertionError(f'alg {alg}: ENT NSEC3 should pass\n{res.stdout}')
+            obj = json.loads(res.stdout.strip().splitlines()[-1])
+            if not obj.get('ok') or obj.get('denial_ok') is not True:
+                raise AssertionError(f'alg {alg}: ENT JSON bad: {obj}')
+            if alg == 8:
+                ent_zone_out = (signed, ds_val)
+            checks += 1
+        if ent_zone_out is not None:
+            signed, ds_val = ent_zone_out
+            bad_ent = os.path.join(td, 'ent-no-nsec3.zone')
+            open(bad_ent, 'w').write('\n'.join(
+                ln for ln in open(signed).read().splitlines()
+                if not (ln.startswith(ent_hash + '.ent.test.\t') and '\tNSEC3\t' in ln)) + '\n')
+            res = run_verify(bad_ent, os.path.join(td, 'v-ent-missing'), ds_val,
+                             '--at-time', '20261220000000', '--require-algorithms', '8')
+            expect_fail(res, ['DENIAL FAIL'], 'missing ENT NSEC3')
+            checks += 1
+
         # RFC 9824 compact-denial fixtures: NSEC and NSEC3 pass; tampering fails.
         compact_dir = os.path.join(REPO, 'fixtures', 'compact-denial')
         for mode in ('nsec', 'nsec3'):

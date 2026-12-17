@@ -752,6 +752,25 @@ def nsec3_hash(name, salt, iterations):
     return h
 
 
+def nsec3_ent_ancestors(owner, apex):
+    """Empty non-terminals between owner and apex (exclusive)."""
+    owner = _rdata.canonical_name(owner)
+    apex = _rdata.canonical_name(apex)
+    out = []
+    if apex == '.' or not owner.endswith('.' + apex):
+        return out
+    node = owner
+    while node != apex:
+        parent = node.split('.', 1)[1] if '.' in node else ''
+        if parent:
+            parent = _rdata.canonical_name(parent + ('' if parent.endswith('.') else '.'))
+        if not parent or parent == apex:
+            break
+        out.append(parent)
+        node = parent
+    return out
+
+
 def build_nsec3(records, apex, ttl, iterations=0, salt=b''):
     owners = {}
     for r in records:
@@ -762,17 +781,25 @@ def build_nsec3(records, apex, ttl, iterations=0, salt=b''):
     owners[apex].add('SOA')
     owners[apex].add('NS')
     owners[apex].add('NSEC3PARAM')
+    # RFC 5155 section 7.2.1: every empty non-terminal between an owner and
+    # the apex is represented by an NSEC3 with an empty type bitmap.
+    for owner in list(owners):
+        for ancestor in nsec3_ent_ancestors(owner, apex):
+            if ancestor not in owners:
+                owners[ancestor] = set()
     entries = []
     for owner, types in owners.items():
         h = nsec3_hash(owner, salt, iterations)
-        entries.append((h, owner, types | {'RRSIG'}))
+        bitmap_types = (types | {'RRSIG'}) if types else set()
+        entries.append((h, owner, bitmap_types))
     entries.sort(key=lambda x: x[0])
     salt_token = salt.hex() if salt else '-'
     nsec3s = []
     for idx, (h, owner, types) in enumerate(entries):
         next_hash = entries[(idx + 1) % len(entries)][0]
         rdata = ['1', '0', str(iterations), salt_token, b32hex_encode(next_hash)]
-        rdata += sorted(types, key=lambda x: TYPE_BY_NAME[x])
+        if types:
+            rdata += sorted(types, key=lambda x: TYPE_BY_NAME[x])
         nsec3s.append({'owner': b32hex_encode(h) + '.' + apex, 'ttl': ttl,
                        'type': 'NSEC3', 'rdata': rdata})
     nsec3param = {'owner': apex, 'ttl': ttl, 'type': 'NSEC3PARAM',

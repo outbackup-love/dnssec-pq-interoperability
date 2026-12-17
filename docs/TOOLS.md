@@ -64,7 +64,7 @@ Checks:
 - DS SHA-256 digest for every KSK, DS SM3 digest type 6 for algorithm 17 KSKs and DS GOST R 34.11-2012 digest type 5 for algorithm 23 KSKs, when an expected digest is supplied.
 - DNSKEY protocol 3, Zone Key flag, revoked-key exclusion, key tag and RDATA identity.
 - RRSIG signer apex, wildcard-aware label count, covered type and validity window.
-- NSEC circular owner order and type bitmaps; NSEC3PARAM, hash, iteration, salt, coverage, chain order and bitmaps.
+- NSEC circular owner order and type bitmaps; NSEC3PARAM, hash, iteration, salt, coverage, chain order, empty non-terminals and bitmaps, including empty bitmaps.
 - RFC 9824 compact-denial mode with `--compact-denial QNAME`: NSEC bitmap `RRSIG NSEC NXNAME` and `\000.qname` successor, or NSEC3 sole `NXNAME` bitmap and hash + 1 next hash.
 - Strict canonical input: one absolute-owner RR per line with TTL, class `IN`, supported type and valid RDATA. Directives, relative or omitted owners, multiline records and malformed lines fail with file and line.
 
