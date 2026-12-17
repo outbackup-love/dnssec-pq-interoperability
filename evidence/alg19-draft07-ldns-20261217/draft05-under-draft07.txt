@@ -1,0 +1,8 @@
+Error: Bogus DNSSEC signature for vector.test.	A
+Error: Bogus DNSSEC signature for vector.test.	NS
+Error: Bogus DNSSEC signature for vector.test.	SOA
+Error: Bogus DNSSEC signature for vector.test.	DNSKEY
+Error: Bogus DNSSEC signature for vector.test.	NSEC
+Error: Bogus DNSSEC signature for www.vector.test.	A
+Error: Bogus DNSSEC signature for www.vector.test.	NSEC
+There were errors in the zone

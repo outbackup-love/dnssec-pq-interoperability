@@ -85,3 +85,201 @@ index 65e2157..17dc4ec 100644
  
                                  b64rdf = ldns_rdf_new_frm_data(LDNS_RDF_TYPE_B64, ldns_buffer_position(sign_buf), ldns_buffer_begin(sign_buf));
  								if(b64rdf == NULL) {
+diff --git a/src/dnssec_verify.c b/src/dnssec_verify.c
+index cdb40ab..f8e2e2c 100644
+--- a/src/dnssec_verify.c
++++ b/src/dnssec_verify.c
+@@ -2160,6 +2160,120 @@ ldns_verify_rrsig_oqs_raw(unsigned char* sig, size_t siglen,
+ #endif
+ 
+ #ifdef PQC_ALGO_MTL
++static uint16_t
++ldns_mtl_be16(const unsigned char *p)
++{
++    return (uint16_t)(((uint16_t)p[0] << 8) | p[1]);
++}
++
++static uint32_t
++ldns_mtl_be32(const unsigned char *p)
++{
++    return ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) |
++           ((uint32_t)p[2] << 8) | (uint32_t)p[3];
++}
++
++static uint64_t
++ldns_mtl_be64(const unsigned char *p)
++{
++    return ((uint64_t)ldns_mtl_be32(p) << 32) |
++           (uint64_t)ldns_mtl_be32(p + 4);
++}
++
++/* Validate the draft 07 MTL signature wire structure.
++ * Returns -1 malformed, 0 condensed signature only, 1 full signature. */
++static int
++ldns_mtl_signature_kind(unsigned char *sig, size_t siglen,
++                        uint32_t hash_size, uint32_t expected_inner_len)
++{
++    size_t off;
++    size_t condensed_len;
++    size_t tail_len;
++    size_t ladder_len;
++    size_t rung_off;
++    size_t inner_off;
++    uint16_t sib_count;
++    uint16_t ladder_flags;
++    uint16_t rung_count;
++    uint16_t i;
++    uint32_t inner_len;
++    uint64_t left_index;
++    uint64_t right_index;
++
++    if (sig == NULL || hash_size == 0 || siglen < 2) {
++        return -1;
++    }
++    if (sig[0] != 0 || sig[1] != 0) {
++        return -1;
++    }
++    if (siglen < 2 + 3 * (size_t)hash_size + 24 + 2) {
++        return -1;
++    }
++    off = 2 + 3 * (size_t)hash_size + 24;
++    sib_count = ldns_mtl_be16(sig + off);
++    off += 2;
++    if ((size_t)sib_count > ((size_t)-1 - off) / hash_size) {
++        return -1;
++    }
++    condensed_len = off + (size_t)sib_count * hash_size;
++    if (siglen < condensed_len) {
++        return -1;
++    }
++    if (siglen == condensed_len) {
++        return 0;
++    }
++    tail_len = siglen - condensed_len;
++    if (tail_len < 2 + 2 * (size_t)hash_size + 2 + 4) {
++        return -1;
++    }
++    ladder_flags = ldns_mtl_be16(sig + condensed_len);
++    if (ladder_flags != 0) {
++        return -1;
++    }
++    if (memcmp(sig + 2, sig + condensed_len + 2,
++               2 * (size_t)hash_size) != 0) {
++        return -1;
++    }
++    rung_count = ldns_mtl_be16(sig + condensed_len + 2 +
++                               2 * (size_t)hash_size);
++    if (rung_count == 0) {
++        return -1;
++    }
++    if ((size_t)rung_count > (((size_t)-1 - (2 + 2 * (size_t)hash_size + 2)) /
++                              (16 + (size_t)hash_size))) {
++        return -1;
++    }
++    ladder_len = 2 + 2 * (size_t)hash_size + 2 +
++                 (size_t)rung_count * (16 + (size_t)hash_size);
++    if (tail_len < ladder_len + 4) {
++        return -1;
++    }
++    rung_off = condensed_len + 2 + 2 * (size_t)hash_size + 2;
++    for (i = 0; i < rung_count; i++) {
++        left_index = ldns_mtl_be64(sig + rung_off);
++        right_index = ldns_mtl_be64(sig + rung_off + 8);
++        if (left_index > right_index) {
++            return -1;
++        }
++        rung_off += 16 + (size_t)hash_size;
++    }
++    inner_off = condensed_len + ladder_len;
++    inner_len = ldns_mtl_be32(sig + inner_off);
++    if (inner_len == 0) {
++        return -1;
++    }
++    if (expected_inner_len != 0 && inner_len != expected_inner_len) {
++        return -1;
++    }
++    if ((size_t)inner_len > siglen - inner_off - 4) {
++        return -1;
++    }
++    if (inner_off + 4 + (size_t)inner_len != siglen) {
++        return -1;
++    }
++    return 1;
++}
++
+ static ldns_status
+ ldns_verify_rrsig_mtl_raw(unsigned char* sig, size_t siglen,
+     ldns_buffer* rrset, unsigned char* key, size_t keylen, uint8_t algo)
+@@ -2225,9 +2339,20 @@ ldns_verify_rrsig_mtl_raw(unsigned char* sig, size_t siglen,
+             result = LDNS_STATUS_CRYPTO_BOGUS;                                           
+     }    
+ 
+-    // remove leading byte
+-    signature = &sig[1];
+-    signature_len = siglen-1;
++    {
++        uint32_t expected_inner_len = 0;
++        int kind;
++        if (algo == LDNS_SIGN_ML_DSA_44_MTL_SHAKE_128) {
++            expected_inner_len = 2420;
++        }
++        kind = ldns_mtl_signature_kind(sig, siglen, hash_size,
++                                       expected_inner_len);
++        if (kind < 0) {
++            return LDNS_STATUS_CRYPTO_BOGUS;
++        }
++    }
++    signature = sig;
++    signature_len = siglen;
+ 
+     if (mtllib_buffer_initialize(&signature_buff, signature_len, signature) != MTLLIB_OK) {
+         return LDNS_STATUS_INTERNAL_ERR;
+@@ -2326,7 +2451,7 @@ ldns_verify_rrsig_mtl_ladder(unsigned char* sig, size_t siglen,
+     size_t offset = 0;
+     MTLLIB_BUFFER* sign_ladder_buffer = NULL;
+ 
+-    if((sig == NULL)||(!sig[0])) {
++    if (sig == NULL || siglen < 2) {
+         return LDNS_STATUS_CRYPTO_NO_RRSIG;
+     }
+ 
+@@ -2381,9 +2506,24 @@ ldns_verify_rrsig_mtl_ladder(unsigned char* sig, size_t siglen,
+             result = LDNS_STATUS_CRYPTO_BOGUS;                                           
+     }
+ 
++    {
++        uint32_t expected_inner_len = 0;
++        int kind;
++        if (algo == LDNS_SIGN_ML_DSA_44_MTL_SHAKE_128) {
++            expected_inner_len = 2420;
++        }
++        kind = ldns_mtl_signature_kind(sig, siglen, hash_size,
++                                       expected_inner_len);
++        if (kind < 0) {
++            return LDNS_STATUS_CRYPTO_BOGUS;
++        }
++        if (kind == 0) {
++            return LDNS_STATUS_OK;
++        }
++    }
+     // Find the SID from the signature
+-    signature = &sig[1];
+-    signature_len = siglen-1;
++    signature = sig;
++    signature_len = siglen;
+ 
+     if (mtllib_buffer_initialize(&signature_buff, signature_len, signature) != MTLLIB_OK) {
+         return LDNS_STATUS_INTERNAL_ERR;
+diff --git a/src/examples/ldns-verify-zone.c b/src/examples/ldns-verify-zone.c
+index 96ed91e..61840c5 100644
+--- a/src/examples/ldns-verify-zone.c
++++ b/src/examples/ldns-verify-zone.c
+@@ -716,7 +716,7 @@ verify_dnssec_zone(ldns_dnssec_zone *dnssec_zone, ldns_rdf *zone_name,
+ 							sigrdf = ldns_rr_rrsig_sig(rr_sig->rr);
+ 							ldns_rdf2wire((uint8_t**)&mtl_sig, sigrdf, &mtl_sig_size);
+ 
+-							if(mtl_sig[0] == 1) {
++							if(mtl_sig_size >= 2 && mtl_sig[0] == 0 && mtl_sig[1] == 0) {
+ 								uint32_t ki;
+ 								for(ki = 0; ki < ldns_rr_list_rr_count(keys); ki++) {
+ 							        /* put the key-data in a buffer, that's the third rdf, with

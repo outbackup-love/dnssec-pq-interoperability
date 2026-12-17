@@ -1,0 +1,2 @@
+Error: Bogus DNSSEC signature for www.vector.test.	A
+There were errors in the zone
