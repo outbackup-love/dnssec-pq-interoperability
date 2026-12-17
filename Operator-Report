@@ -1,0 +1,948 @@
+#!/usr/bin/env python3
+"""Read-only operator diagnostic report for one DNSSEC-signed zone.
+
+Collects live parent DS, DNSKEY, NS, SOA, resolver observations, TLSA/SSHFP
+records, and (when --zone-file is supplied) offline Assay and ZonedUp checks
+plus the signature-expiry inventory. Outputs JSON and Markdown.
+
+v0.1 checks DS records against DNSKEY records from the live zone or signed
+zone file. Full root-to-child chain verification remains in Chain-ganger.
+TLSA/SSHFP checks cover DNS records and DNSSEC validity; target certificate or
+SSH host-key matching is reported as not checked.
+"""
+import argparse
+import base64
+import datetime
+import hashlib
+import importlib.machinery
+import importlib.util
+import json
+import os
+import re
+import struct
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ASSAY = os.path.join(HERE, 'Assay')
+ZONEDUP = os.path.join(HERE, 'ZonedUp')
+
+_gost_spec = importlib.util.spec_from_loader(
+    'gost12', importlib.machinery.SourceFileLoader('gost12', os.path.join(HERE, 'gost12.py')))
+_gost = importlib.util.module_from_spec(_gost_spec)
+_gost_spec.loader.exec_module(_gost)
+_sm2_spec = importlib.util.spec_from_loader(
+    'sm2', importlib.machinery.SourceFileLoader('sm2', os.path.join(HERE, 'sm2.py')))
+_sm2 = importlib.util.module_from_spec(_sm2_spec)
+_sm2_spec.loader.exec_module(_sm2)
+
+ALG_NAMES = {
+    7: 'RSASHA1', 8: 'RSASHA256', 10: 'RSASHA512', 13: 'ECDSAP256SHA256',
+    14: 'ECDSAP384SHA384', 15: 'ED25519', 16: 'ED448', 17: 'SM2SM3',
+    18: 'MLDSA44', 19: 'MTL-MLDSA44', 23: 'ECC-GOST12',
+}
+DS_DIGEST_NAMES = {
+    1: 'SHA-1', 2: 'SHA-256', 4: 'SHA-384',
+    5: 'GOST-R-34.11-2012', 6: 'SM3',
+}
+DEFAULT_RESOLVERS = ['cloudflare=1.1.1.1', 'google=8.8.8.8', 'quad9=9.9.9.9']
+
+
+def now_utc():
+    return datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
+
+
+def fmt_utc(epoch):
+    if epoch is None:
+        return None
+    return datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def parse_dns_time(value):
+    return int(datetime.datetime.strptime(str(value), '%Y%m%d%H%M%S')
+               .replace(tzinfo=datetime.timezone.utc).timestamp())
+
+
+def parse_eval_time(value):
+    if value is None or value == '' or value == 'now':
+        return int(time.time())
+    if value.isdigit() and len(value) == 14:
+        return int(datetime.datetime.strptime(value, '%Y%m%d%H%M%S')
+                   .replace(tzinfo=datetime.timezone.utc).timestamp())
+    if value.isdigit():
+        return int(value)
+    raise SystemExit('bad --at-time value: %r' % value)
+
+
+def wire_name(name):
+    name = name.rstrip('.').lower()
+    if not name:
+        return b'\x00'
+    return b''.join(bytes([len(l)]) + l.encode('ascii') for l in name.split('.')) + b'\x00'
+
+
+def key_tag(rdata):
+    ac = 0
+    for i, b in enumerate(rdata):
+        ac += b << 8 if (i % 2) == 0 else b
+    return (ac + (ac >> 16)) & 0xFFFF
+
+
+def fqdn(name, apex):
+    if name == '@':
+        return apex
+    if name.endswith('.'):
+        return name.lower()
+    return name.lower() + '.' + apex
+
+
+def parse_zone_lines(path, apex):
+    records = []
+    for lineno, raw in enumerate(open(path), 1):
+        line = raw.split(';', 1)[0].strip()
+        if not line or line.startswith('$'):
+            continue
+        p = line.split()
+        if len(p) < 4:
+            continue
+        try:
+            ttl = int(p[1])
+        except ValueError:
+            ttl = None
+        records.append({
+            'lineno': lineno,
+            'owner': fqdn(p[0], apex),
+            'ttl': ttl,
+            'type': p[3].upper(),
+            'rdata': p[4:],
+        })
+    return records
+
+
+def parse_dnskey(rdata):
+    flags, proto, alg = int(rdata[0]), int(rdata[1]), int(rdata[2])
+    key = base64.b64decode(''.join(rdata[3:]))
+    rdata_bytes = struct.pack('>HBB', flags, proto, alg) + key
+    return {
+        'flags': flags, 'protocol': proto, 'algorithm': alg,
+        'algorithm_name': ALG_NAMES.get(alg, 'alg%d' % alg),
+        'key_tag': key_tag(rdata_bytes), 'rdata_bytes': rdata_bytes,
+        'role': 'KSK' if flags & 0x0001 else 'ZSK',
+        'zone_key': bool(flags & 0x0100) and proto == 3,
+    }
+
+
+def parse_ds(rdata):
+    tag, alg, dtype = int(rdata[0]), int(rdata[1]), int(rdata[2])
+    return {
+        'key_tag': tag, 'algorithm': alg,
+        'algorithm_name': ALG_NAMES.get(alg, 'alg%d' % alg),
+        'digest_type': dtype,
+        'digest_type_name': DS_DIGEST_NAMES.get(dtype, 'type%d' % dtype),
+        'digest': ''.join(rdata[3:]).upper(),
+    }
+
+
+def ds_digest(apex, rdata_bytes, dtype):
+    data = wire_name(apex) + rdata_bytes
+    if dtype == 1:
+        return hashlib.sha1(data).hexdigest().upper()
+    if dtype == 2:
+        return hashlib.sha256(data).hexdigest().upper()
+    if dtype == 4:
+        return hashlib.sha384(data).hexdigest().upper()
+    if dtype == 5:
+        return _gost.streebog(data, 32).hex().upper()
+    if dtype == 6:
+        return _sm2.sm3(data).hex().upper()
+    return None
+
+
+def dig_meta(text):
+    status = None
+    flags = set()
+    ede = []
+    for line in text.splitlines():
+        if '->>HEADER<<-' in line and 'status:' in line:
+            status = line.split('status:', 1)[1].split(',')[0].strip()
+        if line.startswith(';; flags:'):
+            flags = set(line.split('flags:', 1)[1].split(';', 1)[0].split())
+        if 'EDE:' in line:
+            ede.append(line.split('EDE:', 1)[1].strip())
+    return status, flags, ede
+
+
+def parse_rr_lines(text):
+    out = []
+    inside = False
+    for line in text.splitlines():
+        if line.startswith(';; ANSWER SECTION:'):
+            inside = True
+            continue
+        if inside and (not line.strip() or line.startswith(';;')):
+            break
+        if not inside or line.startswith(';'):
+            continue
+        p = line.split()
+        if len(p) < 4:
+            continue
+        owner = p[0].lower()
+        if not owner.endswith('.'):
+            owner += '.'
+        out.append({'owner': owner, 'ttl': p[1], 'type': p[3].upper(), 'rdata': p[4:]})
+    return out
+
+
+def run_cmd(cmd, env=None, timeout=120):
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=env)
+        return p.returncode, p.stdout, p.stderr
+    except Exception as exc:
+        return 1, '', str(exc)
+
+
+def dig_query(dig_bin, server, host, port, name, rtype, dnssec=False, tcp=None):
+    cmd = [dig_bin, '@' + server, '-p', str(port), name, rtype, '+time=3', '+tries=1']
+    if dnssec:
+        cmd.append('+dnssec')
+    if tcp if tcp is not None else dnssec:
+        cmd.append('+tcp')
+    _, out, err = run_cmd(cmd)
+    text = out + err
+    status, flags, ede = dig_meta(text)
+    return text, {'status': status, 'flags': sorted(flags), 'ad': 'ad' in flags, 'ede': ede}
+
+
+def parse_resolver(spec):
+    if '=' in spec:
+        name, endpoint = spec.split('=', 1)
+    else:
+        name, endpoint = spec, spec
+    host, port = endpoint, 53
+    if endpoint.count(':') == 1 and not endpoint.startswith('['):
+        host, port_s = endpoint.split(':', 1)
+        port = int(port_s)
+    return {'name': name, 'server': host, 'port': port}
+
+
+def ds_query(endpoint, zone, dig_bin):
+    text, meta = dig_query(dig_bin, endpoint['server'], endpoint['name'], endpoint['port'],
+                           zone, 'DS', dnssec=True)
+    recs = [parse_ds(r['rdata']) for r in parse_rr_lines(text) if r['type'] == 'DS']
+    for r in recs:
+        r['source'] = endpoint['name']
+    return recs, meta
+
+
+def nameserver_queries(endpoint, zone, dig_bin):
+    text, meta = dig_query(dig_bin, endpoint['server'], endpoint['name'], endpoint['port'],
+                           zone, 'NS', dnssec=True)
+    names = sorted({r['rdata'][0].rstrip('.').lower() for r in parse_rr_lines(text)
+                    if r['type'] == 'NS' and r['rdata']})
+    return names, meta
+
+
+def parse_rrsig(zrec):
+    f = zrec['rdata']
+    if len(f) < 9:
+        return None
+    try:
+        exp = parse_dns_time(f[4])
+        inc = parse_dns_time(f[5])
+        return {
+            'owner': zrec['owner'], 'covered_type': f[0].upper(),
+            'algorithm': int(f[1]), 'labels': int(f[2]),
+            'expiration': exp, 'inception': inc,
+            'expiration_utc': fmt_utc(exp), 'inception_utc': fmt_utc(inc),
+            'key_tag': int(f[6]), 'signer': f[7].lower(),
+        }
+    except (ValueError, TypeError):
+        return None
+
+
+def parse_live_rrsig(rr, owner, covered_type):
+    f = rr['rdata']
+    if len(f) < 9:
+        return None
+    try:
+        exp = parse_dns_time(f[4])
+        inc = parse_dns_time(f[5])
+        return {
+            'owner': owner, 'covered_type': covered_type,
+            'algorithm': int(f[1]), 'expiration': exp, 'inception': inc,
+            'expiration_utc': fmt_utc(exp), 'inception_utc': fmt_utc(inc),
+            'key_tag': int(f[6]), 'signer': f[7].lower(),
+        }
+    except (ValueError, TypeError):
+        return None
+
+
+def summarize_signatures(rsigs, eval_epoch):
+    if not rsigs:
+        return {'checked': False, 'reason': 'no RRSIG records in source'}
+    by_rrset = {}
+    expired = 0
+    not_yet = 0
+    for r in rsigs:
+        if r['expiration'] <= eval_epoch:
+            expired += 1
+        if r['inception'] > eval_epoch:
+            not_yet += 1
+        key = (r['owner'], r['covered_type'])
+        cur = by_rrset.get(key)
+        if cur is None:
+            cur = {
+                'owner': r['owner'], 'type': r['covered_type'],
+                'algorithms': set(), 'key_tags': set(),
+                'earliest_expiration': r['expiration'],
+                'earliest_inception': r['inception'],
+            }
+            by_rrset[key] = cur
+        cur['algorithms'].add(r['algorithm'])
+        cur['key_tags'].add(r['key_tag'])
+        if r['expiration'] < cur['earliest_expiration']:
+            cur['earliest_expiration'] = r['expiration']
+            cur['earliest_inception'] = r['inception']
+    rows = []
+    for cur in by_rrset.values():
+        rows.append({
+            'owner': cur['owner'], 'type': cur['type'],
+            'algorithms': sorted(cur['algorithms']),
+            'key_tags': sorted(cur['key_tags']),
+            'earliest_expiration': cur['earliest_expiration'],
+            'earliest_expiration_utc': fmt_utc(cur['earliest_expiration']),
+            'earliest_inception': cur['earliest_inception'],
+            'earliest_inception_utc': fmt_utc(cur['earliest_inception']),
+            'hours_left': round((cur['earliest_expiration'] - eval_epoch) / 3600.0, 2),
+        })
+    rows.sort(key=lambda x: (x['earliest_expiration'], x['owner'], x['type']))
+    earliest = rows[0] if rows else None
+    return {
+        'checked': True,
+        'rrsig_count': len(rsigs),
+        'rrset_count': len(rows),
+        'expired_count': expired,
+        'not_yet_valid_count': not_yet,
+        'earliest_expiration': earliest['earliest_expiration'] if earliest else None,
+        'earliest_expiration_utc': earliest['earliest_expiration_utc'] if earliest else None,
+        'hours_left': earliest['hours_left'] if earliest else None,
+        'rrsets': rows,
+    }
+
+
+def check_ds_matches(apex, ds_records, keys):
+    key_list = [k for k in keys if k.get('zone_key')]
+    issues = []
+    for d in ds_records:
+        matches = []
+        for k in key_list:
+            if k['key_tag'] != d['key_tag'] or k['algorithm'] != d['algorithm']:
+                continue
+            got = ds_digest(apex, k['rdata_bytes'], d['digest_type'])
+            if got is None:
+                continue
+            if got == d['digest']:
+                matches.append(k['key_tag'])
+        d['matches_served_key'] = bool(matches)
+        d['matched_key_tags'] = matches
+        if d['digest_type'] not in DS_DIGEST_NAMES:
+            issues.append('DS %d alg %d uses unsupported digest type %d'
+                          % (d['key_tag'], d['algorithm'], d['digest_type']))
+        elif not matches:
+            issues.append('DS %d alg %d digest type %d does not match any served zone key'
+                          % (d['key_tag'], d['algorithm'], d['digest_type']))
+    matched_tags = {t for d in ds_records for t in d.get('matched_key_tags', [])}
+    for k in keys:
+        k['matched_by_ds'] = k['key_tag'] in matched_tags
+    return issues
+
+
+def run_assay(zone_file, work_dir, eval_value, require_algs, mtl_draft):
+    cmd = [sys.executable, ASSAY, zone_file, '--profile', 'complete', '--json']
+    if eval_value:
+        cmd += ['--at-time', eval_value]
+    if require_algs:
+        cmd += ['--require-algorithms', require_algs]
+    if mtl_draft:
+        cmd += ['--mtl-draft', mtl_draft]
+    env = dict(os.environ)
+    env['ASSAY_WORK'] = os.path.join(work_dir, 'assay')
+    rc, out, err = run_cmd(cmd, env=env, timeout=300)
+    obj = None
+    for line in reversed(out.splitlines()):
+        try:
+            cand = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(cand, dict) and 'ok' in cand:
+            obj = cand
+            break
+    fail_lines = [l for l in out.splitlines() if l.startswith('FAIL')]
+    return {
+        'checked': True,
+        'ok': bool(obj and obj.get('ok') and rc == 0),
+        'returncode': rc,
+        'profile': 'complete',
+        'crypto_ok': obj.get('crypto_ok') if obj else None,
+        'coverage_ok': obj.get('coverage_ok') if obj else None,
+        'denial_ok': obj.get('denial_ok') if obj else None,
+        'failures': fail_lines,
+        'stderr': err.strip()[:500] if err.strip() else '',
+    }
+
+
+def run_zonemd(zone_file, work_dir):
+    cmd = [sys.executable, ZONEDUP, '--require-all', zone_file]
+    rc, out, err = run_cmd(cmd, timeout=180)
+    records = []
+    summary = {}
+    for line in out.splitlines():
+        m = re.match(r'ZONEMD serial=(\d+) scheme=(\d+) hash=(\S+) (VALID|INVALID)(.*)', line)
+        if m:
+            records.append({
+                'serial': int(m.group(1)), 'scheme': int(m.group(2)),
+                'hash': m.group(3), 'status': m.group(4).lower(),
+                'detail': m.group(5).strip(),
+            })
+        m2 = re.match(r'zonemd_records=(\d+) valid=(\d+) payload_bytes=(\d+)', line)
+        if m2:
+            summary = {'records': int(m2.group(1)), 'valid': int(m2.group(2)),
+                       'payload_bytes': int(m2.group(3))}
+    count = summary.get('records', len(records))
+    valid = summary.get('valid', 0)
+    if count == 0:
+        status = 'not_present'
+        ok = None
+    elif valid == count and rc == 0:
+        status = 'pass'
+        ok = True
+    else:
+        status = 'fail'
+        ok = False
+    return {
+        'checked': True, 'status': status, 'ok': ok,
+        'records': records, 'summary': summary,
+        'stderr': err.strip()[:300] if err.strip() else '',
+    }
+
+
+def service_auth_from_zone(zone_records, assay_ok):
+    tlsa = []
+    sshfp = []
+    for r in zone_records:
+        if r['type'] == 'TLSA' and len(r['rdata']) >= 4:
+            tlsa.append({
+                'owner': r['owner'], 'usage': int(r['rdata'][0]),
+                'selector': int(r['rdata'][1]),
+                'matching_type': int(r['rdata'][2]),
+                'association_data': ''.join(r['rdata'][3:]).upper(),
+                'dnssec_verified': assay_ok,
+                'target_match': 'not_checked',
+            })
+        elif r['type'] == 'SSHFP' and len(r['rdata']) >= 3:
+            sshfp.append({
+                'owner': r['owner'], 'algorithm': int(r['rdata'][0]),
+                'fingerprint_type': int(r['rdata'][1]),
+                'fingerprint': ''.join(r['rdata'][2:]).upper(),
+                'dnssec_verified': assay_ok,
+                'target_match': 'not_checked',
+            })
+    return {'checked': bool(tlsa or sshfp), 'source': 'zone-file',
+            'tlsa': tlsa, 'sshfp': sshfp}
+
+
+def service_auth_from_live(first_ep, zone, dig_bin, tlsa_owners, sshfp_owners):
+    tlsa, sshfp = [], []
+    for owner in tlsa_owners:
+        text, meta = dig_query(dig_bin, first_ep['server'], first_ep['name'], first_ep['port'],
+                               owner, 'TLSA', dnssec=True)
+        for r in parse_rr_lines(text):
+            if r['type'] == 'TLSA' and len(r['rdata']) >= 4:
+                tlsa.append({
+                    'owner': r['owner'], 'usage': int(r['rdata'][0]),
+                    'selector': int(r['rdata'][1]),
+                    'matching_type': int(r['rdata'][2]),
+                    'association_data': ''.join(r['rdata'][3:]).upper(),
+                    'dnssec_verified': meta['ad'],
+                    'target_match': 'not_checked',
+                })
+    for owner in sshfp_owners:
+        text, meta = dig_query(dig_bin, first_ep['server'], first_ep['name'], first_ep['port'],
+                               owner, 'SSHFP', dnssec=True)
+        for r in parse_rr_lines(text):
+            if r['type'] == 'SSHFP' and len(r['rdata']) >= 3:
+                sshfp.append({
+                    'owner': r['owner'], 'algorithm': int(r['rdata'][0]),
+                    'fingerprint_type': int(r['rdata'][1]),
+                    'fingerprint': ''.join(r['rdata'][2:]).upper(),
+                    'dnssec_verified': meta['ad'],
+                    'target_match': 'not_checked',
+                })
+    return {'checked': bool(tlsa or sshfp), 'source': 'live-query',
+            'tlsa': tlsa, 'sshfp': sshfp}
+
+
+def label_resolver_result(r):
+    if r['status'] is None:
+        return 'no-response'
+    bits = [r['status']]
+    if r['ad']:
+        bits.append('ad')
+    if r['rrsig_algs']:
+        bits.append('sig:' + '+'.join(str(a) for a in r['rrsig_algs']))
+    if r['ede']:
+        bits.append('EDE:' + '|'.join(e.split()[0] for e in r['ede']))
+    return ' '.join(bits)
+
+
+def query_resolver_a(ep, qname, dig_bin):
+    text, meta = dig_query(dig_bin, ep['server'], ep['name'], ep['port'], qname, 'A', dnssec=True)
+    recs = parse_rr_lines(text)
+    algs = sorted({int(r['rdata'][1]) for r in recs
+                   if r['type'] == 'RRSIG' and len(r['rdata']) >= 2
+                   and r['rdata'][0].upper() == 'A' and r['rdata'][1].isdigit()})
+    answers = [r for r in recs if r['type'] == 'A']
+    return {
+        'server': ep['server'], 'port': ep['port'],
+        'status': meta['status'], 'ad': meta['ad'],
+        'rrsig_algs': algs, 'ede': meta['ede'],
+        'answer_count': len(answers),
+    }, text
+
+
+def build_markdown(doc):
+    s = doc['summary']
+    lines = [f"# Operator report — {doc['zone']}", '']
+    lines.append(f"Generated {doc['generated_utc']}. Overall: **{'PASS' if s['ok'] else 'ISSUES'}**")
+    if s['issues']:
+        lines.append('')
+        lines.append('## Issues')
+        lines += [f'- {x}' for x in s['issues']]
+    if s['warnings']:
+        lines.append('')
+        lines.append('## Warnings')
+        lines += [f'- {x}' for x in s['warnings']]
+    if s['not_checked']:
+        lines.append('')
+        lines.append('## Not checked')
+        lines += [f'- {x}' for x in s['not_checked']]
+    lines += ['', '## Parent DS and DNSKEY correspondence', '']
+    if doc['parent']['ds_records']:
+        lines.append('| Key tag | Alg | Digest type | Digest | Matches served key | Source |')
+        lines.append('|---|---|---|---|---|---|')
+        for d in doc['parent']['ds_records']:
+            lines.append('| %s | %s (%s) | %s | %s | %s | %s |' % (
+                d['key_tag'], d['algorithm'], d['algorithm_name'], d['digest_type'],
+                d['digest'][:32] + ('…' if len(d['digest']) > 32 else ''),
+                'yes' if d.get('matches_served_key') else 'no', d.get('source', '')))
+    else:
+        lines.append('No DS records observed.')
+    lines.append('')
+    if doc['dnskeys']['records']:
+        lines.append('| Key tag | Flags | Alg | Role | DS matched | Source |')
+        lines.append('|---|---|---|---|---|---|')
+        for k in doc['dnskeys']['records']:
+            lines.append('| %s | %s | %s (%s) | %s | %s | %s |' % (
+                k['key_tag'], k['flags'], k['algorithm'], k['algorithm_name'],
+                k['role'], 'yes' if k.get('matched_by_ds') else 'no', k.get('source', '')))
+    else:
+        lines.append('No DNSKEY records observed.')
+    lines += ['', '## DNSSEC validity', '']
+    a = doc['dnssec']['assay']
+    if a.get('checked'):
+        lines.append(f"Assay: {'PASS' if a.get('ok') else 'FAIL'} (profile {a.get('profile')}); "
+                     f"crypto={a.get('crypto_ok')} coverage={a.get('coverage_ok')} "
+                     f"denial={a.get('denial_ok')}")
+        for f in a.get('failures', []):
+            lines.append(f'- {f}')
+    else:
+        lines.append('Assay not run: supply --zone-file for offline cryptographic verification.')
+    lines.append('Root-to-child chain verification: not checked in v0.1; run Chain-ganger.')
+    lines += ['', '## Signature expiry', '']
+    sg = doc['signatures']
+    if sg.get('checked'):
+        lines.append('Source: %s; RRSIGs: %s; earliest expiry: %s (%s h left); expired: %s; '
+                     'not yet valid: %s' % (
+                         sg.get('source', ''), sg.get('rrsig_count'), sg.get('earliest_expiration_utc'),
+                         sg.get('hours_left'), sg.get('expired_count'), sg.get('not_yet_valid_count')))
+        if sg.get('rrsets'):
+            lines.append('')
+            lines.append('| RRset | Algorithms | Key tags | Earliest expiry | Hours left |')
+            lines.append('|---|---|---|---|---|')
+            for r in sg['rrsets'][:40]:
+                lines.append('| %s %s | %s | %s | %s | %s |' % (
+                    r['owner'], r['type'],
+                    '+'.join(str(x) for x in r['algorithms']),
+                    '+'.join(str(x) for x in r['key_tags']),
+                    r['earliest_expiration_utc'], r['hours_left']))
+            if len(sg['rrsets']) > 40:
+                lines.append(f'... {len(sg["rrsets"]) - 40} more RRsets in JSON')
+    else:
+        lines.append(sg.get('reason', 'not checked'))
+    lines += ['', '## Nameservers and SOA', '']
+    lines.append('- Delegation NS: ' + (', '.join(doc['nameservers']['delegation']) or '(none)'))
+    lines.append('- Apex NS consistent: %s' % doc['nameservers']['consistent'])
+    for name, status in sorted(doc['nameservers']['apex_by_server'].items()):
+        lines.append('  - %s: %s' % (name, ', '.join(status['names']) or status.get('error', 'none')))
+    lines.append('- SOA serial consistent: %s' % doc['nameservers']['serial_consistent'])
+    lines.append('- Serials: ' + ', '.join(f'{k}={v}' for k, v in sorted(doc['nameservers']['soa_serials'].items())))
+    if doc['nameservers'].get('zone_file_serial'):
+        lines.append('- Zone file serial: %s' % doc['nameservers']['zone_file_serial'])
+    lines += ['', '## ZONEMD', '']
+    z = doc['zonemd']
+    if z.get('checked'):
+        lines.append('Status: %s; records: %s; valid: %s' % (
+            z.get('status'), z.get('summary', {}).get('records'), z.get('summary', {}).get('valid')))
+        for r in z.get('records', []):
+            lines.append('- serial=%s scheme=%s hash=%s %s %s' % (
+                r['serial'], r['scheme'], r['hash'], r['status'].upper(), r['detail']))
+    else:
+        lines.append('Not checked: supply --zone-file for a complete zone.')
+    lines += ['', '## TLSA and SSHFP', '']
+    sa = doc['service_auth']
+    if sa.get('tlsa') or sa.get('sshfp'):
+        lines.append('DNS record presence and DNSSEC status only; target certificate or SSH host-key matching is not checked in v0.1.')
+        for r in sa.get('tlsa', []):
+            lines.append('- TLSA %s: %s %s %s %s (DNSSEC %s)' % (
+                r['owner'], r['usage'], r['selector'], r['matching_type'],
+                r['association_data'][:32] + ('…' if len(r['association_data']) > 32 else ''),
+                'ok' if r.get('dnssec_verified') else 'not verified'))
+        for r in sa.get('sshfp', []):
+            lines.append('- SSHFP %s: alg %s type %s %s (DNSSEC %s)' % (
+                r['owner'], r['algorithm'], r['fingerprint_type'],
+                r['fingerprint'][:32] + ('…' if len(r['fingerprint']) > 32 else ''),
+                'ok' if r.get('dnssec_verified') else 'not verified'))
+    else:
+        lines.append('No TLSA/SSHFP records in the supplied zone file or owner list.')
+    lines += ['', '## Resolver differences', '']
+    r = doc['resolvers']
+    lines.append('Query: %s; consistent: %s; classes: %s' % (
+        r.get('query_name'), r.get('consistent'), len(r.get('classes', {}))))
+    lines.append('')
+    lines.append('| Resolver | Result |')
+    lines.append('|---|---|')
+    for name, res in r.get('results', {}).items():
+        lines.append('| %s | %s |' % (name, label_resolver_result(res)))
+    if r.get('differences'):
+        lines.append('')
+        lines.append('Differences: ' + '; '.join(
+            f"{k}: {', '.join(v)}" for k, v in r['differences'].items()))
+    lines += ['', '## Limits', '',
+              '- v0.1 does not run Chain-ganger root-to-child chain verification.',
+              '- TLSA/SSHFP target matching is not performed in v0.1.',
+              '- ZONEMD is checked only when a complete signed zone file is supplied.']
+    return '\n'.join(lines) + '\n'
+
+
+def main():
+    ap = argparse.ArgumentParser(description='Read-only operator diagnostic report for a DNSSEC zone')
+    ap.add_argument('zone')
+    ap.add_argument('--zone-file', default=None, help='signed zone file for offline checks')
+    ap.add_argument('--resolver', action='append', default=None,
+                    help='NAME=SERVER[:PORT] or SERVER, repeatable; default Cloudflare, Google, Quad9')
+    ap.add_argument('--parent-server', action='append', default=None,
+                    help='SERVER[:PORT] to query for parent DS, repeatable; default resolvers')
+    ap.add_argument('--tlsa-owner', action='append', default=[],
+                    help='live TLSA owner to query when no zone file is supplied')
+    ap.add_argument('--sshfp-owner', action='append', default=[],
+                    help='live SSHFP owner to query when no zone file is supplied')
+    ap.add_argument('--query', default=None, help='name to query through resolvers (default www.<zone>, fallback apex)')
+    ap.add_argument('--dig', default='dig')
+    ap.add_argument('--work-dir', default='./report-work')
+    ap.add_argument('--out-json', default=None)
+    ap.add_argument('--out-md', default=None)
+    ap.add_argument('--at-time', default=None, help='evaluation time for Assay/expiry (default now)')
+    ap.add_argument('--require-algorithms', default='')
+    ap.add_argument('--mtl-draft', choices=('05', '07'), default='05')
+    args = ap.parse_args()
+
+    zone = args.zone.rstrip('.').lower()
+    apex = zone + '.'
+    eval_epoch = parse_eval_time(args.at_time)
+    eval_value = args.at_time if args.at_time not in (None, '') else None
+    if eval_value is None:
+        eval_value = datetime.datetime.fromtimestamp(eval_epoch, datetime.timezone.utc).strftime('%Y%m%d%H%M%S')
+    os.makedirs(args.work_dir, exist_ok=True)
+    generated = now_utc().strftime('%Y-%m-%dT%H:%M:%SZ')
+
+    resolvers = [parse_resolver(r) for r in (args.resolver or DEFAULT_RESOLVERS)]
+    parent_servers = [parse_resolver(p) for p in args.parent_server] if args.parent_server else resolvers
+
+    issues = []
+    warnings = []
+    not_checked = []
+    zone_records = []
+    zone_file_serial = None
+    zone_file_ns = set()
+    if args.zone_file:
+        zone_records = parse_zone_lines(args.zone_file, apex)
+        for r in zone_records:
+            if r['type'] == 'SOA' and r['owner'] == apex and len(r['rdata']) >= 3:
+                zone_file_serial = r['rdata'][2]
+            elif r['type'] == 'NS' and r['owner'] == apex and r['rdata']:
+                zone_file_ns.add(r['rdata'][0].rstrip('.').lower())
+
+    # Parent DS, asked of parent servers or resolvers.
+    ds_records = []
+    ds_sources = {}
+    for ep in parent_servers:
+        recs, meta = ds_query(ep, zone, args.dig)
+        ds_sources[ep['name']] = meta['status']
+        for r in recs:
+            r['source'] = ep['name']
+            ds_records.append(r)
+        if meta['status'] not in ('NOERROR',):
+            warnings.append('DS query to %s returned %s' % (ep['name'], meta['status']))
+    # Deduplicate exact records, keeping source list.
+    merged = {}
+    for r in ds_records:
+        key = (r['key_tag'], r['algorithm'], r['digest_type'], r['digest'])
+        if key not in merged:
+            merged[key] = dict(r, sources=[r['source']])
+        elif r['source'] not in merged[key]['sources']:
+            merged[key]['sources'].append(r['source'])
+    ds_records = sorted(merged.values(), key=lambda x: (x['algorithm'], x['key_tag'], x['digest_type']))
+    for d in ds_records:
+        d['source'] = ','.join(d.pop('sources', []))
+    if not ds_records:
+        issues.append('no parent DS record observed')
+
+    # Nameservers from the first resolver that answers NS.
+    delegation = []
+    first_ep = resolvers[0]
+    for ep in resolvers:
+        names, meta = nameserver_queries(ep, zone, args.dig)
+        if names:
+            delegation = names
+            first_ep = ep
+            break
+    if not delegation:
+        issues.append('no apex NS records observed')
+
+    apex_by_server = {}
+    soa_serials = {}
+    live_keys_by_server = {}
+    for ns in delegation:
+        ep = {'name': ns, 'server': ns, 'port': 53}
+        names, meta = nameserver_queries(ep, zone, args.dig)
+        if meta['status'] == 'NOERROR' and names:
+            apex_by_server[ns] = {'status': meta['status'], 'names': names}
+        else:
+            apex_by_server[ns] = {'status': meta['status'], 'names': [], 'error': meta['status'] or 'no response'}
+        text, meta = dig_query(args.dig, ns, ns, 53, zone, 'SOA', dnssec=False, tcp=False)
+        soa = [r for r in parse_rr_lines(text) if r['type'] == 'SOA' and len(r['rdata']) >= 3]
+        if soa:
+            soa_serials[ns] = soa[0]['rdata'][2]
+        text, meta = dig_query(args.dig, ns, ns, 53, zone, 'DNSKEY', dnssec=False, tcp=False)
+        keys = [parse_dnskey(r['rdata']) for r in parse_rr_lines(text) if r['type'] == 'DNSKEY']
+        if keys:
+            for k in keys:
+                k['source'] = ns
+            live_keys_by_server[ns] = keys
+    ns_sets = {n: set(v['names']) for n, v in apex_by_server.items() if v['names']}
+    apex_consistent = None
+    if apex_by_server:
+        apex_consistent = len({tuple(sorted(s)) for s in ns_sets.values()}) <= 1 and len(ns_sets) == len(apex_by_server)
+        if not apex_consistent:
+            issues.append('nameservers disagree on the apex NS RRset or did not answer')
+    else:
+        issues.append('no delegated nameserver answered NS')
+    serial_consistent = None
+    if soa_serials:
+        serial_consistent = len(set(soa_serials.values())) == 1 and len(soa_serials) == len(delegation)
+        if not serial_consistent:
+            if len(soa_serials) != len(delegation):
+                issues.append('some delegated nameservers did not answer SOA')
+            else:
+                issues.append('nameservers disagree on the SOA serial')
+    elif delegation:
+        issues.append('no delegated nameserver answered SOA')
+    if zone_file_serial and soa_serials:
+        differing = sorted(set(soa_serials.values()) - {zone_file_serial})
+        if differing:
+            issues.append('supplied zone file SOA serial %s differs from live serial %s'
+                          % (zone_file_serial, ', '.join(differing)))
+    if zone_file_ns and delegation and zone_file_ns != set(delegation):
+        warnings.append('supplied zone file NS set differs from live delegation')
+
+    # DNSKEY: zone file is preferred when supplied; otherwise live from a responding NS.
+    zone_keys = []
+    if zone_records:
+        for r in zone_records:
+            if r['type'] == 'DNSKEY' and r['owner'] == apex:
+                k = parse_dnskey(r['rdata'])
+                k['source'] = 'zone-file'
+                zone_keys.append(k)
+    live_keys = []
+    if live_keys_by_server:
+        first_ns = sorted(live_keys_by_server)[0]
+        live_keys = live_keys_by_server[first_ns]
+        if len({tuple(sorted((k['key_tag'], k['algorithm'], k['flags']) for k in ks))
+                for ks in live_keys_by_server.values()}) > 1:
+            warnings.append('live DNSKEY RRsets differ across nameservers')
+        if zone_keys:
+            zset = sorted((k['key_tag'], k['algorithm'], k['flags']) for k in zone_keys)
+            lset = sorted((k['key_tag'], k['algorithm'], k['flags']) for k in live_keys)
+            if zset != lset:
+                issues.append('live DNSKEY RRset differs from the supplied zone file')
+    keys = zone_keys or live_keys
+    if not keys:
+        issues.append('no DNSKEY records observed')
+    ds_issues = check_ds_matches(zone, ds_records, keys) if ds_records and keys else []
+    issues.extend(ds_issues)
+
+    # Assay crypto validity and signatures when a signed zone file is supplied.
+    assay = {'checked': False}
+    signatures = {'checked': False, 'reason': 'no zone file supplied; supply --zone-file for the RRSIG inventory'}
+    zonemd = {'checked': False}
+    service_auth = {'checked': False, 'tlsa': [], 'sshfp': []}
+    if args.zone_file:
+        assay = run_assay(args.zone_file, args.work_dir, eval_value,
+                          args.require_algorithms, args.mtl_draft)
+        if not assay['ok']:
+            issues.append('Assay failed: ' + ('; '.join(assay.get('failures') or [assay.get('stderr') or 'non-zero exit'])))
+        zonemd = run_zonemd(args.zone_file, args.work_dir)
+        if zonemd.get('status') == 'fail':
+            issues.append('ZONEMD verification failed')
+        elif zonemd.get('status') == 'not_present':
+            not_checked.append('ZONEMD not present in the supplied zone file')
+        rsigs = []
+        for r in zone_records:
+            if r['type'] == 'RRSIG':
+                x = parse_rrsig(r)
+                if x:
+                    rsigs.append(x)
+        signatures = summarize_signatures(rsigs, eval_epoch)
+        signatures['source'] = 'zone-file' if signatures.get('checked') else ''
+        if signatures.get('checked'):
+            if signatures['expired_count']:
+                issues.append('%d RRSIGs are expired at the evaluation time' % signatures['expired_count'])
+            if signatures['not_yet_valid_count']:
+                issues.append('%d RRSIGs are not yet valid at the evaluation time' % signatures['not_yet_valid_count'])
+        else:
+            not_checked.append('signature expiry: no RRSIGs found in the supplied zone file')
+        service_auth = service_auth_from_zone(zone_records, assay.get('ok', False))
+        if not service_auth['checked']:
+            not_checked.append('service auth: no TLSA or SSHFP records in the zone file')
+    else:
+        not_checked.append('offline cryptographic validity: supply --zone-file for Assay')
+        not_checked.append('ZONEMD integrity: supply --zone-file')
+        if args.tlsa_owner or args.sshfp_owner:
+            service_auth = service_auth_from_live(
+                first_ep, zone, args.dig, args.tlsa_owner, args.sshfp_owner)
+        else:
+            not_checked.append('TLSA/SSHFP: supply --zone-file or --tlsa-owner/--sshfp-owner')
+    not_checked.append('root-to-child chain verification: run Chain-ganger (not run in v0.1)')
+    if service_auth.get('tlsa') or service_auth.get('sshfp'):
+        warnings.append('TLSA/SSHFP target certificate or SSH host-key matching not performed in v0.1')
+
+    # Resolver policy observations on one query name.
+    if args.query:
+        qname = args.query if args.query.endswith('.') else args.query + '.'
+    else:
+        qname = 'www.' + zone + '.'
+        probe, _ = query_resolver_a(first_ep, qname, args.dig)
+        if probe['status'] != 'NOERROR' or probe['answer_count'] == 0:
+            qname = apex
+            warnings.append('www.%s had no A answer; resolver checks used the apex' % zone)
+    resolver_results = {}
+    raws = {}
+    for ep in resolvers:
+        res, text = query_resolver_a(ep, qname, args.dig)
+        resolver_results[ep['name']] = res
+        raws[ep['name']] = text
+    classes = {}
+    for name, res in resolver_results.items():
+        key = '%s%s%s' % (
+            res['status'], ' ad' if res['ad'] else ' no-ad',
+            ' alg:' + '+'.join(str(a) for a in res['rrsig_algs']) if res['rrsig_algs'] else '')
+        classes.setdefault(key, []).append(name)
+    differences = {k: v for k, v in classes.items() if len(classes) > 1}
+    resolver_doc = {
+        'query_name': qname,
+        'results': resolver_results,
+        'classes': classes,
+        'consistent': len(classes) <= 1,
+        'differences': differences,
+    }
+    if len(classes) > 1:
+        warnings.append('resolver observations differ for %s' % qname)
+    if signatures.get('checked'):
+        pass
+    else:
+        # Fallback expiry from the first resolver answer for the queried name.
+        first_raw = raws.get(first_ep['name'])
+        if first_raw:
+            rs = []
+            for rr in parse_rr_lines(first_raw):
+                if rr['type'] == 'RRSIG':
+                    x = parse_live_rrsig(rr, rr['owner'], rr['rdata'][0].upper() if rr['rdata'] else '')
+                    if x:
+                        rs.append(x)
+            if rs:
+                signatures = summarize_signatures(rs, eval_epoch)
+                signatures['source'] = 'live-query (%s)' % qname
+                if signatures.get('expired_count'):
+                    issues.append('%d live RRSIGs are expired' % signatures['expired_count'])
+        if not signatures.get('checked'):
+            not_checked.append('signature expiry: no RRSIGs observed')
+
+    out_keys = [{k: v for k, v in key.items() if k != 'rdata_bytes'} for key in keys]
+    doc = {
+        'tool': 'Operator-Report',
+        'version': '0.1',
+        'zone': zone,
+        'generated_utc': generated,
+        'inputs': {
+            'zone_file': os.path.abspath(args.zone_file) if args.zone_file else None,
+            'resolvers': resolvers,
+            'parent_servers': parent_servers,
+            'at_time': eval_value,
+        },
+        'parent': {'ds_records': ds_records, 'ds_sources': ds_sources},
+        'dnskeys': {'source': 'zone-file' if zone_keys else ('live' if live_keys else None),
+                    'records': out_keys},
+        'dnssec': {'assay': assay},
+        'signatures': signatures,
+        'nameservers': {
+            'delegation': delegation,
+            'apex_by_server': apex_by_server,
+            'consistent': apex_consistent,
+            'soa_serials': soa_serials,
+            'serial_consistent': serial_consistent,
+            'zone_file_serial': zone_file_serial,
+        },
+        'zonemd': zonemd,
+        'service_auth': service_auth,
+        'resolvers': resolver_doc,
+        'summary': {
+            'ok': not issues,
+            'issues': issues,
+            'warnings': warnings,
+            'not_checked': not_checked,
+        },
+    }
+    if args.out_json:
+        with open(args.out_json, 'w') as f:
+            json.dump(doc, f, indent=2, sort_keys=True)
+            f.write('\n')
+    md = build_markdown(doc)
+    if args.out_md:
+        with open(args.out_md, 'w') as f:
+            f.write(md)
+    if not args.out_json and not args.out_md:
+        print(md)
+    else:
+        print('Operator-Report: %s zone=%s ok=%s issues=%d warnings=%d' % (
+            args.out_md or args.out_json, zone, doc['summary']['ok'],
+            len(issues), len(warnings)))
+    return 0 if doc['summary']['ok'] else 1
+
+
+if __name__ == '__main__':
+    try:
+        sys.exit(main())
+    except Exception as exc:
+        print('FAIL: %s' % exc, file=sys.stderr)
+        sys.exit(1)

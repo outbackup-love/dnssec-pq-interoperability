@@ -102,6 +102,7 @@ jobs:
           mkdir -p "$WORK/assay-tests"
           python3 tests/test-assay.py --work-dir "$WORK/assay-tests"
           python3 tests/test-chain-ganger.py --work-dir "$WORK/chain-ganger"
+          python3 tests/test-operator-report.py --work-dir "$WORK/operator-report"
           python3 tests/test-service-auth.py --work-dir "$WORK/service-auth"
           python3 tests/test-new-records.py --work-dir "$WORK/new-records"
           python3 tests/test-openpgp-rfc9980.py --work-dir "$WORK/openpgp-rfc9980"

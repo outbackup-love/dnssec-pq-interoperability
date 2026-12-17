@@ -1,4 +1,4 @@
-# DNSSEC toolkit 0.3.16
+# DNSSEC toolkit 0.3.17
 
 Independent DNSSEC signing, offline verification, chain verification, ZONEMD verification and record codecs for classical, post-quantum, SM2 and GOST algorithms. Mint, Assay, Chain-ganger and ZonedUp use Python with OpenSSL for RSA, ECDSA, EdDSA and ML-DSA-44; algorithm 17 uses the pure-Python `sm2.py` module and algorithm 23 uses the pure-Python `gost12.py` module. Mint, Assay, Chain-ganger, ZonedUp and Zone-Codecs contain no Verisign MTL, ldns, NSD or Unbound code.
 
@@ -13,8 +13,9 @@ No production keys, credentials or customer data are in this repository. Test ke
 | **Chain-ganger** | `Chain-ganger` | Walk live DNS from root trust anchors through parent zones to a child zone, bind DS records to DNSKEY RDATA and verify the child with Assay. |
 | **ZonedUp** | `ZonedUp` | Recompute RFC 8976 SIMPLE SHA-384 and SHA-512 ZONEMD digests and validate apex ZONEMD records. |
 | **Zone-Codecs** | `Zone-Codecs` | Canonical DNS wire codec for 45 record types, shared by the tools and tests. |
+| **Operator-Report** | `Operator-Report` | Read-only operator diagnostic report: parent DS to DNSKEY matching, DNSKEY inventory, Assay crypto validity, signature expiry, NS and SOA consistency, ZONEMD, TLSA/SSHFP presence and resolver observations; JSON and Markdown. |
 
-All five entry points run directly (`./Mint --help`) or through Python (`python3 Mint --help`). `sm2.py` is the shared pure-Python SM3 and SM2 module used for algorithm 17; `gost12.py` is the shared pure-Python GOST R 34.11-2012 and GOST R 34.10-2012 module used for algorithm 23.
+All six entry points run directly (`./Mint --help`) or through Python (`python3 Mint --help`). `sm2.py` is the shared pure-Python SM3 and SM2 module used for algorithm 17; `gost12.py` is the shared pure-Python GOST R 34.11-2012 and GOST R 34.10-2012 module used for algorithm 23.
 
 ## Quick start
 
@@ -49,6 +50,15 @@ python3 Chain-ganger child.signed --json
 
 `Chain-ganger` reads `root-anchors.txt` at the repository root by default. See `docs/WORKFLOWS.md` for test recipes and `docs/TOOLS.md` for every option.
 
+One-zone operator report:
+
+```sh
+python3 Operator-Report example.love --zone-file example.signed \
+  --out-json report.json --out-md report.md
+```
+
+`Operator-Report` v0.1 is read-only. With `--zone-file` it runs Assay and ZonedUp, matches parent DS records against zone DNSKEYs by tag, algorithm, digest type and digest, inventories RRSIG expiry, and extracts TLSA/SSHFP records. Without a zone file it reports live DS, DNSKEY, NS, SOA, resolver observations and live RRSIG expiry; offline checks are listed under `Not checked`. Root-to-child chain verification remains in `Chain-ganger`, and TLSA/SSHFP target certificate or SSH host-key matching is not checked in v0.1.
+
 ## Supported algorithms
 
 Algorithms **7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23** are implemented. Details and references are in `docs/ALGORITHMS.md`.
@@ -60,10 +70,11 @@ Algorithms **7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23** are implemented. Deta
 - **Delegation boundaries:** Mint distinguishes authoritative data, delegation NS and glue: delegation NS RRsets and glue A/AAAA are left unsigned, DS at a delegation is signed, and glue-only names are excluded from the NSEC/NSEC3 chain. Assay treats every non-apex NS as a zone cut regardless of DS presence and rejects signatures covering delegation NS or glue.
 - **Chain-ganger boundaries and PQ intermediates:** zone boundaries are discovered from DS records at each parent, so a delegation may skip several DNS labels; intermediate DNSKEY and DS RRsets are verified with algorithms 7/8/10/13/14/15/16/17/18/19/23, including ML-DSA-44 (18) and MTL (19).
 - **Assay profiles:** `crypto` verifies supplied signatures; `complete` (default without an expected DS) requires every usable DNSKEY algorithm to cover every authoritative RRset and requires valid NSEC/NSEC3 denial; `authenticated` adds an expected DS digest bound to the exact DNSKEY KSK that signed the DNSKEY RRset. Supplying an expected DS selects `authenticated` automatically; `--profile crypto` or `--profile complete` with a DS exits 2, and a failed expected DS binding exits 1.
+- **Operator-Report v0.1:** read-only per-zone diagnostic report with JSON and Markdown output. Matches live parent DS records to DNSKEYs by key tag, algorithm, digest type and digest (types 1, 2, 4, 5 and 6); lists DNSKEY algorithms and roles; runs Assay and ZonedUp when a signed zone file is supplied; reports earliest RRSIG expiry and counts; compares NS sets and SOA serials across delegated servers; lists ZONEMD tuples; extracts TLSA/SSHFP records; and records per-resolver status, AD, RRSIG algorithms and EDE. v0.1 leaves root-chain verification to Chain-ganger and reports TLSA/SSHFP target matching as not checked.
 - **Draft 07 migration:** 0.3.7 added `--mtl-draft 05|07` to Mint and Assay; 0.3.8 added the selector to Chain-ganger; 0.3.9 added separate draft 07 known-answer vectors and a signed fixture; 0.3.10 added draft 07 condensed-signature verification with signed-ladder reuse in Assay and `--mtl-dedup` output in Mint; 0.3.11 added separate draft 07 patch copies in `patches/draft07/`; 0.3.12 added the isolated draft 07 server check; 0.3.13 created the public `draft07.postquantum.love` lab zone with NS-Global pass-through and monitor capture; 0.3.14 cut over `nineteen.postquantum.love` to draft 07 with the draft 05 snapshot and keys retained for rollback; 0.3.15 added the Assay authenticated profile guard; 0.3.16 tightened draft 07 Unbound validation for condensed Flags `0x0000`, ladder Flags `0x0000`, ladder SID and rung fields, exact single-ladder length and the 2420-byte inner signature, and added dedup and malformed-signature server checks. Draft 05 (`0x01` MTL-Type) remains the default and live baseline for the other zones; draft 07 starts with the condensed Flags `0x0000` and omits the type octet. Each small change increments the version by 0.0.1; the plan and zone/server steps are in `docs/MTL-DRAFT-07.md`.
 - **Algorithm 17:** SM2 with SM3 per RFC 9563, in the shared pure-Python `sm2.py` module with GM/T default distinguishing ID `1234567812345678`. Mint emits DS digest type 6 (SM3) for algorithm 17 KSKs; Assay checks digest types 2 and 6. Vectors cover SM3, RFC 9563 key/tag/DS/DNSKEY signature, ZA, digest and deterministic test nonces (78 checks); gmssl 3.2.2 and OpenSSL CLI external validation passes 30 checks.
 - **Algorithm 23:** GOST R 34.10-2012 256-bit signatures with TC26 2012 parameter set A and Streebog-256 per RFC 9558, in the shared pure-Python `gost12.py` module. Mint emits DS digest type 5 for algorithm 23 KSKs; Assay checks digest types 2 and 5. Vectors cover RFC 6986, RFC 7091, RFC 9558 and deterministic test nonces (67 checks).
-- **Tests:** 78 vector checks for algorithm 17, 67 for algorithm 23, 87 for algorithms 18/19 plus 87 for algorithm 19 draft 07, 39 for algorithm 8 and 35 for algorithm 13; 110 symmetric fixture scenarios (10 per algorithm for 7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23); 11 mixed policy scenarios; `tests/test-assay.py` runs 79 checks; `tests/test-sm2-external.py` runs 30 checks with gmssl 3.2.2.
+- **Tests:** 78 vector checks for algorithm 17, 67 for algorithm 23, 87 for algorithms 18/19 plus 87 for algorithm 19 draft 07, 39 for algorithm 8 and 35 for algorithm 13; 110 symmetric fixture scenarios (10 per algorithm for 7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23); 11 mixed policy scenarios; `tests/test-assay.py` runs 79 checks; `tests/test-operator-report.py` runs 8 checks; `tests/test-sm2-external.py` runs 30 checks with gmssl 3.2.2.
 - **Wire validation:** Mint zones are served by NSD 4.10.1 and validated by patched Unbound 1.21.0 with `MTL signature (19) - Full Signature Verification SUCCESS!` for algorithm 19, the OpenSSL `gostprov` provider for algorithm 23 and the OpenSSL default provider with SM2/SM3 for algorithm 17. All 110 algorithm fixture scenarios pass. The six-zone draft 07 server check validates a full signature and a deduplicated negative response, and rejects draft 05, trailing-octet, nonzero-Flags and truncated-signature controls; evidence: `evidence/alg19-draft07-server-strict-20261217/`.
 - **Rollover:** 16/16 loopback lab stages, 8/8 live `.polkadot` stages with rollback/restore, 9/9 cached-Unbound recovery checks, and public `rollover19.sk8scott.love` cycle S0–S5 (5/5 stages PASS). Final public tags: K2 `22027`, Z1 `33421`; DS2 `22027`; K1 `12597` retired and retained for rollback.
 - **Public zones:** 25 `sk8scott.love` test zones (10 valid, 15 failure/policy) with RFC 8976 ZONEMD SHA-384/SHA-512; `cccp19` is the corrupted-RRSIG control. Resolver matrix covers seven resolvers. Details: `docs/TEST-ZONES.md` and `evidence/alg19-resolver-matrix-20261215-refresh/`.

@@ -135,6 +135,32 @@ text = zone_codecs.rdata_to_text('TLSA', ['3', '1', '1', 'AABB'])
 
 The module exports `TYPE_CODES`, `META_TYPES`, `RDATA_TYPES`, `rdata_wire(type, tokens, origin=None)`, `rdata_to_text(type, tokens)`, `svcb_wire(tokens, origin=None)`, name helpers and zone tokenizer helpers. `NXNAME` is in `TYPE_CODES` and `META_TYPES`, not in `RDATA_TYPES`.
 
+## Operator-Report
+
+`Operator-Report` emits a read-only per-zone operator diagnostic report in JSON and Markdown. It does not write DNS records or contact registrar APIs.
+
+```sh
+python3 Operator-Report zone.example --zone-file zone.signed \
+  [--resolver cloudflare=1.1.1.1 ...] [--parent-server 198.51.100.1] \
+  [--tlsa-owner _443._tcp.zone.example] [--sshfp-owner host.zone.example] \
+  [--query www] [--dig dig] [--work-dir ./work/report] \
+  [--out-json report.json] [--out-md report.md] \
+  [--at-time YYYYMMDDHHMMSS] [--require-algorithms 13,19] [--mtl-draft 05|07]
+```
+
+Report sections:
+
+- Parent DS records from parent servers or resolvers, matched by key tag, algorithm, digest type and digest against the served KSKs (digest types 1, 2, 4, 5 and 6).
+- DNSKEY inventory with flags, algorithm, key tag, role and DS match.
+- Assay (`--profile complete`) and ZonedUp results when `--zone-file` is supplied.
+- RRSIG expiry inventory from the zone file, or from the live queried RRset when no zone file is supplied.
+- Delegation NS set, apex NS agreement across delegated servers, per-server SOA serials and zone-file serial comparison.
+- ZONEMD tuples and validity from ZonedUp, or `not_present`.
+- TLSA and SSHFP records from the zone file or live owner queries; target certificate or SSH host-key matching is marked `not_checked` in v0.1.
+- Per-resolver status, AD, RRSIG algorithms, EDE and policy class differences for one query name.
+
+Limits in v0.1: root-to-child chain verification is left to Chain-ganger and is listed under `Not checked`; ZONEMD needs a complete signed zone file; target matching for TLSA/SSHFP is not performed. Exit status is 0 when the summary has no issues and 1 otherwise.
+
 ## Helper tools
 
 | Path | Purpose |

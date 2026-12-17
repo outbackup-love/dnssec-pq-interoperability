@@ -230,3 +230,15 @@ python3 tests/live-nxname-checks.py --report ./nxname.txt
 ```
 
 See `docs/TEST-ZONES.md` for the live zones and `docs/TESTING.md` for counts.
+
+## Operator report
+
+```sh
+python3 tests/test-operator-report.py --work-dir ./work/operator-report
+python3 Operator-Report nineteen.postquantum.love \
+  --zone-file evidence/alg19-draft07-cutover-20261217/after-nineteen-draft07.signed \
+  --mtl-draft 07 --work-dir ./work/report \
+  --out-json ./work/report/report.json --out-md ./work/report/report.md
+```
+
+The report prints a summary line; open the Markdown or JSON for sections. Add `--at-time 20261220000000` for deterministic expiry checks. Without `--zone-file` the report still checks live DS, DNSKEY, NS, SOA and resolver observations and marks offline sections `Not checked`.

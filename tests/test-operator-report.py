@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Offline checks for Operator-Report v0.1 using the committed algorithm-19 vector.
+
+A fake `dig` serves DS, NS, SOA, DNSKEY, A and RRSIG answers from the fixture
+through PATH. The report runs Assay and ZonedUp against the signed zone file.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
+REPORT = os.path.join(REPO, 'Operator-Report')
+VECTORS = os.path.join(REPO, 'fixtures', 'vectors')
+SIGNED = os.path.join(VECTORS, 'vector.test.alg19.signed')
+DS_FILE = os.path.join(VECTORS, 'vector.test.alg19.ds')
+
+
+def fail(msg):
+    raise AssertionError(msg)
+
+
+def install_fake_dig(td):
+    bin_dir = os.path.join(td, 'bin')
+    os.makedirs(bin_dir, exist_ok=True)
+    script = r'''#!/usr/bin/env python3
+import json, os, sys
+args = sys.argv[1:]
+server = None
+rest = []
+i = 0
+while i < len(args):
+    a = args[i]
+    if a.startswith('@'):
+        server = a[1:].lower()
+    elif a == '-p':
+        i += 1
+    elif a.startswith('+'):
+        pass
+    else:
+        rest.append(a)
+    i += 1
+if len(rest) < 2:
+    sys.exit(1)
+name = rest[-2].lower().rstrip('.') + '.'
+rtype = rest[-1].upper()
+key = name + '|' + rtype
+d = json.load(open(os.environ['FAKE_DIG_MAP']))
+entry = d.get(key, {'status': 'NODATA', 'flags': [], 'answers': []})
+status = entry.get('status', 'NOERROR')
+flags = entry.get('flags', [])
+print(';; ->>HEADER<<- opcode: QUERY, status: %s, id: 1' % status)
+print(';; flags: %s; QUERY: 1, ANSWER: %d, AUTHORITY: 0, ADDITIONAL: 1' %
+      (' '.join(flags), len(entry.get('answers', []))))
+print()
+print(';; QUESTION SECTION:')
+print(';%s IN %s' % (name, rtype))
+print()
+if entry.get('answers'):
+    print(';; ANSWER SECTION:')
+    for line in entry['answers']:
+        print(line)
+    print()
+'''
+    path = os.path.join(bin_dir, 'dig')
+    open(path, 'w').write(script)
+    os.chmod(path, 0o755)
+    return bin_dir
+
+
+def build_map(signed_path, ds_path):
+    recs = {}
+    for raw in open(signed_path):
+        line = raw.rstrip('\n')
+        if not line.strip():
+            continue
+        p = line.split()
+        owner = p[0].lower()
+        rtype = p[3].upper()
+        if rtype == 'RRSIG':
+            rtype = 'RRSIG:' + p[4].upper()
+        recs.setdefault((owner, rtype), []).append(line)
+    ds_line = open(ds_path).read().strip()
+    dparts = ds_line.split()
+    if not dparts[1].isdigit():
+        ds_line = ' '.join(dparts[:1] + ['300'] + dparts[1:])
+    m = {}
+    for (owner, rtype), lines in recs.items():
+        if rtype.startswith('RRSIG:'):
+            covered = rtype.split(':', 1)[1]
+            # RRSIG answers accompany the covered RRset, not a separate query.
+            m.setdefault(owner + '|' + covered, {'status': 'NOERROR',
+                        'flags': ['qr', 'aa', 'rd', 'ra', 'ad'], 'answers': []})
+            m[owner + '|' + covered]['answers'].extend(lines)
+        else:
+            m[owner + '|' + rtype] = {'status': 'NOERROR',
+                    'flags': ['qr', 'aa', 'rd', 'ra', 'ad'], 'answers': lines}
+    # The fixture's NS/SOA/DNSKEY/A are at vector.test. and www.vector.test.
+    m['vector.test.|DS'] = {'status': 'NOERROR',
+                            'flags': ['qr', 'rd', 'ra', 'ad'],
+                            'answers': [ds_line]}
+    return m
+
+
+def run_report(bin_dir, map_path, work_dir, *extra):
+    env = dict(os.environ)
+    env['PATH'] = bin_dir + os.pathsep + env.get('PATH', '')
+    env['FAKE_DIG_MAP'] = map_path
+    out_json = os.path.join(work_dir, 'report.json')
+    out_md = os.path.join(work_dir, 'report.md')
+    cmd = [sys.executable, REPORT, 'vector.test',
+           '--work-dir', os.path.join(work_dir, 'work'),
+           '--out-json', out_json, '--out-md', out_md,
+           '--at-time', '20261220000000'] + list(extra)
+    p = subprocess.run(cmd, capture_output=True, text=True, env=env)
+    return p, out_json, out_md
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--work-dir', required=True)
+    args = ap.parse_args()
+    os.makedirs(args.work_dir, exist_ok=True)
+    checks = 0
+    with tempfile.TemporaryDirectory(prefix='operator-report-', dir=args.work_dir) as td:
+        bin_dir = install_fake_dig(td)
+        good_map = build_map(SIGNED, DS_FILE)
+        map_path = os.path.join(td, 'good.json')
+        open(map_path, 'w').write(json.dumps(good_map))
+        work = os.path.join(td, 'good')
+        os.makedirs(work)
+        p, jpath, mpath = run_report(bin_dir, map_path, work, '--zone-file', SIGNED)
+        if p.returncode != 0:
+            fail('good report failed:\n%s\n%s' % (p.stdout, p.stderr))
+        doc = json.load(open(jpath))
+        if not doc['summary']['ok'] or doc['summary']['issues']:
+            fail('good report issues: %s' % doc['summary'])
+        if not doc['parent']['ds_records'] or not doc['parent']['ds_records'][0]['matches_served_key']:
+            fail('DS did not match served key: %s' % doc['parent'])
+        keys = doc['dnskeys']['records']
+        if not any(k['role'] == 'KSK' and k['matched_by_ds'] for k in keys):
+            fail('KSK not marked DS-matched: %s' % keys)
+        if not doc['dnssec']['assay'].get('ok'):
+            fail('Assay not ok: %s' % doc['dnssec'])
+        if not doc['signatures'].get('checked') or doc['signatures']['expired_count'] != 0:
+            fail('signature inventory bad: %s' % doc['signatures'])
+        if doc['signatures']['earliest_expiration_utc'] != '2027-01-14T00:00:00Z':
+            fail('unexpected earliest expiry: %s' % doc['signatures'])
+        if not doc['nameservers']['consistent'] or not doc['nameservers']['serial_consistent']:
+            fail('nameserver/serial consistency bad: %s' % doc['nameservers'])
+        if doc['zonemd'].get('status') != 'not_present':
+            fail('fixture ZONEMD status should be not_present: %s' % doc['zonemd'])
+        if not doc['resolvers']['consistent']:
+            fail('resolver classes unexpected: %s' % doc['resolvers'])
+        if not any('Chain-ganger' in x for x in doc['summary']['not_checked']):
+            fail('missing chain not_checked note: %s' % doc['summary'])
+        md = open(mpath).read()
+        if 'Parent DS and DNSKEY correspondence' not in md or 'Signature expiry' not in md:
+            fail('markdown missing sections')
+        checks += 4
+
+        # A deliberately wrong DS digest must fail.
+        bad_map = json.loads(json.dumps(good_map))
+        bad_line = bad_map['vector.test.|DS']['answers'][0]
+        parts = bad_line.split()
+        parts[-1] = parts[-1][:-1] + ('0' if parts[-1][-1] != '0' else '1')
+        bad_map['vector.test.|DS']['answers'][0] = ' '.join(parts)
+        bad_path = os.path.join(td, 'bad.json')
+        open(bad_path, 'w').write(json.dumps(bad_map))
+        work2 = os.path.join(td, 'bad')
+        os.makedirs(work2)
+        p2, j2, _ = run_report(bin_dir, bad_path, work2, '--zone-file', SIGNED)
+        if p2.returncode != 1:
+            fail('bad DS report should exit 1, got %s\n%s' % (p2.returncode, p2.stdout))
+        d2 = json.load(open(j2))
+        if d2['parent']['ds_records'][0]['matches_served_key']:
+            fail('bad DS was marked matched')
+        if not any('does not match any served zone key' in x for x in d2['summary']['issues']):
+            fail('bad DS issue missing: %s' % d2['summary']['issues'])
+        checks += 2
+
+        # Live-only mode with no zone file still reports DS/DNSKEY/NS/SOA/resolvers and a live expiry.
+        work3 = os.path.join(td, 'live')
+        os.makedirs(work3)
+        p3, j3, _ = run_report(bin_dir, map_path, work3)
+        if p3.returncode != 0:
+            fail('live-only report failed:\n%s\n%s' % (p3.stdout, p3.stderr))
+        d3 = json.load(open(j3))
+        if not d3['signatures'].get('checked') or d3['signatures'].get('source') != 'live-query (www.vector.test.)':
+            fail('live-only signature fallback bad: %s' % d3['signatures'])
+        if not any('offline cryptographic validity' in x for x in d3['summary']['not_checked']):
+            fail('live-only not_checked missing: %s' % d3['summary'])
+        checks += 2
+
+    print(f'PASS {checks} checks')
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except AssertionError as exc:
+        print('FAIL:', exc)
+        sys.exit(1)
