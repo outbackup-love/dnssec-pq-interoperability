@@ -142,12 +142,18 @@ The module exports `TYPE_CODES`, `META_TYPES`, `RDATA_TYPES`, `rdata_wire(type, 
 ```sh
 python3 Operator-Report zone.example --zone-file zone.signed \
   [--inventory records.json ...] \
-  [--resolver cloudflare=1.1.1.1 ...] [--parent-server 198.51.100.1] \
-  [--tlsa-owner _443._tcp.zone.example] [--sshfp-owner host.zone.example] \
+  [--resolver cloudflare=1.1.1.1 ...] [--resolver cloudflare=[2606:4700:4700::1111]] \
+  [--parent-server 198.51.100.1] \
+  [--tlsa-owner _443._tcp.zone.example] \
+  [--smimea-email user@zone.example] [--smimea-owner HASH._smimecert.zone.example] \
+  [--sshfp-owner host.zone.example] \
   [--query www] [--dig dig] [--work-dir ./work/report] \
   [--out-json report.json] [--out-md report.md] \
   [--at-time YYYYMMDDHHMMSS] [--require-algorithms 13,19] [--mtl-draft 05|07]
 ```
+
+Resolver and parent-server endpoints accept `NAME=SERVER[:PORT]`, `NAME=[IPv6]:PORT`,
+or a bare IPv4/IPv6 server address.
 
 Report sections:
 
@@ -158,10 +164,10 @@ Report sections:
 - Delegation NS set, apex NS agreement across delegated servers, per-server SOA serials and zone-file serial comparison.
 - ZONEMD tuples and validity from ZonedUp, or `not_present`.
 - Record inventory: every non-RRSIG record in the zone file and/or `--inventory` JSON is queried at every delegated nameserver. Each record reports `served_by`, `missing_from`, `unanswered_by`, `served_count` and `nameserver_count`. Missing records and nameservers that do not answer are issues. `--inventory` accepts the ClouDNS/Porkbun-style records list or an object with a `records` list (`name`, `type`, `content`).
-- TLSA and SSHFP records from the zone file and/or explicit `--tlsa-owner`/`--sshfp-owner` requests, queried at every delegated nameserver. An explicit owner with no record is an issue; partial service and RDATA differences are reported with counts. DNSSEC validation for explicit live owners comes from the resolver query; target certificate or SSH host-key matching is marked `not_checked` in v0.2.
+- TLSA, SMIMEA and SSHFP records from the zone file and/or explicit `--tlsa-owner`, `--smimea-owner`, `--smimea-email` and `--sshfp-owner` requests, queried at every delegated nameserver. `--smimea-email` applies RFC 8162: SHA-256 of the lowercased local-part truncated to 28 octets in hex, then `_smimecert.<domain>`. An explicit owner with no record is an issue; partial service and RDATA differences are reported with counts. DNSSEC validation for explicit live owners comes from the resolver query; target certificate or SSH host-key matching is marked `not_checked` in v0.3.
 - Per-resolver status, AD, RRSIG algorithms, EDE and policy class differences for one query name.
 
-Limits in v0.2: root-to-child chain verification is left to Chain-ganger and is listed under `Not checked`; ZONEMD needs a complete signed zone file; target matching for TLSA/SSHFP is not performed; RRSIG records are excluded from inventory comparison because Assay verifies signatures. Exit status is 0 when the summary has no issues and 1 otherwise.
+Limits in v0.3: root-to-child chain verification is left to Chain-ganger and is listed under `Not checked`; ZONEMD needs a complete signed zone file; target matching for TLSA/SMIMEA/SSHFP is not performed; RRSIG records are excluded from inventory comparison because Assay verifies signatures. Exit status is 0 when the summary has no issues and 1 otherwise.
 
 ## Helper tools
 
@@ -175,6 +181,7 @@ Limits in v0.2: root-to-child chain verification is left to Chain-ganger and is 
 | `tools/to-nsd-generic.py` | Convert non-structural RRsets to RFC 3597 generic presentation for NSD 4.10.1, preserving signed wire RDATA. |
 | `tools/compact-auth-server.py` | Authoritative RFC 9824 NSEC compact-denial responder with on-demand ZSK signing; explicit NXNAME queries return FORMERR. |
 | `tools/resolver-matrix.py` | Query the public zone list through configured resolvers and write JSON and Markdown. |
+| `tools/dhcid.py` | Compute RFC 4701 DHCID RDATA from a DHCP client-id/DUID, read a dnsmasq IPv4/IPv6 lease file, and print base64 or JSON. |
 | `tools/monitor-draft07-zone.py` | Check `draft07.postquantum.love` primary/NS-Global serial parity, algorithm-19 RRSIG lifetime, parent DS and optional draft 07 resolver AD. |
 | `tools/rollover-lab/`, `tools/rollover/` | Rollover fixture generator/validator and lab/live controllers. |
 | `tools/ldns-ladder-cache-test.py` | Reproduce the mtl-mode-ldns ladder-cache ordering behaviour. |

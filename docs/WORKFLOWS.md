@@ -254,3 +254,23 @@ python3 Operator-Report outbackup.love \
 ```
 
 Each inventory record shows `served_count/nameserver_count`; a record missing from any nameserver or an explicit owner with no record exits 1.
+
+Check SMIMEA for an email address and use an IPv6 resolver:
+
+```sh
+python3 Operator-Report thirteen.sk8scott.love --zone-file thirteen.signed \
+  --smimea-email showme@thirteen.sk8scott.love \
+  --resolver 'cloudflare=[2606:4700:4700::1111]' \
+  --work-dir ./work/report --out-json ./work/report/report.json --out-md ./work/report/report.md
+```
+
+Compute a DHCID value from a DHCP lease:
+
+```sh
+python3 tools/dhcid.py --lease-file ./work/dhcp.leases --family 4 \
+  --fqdn client.example.love --json
+python3 tools/dhcid.py --client-id 01:07:08:09:0a:0b:0c --fqdn chi.example.com. \
+  --identifier-kind option
+```
+
+Expected second command output: `AAEBOSD+XR3Os/0LozeXVqcNc7FwCfQdWL3b/NaiUDlW2No=`.

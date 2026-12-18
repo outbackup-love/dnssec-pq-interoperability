@@ -5,6 +5,7 @@ A fake `dig` serves DS, NS, SOA, DNSKEY, A and RRSIG answers from the fixture
 through PATH. The report runs Assay and ZonedUp against the signed zone file.
 """
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -246,16 +247,25 @@ def main():
             'status': 'NOERROR',
             'flags': ['qr', 'aa', 'rd', 'ra', 'ad'],
             'answers': ['kenzie.vector.test.\t300\tIN\tSSHFP\t4 2 ' + 'AB' * 32]}
+        smimea_owner = (hashlib.sha256(b'showme').digest()[:28].hex()
+                        + '._smimecert.vector.test.')
+        live_map[smimea_owner + '|SMIMEA'] = {
+            'status': 'NOERROR',
+            'flags': ['qr', 'aa', 'rd', 'ra', 'ad'],
+            'answers': [smimea_owner + '\t300\tIN\tSMIMEA\t3 1 1 ' + 'CD' * 32]}
         two_path = os.path.join(td, 'two-ns.json')
         open(two_path, 'w').write(json.dumps(live_map))
         work6 = os.path.join(td, 'owner-two-ns')
         os.makedirs(work6)
         p6, j6, _ = run_report(bin_dir, two_path, work6,
-                               '--sshfp-owner', 'kenzie.vector.test')
+                               '--sshfp-owner', 'kenzie.vector.test',
+                               '--smimea-email', 'showme@vector.test',
+                               '--resolver', 'cloudflare=[2606:4700:4700::1111]')
         if p6.returncode != 0:
             fail('served explicit owner failed:\n%s\n%s' % (p6.stdout, p6.stderr))
         d6 = json.load(open(j6))
-        req = d6['service_auth']['requests'][0]
+        reqs = {r['type']: r for r in d6['service_auth']['requests']}
+        req = reqs['SSHFP']
         if req['status'] != 'ok' or req['records_found'] != 1 or req['nameserver_count'] != 2:
             fail('two-NS request bad: %s' % req)
         entry = d6['service_auth']['sshfp'][0]
@@ -263,7 +273,29 @@ def main():
                 or sorted(entry['served_by']) != ['ns1.vector.test', 'ns2.vector.test']
                 or entry['missing_from']):
             fail('two-NS served_by wrong: %s' % entry)
-        checks += 4
+        sreq = reqs['SMIMEA']
+        if sreq['owner'] != smimea_owner or sreq['status'] != 'ok' or sreq['records_found'] != 1:
+            fail('SMIMEA email request bad: %s' % sreq)
+        sentry = d6['service_auth']['smimea'][0]
+        if (sentry['type'] != 'SMIMEA' or sentry['served_count'] != 2
+                or sentry['nameserver_count'] != 2 or not sentry['dnssec_verified']):
+            fail('SMIMEA service auth bad: %s' % sentry)
+        if d6['inputs']['resolvers'][0]['server'] != '2606:4700:4700::1111':
+            fail('IPv6 resolver parse bad: %s' % d6['inputs']['resolvers'])
+        checks += 8
+
+        # Explicit SMIMEA owner missing must fail.
+        work7 = os.path.join(td, 'smimea-missing')
+        os.makedirs(work7)
+        p7, j7, _ = run_report(bin_dir, map_path, work7,
+                               '--smimea-email', 'absent@vector.test')
+        if p7.returncode != 1:
+            fail('missing SMIMEA email should exit 1, got %s\n%s' % (p7.returncode, p7.stdout))
+        d7 = json.load(open(j7))
+        if not any('requested SMIMEA owner' in x and 'not served by any nameserver' in x
+                   for x in d7['summary']['issues']):
+            fail('missing SMIMEA issue absent: %s' % d7['summary']['issues'])
+        checks += 2
 
     print(f'PASS {checks} checks')
 

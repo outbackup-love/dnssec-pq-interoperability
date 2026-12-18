@@ -10,8 +10,12 @@ v0.2 adds full record-inventory comparison against every delegated nameserver
 all authoritative nameservers for TLSA/SSHFP owners, and fails explicit owner
 requests when the record is missing.
 
-Full root-to-child chain verification remains in Chain-ganger. TLSA/SSHFP
-checks cover DNS records and DNSSEC validity; target certificate or SSH
+v0.3 adds SMIMEA checks (zone file and --smimea-owner/--smimea-email, RFC 8162
+owner hash), service-auth coverage for SMIMEA, and bracketed or raw IPv6
+resolver endpoints.
+
+Full root-to-child chain verification remains in Chain-ganger. TLSA/SMIMEA/
+SSHFP checks cover DNS records and DNSSEC validity; target certificate or SSH
 host-key matching is reported as not checked.
 """
 import argparse
@@ -41,12 +45,19 @@ _sm2_spec = importlib.util.spec_from_loader(
     'sm2', importlib.machinery.SourceFileLoader('sm2', os.path.join(HERE, 'sm2.py')))
 _sm2 = importlib.util.module_from_spec(_sm2_spec)
 _sm2_spec.loader.exec_module(_sm2)
+_zc_spec = importlib.util.spec_from_loader(
+    'zone_codecs', importlib.machinery.SourceFileLoader('zone_codecs', os.path.join(HERE, 'Zone-Codecs')))
+_zone_codecs = importlib.util.module_from_spec(_zc_spec)
+_zc_spec.loader.exec_module(_zone_codecs)
+TYPE_BY_CODE = _zone_codecs.CODE_TYPES
+TYPE_CODES = _zone_codecs.TYPE_CODES
 
 ALG_NAMES = {
     7: 'RSASHA1', 8: 'RSASHA256', 10: 'RSASHA512', 13: 'ECDSAP256SHA256',
     14: 'ECDSAP384SHA384', 15: 'ED25519', 16: 'ED448', 17: 'SM2SM3',
     18: 'MLDSA44', 19: 'MTL-MLDSA44', 23: 'ECC-GOST12',
 }
+CERT_ALG_NAMES = {v.upper(): k for k, v in ALG_NAMES.items()}
 DS_DIGEST_NAMES = {
     1: 'SHA-1', 2: 'SHA-256', 4: 'SHA-384',
     5: 'GOST-R-34.11-2012', 6: 'SM3',
@@ -102,13 +113,39 @@ def fqdn(name, apex):
     return name.lower() + '.' + apex
 
 
+def canonical_type(name):
+    t = name.strip().upper()
+    if t.startswith('TYPE') and t[4:].isdigit():
+        return TYPE_BY_CODE.get(int(t[4:]), t)
+    return t
+
+
+def strip_zone_comment(line):
+    out, quoted, esc = [], False, False
+    for ch in line:
+        if esc:
+            out.append(ch)
+            esc = False
+        elif ch == '\\':
+            out.append(ch)
+            esc = True
+        elif ch == '"':
+            quoted = not quoted
+            out.append(ch)
+        elif ch == ';' and not quoted:
+            break
+        else:
+            out.append(ch)
+    return ''.join(out)
+
+
 def parse_zone_lines(path, apex):
     records = []
     for lineno, raw in enumerate(open(path), 1):
-        line = raw.split(';', 1)[0].strip()
+        line = strip_zone_comment(raw).strip()
         if not line or line.startswith('$'):
             continue
-        p = line.split()
+        p = _zone_codecs.tokenize_zone_line(line)
         if len(p) < 4:
             continue
         try:
@@ -119,7 +156,7 @@ def parse_zone_lines(path, apex):
             'lineno': lineno,
             'owner': fqdn(p[0], apex),
             'ttl': ttl,
-            'type': p[3].upper(),
+            'type': canonical_type(p[3]),
             'rdata': p[4:],
         })
     return records
@@ -178,24 +215,32 @@ def dig_meta(text):
     return status, flags, ede
 
 
-def parse_rr_lines(text):
+def parse_rr_lines(text, include_authority=False):
     out = []
-    inside = False
+    section = None
     for line in text.splitlines():
         if line.startswith(';; ANSWER SECTION:'):
-            inside = True
+            section = 'answer'
             continue
-        if inside and (not line.strip() or line.startswith(';;')):
-            break
-        if not inside or line.startswith(';'):
+        if line.startswith(';; AUTHORITY SECTION:'):
+            section = 'authority' if include_authority else None
             continue
-        p = line.split()
+        if line.startswith(';;'):
+            if section and (line.strip() == ';;' or 'SECTION:' in line):
+                section = None
+            continue
+        if section not in ('answer', 'authority') or line.startswith(';'):
+            continue
+        if not line.strip():
+            section = None
+            continue
+        p = _zone_codecs.tokenize_zone_line(line)
         if len(p) < 4:
             continue
         owner = p[0].lower()
         if not owner.endswith('.'):
             owner += '.'
-        out.append({'owner': owner, 'ttl': p[1], 'type': p[3].upper(), 'rdata': p[4:]})
+        out.append({'owner': owner, 'ttl': p[1], 'type': canonical_type(p[3]), 'rdata': p[4:]})
     return out
 
 
@@ -289,6 +334,48 @@ def normalise_rdata(rtype, value):
     return ' '.join(text.lower().split())
 
 
+def canonical_rdata(rtype, tokens, origin=None):
+    """Comparable wire form for presentation or RFC 3597 generic RDATA."""
+    rtype = canonical_type(rtype)
+    tokens = list(tokens)
+    if tokens and tokens[0].lstrip('\\') == '#':
+        hexdata = ''.join(tokens[2:]).lower() if len(tokens) >= 3 else ''
+        return 'wire:' + hexdata
+    try:
+        if rtype in ('DS', 'CDS', 'DNSKEY', 'CDNSKEY', 'TLSA', 'SMIMEA'):
+            if len(tokens) > 3:
+                tokens = tokens[:3] + [''.join(tokens[3:])]
+        elif rtype == 'SSHFP':
+            if len(tokens) > 2:
+                tokens = tokens[:2] + [''.join(tokens[2:])]
+        elif rtype == 'CERT':
+            if len(tokens) > 3:
+                alg = tokens[2]
+                if not alg.isdigit():
+                    tokens[2] = str(CERT_ALG_NAMES.get(alg.upper(), alg))
+                tokens = tokens[:3] + [''.join(tokens[3:])]
+        elif rtype == 'ZONEMD':
+            if len(tokens) > 3:
+                tokens = tokens[:3] + [''.join(tokens[3:])]
+        elif rtype == 'OPENPGPKEY':
+            tokens = [''.join(tokens)]
+        elif rtype in ('NSEC', 'NSEC3'):
+            start = 1 if rtype == 'NSEC' else 5
+            tokens = tokens[:start] + [canonical_type(t) for t in tokens[start:]]
+        wire = _zone_codecs.rdata_wire(rtype, tokens, origin=origin)
+        return 'wire:' + wire.hex().lower()
+    except Exception:
+        return 'text:' + normalise_rdata(rtype, ' '.join(tokens))
+
+
+def inventory_rdata(rtype, text, origin=None):
+    try:
+        tokens = _zone_codecs.tokenize_zone_line('x 0 IN %s %s' % (rtype, text))[4:]
+    except Exception:
+        tokens = text.split()
+    return canonical_rdata(rtype, tokens, origin=origin)
+
+
 def inventory_owner(name, zone, apex):
     n = name.strip().lower()
     if n == '@':
@@ -308,34 +395,44 @@ def load_inventory(path, zone, apex):
     out = []
     for rec in recs:
         name = rec.get('name') or rec.get('owner')
-        rtype = (rec.get('type') or '').upper()
+        rtype = canonical_type(rec.get('type') or '')
         content = rec.get('content') or rec.get('rdata')
         if not name or not rtype or content is None:
             continue
         if isinstance(content, list):
             content = ' '.join(content)
         owner = inventory_owner(name, zone, apex)
-        norm = normalise_rdata(rtype, content)
-        out.append({'owner': owner, 'type': rtype, 'rdata': norm,
+        out.append({'owner': owner, 'type': rtype, 'rdata': content,
+                    '_rdata_norm': inventory_rdata(rtype, content, origin=apex),
                     'sources': ['inventory']})
     return out
 
 
-def expected_from_zone(zone_records):
+def expected_from_zone(zone_records, apex):
+    zone_cuts = set()
+    for rec in zone_records:
+        if rec['type'] == 'NS' and any(r['owner'] == rec['owner'] and r['type'] == 'DS'
+                                       for r in zone_records):
+            zone_cuts.add(rec['owner'])
     out = []
     for rec in zone_records:
         if rec['type'] == 'RRSIG':
             continue
-        norm = normalise_rdata(rec['type'], ' '.join(rec['rdata']))
-        out.append({'owner': rec['owner'], 'type': rec['type'], 'rdata': norm,
-                    'sources': ['zone-file']})
+        # NSEC records at zone cuts are not returned by direct queries; the
+        # delegation NS/DS records themselves are checked.
+        if rec['type'] == 'NSEC' and rec['owner'] in zone_cuts:
+            continue
+        norm = canonical_rdata(rec['type'], rec['rdata'], origin=apex)
+        out.append({'owner': rec['owner'], 'type': rec['type'],
+                    'rdata': ' '.join(rec['rdata']),
+                    '_rdata_norm': norm, 'sources': ['zone-file']})
     return out
 
 
 def merge_inventory(entries):
     merged = {}
     for e in entries:
-        key = (e['owner'], e['type'], e['rdata'])
+        key = (e['owner'], e['type'], e['_rdata_norm'])
         if key not in merged:
             merged[key] = dict(e)
             merged[key]['sources'] = list(e.get('sources', []))
@@ -357,11 +454,12 @@ def run_inventory_check(entries, nameservers, dig_bin):
 
     def query_one(task):
         ns, owner, rtype = task
-        text, meta = dig_query(dig_bin, ns, ns, 53, owner, rtype, dnssec=False, tcp=False)
+        qtype = ('TYPE%d' % TYPE_CODES[rtype]) if rtype in ('DELEG', 'DELEGPARAM') else rtype
+        text, meta = dig_query(dig_bin, ns, ns, 53, owner, qtype, dnssec=False, tcp=False)
         vals = set()
-        for r in parse_rr_lines(text):
-            if r['type'] == rtype:
-                vals.add(normalise_rdata(rtype, ' '.join(r['rdata'])))
+        for r in parse_rr_lines(text, include_authority=True):
+            if r['type'] == rtype and r['owner'] == owner.lower():
+                vals.add(canonical_rdata(rtype, r['rdata']))
         return (owner, rtype, ns), vals, meta['status']
 
     served = {}
@@ -384,7 +482,7 @@ def run_inventory_check(entries, nameservers, dig_bin):
             status = statuses.get(key)
             if status not in ('NOERROR', 'NXDOMAIN'):
                 unanswered_by.append(ns)
-            elif e['rdata'] in vals:
+            elif e['_rdata_norm'] in vals:
                 served_by.append(ns)
             else:
                 missing_from.append(ns)
@@ -398,6 +496,7 @@ def run_inventory_check(entries, nameservers, dig_bin):
             status = 'unanswered'
         out.append({
             'owner': e['owner'], 'type': e['type'], 'rdata': e['rdata'],
+            '_rdata_norm': e['_rdata_norm'],
             'sources': e.get('sources', []),
             'served_by': served_by, 'missing_from': missing_from,
             'unanswered_by': unanswered_by,
@@ -448,10 +547,28 @@ def parse_resolver(spec):
     else:
         name, endpoint = spec, spec
     host, port = endpoint, 53
-    if endpoint.count(':') == 1 and not endpoint.startswith('['):
+    if endpoint.startswith('['):
+        m = re.match(r'^\[([^\]]+)\](?::(\d+))?$', endpoint)
+        if not m:
+            raise SystemExit('bad resolver endpoint: %r' % endpoint)
+        host = m.group(1)
+        if m.group(2):
+            port = int(m.group(2))
+    elif endpoint.count(':') == 1:
         host, port_s = endpoint.split(':', 1)
         port = int(port_s)
     return {'name': name, 'server': host, 'port': port}
+
+
+def smimea_owner(email):
+    """RFC 8162 hashed owner for an SMIMEA email address."""
+    if '@' not in email:
+        raise SystemExit('SMIMEA email must contain @: %r' % email)
+    local, domain = email.rsplit('@', 1)
+    if not local or not domain:
+        raise SystemExit('SMIMEA email has empty local or domain part: %r' % email)
+    h = hashlib.sha256(local.lower().encode('utf-8')).digest()[:28].hex()
+    return '%s._smimecert.%s.' % (h, domain.rstrip('.').lower())
 
 
 def ds_query(endpoint, zone, dig_bin):
@@ -658,15 +775,15 @@ def run_zonemd(zone_file, work_dir):
 def service_auth_entry(owner, rtype, rdata, dnssec_verified, served_by, missing_from,
                        nameserver_count, unanswered_by=None):
     unanswered_by = unanswered_by or []
-    norm = normalise_rdata(rtype, ' '.join(rdata))
+    norm = canonical_rdata(rtype, rdata)
     status = 'ok'
     if missing_from:
         status = 'missing'
     elif unanswered_by:
         status = 'unanswered'
-    if rtype == 'TLSA' and len(rdata) >= 4:
+    if rtype in ('TLSA', 'SMIMEA') and len(rdata) >= 4:
         return {
-            'owner': owner, 'type': 'TLSA', 'usage': int(rdata[0]),
+            'owner': owner, 'type': rtype, 'usage': int(rdata[0]),
             'selector': int(rdata[1]), 'matching_type': int(rdata[2]),
             'association_data': ''.join(rdata[3:]).upper(),
             'dnssec_verified': dnssec_verified, 'target_match': 'not_checked',
@@ -692,10 +809,10 @@ def service_auth_entry(owner, rtype, rdata, dnssec_verified, served_by, missing_
 
 
 def service_auth_from_zone(zone_records, assay_ok, nameservers):
-    tlsa, sshfp = [], []
+    tlsa, smimea, sshfp = [], [], []
     for r in zone_records:
         rtype = r['type']
-        if rtype not in ('TLSA', 'SSHFP'):
+        if rtype not in ('TLSA', 'SMIMEA', 'SSHFP'):
             continue
         result = service_auth_entry(
             r['owner'], rtype, r['rdata'], assay_ok, [], list(nameservers),
@@ -704,18 +821,22 @@ def service_auth_from_zone(zone_records, assay_ok, nameservers):
             continue
         if rtype == 'TLSA':
             tlsa.append(result)
+        elif rtype == 'SMIMEA':
+            smimea.append(result)
         else:
             sshfp.append(result)
-    return {'checked': bool(tlsa or sshfp), 'source': 'zone-file',
-            'tlsa': tlsa, 'sshfp': sshfp, 'requests': []}
+    return {'checked': bool(tlsa or smimea or sshfp), 'source': 'zone-file',
+            'tlsa': tlsa, 'smimea': smimea, 'sshfp': sshfp, 'requests': []}
 
 
 def attach_inventory_to_service_auth(service_auth, inventory):
     lookup = {}
     if inventory.get('checked'):
         for rec in inventory.get('records', []):
-            lookup.setdefault((rec['owner'], rec['type'], rec['rdata']), rec)
-    for r in service_auth.get('tlsa', []) + service_auth.get('sshfp', []):
+            lookup.setdefault((rec['owner'], rec['type'], rec.get('_rdata_norm', rec['rdata'])), rec)
+    groups = (service_auth.get('tlsa', []) + service_auth.get('smimea', [])
+              + service_auth.get('sshfp', []))
+    for r in groups:
         key = (r['owner'], r['type'], r['rdata_normalised'])
         rec = lookup.get(key)
         if rec:
@@ -739,14 +860,14 @@ def service_auth_from_live_all(owner, rtype, nameservers, resolver_ep, dig_bin):
         recs = []
         for r in parse_rr_lines(text):
             if r['type'] == rtype:
-                norm = normalise_rdata(rtype, ' '.join(r['rdata']))
+                norm = canonical_rdata(rtype, r['rdata'])
                 recs.append((norm, r['rdata']))
         per_ns[ns] = (recs, meta['status'])
     resolver_text, resolver_meta = dig_query(
         dig_bin, resolver_ep['server'], resolver_ep['name'], resolver_ep['port'],
         owner, rtype, dnssec=True)
     resolver_recs = [r for r in parse_rr_lines(resolver_text) if r['type'] == rtype]
-    resolver_norms = {normalise_rdata(rtype, ' '.join(r['rdata'])) for r in resolver_recs}
+    resolver_norms = {canonical_rdata(rtype, r['rdata']) for r in resolver_recs}
     all_norms = sorted({norm for recs, _ in per_ns.values() for norm, _ in recs})
     entries = []
     for norm in all_norms:
@@ -783,11 +904,15 @@ def service_auth_from_live_all(owner, rtype, nameservers, resolver_ep, dig_bin):
 
 
 def service_auth_live_merge(service_auth, nameservers, resolver_ep, dig_bin,
-                            tlsa_owners, sshfp_owners):
+                            tlsa_owners, sshfp_owners, smimea_owners=None):
+    smimea_owners = smimea_owners or []
     requests = service_auth.setdefault('requests', [])
-    seen = {(e['owner'], e['type'], e['rdata_normalised'])
-            for e in service_auth.get('tlsa', []) + service_auth.get('sshfp', [])}
-    for rtype, owners in (('TLSA', tlsa_owners), ('SSHFP', sshfp_owners)):
+    groups = (service_auth.get('tlsa', []) + service_auth.get('smimea', [])
+              + service_auth.get('sshfp', []))
+    seen = {(e['owner'], e['type'], e['rdata_normalised']) for e in groups}
+    for rtype, owners, key_name in (('TLSA', tlsa_owners, 'tlsa'),
+                                    ('SMIMEA', smimea_owners, 'smimea'),
+                                    ('SSHFP', sshfp_owners, 'sshfp')):
         for owner in owners:
             req, entries = service_auth_from_live_all(
                 owner, rtype, nameservers, resolver_ep, dig_bin)
@@ -797,11 +922,9 @@ def service_auth_live_merge(service_auth, nameservers, resolver_ep, dig_bin,
                 if key in seen:
                     continue
                 seen.add(key)
-                if rtype == 'TLSA':
-                    service_auth.setdefault('tlsa', []).append(e)
-                else:
-                    service_auth.setdefault('sshfp', []).append(e)
-    service_auth['checked'] = bool(service_auth.get('tlsa') or service_auth.get('sshfp'))
+                service_auth.setdefault(key_name, []).append(e)
+    service_auth['checked'] = bool(
+        service_auth.get('tlsa') or service_auth.get('smimea') or service_auth.get('sshfp'))
     service_auth['source'] = 'zone-file+live' if service_auth.get('source') == 'zone-file' else 'live-query'
     return service_auth
 
@@ -881,7 +1004,7 @@ def build_markdown(doc):
             lines.append(f'- {f}')
     else:
         lines.append('Assay not run: supply --zone-file for offline cryptographic verification.')
-    lines.append('Root-to-child chain verification: not checked in v0.2; run Chain-ganger.')
+    lines.append('Root-to-child chain verification: not checked in v0.3; run Chain-ganger.')
     lines += ['', '## Signature expiry', '']
     sg = doc['signatures']
     if sg.get('checked'):
@@ -944,13 +1067,13 @@ def build_markdown(doc):
             lines.append(f'... {len(inv["records"]) - 100} more records in JSON')
     else:
         lines.append('Not checked: supply --zone-file or --inventory JSON.')
-    lines += ['', '## TLSA and SSHFP', '']
+    lines += ['', '## TLSA, SMIMEA and SSHFP', '']
     sa = doc['service_auth']
-    if sa.get('tlsa') or sa.get('sshfp'):
-        lines.append('DNS record presence and DNSSEC status only; target certificate or SSH host-key matching is not checked in v0.2.')
-        for r in sa.get('tlsa', []):
-            lines.append('- TLSA %s: %s %s %s %s (DNSSEC %s; served by %s/%s%s)' % (
-                r['owner'], r['usage'], r['selector'], r['matching_type'],
+    if sa.get('tlsa') or sa.get('smimea') or sa.get('sshfp'):
+        lines.append('DNS record presence and DNSSEC status only; target certificate or SSH host-key matching is not checked in v0.3.')
+        for r in sa.get('tlsa', []) + sa.get('smimea', []):
+            lines.append('- %s %s: %s %s %s %s (DNSSEC %s; served by %s/%s%s)' % (
+                r['type'], r['owner'], r['usage'], r['selector'], r['matching_type'],
                 r['association_data'][:32] + ('…' if len(r['association_data']) > 32 else ''),
                 'ok' if r.get('dnssec_verified') else 'not verified',
                 r.get('served_count', 0), r.get('nameserver_count', 0),
@@ -965,9 +1088,9 @@ def build_markdown(doc):
                 '; missing from ' + ', '.join(r.get('missing_from', []))
                 if r.get('missing_from') else ''))
     elif sa.get('requests'):
-        lines.append('No requested TLSA/SSHFP records were served.')
+        lines.append('No requested TLSA/SMIMEA/SSHFP records were served.')
     else:
-        lines.append('No TLSA/SSHFP records in the supplied zone file or owner list.')
+        lines.append('No TLSA/SMIMEA/SSHFP records in the supplied zone file or owner list.')
     for req in sa.get('requests', []):
         extra = ''
         if req.get('missing_from'):
@@ -991,8 +1114,8 @@ def build_markdown(doc):
         lines.append('Differences: ' + '; '.join(
             f"{k}: {', '.join(v)}" for k, v in r['differences'].items()))
     lines += ['', '## Limits', '',
-              '- v0.2 does not run Chain-ganger root-to-child chain verification.',
-              '- TLSA/SSHFP target matching is not performed in v0.2.',
+              '- v0.3 does not run Chain-ganger root-to-child chain verification.',
+              '- TLSA/SMIMEA/SSHFP target matching is not performed in v0.3.',
               '- ZONEMD is checked only when a complete signed zone file is supplied.',
               '- Record inventory excludes RRSIG records; Assay verifies signatures.']
     return '\n'.join(lines) + '\n'
@@ -1010,6 +1133,10 @@ def main():
                     help='SERVER[:PORT] to query for parent DS, repeatable; default resolvers')
     ap.add_argument('--tlsa-owner', action='append', default=[],
                     help='explicit TLSA owner to query at every delegated nameserver')
+    ap.add_argument('--smimea-email', action='append', default=[],
+                    help='email address whose RFC 8162 SMIMEA owner is queried at every delegated nameserver')
+    ap.add_argument('--smimea-owner', action='append', default=[],
+                    help='explicit SMIMEA owner to query at every delegated nameserver')
     ap.add_argument('--sshfp-owner', action='append', default=[],
                     help='explicit SSHFP owner to query at every delegated nameserver')
     ap.add_argument('--query', default=None, help='name to query through resolvers (default www.<zone>, fallback apex)')
@@ -1047,7 +1174,7 @@ def main():
                 zone_file_serial = r['rdata'][2]
             elif r['type'] == 'NS' and r['owner'] == apex and r['rdata']:
                 zone_file_ns.add(r['rdata'][0].rstrip('.').lower())
-    inventory_entries = expected_from_zone(zone_records) if zone_records else []
+    inventory_entries = expected_from_zone(zone_records, apex) if zone_records else []
     for inv_path in args.inventory:
         try:
             inventory_entries.extend(load_inventory(inv_path, zone, apex))
@@ -1188,7 +1315,7 @@ def main():
     assay = {'checked': False}
     signatures = {'checked': False, 'reason': 'no zone file supplied; supply --zone-file for the RRSIG inventory'}
     zonemd = {'checked': False}
-    service_auth = {'checked': False, 'tlsa': [], 'sshfp': [], 'requests': []}
+    service_auth = {'checked': False, 'tlsa': [], 'smimea': [], 'sshfp': [], 'requests': []}
     if args.zone_file:
         assay = run_assay(args.zone_file, args.work_dir, eval_value,
                           args.require_algorithms, args.mtl_draft)
@@ -1217,13 +1344,15 @@ def main():
         service_auth = service_auth_from_zone(zone_records, assay.get('ok', False), delegation)
         attach_inventory_to_service_auth(service_auth, inventory)
         if not service_auth['checked']:
-            not_checked.append('service auth: no TLSA or SSHFP records in the zone file')
+            not_checked.append('service auth: no TLSA, SMIMEA or SSHFP records in the zone file')
     else:
         not_checked.append('offline cryptographic validity: supply --zone-file for Assay')
         not_checked.append('ZONEMD integrity: supply --zone-file')
-    if args.tlsa_owner or args.sshfp_owner:
+    smimea_owners = [smimea_owner(e) for e in args.smimea_email] + list(args.smimea_owner)
+    if args.tlsa_owner or args.sshfp_owner or smimea_owners:
         service_auth = service_auth_live_merge(
-            service_auth, delegation, first_ep, args.dig, args.tlsa_owner, args.sshfp_owner)
+            service_auth, delegation, first_ep, args.dig, args.tlsa_owner,
+            args.sshfp_owner, smimea_owners)
         for req in service_auth.get('requests', []):
             if req['records_found'] == 0:
                 issues.append('requested %s owner %s not served by any nameserver'
@@ -1236,13 +1365,14 @@ def main():
                 if req.get('unanswered_by'):
                     issues.append('requested %s owner %s no response from %s'
                                   % (req['type'], req['owner'], ', '.join(req['unanswered_by'])))
-        if inventory.get('checked') and (service_auth.get('tlsa') or service_auth.get('sshfp')):
+        if inventory.get('checked') and (service_auth.get('tlsa') or service_auth.get('smimea')
+                                         or service_auth.get('sshfp')):
             attach_inventory_to_service_auth(service_auth, inventory)
     elif not service_auth.get('checked') and not args.zone_file:
-        not_checked.append('TLSA/SSHFP: supply --zone-file or --tlsa-owner/--sshfp-owner')
-    not_checked.append('root-to-child chain verification: run Chain-ganger (not run in v0.2)')
-    if service_auth.get('tlsa') or service_auth.get('sshfp'):
-        warnings.append('TLSA/SSHFP target certificate or SSH host-key matching not performed in v0.2')
+        not_checked.append('TLSA/SMIMEA/SSHFP: supply --zone-file or owner options')
+    not_checked.append('root-to-child chain verification: run Chain-ganger (not run in v0.3)')
+    if service_auth.get('tlsa') or service_auth.get('smimea') or service_auth.get('sshfp'):
+        warnings.append('TLSA/SMIMEA/SSHFP target certificate or SSH host-key matching not performed in v0.3')
 
     # Resolver policy observations on one query name.
     if args.query:
@@ -1295,10 +1425,12 @@ def main():
         if not signatures.get('checked'):
             not_checked.append('signature expiry: no RRSIGs observed')
 
+    for rec in inventory.get('records', []):
+        rec.pop('_rdata_norm', None)
     out_keys = [{k: v for k, v in key.items() if k != 'rdata_bytes'} for key in keys]
     doc = {
         'tool': 'Operator-Report',
-        'version': '0.2',
+        'version': '0.3',
         'zone': zone,
         'generated_utc': generated,
         'inputs': {
