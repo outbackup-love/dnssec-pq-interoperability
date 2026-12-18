@@ -141,6 +141,7 @@ The module exports `TYPE_CODES`, `META_TYPES`, `RDATA_TYPES`, `rdata_wire(type, 
 
 ```sh
 python3 Operator-Report zone.example --zone-file zone.signed \
+  [--inventory records.json ...] \
   [--resolver cloudflare=1.1.1.1 ...] [--parent-server 198.51.100.1] \
   [--tlsa-owner _443._tcp.zone.example] [--sshfp-owner host.zone.example] \
   [--query www] [--dig dig] [--work-dir ./work/report] \
@@ -156,10 +157,11 @@ Report sections:
 - RRSIG expiry inventory from the zone file, or from the live queried RRset when no zone file is supplied.
 - Delegation NS set, apex NS agreement across delegated servers, per-server SOA serials and zone-file serial comparison.
 - ZONEMD tuples and validity from ZonedUp, or `not_present`.
-- TLSA and SSHFP records from the zone file or live owner queries; target certificate or SSH host-key matching is marked `not_checked` in v0.1.
+- Record inventory: every non-RRSIG record in the zone file and/or `--inventory` JSON is queried at every delegated nameserver. Each record reports `served_by`, `missing_from`, `unanswered_by`, `served_count` and `nameserver_count`. Missing records and nameservers that do not answer are issues. `--inventory` accepts the ClouDNS/Porkbun-style records list or an object with a `records` list (`name`, `type`, `content`).
+- TLSA and SSHFP records from the zone file and/or explicit `--tlsa-owner`/`--sshfp-owner` requests, queried at every delegated nameserver. An explicit owner with no record is an issue; partial service and RDATA differences are reported with counts. DNSSEC validation for explicit live owners comes from the resolver query; target certificate or SSH host-key matching is marked `not_checked` in v0.2.
 - Per-resolver status, AD, RRSIG algorithms, EDE and policy class differences for one query name.
 
-Limits in v0.1: root-to-child chain verification is left to Chain-ganger and is listed under `Not checked`; ZONEMD needs a complete signed zone file; target matching for TLSA/SSHFP is not performed. Exit status is 0 when the summary has no issues and 1 otherwise.
+Limits in v0.2: root-to-child chain verification is left to Chain-ganger and is listed under `Not checked`; ZONEMD needs a complete signed zone file; target matching for TLSA/SSHFP is not performed; RRSIG records are excluded from inventory comparison because Assay verifies signatures. Exit status is 0 when the summary has no issues and 1 otherwise.
 
 ## Helper tools
 

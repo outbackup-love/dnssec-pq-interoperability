@@ -242,3 +242,15 @@ python3 Operator-Report nineteen.postquantum.love \
 ```
 
 The report prints a summary line; open the Markdown or JSON for sections. Add `--at-time 20261220000000` for deterministic expiry checks. Without `--zone-file` the report still checks live DS, DNSKEY, NS, SOA and resolver observations and marks offline sections `Not checked`.
+
+Compare a record inventory against every delegated nameserver and check an explicit SSHFP owner:
+
+```sh
+python3 Operator-Report outbackup.love \
+  --inventory /home/drives/NomCertAlles/records/zone-expected.json \
+  --sshfp-owner kenzie.outbackup.love \
+  --work-dir ./work/report \
+  --out-json ./work/report/report.json --out-md ./work/report/report.md
+```
+
+Each inventory record shows `served_count/nameserver_count`; a record missing from any nameserver or an explicit owner with no record exits 1.

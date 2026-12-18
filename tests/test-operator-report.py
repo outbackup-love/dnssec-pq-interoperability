@@ -49,7 +49,7 @@ name = rest[-2].lower().rstrip('.') + '.'
 rtype = rest[-1].upper()
 key = name + '|' + rtype
 d = json.load(open(os.environ['FAKE_DIG_MAP']))
-entry = d.get(key, {'status': 'NODATA', 'flags': [], 'answers': []})
+entry = d.get(key, {'status': 'NOERROR', 'flags': [], 'answers': []})
 status = entry.get('status', 'NOERROR')
 flags = entry.get('flags', [])
 print(';; ->>HEADER<<- opcode: QUERY, status: %s, id: 1' % status)
@@ -157,10 +157,17 @@ def main():
             fail('resolver classes unexpected: %s' % doc['resolvers'])
         if not any('Chain-ganger' in x for x in doc['summary']['not_checked']):
             fail('missing chain not_checked note: %s' % doc['summary'])
+        inv = doc.get('inventory', {})
+        if not inv.get('checked') or not inv.get('ok') or inv.get('record_count', 0) < 6:
+            fail('zone-file inventory bad: %s' % inv)
+        if any(r['served_count'] != r['nameserver_count'] or r['status'] != 'ok'
+               for r in inv.get('records', [])):
+            fail('zone-file inventory records bad: %s' % inv.get('records'))
         md = open(mpath).read()
-        if 'Parent DS and DNSKEY correspondence' not in md or 'Signature expiry' not in md:
+        if ('Parent DS and DNSKEY correspondence' not in md or 'Signature expiry' not in md
+                or 'Record inventory' not in md):
             fail('markdown missing sections')
-        checks += 4
+        checks += 6
 
         # A deliberately wrong DS digest must fail.
         bad_map = json.loads(json.dumps(good_map))
@@ -194,6 +201,69 @@ def main():
         if not any('offline cryptographic validity' in x for x in d3['summary']['not_checked']):
             fail('live-only not_checked missing: %s' % d3['summary'])
         checks += 2
+
+        # Inventory JSON: a missing expected SSHFP record must fail with 0/N served.
+        inv = {'domain': 'vector.test', 'records': [
+            {'name': 'kenzie.vector.test', 'type': 'SSHFP', 'content': '4 2 AABB'}]}
+        inv_path = os.path.join(td, 'inventory.json')
+        open(inv_path, 'w').write(json.dumps(inv))
+        work4 = os.path.join(td, 'inv-missing')
+        os.makedirs(work4)
+        p4, j4, _ = run_report(bin_dir, map_path, work4, '--inventory', inv_path)
+        if p4.returncode != 1:
+            fail('missing inventory record should exit 1, got %s\n%s' % (p4.returncode, p4.stdout))
+        d4 = json.load(open(j4))
+        if not d4['inventory']['checked'] or d4['inventory']['ok']:
+            fail('inventory should be checked and failed: %s' % d4['inventory'])
+        rec = d4['inventory']['records'][0]
+        if rec['served_count'] != 0 or rec['nameserver_count'] != 1 or rec['status'] != 'missing':
+            fail('missing inventory served count wrong: %s' % rec)
+        if not any('inventory:' in x and 'missing from' in x for x in d4['summary']['issues']):
+            fail('inventory issue missing: %s' % d4['summary']['issues'])
+        checks += 4
+
+        # Explicit --sshfp-owner with no record must fail.
+        work5 = os.path.join(td, 'owner-missing')
+        os.makedirs(work5)
+        p5, j5, _ = run_report(bin_dir, map_path, work5,
+                               '--sshfp-owner', 'kenzie.vector.test')
+        if p5.returncode != 1:
+            fail('missing explicit owner should exit 1, got %s\n%s' % (p5.returncode, p5.stdout))
+        d5 = json.load(open(j5))
+        if not any('not served by any nameserver' in x for x in d5['summary']['issues']):
+            fail('missing explicit owner issue absent: %s' % d5['summary']['issues'])
+        req = d5['service_auth']['requests'][0]
+        if req['status'] != 'missing' or req['records_found'] != 0:
+            fail('missing explicit owner request bad: %s' % req)
+        checks += 3
+
+        # Explicit owner served by two delegated nameservers reports 2/2.
+        live_map = json.loads(json.dumps(good_map))
+        live_map['vector.test.|NS']['answers'] = [
+            'vector.test.\t300\tIN\tNS\tns1.vector.test.',
+            'vector.test.\t300\tIN\tNS\tns2.vector.test.']
+        live_map['kenzie.vector.test.|SSHFP'] = {
+            'status': 'NOERROR',
+            'flags': ['qr', 'aa', 'rd', 'ra', 'ad'],
+            'answers': ['kenzie.vector.test.\t300\tIN\tSSHFP\t4 2 ' + 'AB' * 32]}
+        two_path = os.path.join(td, 'two-ns.json')
+        open(two_path, 'w').write(json.dumps(live_map))
+        work6 = os.path.join(td, 'owner-two-ns')
+        os.makedirs(work6)
+        p6, j6, _ = run_report(bin_dir, two_path, work6,
+                               '--sshfp-owner', 'kenzie.vector.test')
+        if p6.returncode != 0:
+            fail('served explicit owner failed:\n%s\n%s' % (p6.stdout, p6.stderr))
+        d6 = json.load(open(j6))
+        req = d6['service_auth']['requests'][0]
+        if req['status'] != 'ok' or req['records_found'] != 1 or req['nameserver_count'] != 2:
+            fail('two-NS request bad: %s' % req)
+        entry = d6['service_auth']['sshfp'][0]
+        if (entry['served_count'] != 2 or entry['nameserver_count'] != 2
+                or sorted(entry['served_by']) != ['ns1.vector.test', 'ns2.vector.test']
+                or entry['missing_from']):
+            fail('two-NS served_by wrong: %s' % entry)
+        checks += 4
 
     print(f'PASS {checks} checks')
 

@@ -1,6 +1,6 @@
 # MTL-ML-DSA draft 07 migration plan
 
-Status: 2026-12-18 at toolkit 0.3.20. Draft 05 remains the default and
+Status: 2026-12-18 at toolkit 0.3.21. Draft 05 remains the default and
 the live baseline. Draft 07 work proceeds in small steps. Each completed code
 change increments the version by 0.0.1 and keeps the draft 05 vectors and
 evidence frozen.
@@ -51,7 +51,8 @@ the default until the cutover row.
 | 0.3.17 | Operator-Report v0.1: read-only per-zone JSON and Markdown diagnostic report reusing Assay, ZonedUp and live DNS checks; DS-to-DNSKEY exact matching, expiry inventory, NS/SOA consistency, ZONEMD, TLSA/SSHFP records and resolver observations; offline regression added. | Done in 0.3.17 |
 | 0.3.18 | Draft 07 ldns verification: verification path consumes the condensed Flags field without the draft 05 type octet, enforces draft 07 Flags, ladder SID, rung, single-ladder length and 2420-byte inner signature rules, and reads full and dedup signatures; `tests/test-draft07-ldns.py` checks the draft 07 vector, dedup fixtures and malformed controls. No live zone changes. | Done in 0.3.18 |
 | 0.3.19 | Assay draft 07 ladder strictness: signed-ladder rung indexes must be ordered and the algorithm-19 inner signature length must be 2420 octets; regression adds nonzero ladder-Flags and reversed rung-index rejection. No live zone changes. | Done in 0.3.19 |
-| 0.3.20 | Release documentation: adds `docs/RELEASING.md`, documents the version, tag and GitHub Release convention, and aligns the GitHub Release objects for tags `v0.3.3` through `v0.3.19`. No tool code or live zone changes. | Done in this release |
+| 0.3.20 | Release documentation: adds `docs/RELEASING.md`, documents the version, tag and GitHub Release convention, and aligns the GitHub Release objects for tags `v0.3.3` through `v0.3.19`. No tool code or live zone changes. | Done in 0.3.20 |
+| 0.3.21 | Operator-Report v0.2: full non-RRSIG record inventory from zone file or `--inventory` JSON against every delegated nameserver with served-by/missing-from/unanswered counts; all-nameserver TLSA/SSHFP owner queries that fail missing explicit owners; retry on silent queries; regression suite extended to 21 checks. No live zone or server changes. | Done in this release |
 
 ## Zone and server rules for the steps
 
