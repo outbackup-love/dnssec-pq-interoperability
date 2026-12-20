@@ -1,6 +1,6 @@
 # MTL-ML-DSA draft 07 migration plan
 
-Status: 2026-12-21 at toolkit 0.4.3. Draft 05 remains the tool default and
+Status: 2026-12-21 at toolkit 0.4.4. Draft 05 remains the tool default and
 the frozen vector/evidence baseline. Draft 07 is the live framing for
 `draft07.postquantum.love`, `nineteen.postquantum.love` and
 `9teen-bind.outbackup.love`. Draft 07 migration rows through 0.3.25 increment the version
@@ -43,8 +43,14 @@ measurement and instrumentation release.
   canonical lowercase signer name, SHA-256 DNSKEY public bytes and SHA-256
   full signed ladder, retains every authenticated tail, and returns a copy
   from lookup. Condensed verification tries every matching cached ladder; a
-  matching cached candidate that fails the proof returns bogus. Draft 05
-  accepts full `0x01` signatures only.
+  matching cached candidate that fails the proof returns bogus. Full message
+  ladders are pre-authenticated into a query-local list before RRset
+  validation, so condensed signatures verify in any order and across global
+  cache eviction. Response encoding appends the authenticated cached ladder
+  to each RRSIG for normal clients and falls back to the original full RRSIG
+  bytes when no ladder is available; internal SigTags are not synthesized.
+  Destructive `rrsig_apply_cache_strategy` cache compaction is removed.
+  Draft 05 accepts full `0x01` signatures only.
 - Mint and Assay exclude duplicate RRs from the RFC 4034 canonical RRset.
   Draft 07 deterministic test seeds bind SID and randomizer derivation to the
   public key so colliding key tags cannot share a SID; draft 05 deterministic
@@ -92,6 +98,7 @@ Draft 05 remains the default until the cutover row.
 | 0.4.1 | Review corrective actions: generic DNSKEY/CDNSKEY/NSEC/NSEC3/NSEC3PARAM/RRSIG decoded from wire in Assay; generic SOA/ZONEMD/RRSIG decoded where needed in Mint and ZonedUp; RFC 4034/6840 canonical name folding for generic RDATA with NSEC/newer types excluded; SSHFP fingerprint length and TLSA/SMIMEA usage/selector/matching/length checks in native and generic paths; thread-safe prefix-cached C cSHAKE128 diagnostic v2; 111-check generic-record regression suite. No live zone or server changes. | Done in 0.4.1 |
 | 0.4.2 | Second review corrective actions: case-preserving native/generic encoding for SVCB/HTTPS/IPSECKEY/HIP/DSYNC/AMTRELAY/DELEG/NSEC and Mint parser resolution; ZonedUp uses shared Zone-Codecs tokenizer/name encoder/label-aware zone membership fixing escaped-name ZONEMD; shared name encoder in Chain-ganger and Operator-Report; TLSA/SMIMEA unsupported parameter subclass; 127-check mixed-case/escaped-name and error-class regression suite. Performance: Assay RDATA/name/type caches and one-pass canonicalisation, ladder decode skipped on cached tail, regex tokenizer fast path and timestamp constructor fast path; optional native prefix-cached cSHAKE128 backend with `--hash-backend python|native|auto` and `csrc/mtlcshake.c`; 512-RRset dedup/full Assay medians 0.5391/0.6208 s with native backend (0.8497/1.8888 s baseline). No live zone or server changes. | Done in 0.4.2 |
 | 0.4.3 | Patched-stack validator audit: MTL auth-path/ladder flags, 64-sibling bound, rung width/containment/order and exact inner/tail length validation with relative-offset proofs; draft 05 and draft 07 Unbound strict framing, key/signer/tail-bound ladder cache retaining every authenticated tail, all-candidate condensed verification and cached-candidate proof failure bogus, extended-response bounds/frees and bounded ladder restarts; regenerated unit vectors, 9-check draft 07 server run and 88-check draft 05 operational run. No live zone or server changes. | Done in 0.4.3 |
+| 0.4.4 | Base upgrade and audit integration on MTL `50ad053` (`MTLLIB_1_3_3`) and `mtl-mode-unbound` `c2ba247` (Unbound 1.26.3; NLnetLabs `master` `590098ff` is 1.26.4-dev and four commits ahead of fork main): MTL gains in-tree cSHAKE128/256, four lazy atomic prefix states, cSHAKE/keccak/prefix counters and `-DMTL_DISABLE_COUNTERS`; Unbound adds query-local ladder pre-authentication, cache-eviction independence, condensed-before-carrier verification, downstream cached-ladder append with full-signature fallback, no synthesized internal SigTags, removal of destructive cache compaction, SID-filtered bounded message pre-scan and detailed `mtl.*` counters. MTL `mtltest` passes 95 checks, draft 07 Unbound `unittest` 1,306,847 checks, draft 05 Unbound `unittest` 1,306,492 checks, upstream `make test` passes on both, draft 07 server check passes 12 checks including repeated-query reuse (10 full checks, 1 inner, 9 cache hits) and condensed-before-carrier `deduprev`, and the draft 05 operational suite passes 88 checks. No live zone or server changes. | Done in 0.4.4 |
 
 ## Zone and server rules for the steps
 

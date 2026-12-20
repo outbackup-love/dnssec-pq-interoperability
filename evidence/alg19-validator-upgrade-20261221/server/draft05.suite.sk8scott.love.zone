@@ -1,0 +1,6 @@
+$ORIGIN draft05.suite.sk8scott.love.
+$TTL 300
+@ IN SOA ns1.draft05.suite.sk8scott.love. hostmaster.draft05.suite.sk8scott.love. 2026121701 300 60 86400 300
+@ IN NS ns1.draft05.suite.sk8scott.love.
+ns1 IN A 127.0.0.1
+www IN A 192.0.2.80

@@ -1,0 +1,9 @@
+Base commits:
+- MTL 50ad05300c9969a9fc968448eed1971c642bb39f (MTLLIB_1_3_3)
+- mtl-mode-unbound c2ba24792aaa93c0f090873a0c856fa4f4666c9f (origin/main, based on Unbound 1.26.3)
+Note: NLnetLabs Unbound master 590098ff is 1.26.4-dev and four commits ahead of fork main; patches target fork main.
+
+MTL patch apply-check on 50ad053: OK
+Draft 07 Unbound patch apply-check on c2ba247: OK
+Draft 05 Unbound patch apply-check on c2ba247: OK
+Draft 05 OpenSSL 4 patch apply-check on c2ba247 together: OK

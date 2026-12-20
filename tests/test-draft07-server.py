@@ -41,21 +41,22 @@ def gen_key(path, seed):
          '-pkeyopt', f'hexseed:{seed}', '-out', path])
 
 
-def zone_text(apex):
+def zone_text(apex, reuse=False):
+    extra = ''.join(f'r{i} IN A 192.0.2.{i}\n' for i in range(1, 11)) if reuse else ''
     return f'''$ORIGIN {apex}
 $TTL 300
 @ IN SOA ns1.{apex} hostmaster.{apex} 2026121701 300 60 86400 300
 @ IN NS ns1.{apex}
 ns1 IN A 127.0.0.1
 www IN A 192.0.2.80
-'''
+{extra}'''
 
 
-def sign_zone(work, apex, draft, ksk, zsk, dedup=False):
+def sign_zone(work, apex, draft, ksk, zsk, dedup=False, reuse=False):
     zone = os.path.join(work, f'{apex}zone')
     signed = os.path.join(work, f'{apex}signed')
     ds = os.path.join(work, f'{apex}ds')
-    open(zone, 'w').write(zone_text(apex))
+    open(zone, 'w').write(zone_text(apex, reuse))
     cmd = [sys.executable, MINT, zone, '--algorithm', '19',
            '--ksk', ksk, '--zsk', zsk, '--mtl-draft', draft,
            '--inception', INCEPTION, '--expiration', EXPIRATION,
@@ -177,6 +178,41 @@ def build_dedup_response_zone(src, dst, apex):
     open(dst, 'w').writelines(out)
 
 
+def build_condensed_first_zone(src, dst, apex):
+    """Put the shared signed ladder on the SOA RRSIG; leave NSEC condensed.
+
+    The NXDOMAIN authority section lists NSEC before SOA, so NSEC's condensed
+    signature arrives before the carrier ladder.
+    """
+    lines = open(src).readlines()
+    soa_p, soa_raw = decode_sig(lines, 'SOA', apex)
+    sid = soa_raw[2:34]
+    tail = None
+    for line in lines:
+        p = line.split()
+        if (len(p) >= 13 and p[3] == 'RRSIG' and p[5] == '19'
+                and p[0] == apex):
+            raw = base64.b64decode(p[-1])
+            if (len(raw) > condensed_len(raw) and raw[2:34] == sid):
+                tail = raw[condensed_len(raw):]
+                break
+    if tail is None:
+        raise RuntimeError('dedup zone has no carrier ladder for SOA SID')
+    out = []
+    changed = 0
+    for line in lines:
+        p = line.rstrip('\n').split()
+        if (len(p) >= 13 and p[3] == 'RRSIG' and p[5] == '19'
+                and p[4] == 'SOA' and p[0] == apex):
+            p[-1] = base64.b64encode(soa_raw + tail).decode('ascii')
+            line = '\t'.join(p[:4] + [' '.join(p[4:])]) + '\n'
+            changed += 1
+        out.append(line)
+    if changed != 1:
+        raise RuntimeError(f'expected one SOA RRSIG rewrite, got {changed}')
+    open(dst, 'w').writelines(out)
+
+
 def wait_dig(port, name, want_status='NOERROR'):
     last = ''
     for _ in range(40):
@@ -213,6 +249,47 @@ def has_ad(out):
     return any('flags:' in l and ' ad' in l for l in out.splitlines())
 
 
+def dig_records(out):
+    records = []
+    cur = None
+    for line in out.splitlines():
+        if not line.strip() or line.lstrip().startswith(';'):
+            if cur is not None:
+                records.append(cur)
+                cur = None
+            continue
+        if line[0] in ' \t':
+            if cur is not None:
+                cur += ' ' + line.strip()
+            continue
+        if cur is not None:
+            records.append(cur)
+        cur = line.strip()
+    if cur is not None:
+        records.append(cur)
+    return records
+
+
+def rrsig_sigs(out, covered, owner):
+    sigs = []
+    for rec in dig_records(out):
+        p = rec.split()
+        if (len(p) >= 13 and p[3] == 'RRSIG' and p[4] == covered
+                and p[5] == '19' and p[0] == owner):
+            sigs.append(base64.b64decode(''.join(p[12:])))
+    return sigs
+
+
+def require_full_rrsigs(out, covered, owner):
+    sigs = rrsig_sigs(out, covered, owner)
+    if not sigs:
+        raise AssertionError(f'missing RRSIG {covered} {owner}')
+    for sig in sigs:
+        if len(sig) <= condensed_len(sig):
+            raise AssertionError(
+                f'condensed signature without ladder in response: {covered} {owner} len={len(sig)}')
+
+
 def read_log_since(path, offset):
     with open(path, 'r', errors='replace') as f:
         f.seek(offset)
@@ -225,6 +302,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--nsd', required=True)
     ap.add_argument('--unbound', required=True)
+    ap.add_argument('--unbound-control')
+    ap.add_argument('--control-port', type=int)
     ap.add_argument('--work-dir', required=True)
     ap.add_argument('--evidence-dir', required=True)
     ap.add_argument('--nsd-port', type=int, default=15490)
@@ -248,6 +327,8 @@ def main():
     apex_rungs = 'rungs.' + SUITE
     apex_sibs = 'siblings.' + SUITE
     apex_dedupbad = 'dedupbad.' + SUITE
+    apex_deduprev = 'deduprev.' + SUITE
+    apex_reuse = 'reuse.' + SUITE
     z07, signed07, ds07 = sign_zone(w, apex07, '07', ksk, zsk)
     z05, signed05, ds05 = sign_zone(w, apex05, '05', ksk, zsk)
     ztr, signed_tr, ds_tr = sign_zone(w, apex_trail, '07', ksk, zsk)
@@ -257,6 +338,8 @@ def main():
     zru, signed_ru, ds_ru = sign_zone(w, apex_rungs, '07', ksk, zsk)
     zsb, signed_sb, ds_sb = sign_zone(w, apex_sibs, '07', ksk, zsk)
     zdb, signed_db, ds_db = sign_zone(w, apex_dedupbad, '07', ksk, zsk, dedup=True)
+    zdr, signed_dr, ds_dr = sign_zone(w, apex_deduprev, '07', ksk, zsk, dedup=True)
+    zreuse, signed_reuse, ds_reuse = sign_zone(w, apex_reuse, '07', ksk, zsk, reuse=True)
     trailing_zone = os.path.join(w, 'trailing.signed')
     flags_zone = os.path.join(w, 'flags.signed')
     truncated_zone = os.path.join(w, 'truncated.signed')
@@ -265,6 +348,7 @@ def main():
     sibs_zone = os.path.join(w, 'siblings.signed')
     dedupbad_src = os.path.join(w, 'dedupbad-response.signed')
     dedupbad_zone = os.path.join(w, 'dedupbad-response-tampered.signed')
+    deduprev_zone = os.path.join(w, 'deduprev-response.signed')
     rewrite_sig(signed_tr, trailing_zone, marked_trailing)
     rewrite_sig(signed_fl, flags_zone, marked_flags)
     rewrite_sig(signed_tc, truncated_zone, marked_truncated)
@@ -272,6 +356,7 @@ def main():
     rewrite_sig(signed_sb, sibs_zone, marked_sibling_count)
     build_dedup_response_zone(signed_dedup, dedup_zone, apex_dedup)
     build_dedup_response_zone(signed_db, dedupbad_src, apex_dedupbad)
+    build_condensed_first_zone(signed_dr, deduprev_zone, apex_deduprev)
     out = []
     changed = 0
     for line in open(dedupbad_src):
@@ -301,6 +386,8 @@ def main():
         (apex_rungs, rungs_zone),
         (apex_sibs, sibs_zone),
         (apex_dedupbad, dedupbad_zone),
+        (apex_deduprev, deduprev_zone),
+        (apex_reuse, signed_reuse),
     )
     zone_conf = '\n'.join(f'''zone:
     name: "{apex.rstrip('.')}"
@@ -328,6 +415,12 @@ def main():
     ds_ru_line = open(ds_ru).read().strip()
     ds_sb_line = open(ds_sb).read().strip()
     ds_db_line = open(ds_db).read().strip()
+    ds_dr_line = open(ds_dr).read().strip()
+    ds_reuse_line = open(ds_reuse).read().strip()
+    if args.unbound_control is None:
+        args.unbound_control = os.path.join(os.path.dirname(args.unbound), 'unbound-control')
+    if args.control_port is None:
+        args.control_port = args.unbound_port + 1000
     ub_conf = os.path.join(w, 'unbound.conf')
     open(ub_conf, 'w').write(f'''server:
     interface: 127.0.0.1
@@ -339,6 +432,7 @@ def main():
     pidfile: "{w}/unbound.pid"
     logfile: "{w}/unbound.log"
     verbosity: 4
+    extended-statistics: yes
     do-not-query-localhost: no
     module-config: "validator iterator"
     harden-algo-downgrade: yes
@@ -349,13 +443,20 @@ def main():
     trust-anchor: "{ds_fl_line}"
     trust-anchor: "{ds_tc_line}"
     trust-anchor: "{ds_dedup_line}"
-    trust-anchor: "{ds_ru_line}"
+    trust-anchor: "{ds_reuse_line}"
     trust-anchor: "{ds_sb_line}"
     trust-anchor: "{ds_db_line}"
+    trust-anchor: "{ds_dr_line}"
+    trust-anchor: "{ds_ru_line}"
 forward-zone:
     name: "{SUITE}"
     forward-addr: 127.0.0.1@{args.nsd_port}
     forward-tcp-upstream: yes
+remote-control:
+    control-enable: yes
+    control-interface: 127.0.0.1
+    control-port: {args.control_port}
+    control-use-cert: no
 ''')
 
     nsd_log = open(os.path.join(w, 'nsd.stdout'), 'w')
@@ -373,6 +474,35 @@ forward-zone:
                               stderr=subprocess.STDOUT)
         wait_dig(args.unbound_port, 'www.' + apex07, 'NOERROR')
 
+        def control(cmd):
+            p = subprocess.run([args.unbound_control, '-c', ub_conf, cmd],
+                               capture_output=True, text=True)
+            if p.returncode != 0:
+                raise RuntimeError(f'unbound-control {cmd} failed: {p.stdout}{p.stderr}')
+            return p.stdout
+
+        def stats():
+            out = control('stats_noreset')
+            vals = {}
+            for line in out.splitlines():
+                if '=' not in line:
+                    continue
+                k, v = line.split('=', 1)
+                try:
+                    vals[k] = int(v)
+                except ValueError:
+                    pass
+            return vals, out
+
+        def wait_control():
+            for _ in range(40):
+                p = subprocess.run([args.unbound_control, '-c', ub_conf, 'stats_noreset'],
+                                   capture_output=True, text=True)
+                if p.returncode == 0:
+                    return
+                time.sleep(0.25)
+            raise RuntimeError('unbound-control did not become ready')
+
         def record(name, out, check_fn, log_markers=()):
             nonlocal log_pos
             open(os.path.join(e, name + '-query.txt'), 'w').write(out)
@@ -385,12 +515,14 @@ forward-zone:
                     raise AssertionError(f'{name} log missing {marker!r}\n{segment[-3000:]}')
             checks.append('PASS ' + name)
 
+        wait_control()
         q07 = query(args.unbound_port, 'www.' + apex07, 'A')
-        record('draft07', q07,
-               lambda out: (_ for _ in ()).throw(AssertionError('bad draft07 query')) if (
-                   'status: NOERROR' not in out or not has_ad(out)
-                   or ('RRSIG\tA 19 ' not in out and 'RRSIG A 19 ' not in out))
-               else None,
+        def check_draft07(out):
+            if ('status: NOERROR' not in out or not has_ad(out)
+                    or ('RRSIG\tA 19 ' not in out and 'RRSIG A 19 ' not in out)):
+                raise AssertionError('bad draft07 query')
+            require_full_rrsigs(out, 'A', 'www.' + apex07)
+        record('draft07', q07, check_draft07,
                ('MTL signature (19) - Full Signature Verification SUCCESS!',))
 
         q05 = query(args.unbound_port, 'www.' + apex05, 'A')
@@ -429,6 +561,73 @@ forward-zone:
         db_log = open(os.path.join(e, 'dedupbad-log.txt')).read()
         if 'Condensed Signature needs full ladder' in db_log:
             raise AssertionError('cached-ladder proof failure requested another ladder')
+
+        # Repeated independent queries sharing one authenticated ladder: after
+        # the first full signature, later full signatures reuse the exact tail
+        # and verify only the Merkle proof.
+        # Warm up the trust anchor/DNSKEY cache for the reuse zone.
+        warm = query(args.unbound_port, 'www.' + apex_reuse, 'A')
+        if 'status: NOERROR' not in warm or not has_ad(warm):
+            raise AssertionError('reuse zone warmup failed')
+        control('flush_ladder')
+        before_vals, before_text = stats()
+        open(os.path.join(e, 'reuse-stats-before.txt'), 'w').write(before_text)
+        reuse_outs = []
+        for i in range(1, 11):
+            owner = f'r{i}.' + apex_reuse
+            out = query(args.unbound_port, owner, 'A')
+            if 'status: NOERROR' not in out or not has_ad(out):
+                raise AssertionError(f'reuse query failed for {owner}')
+            require_full_rrsigs(out, 'A', owner)
+            reuse_outs.append(out)
+        open(os.path.join(e, 'reuse-queries.txt'), 'w').write('\n\n'.join(reuse_outs))
+        after_vals, after_text = stats()
+        open(os.path.join(e, 'reuse-stats-after.txt'), 'w').write(after_text)
+        delta = {k: after_vals.get(k, 0) - before_vals.get(k, 0)
+                 for k in set(before_vals) | set(after_vals)}
+        open(os.path.join(e, 'reuse-delta.txt'), 'w').write(
+            ''.join(f'{k} {v}\n' for k, v in sorted(delta.items()) if v))
+        if delta.get('mtl.ladder.full', 0) != 10:
+            raise AssertionError(f'unexpected full ladder checks: {delta}')
+        if delta.get('mtl.ladder.cached', 0) != 9:
+            raise AssertionError(f'unexpected cached ladder hits: {delta}')
+        if delta.get('mtl.ladder.inner', 0) != 1:
+            raise AssertionError(f'unexpected inner ML-DSA verifications: {delta}')
+        if delta.get('mtl.proof.verify', 0) < 10:
+            raise AssertionError(f'unexpected proof verifications: {delta}')
+        checks.append('PASS reuse-ladder (10 full checks, 1 inner, 9 cache hits)')
+
+        # Cached full signatures remain independently verifiable after the
+        # ladder cache is flushed.
+        control('flush_ladder')
+        qev = query(args.unbound_port, 'www.' + apex07, 'A')
+        def check_evicted(out):
+            if 'status: NOERROR' not in out or not has_ad(out):
+                raise AssertionError('cached reply failed after flush_ladder')
+            require_full_rrsigs(out, 'A', 'www.' + apex07)
+        record('evicted-full', qev, check_evicted)
+
+        # Condensed-before-carrier: NSEC is condensed and SOA carries the
+        # ladder; NSEC appears first in the authority section.
+        control('flush_ladder')
+        before_vals, _ = stats()
+        qdr = query(args.unbound_port, 'nothere.' + apex_deduprev, 'SOA')
+        def check_deduprev(out):
+            if 'status: NXDOMAIN' not in out or not has_ad(out):
+                raise AssertionError('condensed-first negative response failed')
+            require_full_rrsigs(out, 'NSEC', apex_deduprev)
+            require_full_rrsigs(out, 'SOA', apex_deduprev)
+        record('deduprev', qdr, check_deduprev,
+               ('MTL signature (19) - Full Signature Verification SUCCESS!',
+                'MTL signature (19) - Condensed Signature Verification SUCCESS!'))
+        after_vals, after_text = stats()
+        open(os.path.join(e, 'deduprev-stats.txt'), 'w').write(after_text)
+        ddr = {k: after_vals.get(k, 0) - before_vals.get(k, 0)
+               for k in set(before_vals) | set(after_vals)}
+        open(os.path.join(e, 'deduprev-delta.txt'), 'w').write(
+            ''.join(f'{k} {v}\n' for k, v in sorted(ddr.items()) if v))
+        if ddr.get('mtl.preverify.scan', 0) < 1 or ddr.get('mtl.preverify.carriers', 0) < 1:
+            raise AssertionError(f'pre-scan counters missing: {ddr}')
 
         qn = query(args.nsd_port, 'www.' + apex07, 'A')
         open(os.path.join(e, 'nsd-draft07-query.txt'), 'w').write(qn)
@@ -478,6 +677,12 @@ unbound_sha256: {sha(args.unbound)}
             ('dedupbad-zone.signed', signed_db),
             ('dedupbad-response.signed', dedupbad_zone),
             ('dedupbad-zone.ds', ds_db),
+            ('deduprev-zone.signed', signed_dr),
+            ('deduprev-response.signed', deduprev_zone),
+            ('deduprev-zone.ds', ds_dr),
+            ('reuse.suite.sk8scott.love.zone', zreuse),
+            ('reuse.suite.sk8scott.love.signed', signed_reuse),
+            ('reuse.suite.sk8scott.love.ds', ds_reuse),
             ('nsd.conf', nsd_conf),
             ('unbound.conf', ub_conf),
             ('nsd.log', os.path.join(w, 'nsd.log')),

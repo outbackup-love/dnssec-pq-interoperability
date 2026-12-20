@@ -1,0 +1,92 @@
+make: Entering directory '/home/drives/agents/work/unbound-upgrade-20261221/mtl133-build/src'
+/bin/sh ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I..     -fPIC -Wall -Wextra -g -O0 -MT mtl.lo -MD -MP -MF .deps/mtl.Tpo -c -o mtl.lo /home/drives/agents/scratch/alg19/MTL-133/src/mtl.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtl.lo -MD -MP -MF .deps/mtl.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtl.c  -fPIC -DPIC -o .libs/mtl.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtl.lo -MD -MP -MF .deps/mtl.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtl.c -o mtl.o >/dev/null 2>&1
+mv -f .deps/mtl.Tpo .deps/mtl.Plo
+/bin/sh ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I..     -fPIC -Wall -Wextra -g -O0 -MT mtllib.lo -MD -MP -MF .deps/mtllib.Tpo -c -o mtllib.lo /home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtllib.lo -MD -MP -MF .deps/mtllib.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c  -fPIC -DPIC -o .libs/mtllib.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtllib.lo -MD -MP -MF .deps/mtllib.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c -o mtllib.o >/dev/null 2>&1
+mv -f .deps/mtllib.Tpo .deps/mtllib.Plo
+/bin/sh ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I..     -fPIC -Wall -Wextra -g -O0 -MT mtllib_util.lo -MD -MP -MF .deps/mtllib_util.Tpo -c -o mtllib_util.lo /home/drives/agents/scratch/alg19/MTL-133/src/mtllib_util.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtllib_util.lo -MD -MP -MF .deps/mtllib_util.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtllib_util.c  -fPIC -DPIC -o .libs/mtllib_util.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtllib_util.lo -MD -MP -MF .deps/mtllib_util.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtllib_util.c -o mtllib_util.o >/dev/null 2>&1
+mv -f .deps/mtllib_util.Tpo .deps/mtllib_util.Plo
+/bin/sh ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I..     -fPIC -Wall -Wextra -g -O0 -MT mtl_abstract.lo -MD -MP -MF .deps/mtl_abstract.Tpo -c -o mtl_abstract.lo /home/drives/agents/scratch/alg19/MTL-133/src/mtl_abstract.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtl_abstract.lo -MD -MP -MF .deps/mtl_abstract.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtl_abstract.c  -fPIC -DPIC -o .libs/mtl_abstract.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtl_abstract.lo -MD -MP -MF .deps/mtl_abstract.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtl_abstract.c -o mtl_abstract.o >/dev/null 2>&1
+mv -f .deps/mtl_abstract.Tpo .deps/mtl_abstract.Plo
+/bin/sh ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I..     -fPIC -Wall -Wextra -g -O0 -MT mtl_node_set.lo -MD -MP -MF .deps/mtl_node_set.Tpo -c -o mtl_node_set.lo /home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtl_node_set.lo -MD -MP -MF .deps/mtl_node_set.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c  -fPIC -DPIC -o .libs/mtl_node_set.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtl_node_set.lo -MD -MP -MF .deps/mtl_node_set.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c -o mtl_node_set.o >/dev/null 2>&1
+mv -f .deps/mtl_node_set.Tpo .deps/mtl_node_set.Plo
+/bin/sh ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I..     -fPIC -Wall -Wextra -g -O0 -MT mtl_util.lo -MD -MP -MF .deps/mtl_util.Tpo -c -o mtl_util.lo /home/drives/agents/scratch/alg19/MTL-133/src/mtl_util.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtl_util.lo -MD -MP -MF .deps/mtl_util.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtl_util.c  -fPIC -DPIC -o .libs/mtl_util.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtl_util.lo -MD -MP -MF .deps/mtl_util.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtl_util.c -o mtl_util.o >/dev/null 2>&1
+mv -f .deps/mtl_util.Tpo .deps/mtl_util.Plo
+/bin/sh ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I..     -fPIC -Wall -Wextra -g -O0 -MT mtl_buffer.lo -MD -MP -MF .deps/mtl_buffer.Tpo -c -o mtl_buffer.lo /home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtl_buffer.lo -MD -MP -MF .deps/mtl_buffer.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c  -fPIC -DPIC -o .libs/mtl_buffer.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtl_buffer.lo -MD -MP -MF .deps/mtl_buffer.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c -o mtl_buffer.o >/dev/null 2>&1
+mv -f .deps/mtl_buffer.Tpo .deps/mtl_buffer.Plo
+/bin/sh ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I..     -fPIC -Wall -Wextra -g -O0 -MT mtllib_buffer.lo -MD -MP -MF .deps/mtllib_buffer.Tpo -c -o mtllib_buffer.lo /home/drives/agents/scratch/alg19/MTL-133/src/mtllib_buffer.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtllib_buffer.lo -MD -MP -MF .deps/mtllib_buffer.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtllib_buffer.c  -fPIC -DPIC -o .libs/mtllib_buffer.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtllib_buffer.lo -MD -MP -MF .deps/mtllib_buffer.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtllib_buffer.c -o mtllib_buffer.o >/dev/null 2>&1
+mv -f .deps/mtllib_buffer.Tpo .deps/mtllib_buffer.Plo
+/bin/sh ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I..     -fPIC -Wall -Wextra -g -O0 -MT mtl_hash.lo -MD -MP -MF .deps/mtl_hash.Tpo -c -o mtl_hash.lo /home/drives/agents/scratch/alg19/MTL-133/src/mtl_hash.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtl_hash.lo -MD -MP -MF .deps/mtl_hash.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtl_hash.c  -fPIC -DPIC -o .libs/mtl_hash.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtl_hash.lo -MD -MP -MF .deps/mtl_hash.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtl_hash.c -o mtl_hash.o >/dev/null 2>&1
+mv -f .deps/mtl_hash.Tpo .deps/mtl_hash.Plo
+/bin/sh ../libtool  --tag=CC   --mode=link gcc  -fPIC -Wall -Wextra -g -O0   -o libmtlslib.la -rpath /usr/local/lib mtl.lo mtllib.lo mtllib_util.lo mtl_abstract.lo mtl_node_set.lo mtl_util.lo mtl_buffer.lo mtllib_buffer.lo mtl_hash.lo  -lm -lcrypto 
+libtool: link: gcc -shared  -fPIC -DPIC  .libs/mtl.o .libs/mtllib.o .libs/mtllib_util.o .libs/mtl_abstract.o .libs/mtl_node_set.o .libs/mtl_util.o .libs/mtl_buffer.o .libs/mtllib_buffer.o .libs/mtl_hash.o   -lm -lcrypto  -Wall -Wextra -g -O0   -Wl,-soname -Wl,libmtlslib.so.0 -o .libs/libmtlslib.so.0.0.0
+libtool: link: (cd ".libs" && rm -f "libmtlslib.so.0" && ln -s "libmtlslib.so.0.0.0" "libmtlslib.so.0")
+libtool: link: (cd ".libs" && rm -f "libmtlslib.so" && ln -s "libmtlslib.so.0.0.0" "libmtlslib.so")
+libtool: link: ar cr .libs/libmtlslib.a mtl.o mtllib.o mtllib_util.o mtl_abstract.o mtl_node_set.o mtl_util.o mtl_buffer.o mtllib_buffer.o mtl_hash.o
+libtool: link: ranlib .libs/libmtlslib.a
+libtool: link: ( cd ".libs" && rm -f "libmtlslib.la" && ln -s "../libmtlslib.la" "libmtlslib.la" )
+/bin/sh ../libtool  --tag=CC   --mode=link gcc  -fPIC -Wall -Wextra -g -O0 -static  -o libmtllib.la  mtl.lo mtllib.lo mtllib_util.lo mtl_abstract.lo mtl_node_set.lo mtl_util.lo mtl_buffer.lo mtllib_buffer.lo mtl_hash.lo  -lm -lcrypto 
+libtool: link: ar cr .libs/libmtllib.a mtl.o mtllib.o mtllib_util.o mtl_abstract.o mtl_node_set.o mtl_util.o mtl_buffer.o mtllib_buffer.o mtl_hash.o
+libtool: link: ranlib .libs/libmtllib.a
+libtool: link: ( cd ".libs" && rm -f "libmtllib.la" && ln -s "../libmtllib.la" "libmtllib.la" )
+make: Leaving directory '/home/drives/agents/work/unbound-upgrade-20261221/mtl133-build/src'
+make: Entering directory '/home/drives/agents/work/unbound-upgrade-20261221/mtl133-build/src'
+/bin/sh ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I..     -fPIC -Wall -Wextra -g -O0 -MT mtl.lo -MD -MP -MF .deps/mtl.Tpo -c -o mtl.lo /home/drives/agents/scratch/alg19/MTL-133/src/mtl.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtl.lo -MD -MP -MF .deps/mtl.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtl.c  -fPIC -DPIC -o .libs/mtl.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtl.lo -MD -MP -MF .deps/mtl.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtl.c -o mtl.o >/dev/null 2>&1
+mv -f .deps/mtl.Tpo .deps/mtl.Plo
+/bin/sh ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I..     -fPIC -Wall -Wextra -g -O0 -MT mtllib.lo -MD -MP -MF .deps/mtllib.Tpo -c -o mtllib.lo /home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtllib.lo -MD -MP -MF .deps/mtllib.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c  -fPIC -DPIC -o .libs/mtllib.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtllib.lo -MD -MP -MF .deps/mtllib.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c -o mtllib.o >/dev/null 2>&1
+mv -f .deps/mtllib.Tpo .deps/mtllib.Plo
+/bin/sh ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I..     -fPIC -Wall -Wextra -g -O0 -MT mtllib_util.lo -MD -MP -MF .deps/mtllib_util.Tpo -c -o mtllib_util.lo /home/drives/agents/scratch/alg19/MTL-133/src/mtllib_util.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtllib_util.lo -MD -MP -MF .deps/mtllib_util.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtllib_util.c  -fPIC -DPIC -o .libs/mtllib_util.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtllib_util.lo -MD -MP -MF .deps/mtllib_util.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtllib_util.c -o mtllib_util.o >/dev/null 2>&1
+mv -f .deps/mtllib_util.Tpo .deps/mtllib_util.Plo
+/bin/sh ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I..     -fPIC -Wall -Wextra -g -O0 -MT mtl_abstract.lo -MD -MP -MF .deps/mtl_abstract.Tpo -c -o mtl_abstract.lo /home/drives/agents/scratch/alg19/MTL-133/src/mtl_abstract.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtl_abstract.lo -MD -MP -MF .deps/mtl_abstract.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtl_abstract.c  -fPIC -DPIC -o .libs/mtl_abstract.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtl_abstract.lo -MD -MP -MF .deps/mtl_abstract.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtl_abstract.c -o mtl_abstract.o >/dev/null 2>&1
+mv -f .deps/mtl_abstract.Tpo .deps/mtl_abstract.Plo
+/bin/sh ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I..     -fPIC -Wall -Wextra -g -O0 -MT mtl_buffer.lo -MD -MP -MF .deps/mtl_buffer.Tpo -c -o mtl_buffer.lo /home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtl_buffer.lo -MD -MP -MF .deps/mtl_buffer.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c  -fPIC -DPIC -o .libs/mtl_buffer.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtl_buffer.lo -MD -MP -MF .deps/mtl_buffer.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c -o mtl_buffer.o >/dev/null 2>&1
+mv -f .deps/mtl_buffer.Tpo .deps/mtl_buffer.Plo
+/bin/sh ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I..     -fPIC -Wall -Wextra -g -O0 -MT mtllib_buffer.lo -MD -MP -MF .deps/mtllib_buffer.Tpo -c -o mtllib_buffer.lo /home/drives/agents/scratch/alg19/MTL-133/src/mtllib_buffer.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtllib_buffer.lo -MD -MP -MF .deps/mtllib_buffer.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtllib_buffer.c  -fPIC -DPIC -o .libs/mtllib_buffer.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtllib_buffer.lo -MD -MP -MF .deps/mtllib_buffer.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtllib_buffer.c -o mtllib_buffer.o >/dev/null 2>&1
+mv -f .deps/mtllib_buffer.Tpo .deps/mtllib_buffer.Plo
+/bin/sh ../libtool  --tag=CC   --mode=compile gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I..     -fPIC -Wall -Wextra -g -O0 -MT mtl_hash.lo -MD -MP -MF .deps/mtl_hash.Tpo -c -o mtl_hash.lo /home/drives/agents/scratch/alg19/MTL-133/src/mtl_hash.c
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtl_hash.lo -MD -MP -MF .deps/mtl_hash.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtl_hash.c  -fPIC -DPIC -o .libs/mtl_hash.o
+libtool: compile:  gcc -DHAVE_CONFIG_H -I. -I/home/drives/agents/scratch/alg19/MTL-133/src -I.. -fPIC -Wall -Wextra -g -O0 -MT mtl_hash.lo -MD -MP -MF .deps/mtl_hash.Tpo -c /home/drives/agents/scratch/alg19/MTL-133/src/mtl_hash.c -o mtl_hash.o >/dev/null 2>&1
+mv -f .deps/mtl_hash.Tpo .deps/mtl_hash.Plo
+/bin/sh ../libtool  --tag=CC   --mode=link gcc  -fPIC -Wall -Wextra -g -O0   -o libmtlslib.la -rpath /usr/local/lib mtl.lo mtllib.lo mtllib_util.lo mtl_abstract.lo mtl_node_set.lo mtl_util.lo mtl_buffer.lo mtllib_buffer.lo mtl_hash.lo  -lm -lcrypto 
+libtool: link: rm -fr  .libs/libmtlslib.a .libs/libmtlslib.la .libs/libmtlslib.lai .libs/libmtlslib.so .libs/libmtlslib.so.0 .libs/libmtlslib.so.0.0.0
+libtool: link: gcc -shared  -fPIC -DPIC  .libs/mtl.o .libs/mtllib.o .libs/mtllib_util.o .libs/mtl_abstract.o .libs/mtl_node_set.o .libs/mtl_util.o .libs/mtl_buffer.o .libs/mtllib_buffer.o .libs/mtl_hash.o   -lm -lcrypto  -Wall -Wextra -g -O0   -Wl,-soname -Wl,libmtlslib.so.0 -o .libs/libmtlslib.so.0.0.0
+libtool: link: (cd ".libs" && rm -f "libmtlslib.so.0" && ln -s "libmtlslib.so.0.0.0" "libmtlslib.so.0")
+libtool: link: (cd ".libs" && rm -f "libmtlslib.so" && ln -s "libmtlslib.so.0.0.0" "libmtlslib.so")
+libtool: link: ar cr .libs/libmtlslib.a mtl.o mtllib.o mtllib_util.o mtl_abstract.o mtl_node_set.o mtl_util.o mtl_buffer.o mtllib_buffer.o mtl_hash.o
+libtool: link: ranlib .libs/libmtlslib.a
+libtool: link: ( cd ".libs" && rm -f "libmtlslib.la" && ln -s "../libmtlslib.la" "libmtlslib.la" )
+/bin/sh ../libtool  --tag=CC   --mode=link gcc  -fPIC -Wall -Wextra -g -O0 -static  -o libmtllib.la  mtl.lo mtllib.lo mtllib_util.lo mtl_abstract.lo mtl_node_set.lo mtl_util.lo mtl_buffer.lo mtllib_buffer.lo mtl_hash.lo  -lm -lcrypto 
+libtool: link: rm -fr  .libs/libmtllib.a .libs/libmtllib.la
+libtool: link: ar cr .libs/libmtllib.a mtl.o mtllib.o mtllib_util.o mtl_abstract.o mtl_node_set.o mtl_util.o mtl_buffer.o mtllib_buffer.o mtl_hash.o
+libtool: link: ranlib .libs/libmtllib.a
+libtool: link: ( cd ".libs" && rm -f "libmtllib.la" && ln -s "../libmtllib.la" "libmtllib.la" )
+make: Leaving directory '/home/drives/agents/work/unbound-upgrade-20261221/mtl133-build/src'

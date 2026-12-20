@@ -1,0 +1,23 @@
+captured_utc: 2026-12-20T18:06:22Z
+nsd: /home/drives/agents/scratch/alg19/stock-nsd/install/sbin/nsd
+nsd_sha256: fb52b68df1ba929b1f78e1047654315caff707cb12f65758288cc9d0d33d0c87
+NSD version 4.10.1
+Written by NLnet Labs.
+
+Configure line: --prefix=/home/drives/agents/scratch/alg19/stock-nsd/install --disable-systemd --without-ssl
+Event loop: libevent 2.1.13-stable (uses epoll)
+Copyright (C) 2001-2020 NLnet Labs.  This is free software.
+There is NO warranty; not even for MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE.
+
+unbound: /home/drives/agents/work/unbound-upgrade-20261221/unbound-eoy-build/.libs/unbound
+unbound_sha256: b37ec3cfcf4d1044dfaeecf9d09aa3aeb4eb0a4bcef44d86752e711fd0683abd
+Version 1.26.3
+
+Configure line: --prefix=/home/drives/agents/scratch/alg19/unbound-eoy-install --enable-pqc-algo-ml-dsa --enable-pqc-algo-slh-dsa-shake --enable-pqc-algo-mtl-mode
+Linked libs: mini-event internal (it uses select), OpenSSL 3.5.3 16 Sep 2025
+Linked modules: dns64 respip validator iterator
+
+BSD licensed, see LICENSE in source package for details.
+Report bugs to unbound-bugs@nlnetlabs.nl or https://github.com/NLnetLabs/unbound/issues
+

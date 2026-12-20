@@ -39,6 +39,7 @@ Archived public capture bundles. Lab host paths and credentials in historical ca
 | `evidence/alg19-rollover19-public-20261215/` | Public `rollover19.sk8scott.love` baseline snapshot — 2026-12-15 |
 | `evidence/alg19-testzones-20261214/` | Algorithm-19 test-zone snapshot — 2026-12-14 |
 | `evidence/alg19-validator-audit-20261221/` | Patched MTL and draft 05/draft 07 Unbound validator audit: unit tests, 9-check server run, 88-check draft 05 operational run and patch apply checks — 2026-12-21 |
+| `evidence/alg19-validator-upgrade-20261221/` | MTL 1.3.3 and Unbound 1.26.3 (`c2ba247`) base upgrade: in-tree cSHAKE and counters, draft 07 12-check server run with reuse and `deduprev`, draft 05 88-check operational run, upstream and unit tests, patch apply checks — 2026-12-21 |
 | `evidence/alg19-testzones-20261215-baseline/` | Algorithm 18/19 baseline zones — 2026-12-15 |
 | `evidence/alg19-zonemd-20261215/` | ZONEMD SHA-384 and SHA-512 on public test zones — 2026-12-15 |
 | `evidence/alg23-rfc9558-20261216/` | Algorithm 23 (RFC 9558) evidence — 2026-12-16 |

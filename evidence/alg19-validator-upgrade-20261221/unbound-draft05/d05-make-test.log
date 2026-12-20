@@ -1,0 +1,636 @@
+./libtool --tag=CC --mode=compile gcc -I. -I/home/drives/agents/scratch/alg19/local133/include -I/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -DSRCDIR=/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -g -O2 -flto -pthread  -o testbound.lo -c /home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testcode/testbound.c
+libtool: compile:  gcc -I. -I/home/drives/agents/scratch/alg19/local133/include -I/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -DSRCDIR=/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -g -O2 -flto -pthread -c /home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testcode/testbound.c  -fPIC -DPIC -o .libs/testbound.o
+libtool: compile:  gcc -I. -I/home/drives/agents/scratch/alg19/local133/include -I/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -DSRCDIR=/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -g -O2 -flto -pthread -c /home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testcode/testbound.c -o testbound.o >/dev/null 2>&1
+./libtool --tag=CC --mode=compile gcc -I. -I/home/drives/agents/scratch/alg19/local133/include -I/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -DSRCDIR=/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -g -O2 -flto -pthread  -o replay.lo -c /home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testcode/replay.c
+libtool: compile:  gcc -I. -I/home/drives/agents/scratch/alg19/local133/include -I/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -DSRCDIR=/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -g -O2 -flto -pthread -c /home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testcode/replay.c  -fPIC -DPIC -o .libs/replay.o
+libtool: compile:  gcc -I. -I/home/drives/agents/scratch/alg19/local133/include -I/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -DSRCDIR=/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -g -O2 -flto -pthread -c /home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testcode/replay.c -o replay.o >/dev/null 2>&1
+./libtool --tag=CC --mode=compile gcc -I. -I/home/drives/agents/scratch/alg19/local133/include -I/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -DSRCDIR=/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -g -O2 -flto -pthread  -o fake_event.lo -c /home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testcode/fake_event.c
+libtool: compile:  gcc -I. -I/home/drives/agents/scratch/alg19/local133/include -I/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -DSRCDIR=/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -g -O2 -flto -pthread -c /home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testcode/fake_event.c  -fPIC -DPIC -o .libs/fake_event.o
+libtool: compile:  gcc -I. -I/home/drives/agents/scratch/alg19/local133/include -I/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -DSRCDIR=/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -g -O2 -flto -pthread -c /home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testcode/fake_event.c -o fake_event.o >/dev/null 2>&1
+./libtool --tag=CC --mode=link gcc   -I. -I/home/drives/agents/scratch/alg19/local133/include -I/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -DSRCDIR=/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -g -O2 -flto -pthread -L/home/drives/agents/work/unbound-upgrade-20261221/mtl133-build/src/.libs -Wl,-rpath,/home/drives/agents/work/unbound-upgrade-20261221/mtl133-build/src/.libs -o testbound testbound.lo replay.lo fake_event.lo testpkts.lo worker.lo acl_list.lo daemon.lo stats.lo shm_main.lo dns.lo infra.lo rrset.lo ladder.lo dname.lo msgencode.lo as112.lo msgparse.lo msgreply.lo packed_rrset.lo iterator.lo iter_delegpt.lo iter_donotq.lo iter_fwd.lo iter_hints.lo iter_priv.lo iter_resptype.lo iter_scrub.lo iter_utils.lo localzone.lo mesh.lo modstack.lo view.lo outbound_list.lo alloc.lo config_file.lo configlexer.lo configparser.lo fptr_wlist.lo siphash.lo edns.lo locks.lo log.lo mini_event.lo module.lo net_help.lo random.lo rbtree.lo regional.lo rtt.lo dnstree.lo lookup3.lo lruhash.lo slabhash.lo tcp_conn_limit.lo timehist.lo tube.lo winsock_event.lo autotrust.lo val_anchor.lo rpz.lo rfc_1982.lo proxy_protocol.lo val_pqc_algo.lo validator.lo val_kcache.lo val_kentry.lo val_neg.lo val_nsec3.lo val_nsec.lo val_pqalgo.lo val_secalgo.lo val_sigcrypt.lo val_utils.lo dns64.lo  authzone.lo         respip.lo timeval_func.lo ub_event.lo keyraw.lo sbuffer.lo wire2str.lo parse.lo parseutil.lo rrdef.lo str2wire.lo  -lssl -lpthread -lmtlslib  -lcrypto
+libtool: link: gcc -I. -I/home/drives/agents/scratch/alg19/local133/include -I/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -DSRCDIR=/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src -g -O2 -flto -Wl,-rpath -Wl,/home/drives/agents/work/unbound-upgrade-20261221/mtl133-build/src/.libs -o .libs/testbound .libs/testbound.o .libs/replay.o .libs/fake_event.o .libs/testpkts.o .libs/worker.o .libs/acl_list.o .libs/daemon.o .libs/stats.o .libs/shm_main.o .libs/dns.o .libs/infra.o .libs/rrset.o .libs/ladder.o .libs/dname.o .libs/msgencode.o .libs/as112.o .libs/msgparse.o .libs/msgreply.o .libs/packed_rrset.o .libs/iterator.o .libs/iter_delegpt.o .libs/iter_donotq.o .libs/iter_fwd.o .libs/iter_hints.o .libs/iter_priv.o .libs/iter_resptype.o .libs/iter_scrub.o .libs/iter_utils.o .libs/localzone.o .libs/mesh.o .libs/modstack.o .libs/view.o .libs/outbound_list.o .libs/alloc.o .libs/config_file.o .libs/configlexer.o .libs/configparser.o .libs/fptr_wlist.o .libs/siphash.o .libs/edns.o .libs/locks.o .libs/log.o .libs/mini_event.o .libs/module.o .libs/net_help.o .libs/random.o .libs/rbtree.o .libs/regional.o .libs/rtt.o .libs/dnstree.o .libs/lookup3.o .libs/lruhash.o .libs/slabhash.o .libs/tcp_conn_limit.o .libs/timehist.o .libs/tube.o .libs/winsock_event.o .libs/autotrust.o .libs/val_anchor.o .libs/rpz.o .libs/rfc_1982.o .libs/proxy_protocol.o .libs/val_pqc_algo.o .libs/validator.o .libs/val_kcache.o .libs/val_kentry.o .libs/val_neg.o .libs/val_nsec3.o .libs/val_nsec.o .libs/val_pqalgo.o .libs/val_secalgo.o .libs/val_sigcrypt.o .libs/val_utils.o .libs/dns64.o .libs/authzone.o .libs/respip.o .libs/timeval_func.o .libs/ub_event.o .libs/keyraw.o .libs/sbuffer.o .libs/wire2str.o .libs/parse.o .libs/parseutil.o .libs/rrdef.o .libs/str2wire.o  -L/home/drives/agents/work/unbound-upgrade-20261221/mtl133-build/src/.libs -lssl -lpthread /home/drives/agents/work/unbound-upgrade-20261221/mtl133-build/src/.libs/libmtlslib.so -lm -lcrypto -pthread 
+lto-wrapper: warning: using serial compilation of 16 LTRANS jobs
+lto-wrapper: note: see the '-flto' option documentation for more information
+./unittest
+Start of unbound 1.26.3 unit test.
+test authzone functions
+test negative cache functions
+test ub_random functions
+test per-view respip config data apply functions
+test global respip config data apply functions
+test per-view respip config actions apply functions
+test global respip config actions apply functions
+test signature verify functions
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_signatures.1
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_signatures.8
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_sigs.rsasha256
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_sigs.sha1_and_256
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_sigs.rsasha256_draft
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_sigs.rsasha512_draft
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_signatures.9
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_sigs.hinfo
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_sigs.revoked
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_sigs.ecdsa_p256
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_sigs.ecdsa_p384
+test DS verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_ds.sha384
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_sigs.ed25519
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_sigs.ed448
+test DS verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_ds.sha1
+test NSEC3 hash:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_nsec3_hash.1
+test validator/val_sigcrypt.c:ds_digest_match_dnskey
+test validator/val_sigcrypt.c:rrset_canonicalize_to_buffer
+test util/net_help.c:str_is_ip6
+test util/net_help.c:is_pow2
+test util/net_help.c:addr_mask
+test util/net_help.c:addr_in_common
+test util/net_help.c:netblockstrtoaddr
+test util/net_help.c:sockaddr_cmp_addr
+test util/net_help.c:addr_is_ip4mapped
+test util/net_help.c:addr_is_any
+test util/config_file.c:cfg_parse_memsize
+test util/config_file.c:taglist_intersect
+test util/data/dname.c:query_dname_len
+test util/data/dname.c:query_dname_tolower
+test util/data/dname.c:pkt_dname_tolower
+test util/data/dname.c:query_dname_compare
+test util/data/dname.c:dname_count_labels
+test util/data/dname.c:dname_count_size_labels
+test util/data/dname.c:dname_lab_cmp
+test util/data/dname.c:pkt_dname_len
+test util/data/dname.c:pkt_dname_len_budget
+test util/data/dname.c:dname_strict_subdomain
+test util/data/dname.c:dname_subdomain
+test util/data/dname.c:dname_isroot
+test util/data/dname.c:dname_remove_label
+test util/data/dname.c:dname_remove_label_limit_len
+test util/data/dname.c:dname_sigtag_label_count
+test util/data/dname.c:dname_iswild
+test util/data/dname.c:dname_canonical_compare
+test util/data/dname.c:dname_get_shared_topdomain
+test util/data/dname.c:dname_valid
+test util/data/dname.c:dname_has_label
+test util/data/dname.c:dname_str
+test util/rtt.c:rtt_timeout
+test trust anchor store functions
+test alloc_special_obtain functions
+test regional functions
+test lruhash functions
+test slabhash functions
+test infra cache functions
+test infra cache probing (keep-probing off, default infra-cache-max-rtt) functions
+test infra cache probing (keep-probing on,  default infra-cache-max-rtt) functions
+test infra cache probing (keep-probing off, low infra-cache-max-rtt) functions
+test infra cache probing (keep-probing on,  low infra-cache-max-rtt) functions
+test sldns functions
+test interoperable dns cookies functions
+test zonemd functions
+test serv[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_util.c:bytes_to_uint32:163): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_util.c:bytes_to_uint32:163): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib_util.c:mtllib_util_setup_sig_scheme_openssl:186): Public key length does not match[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_pubkey_from_buffer:197): Key Setup Failed[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_signed_ladder:1112): Ladder signature verification failed![0m
+[1797789253] unbound[3988662:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+[1797789253] unbound[3988662:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+[1797789253] unbound[3988662:0] info: MTL signature (19) - Draft 05 signature format invalid, signature BOGUS.
+[1797789253] unbound[3988662:0] info: MTL signature (19) - Draft 05 signature format invalid, signature BOGUS.
+[1797789253] unbound[3988662:0] info: MTL signature (113) - Draft 05 signature format invalid, signature BOGUS.
+[1797789253] unbound[3988662:0] info: MTL signature (19) - Draft 05 signature format invalid, signature BOGUS.
+[1797789253] unbound[3988662:0] info: MTL signature (19) - Draft 05 signature format invalid, signature BOGUS.
+[1797789253] unbound[3988662:0] info: MTL signature (19) - Draft 05 signature format invalid, signature BOGUS.
+[1797789253] unbound[3988662:0] info: MTL signature (19) - Draft 05 signature format invalid, signature BOGUS.
+[1797789253] unbound[3988662:0] info: MTL signature (19) - Draft 05 signature format invalid, signature BOGUS.
+[1797789253] unbound[3988662:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:961): Provided ladder failed validation[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:1015): Ladder was valid, but authpath could not authenticate with the ladder[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:1015): Ladder was valid, but authpath could not authenticate with the ladder[0m
+[1797789253] unbound[3988662:0] info: MTL signature (19) - Condensed Signature Verification FAILED, signature BOGUS.
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_signed_ladder:1112): Ladder signature verification failed![0m
+[1797789253] unbound[3988662:0] info: MTL signature (19) - Full Signature Verification FAILED!
+[1797789253] unbound[3988662:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+[1797789253] unbound[3988662:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+[1797789253] unbound[3988662:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+[1797789253] unbound[3988662:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_signed_ladder:1112): Ladder signature verification failed![0m
+[1797789253] unbound[3988662:0] info: MTL signature (19) - Full Signature Verification FAILED!
+ices/authzone.c:auth_zone_generate_zonemd_hash
+test services/authzone.c:auth_zone_generate_zonemd_check
+test services/authzone.c:auth_zone_verify_zonemd
+test tcp_reuse functions
+test services/outside_network.c:reuse_tcp_select_id
+test services/outside_network.c:reuse_tcp_insert
+test services/outside_network.c:reuse_tcp_lru_touch
+test services/outside_network.c:reuse_tcp_remove_tree_list
+test services/outside_network.c:reuse_tcp_lru_snip
+test services/outside_network.c:outnet_waiting_tcp_list_add_first
+test services/outside_network.c:outnet_waiting_tcp_list_add
+test services/outside_network.c:outnet_waiting_tcp_list_add_first
+test services/outside_network.c:outnet_waiting_tcp_list_remove
+test services/outside_network.c:outnet_waiting_tcp_list_pop
+test services/outside_network.c:reuse_write_wait_push_back
+test services/outside_network.c:reuse_write_wait_remove
+test services/outside_network.c:reuse_write_wait_pop
+test shared_ports functions
+test message parse functions
+[0] did 10000 in 117.259 msec for 85281.300369 encode/sec size 615
+test edns ede optional encoding functions
+test localzones parent calculation functions
+test services/mesh.c:mesh_copy_client_info
+test MTL Ladder Cache functions
+test post-quantum DNSSEC functions
+1306782 checks ok.
+./testbound -s
+selftest successful (33 checks).
+for x in /home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/*.rpl; do \
+	output=`./testbound -p $x -o -vvvvv 2>&1`; \
+	if test $? -eq 0; then \
+		printf "%s OK\n" "$x "; \
+	else \
+		printf "%s\n" "$output "; \
+		printf "%s failed\n" "$x "; \
+		exit 1; \
+	fi; \
+done
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/acl.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_notify_lookup.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_nsec3_ent.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_nsec3_ent_with_out_of_zone_data.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_nsec3_wild.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_nsec3_wild_with_out_of_zone_data.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_xfr_host_bogus.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_xfr_host.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_xfr_ixfrisaxfr.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_xfr_ixfrmismatch.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_xfr_ixfrnotimpl.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_xfr_ixfr.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_xfr_notify.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_xfr_probesoa.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_xfr.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonefile_dnssec_fail.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonefile_dnssec.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonefile_down.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonefile_noup.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonefile_root.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonefile.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonemd_anchor_fail.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonemd_anchor.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonemd_chain_fail.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonemd_chain.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonemd_file_fail.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonemd_file.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonemd_file_unknown.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonemd_insecure_absent_reject.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonemd_insecure_absent.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonemd_insecure_fail.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonemd_insecure.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonemd_nokey.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonemd_permissive_mode.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonemd_xfr_anchor_fail.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonemd_xfr_anchor.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonemd_xfr_chain_fail.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonemd_xfr_chain_keyinxfr.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonemd_xfr_chain.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonemd_xfr_fail.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/auth_zonemd_xfr.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_10key.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_addpend_2exceed.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_addpend_early.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_addpend_nosignnew.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_addpend_nosign.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_addpend_once.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_addpend_twice.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_init_ds.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_init_fail.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_init_failsig.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_init_legacy.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_init.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_init_sigs.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_init_zsk.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_missing_all.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_missing_returns.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_missing.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_probefail.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_probefailsig.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_revoked_use.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_revoked_with_invalid.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_revtp_read.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_revtp.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_revtp_use.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_rollalgo.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_rollalgo_unknown.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_rollover.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/autotrust_valid_use.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/black_data.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/black_dnskey.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/black_ds_entry.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/black_ds.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/black_ent.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/black_key_entry.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/black_prime_entry.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/black_prime.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/chaos_trustanchor.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/disable_edns_do.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/dname_unsigned_cname.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/dns64_dnssec.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/dns64_fwd_nocache.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/dns64_lookup.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/dns64_prefetch_cache.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/dns64_respip_bypass.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/dns_error_reporting.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/domain_insec_ds.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/ds_wildcard_cname.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/ede_acl_refused.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/ede_cache_snoop_not_auth.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/ede_localzone_dname_expansion.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/edns_attached_once_per_upstream.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/edns_client_string_opcode.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/edns_client_string.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/edns_downstream_cookies.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/edns_keepalive.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/edns_nsid_repeat.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/errreport_agent_domain_len.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/fetch_glue_cname.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/fetch_glue.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/fill_reply_uninit.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/fwd_0ttlservfail.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/fwd_any.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/fwd_cached.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/fwd_droptoomany.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/fwd_error_retries.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/fwd_error.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/fwd_jostle_out.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/fwd_jostle.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/fwd_lrudrop.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/fwd_minimal.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/fwd_name_lookup.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/fwd_no_cache.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/fwd_notcached.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/fwd.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/fwd_scrub_rrsig.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/fwd_timeout.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/fwd_two.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/ghost_glue_a.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_auth_tc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_class_any_merge.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_class_any.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_class_mixreferral.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_cname_cache.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_cname_double.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_cname_minimise_nx.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_cname_minimise.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_cname_nx.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_cname_qnamecopy.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_cycle_noh.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_cycle.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_dname_insec.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_dname_ttl0_grace.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_dname_ttl0.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_dname_ttl.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_dname_yx.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_dnsseclame_bug.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_dnsseclame_ds_ok.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_dnsseclame_ds.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_dnsseclame_ta_ok.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_dnsseclame_ta.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_domain_sale_nschange.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_domain_sale.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_donotq127.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_dp_ip6useless.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_dp_turnsuseless.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_ds_locate_ns_cname.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_ds_locate_ns_detach.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_ds_locate_ns_nosoa.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_ds_locate_ns.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_ds_referral.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_ds_reply.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_emptydp_for_glue.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_emptydp.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_failreply.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_fwdfirstequal.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_fwdfirstequaltcp.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_fwdfirst.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_fwdstubauth.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_fwdstubroot.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_fwdstub.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_ghost_grandchild_delegation.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_ghost_ns_childapex.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_ghost_sub.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_ghost_timewindow.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_got6only.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_hint_lame.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_ignore_empty.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_lame_aaaa.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_lame_noaa.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_lame_nosoa.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_lamescrub.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_max_global_quota.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_minimise_chain.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_mod.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_nat64_donotq.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_nat64_prefix48.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_nat64_prefix.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_nat64.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_ns_badip.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_ns_spoof.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_nxns_cached.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_nxns_fallback.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_nxns_parentside.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_pc_aaaa.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_pc_a.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_pcdiff.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_pcdirect.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_pclame.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_pcnamechrec.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_pcnamech.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_pcnamerec.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_pcname.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_pcttl.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_prefetch_change2.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_prefetch_change.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_prefetch_childns.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_prefetch_fail.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_prefetch_ns.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_prefetch.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_primenoglue.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_privaddr.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_priv_svcb.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_ranoaa_lame.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_reclame_one.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_reclame_two.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_recurse.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_req_qname.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_resolve_minimised_nx.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_resolve_minimised_refused.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_resolve_minimised.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_resolve_minimised_timeout.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_resolve.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_scrub_cname_an.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_scrub_dname_insec.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_scrub_dname_out_of_zone.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_scrub_dname_rev.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_scrub_dname_sec.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_scrub_mx.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_scrub_ns_fwd.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_scrub_ns_min.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_scrub_ns.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_scrub_ns_side.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_scrub_promiscuous.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_scrub_rr_length.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_self_glue_promisc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_self_glue.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_soamin.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_stubfirst.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_stublastresort.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_stub_leak.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_stub_noroot.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_svcb_malformed.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_timeout_ra_aaaa.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_unverified_glue_fallback.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/iter_unverified_glue.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/local_acl_override.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/local_acl_taglist_action.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/local_acl_taglist.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/local_block_a.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/local_cnameother.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/local_cname.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/localdata.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/local_ds.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/local_nodefault.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/local_transparent_sametype.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/local_typetransparent.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/long_qname.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/net_signed_servfail.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/nomem_cnametopos.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/nsec_cross_zone.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/nsid_ascii.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/nsid_bogus.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/nsid_hex.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/nsid_not_set.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/refuse_xfr.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/respip_bogus_rewrite.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/respip_cname_loop_tagged.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/respip_dns64_lookup.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/root_key_sentinel.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_axfr.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_cached_cname.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_clientip_override.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_clientip_passthru_cache.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_clientip_passthru_dns64.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_clientip.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_cname_handle.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_cname_tag.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_cname_wild.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_ixfr.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_nsdname_override.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_nsdname.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_nsip_override.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_nsip.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_passthru_clientip.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_passthru.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_qname_override.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_qname.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_qname_tcponly.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_qtype_cname.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_respip_override.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_respip.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_respip_tcponly.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_rootwc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_signal_nxdomain_ra.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rpz_val_block.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rrset_rettl.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rrset_untrusted.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rrset_updated.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rrset_use_cached.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/rrsig_agr_wild.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_expired_0ttl_nodata.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_expired_0ttl_nxdomain.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_expired_0ttl_servfail.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_expired_cached_servfail_refresh.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_expired_cached_servfail.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_expired_client_timeout.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_expired_client_timeout_servfail.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_expired_client_timeout_val_bogus.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_expired_client_timeout_val_insecure_delegation.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_expired_reply_ttl.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_expired_respip_cname.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_expired_respip_drop.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_expired.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_expired_rpz_drop.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_expired_rpz_nx.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_expired_ttl_client_timeout.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_expired_ttl_reset.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_expired_ttl.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_expired_val_bogus.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_expired_wildcard_swap_ad.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_expired_zerottl.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/serve_original_ttl.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/stop_nxdomain_label.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/stop_nxdomain_minimised.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/stop_nxdomain.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/sub_ds_deepcopy.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/trust_cname_chain.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/ttl_max_negative.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/ttl_max.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/ttl_min_negative.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/ttl_min.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/ttl_msg.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/ttl_zero_cacherep.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_adbit.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_adcopy.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_anchor_nx_nosig.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_anchor_nx.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_ans_dsent.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_ans_nx.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_any_cap.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_any_cname.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_any_dname.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_any_negcache.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_any.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_canon_short_px.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnameinsectopos.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cname_loop1.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cname_loop2.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cname_loop3.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnamenx_dblnsec.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnamenx_rcodenx.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnameother.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnameqtype_qmin.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnameqtype.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnametocloser_nosig.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnametocloser.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnametocnamewctoposwc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnametodname.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnametodnametocnametopos.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnametoinsecure.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnametonodata_nonsec.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnametonodata.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnametonsec.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnametonx.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnametooptin.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnametooptout.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnametoposnowc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnametopos.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnametoposwc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnamewctonodata.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnamewctonx.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_cnamewctoposwc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_deleg_nons.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_dnameqtype_qmin.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_dnameqtype.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_dnametoolong.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_dnametopos.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_dnametoposwc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_dname_twice.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_dnamewc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_ds_afterprime.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_ds_cname.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_ds_cnamesub.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_dsnsec.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_entds.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_faildnskey_ok.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_faildnskey.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_failure_dnskey.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_fwdds.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_global_quota.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_keyprefetch.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_keyprefetch_verify.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_mal_wc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_negcache_ds_nsec3.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_negcache_ds.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_negcache_dssoa.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_negcache_nodata.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_negcache_nta.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_negcache_nxdomain.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_negcache_ttl_prefetch.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_negcache_ttl.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_noadwhennodo.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nodata_entnx.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nodata_ent.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nodata_entwc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nodata_failsig.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nodata_failwc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nodata_hasdata.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nodata.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nodatawc_badce.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nodatawc_nodeny.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nodatawc_one.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nodatawc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nodata_zonecut.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nokeyprime.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_b1_nameerror_noce.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_b1_nameerror_nonc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_b1_nameerror_nowc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_b1_nameerror.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_b21_nodataent.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_b21_nodataent_wr.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_b2_nodata_nons.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_b2_nodata.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_b3_optout_negcache.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_b3_optout_noce.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_b3_optout_nonc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_b3_optout.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_b4_wild.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_b4_wild_wr.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_b5_wcnodata_noce.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_b5_wcnodata_nonc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_b5_wcnodata_nowc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_b5_wcnodata.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_cname_ds.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_cname_par.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_cname_sub.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_cnametocnamewctoposwc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_entnodata_optout_badopt.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_entnodata_optout_match.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_entnodata_optout.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_iter_high.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_nodatawccname.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_nods_badopt.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_nods_badsig.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_nods_negcache.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_nods.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_nods_soa.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_optout_ad.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_optout_cache.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_wcany_nodeny.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nsec3_wcany.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nx_failwc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nx_nodeny.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nx_nowc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nx_nsec3_collision.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nx_nsec3_params.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nx_overreach.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_nx.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_positive_nosigs.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_positive.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_positive_wc_nodeny.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_positive_wc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_pos_truncns.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_qds_badanc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_qds_oneanc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_qds_twoanc.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_referd.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_referglue.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_refer_unsignadd.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_rrsig.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_scrub_rr_length.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_secds_nosig.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_secds.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_spurious_ns.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_stubds.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_stub_noroot.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_ta_algo_dnskey_dp.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_ta_algo_dnskey.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_ta_algo_missing_dp.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_ta_algo_missing.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_twocname.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_unalgo_anchor.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_unalgo_ds.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_unsec_cname.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_unsecds_negcache.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_unsecds_qtypeds.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_unsecds.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_wcnsec_nods.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/val_wild_pos.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/version_bind_hide.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/version_bind.rpl  OK
+/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/views.rpl  OK
+test OK

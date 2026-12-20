@@ -1,0 +1,41 @@
+make: Entering directory '/home/drives/agents/work/unbound-upgrade-20261221/check-mtl133/test'
+gcc -DHAVE_CONFIG_H -I. -I..    -I./../src  -fPIC -Wall -Wextra -g -O0 -MT mtltest.o -MD -MP -MF .deps/mtltest.Tpo -c -o mtltest.o mtltest.c
+mv -f .deps/mtltest.Tpo .deps/mtltest.Po
+gcc -DHAVE_CONFIG_H -I. -I..    -I./../src  -fPIC -Wall -Wextra -g -O0 -MT mtltest_mtl_node_set.o -MD -MP -MF .deps/mtltest_mtl_node_set.Tpo -c -o mtltest_mtl_node_set.o mtltest_mtl_node_set.c
+mv -f .deps/mtltest_mtl_node_set.Tpo .deps/mtltest_mtl_node_set.Po
+gcc -DHAVE_CONFIG_H -I. -I..    -I./../src  -fPIC -Wall -Wextra -g -O0 -MT mtltest_mtl.o -MD -MP -MF .deps/mtltest_mtl.Tpo -c -o mtltest_mtl.o mtltest_mtl.c
+mv -f .deps/mtltest_mtl.Tpo .deps/mtltest_mtl.Po
+gcc -DHAVE_CONFIG_H -I. -I..    -I./../src  -fPIC -Wall -Wextra -g -O0 -MT mtltest_util.o -MD -MP -MF .deps/mtltest_util.Tpo -c -o mtltest_util.o mtltest_util.c
+mv -f .deps/mtltest_util.Tpo .deps/mtltest_util.Po
+gcc -DHAVE_CONFIG_H -I. -I..    -I./../src  -fPIC -Wall -Wextra -g -O0 -MT mtltest_buffer.o -MD -MP -MF .deps/mtltest_buffer.Tpo -c -o mtltest_buffer.o mtltest_buffer.c
+mv -f .deps/mtltest_buffer.Tpo .deps/mtltest_buffer.Po
+gcc -DHAVE_CONFIG_H -I. -I..    -I./../src  -fPIC -Wall -Wextra -g -O0 -MT mtltest_mtl_abstract.o -MD -MP -MF .deps/mtltest_mtl_abstract.Tpo -c -o mtltest_mtl_abstract.o mtltest_mtl_abstract.c
+mv -f .deps/mtltest_mtl_abstract.Tpo .deps/mtltest_mtl_abstract.Po
+gcc -DHAVE_CONFIG_H -I. -I..    -I./../src  -fPIC -Wall -Wextra -g -O0 -MT mtltest_mtllib.o -MD -MP -MF .deps/mtltest_mtllib.Tpo -c -o mtltest_mtllib.o mtltest_mtllib.c
+mv -f .deps/mtltest_mtllib.Tpo .deps/mtltest_mtllib.Po
+gcc -DHAVE_CONFIG_H -I. -I..    -I./../src  -fPIC -Wall -Wextra -g -O0 -MT mtltest_mtllib_util.o -MD -MP -MF .deps/mtltest_mtllib_util.Tpo -c -o mtltest_mtllib_util.o mtltest_mtllib_util.c
+mv -f .deps/mtltest_mtllib_util.Tpo .deps/mtltest_mtllib_util.Po
+gcc -DHAVE_CONFIG_H -I. -I..    -I./../src  -fPIC -Wall -Wextra -g -O0 -MT mtltest_mock.o -MD -MP -MF .deps/mtltest_mock.Tpo -c -o mtltest_mock.o mtltest_mock.c
+mv -f .deps/mtltest_mock.Tpo .deps/mtltest_mock.Po
+gcc -DHAVE_CONFIG_H -I. -I..    -I./../src  -fPIC -Wall -Wextra -g -O0 -MT mtltest_mtl_hash.o -MD -MP -MF .deps/mtltest_mtl_hash.Tpo -c -o mtltest_mtl_hash.o mtltest_mtl_hash.c
+mv -f .deps/mtltest_mtl_hash.Tpo .deps/mtltest_mtl_hash.Po
+/bin/sh ../libtool  --tag=CC   --mode=link gcc -I./../src  -fPIC -Wall -Wextra -g -O0   -o mtltest mtltest.o mtltest_mtl_node_set.o mtltest_mtl.o mtltest_util.o mtltest_buffer.o mtltest_mtl_abstract.o mtltest_mtllib.o mtltest_mtllib_util.o mtltest_mock.o mtltest_mtl_hash.o ./../src/.libs/libmtllib.a -lm -lcrypto 
+libtool: link: gcc -I./../src -fPIC -Wall -Wextra -g -O0 -o mtltest mtltest.o mtltest_mtl_node_set.o mtltest_mtl.o mtltest_util.o mtltest_buffer.o mtltest_mtl_abstract.o mtltest_mtllib.o mtltest_mtllib_util.o mtltest_mock.o mtltest_mtl_hash.o  ./../src/.libs/libmtllib.a -lm -lcrypto
+make  check-TESTS
+make[1]: Entering directory '/home/drives/agents/work/unbound-upgrade-20261221/check-mtl133/test'
+make[2]: Entering directory '/home/drives/agents/work/unbound-upgrade-20261221/check-mtl133/test'
+PASS: mtltest
+============================================================================
+Testsuite summary for mtllib 1.3.3
+============================================================================
+# TOTAL: 1
+# PASS:  1
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[2]: Leaving directory '/home/drives/agents/work/unbound-upgrade-20261221/check-mtl133/test'
+make[1]: Leaving directory '/home/drives/agents/work/unbound-upgrade-20261221/check-mtl133/test'
+make: Leaving directory '/home/drives/agents/work/unbound-upgrade-20261221/check-mtl133/test'

@@ -1,0 +1,126 @@
+Start of unbound 1.26.3 unit test.
+test authzone functions
+test negative cache functions
+test ub_random functions
+test per-view respip config data apply functions
+test global respip config data apply functions
+test per-view respip config actions apply functions
+test global respip config actions apply functions
+test signature verify functions
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_signatures.1
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_signatures.8
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_sigs.rsasha256
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_sigs.sha1_and_256
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_sigs.rsasha256_draft
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_sigs.rsasha512_draft
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_signatures.9
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_sigs.hinfo
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_sigs.revoked
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_sigs.ecdsa_p256
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_sigs.ecdsa_p384
+test DS verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_ds.sha384
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_sigs.ed25519
+test signature verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_sigs.ed448
+test DS verify:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_ds.sha1
+test NSEC3 hash:/home/drives/agents/scratch/alg19/mtl-mode-unbound-eoy-d05/src/testdata/test_nsec3_hash.1
+test validator/val_sigcrypt.c:ds_digest_match_dnskey
+test validator/val_sigcrypt.c:rrset_canonicalize_to_buffer
+test util/net_help.c:str_is_ip6
+test util/net_help.c:is_pow2
+test util/net_help.c:addr_mask
+test util/net_help.c:addr_in_common
+test util/net_help.c:netblockstrtoaddr
+test util/net_help.c:sockaddr_cmp_addr
+test util/net_help.c:addr_is_ip4mapped
+test util/net_help.c:addr_is_any
+test util/config_file.c:cfg_parse_memsize
+test util/config_file.c:taglist_intersect
+test util/data/dname.c:query_dname_len
+test util/data/dname.c:query_dname_tolower
+test util/data/dname.c:pkt_dname_tolower
+test util/data/dname.c:query_dname_compare
+test util/data/dname.c:dname_count_labels
+test util/data/dname.c:dname_count_size_labels
+test util/data/dname.c:dname_lab_cmp
+test util/data/dname.c:pkt_dname_len
+test util/data/dname.c:pkt_dname_len_budget
+test util/data/dname.c:dname_strict_subdomain
+test util/data/dname.c:dname_subdomain
+test util/data/dname.c:dname_isroot
+test util/data/dname.c:dname_remove_label
+test util/data/dname.c:dname_remove_label_limit_len
+test util/data/dname.c:dname_sigtag_label_count
+test util/data/dname.c:dname_iswild
+test util/data/dname.c:dname_canonical_compare
+test util/data/dname.c:dname_get_shared_topdomain
+test util/data/dname.c:dname_valid
+test util/data/dname.c:dname_has_label
+test util/data/dname.c:dname_str
+test util/rtt.c:rtt_timeout
+test trust anchor store functions
+test alloc_special_obtain functions
+test regional functions
+test lruhash functions
+test slabhash functions
+test infra cache functions
+test infra cache probing (keep-probing off, default infra-cache-max-rtt) functions
+test infra cache probing (keep-probing on,  default infra-cache-max-rtt) functions
+test infra cache probing (keep-probing off, low infra-cache-max-rtt) functions
+test infra cache probing (keep-probing on,  low infra-cache-max-rtt) functions
+test sldns functions
+test interoperable dns cookies functions
+test zonemd functions
+test serv[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_util.c:bytes_to_uint32:163): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_util.c:bytes_to_uint32:163): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib_util.c:mtllib_util_setup_sig_scheme_openssl:186): Public key length does not match[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_pubkey_from_buffer:197): Key Setup Failed[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_signed_ladder:1112): Ladder signature verification failed![0m
+[1797789956] unbound[4087444:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+[1797789956] unbound[4087444:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+[1797789956] unbound[4087444:0] info: MTL signature (19) - Draft 05 signature format invalid, signature BOGUS.
+[1797789956] unbound[4087444:0] info: MTL signature (19) - Draft 05 signature format invalid, signature BOGUS.
+[1797789956] unbound[4087444:0] info: MTL signature (113) - Draft 05 signature format invalid, signature BOGUS.
+[1797789956] unbound[4087444:0] info: MTL signature (19) - Draft 05 signature format invalid, signature BOGUS.
+[1797789956] unbound[4087444:0] info: MTL signature (19) - Draft 05 signature format invalid, signature BOGUS.
+[1797789956] unbound[4087444:0] info: MTL signature (19) - Draft 05 signature format invalid, signature BOGUS.
+[1797789956] unbound[4087444:0] info: MTL signature (19) - Draft 05 signature format invalid, signature BOGUS.
+[1797789956] unbound[4087444:0] info: MTL signature (19) - Draft 05 signature format invalid, signature BOGUS.
+[1797789956] unbound[4087444:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:961): Provided ladder failed validation[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:1015): Ladder was valid, but authpath could not authenticate with the ladder[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:1015): Ladder was valid, but authpath could not authenticate with the ladder[0m
+[1797789956] unbound[4087444:0] info: MTL signature (19) - Condensed Signature Verification FAILED, signature BOGUS.
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_signed_ladder:1112): Ladder signature verification failed![0m
+[1797789956] unbound[4087444:0] info: MTL signature (19) - Full Signature Verification FAILED!
+[1797789956] unbound[4087444:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+[1797789956] unbound[4087444:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+[1797789956] unbound[4087444:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+[1797789956] unbound[4087444:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_signed_ladder:1112): Ladder signature verification failed![0m
+[1797789956] unbound[4087444:0] info: MTL signature (19) - Full Signature Verification FAILED!
+ices/authzone.c:auth_zone_generate_zonemd_hash
+test services/authzone.c:auth_zone_generate_zonemd_check
+test services/authzone.c:auth_zone_verify_zonemd
+test tcp_reuse functions
+test services/outside_network.c:reuse_tcp_select_id
+test services/outside_network.c:reuse_tcp_insert
+test services/outside_network.c:reuse_tcp_lru_touch
+test services/outside_network.c:reuse_tcp_remove_tree_list
+test services/outside_network.c:reuse_tcp_lru_snip
+test services/outside_network.c:outnet_waiting_tcp_list_add_first
+test services/outside_network.c:outnet_waiting_tcp_list_add
+test services/outside_network.c:outnet_waiting_tcp_list_add_first
+test services/outside_network.c:outnet_waiting_tcp_list_remove
+test services/outside_network.c:outnet_waiting_tcp_list_pop
+test services/outside_network.c:reuse_write_wait_push_back
+test services/outside_network.c:reuse_write_wait_remove
+test services/outside_network.c:reuse_write_wait_pop
+test shared_ports functions
+test message parse functions
+[0] did 10000 in 114.473 msec for 87356.843972 encode/sec size 615
+test edns ede optional encoding functions
+test localzones parent calculation functions
+test services/mesh.c:mesh_copy_client_info
+test MTL Ladder Cache functions
+test post-quantum DNSSEC functions
+1306492 checks ok.

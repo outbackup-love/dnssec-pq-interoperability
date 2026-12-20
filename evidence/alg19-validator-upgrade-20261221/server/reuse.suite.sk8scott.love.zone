@@ -1,0 +1,16 @@
+$ORIGIN reuse.suite.sk8scott.love.
+$TTL 300
+@ IN SOA ns1.reuse.suite.sk8scott.love. hostmaster.reuse.suite.sk8scott.love. 2026121701 300 60 86400 300
+@ IN NS ns1.reuse.suite.sk8scott.love.
+ns1 IN A 127.0.0.1
+www IN A 192.0.2.80
+r1 IN A 192.0.2.1
+r2 IN A 192.0.2.2
+r3 IN A 192.0.2.3
+r4 IN A 192.0.2.4
+r5 IN A 192.0.2.5
+r6 IN A 192.0.2.6
+r7 IN A 192.0.2.7
+r8 IN A 192.0.2.8
+r9 IN A 192.0.2.9
+r10 IN A 192.0.2.10

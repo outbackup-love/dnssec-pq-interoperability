@@ -1,0 +1,476 @@
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_hash.c:mtl_hash_cshake:436): Invalid security parameter[0m
+hash=16
+735430d8c8e30918c10a0d5be5ba9e94
+735430d8c8e30918c10a0d5be5ba9e94
+hash=24
+5b34d2fc9d455b75d4e3fc769414d675e1d3674582f9b861
+5b34d2fc9d455b75d4e3fc769414d675e1d3674582f9b861
+hash=32
+725e4c80e99da9b9ecd5cc6283cfc56f1e4af9f283c62ec5f2cc0e325597bb90
+725e4c80e99da9b9ecd5cc6283cfc56f1e4af9f283c62ec5f2cc0e325597bb90
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_util.c:uint32_to_bytes:79): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_util.c:uint16_to_bytes:108): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_util.c:bytes_to_uint32:163): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_util.c:bytes_to_uint32:163): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_util.c:bytes_to_uint16:193): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_util.c:bytes_to_uint16:193): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:389): Input null pointer to interior node calculation[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_init:54): Null parameters provided[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_insert:132): Attempted to insert invalid node[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:239): Attempted to fetch invalid node[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:307): Attempted to fetch randomizer before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:307): Attempted to fetch randomizer before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:301): Attempted to get invalid node randomizer[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:301): Attempted to get invalid node randomizer[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_int_node_id:395): Tried to access invalid subtree[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:301): Attempted to get invalid node randomizer[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_insert_randomizer:188): Attempted to insert invalid node[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:295): Attempted to get invalid node randomizer[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:318): Invalid id provided[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:318): Invalid id provided[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:318): Invalid id provided[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:318): Invalid id provided[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:318): Invalid id provided[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:318): Invalid id provided[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:318): Invalid id provided[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:318): Invalid id provided[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:318): Invalid id provided[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:318): Invalid id provided[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:290): Null parameters provided[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:290): Null parameters provided[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_insert:132): Attempted to insert invalid node[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_append:158): Unable to add message to node set[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_insert:132): Attempted to insert invalid node[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_append:158): Unable to add message to node set[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_insert:132): Attempted to insert invalid node[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_append:158): Unable to add message to node set[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_insert:132): Attempted to insert invalid node[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_append:158): Unable to add message to node set[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_insert:132): Attempted to insert invalid node[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_append:158): Unable to add message to node set[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_insert:132): Attempted to insert invalid node[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_append:158): Unable to add message to node set[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_insert:132): Attempted to insert invalid node[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_append:158): Unable to add message to node set[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_insert:132): Attempted to insert invalid node[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_append:158): Unable to add message to node set[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_append:127): NULL Input Pointers[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_append:127): NULL Input Pointers[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_append:127): NULL Input Pointers[0m
+[31mERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_node_set_update_parents:197): mtl_node_set_insert returned MTL_ERROR[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_authpath:271): Invalid Auth Path Index[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_ladder:338): Unable to allocate ladder[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_rung:422): NULL Input Pointers[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_rung:422): NULL Input Pointers[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_rung:433): Bad authentication path rung range[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_rung:433): Bad authentication path rung range[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_rung:429): SID value not consistent[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_rung:433): Bad authentication path rung range[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_rung:433): Bad authentication path rung range[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_rung:433): Bad authentication path rung range[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_rung:433): Bad authentication path rung range[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_rung:433): Bad authentication path rung range[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_rung:429): SID value not consistent[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_verify:594): Computed and stored rungs mismatch[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_verify:594): Computed and stored rungs mismatch[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_auth_path_from_buffer:82): Bad Function Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_auth_path_from_buffer:82): Bad Function Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_auth_path_from_buffer:82): Bad Function Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_auth_path_from_buffer:82): Bad Function Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_auth_path_to_buffer:204): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_auth_path_to_buffer:204): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_auth_path_to_buffer:204): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_auth_path_to_buffer:204): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_auth_path_to_buffer:213): Bad Hash Path Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_auth_path_from_buffer:105): Unsupported authentication path flags[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_auth_path_from_buffer:154): Sibling hash count exceeds 64[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_auth_path_from_buffer:165): AUTH Path Buffer is insufficent length[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_auth_path_from_buffer:165): AUTH Path Buffer is insufficent length[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_auth_path_from_buffer:82): Bad Function Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_auth_path_from_buffer:82): Bad Function Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_auth_path_from_buffer:82): Bad Function Parameters[0m
+Testing Module MTL Hash Internal Function Tests
+    Running Test (mtltest_mtl_hash:54) - Verify the cSHAKE implementation for tree hashing...  Success
+    Running Test (mtltest_mtl_hash:56) - Verify cSHAKE128/256 known-answer vectors...  Success
+    Running Test (mtltest_mtl_hash:58) - Verify cSHAKE prefix cache and counters...  Success
+    Running Test (mtltest_mtl_hash:60) - Verify the leaf hashing wrapper...  Success
+    Running Test (mtltest_mtl_hash:62) - Verify the internal node hashing wrapper...  Success
+Testing Module MTL Utilities Tests
+    Running Test (mtltest_util:50) - Verify converting 32 bit uint to bytes...  Success
+    Running Test (mtltest_util:52) - Verify converting 16 bit uint to bytes...  Success
+    Running Test (mtltest_util:54) - Verify converting bytes to 32 bit uint...  Success
+    Running Test (mtltest_util:56) - Verify converting bytes to 16 bit uint...  Success
+Testing Module MTL Node Set Tests
+    Running Test (mtltest_mtl_node_set:61) - Verify the lsb function...  Success
+    Running Test (mtltest_mtl_node_set:62) - Verify the msb function...  Success
+    Running Test (mtltest_mtl_node_set:63) - Verify the bit_width function...  Success
+    Running Test (mtltest_mtl_node_set:64) - Verify the hash tree id map...  Success
+    Running Test (mtltest_mtl_node_set:65) - Verify the hash tree id map w/invalid parameters...  Success
+    Running Test (mtltest_mtl_node_set:67) - Verify node set initalization...  Success
+    Running Test (mtltest_mtl_node_set:68) - Verify node set initialization with non-sha2 byte alignment...  Success
+    Running Test (mtltest_mtl_node_set:69) - Verify node set initalization w/null parameter...  Success
+    Running Test (mtltest_mtl_node_set:71) - Verify node set insert operations...  Success
+    Running Test (mtltest_mtl_node_set:73) - Verify node set fetch operations...  Success
+    Running Test (mtltest_mtl_node_set:75) - Verify randomizer fetch operations...  Success
+    Running Test (mtltest_mtl_node_set:77) - Verify randomizer fetch operations w/null parameters...  Success
+Testing Module MTL Tests
+    Running Test (mtltest_mtl:69) - Verify MTL initialization...  Success
+    Running Test (mtltest_mtl:70) - Verify MTL initialization w/null parameters...  Success
+    Running Test (mtltest_mtl:72) - Verify MTL underlying scheme function...  Success
+    Running Test (mtltest_mtl:74) - Verify MTL underlying scheme function w/null parameters...  Success
+    Running Test (mtltest_mtl:77) - Verify MTL append function w/randomizer...  Success
+    Running Test (mtltest_mtl:79) - Verify MTL append function w/null parameters...  Success
+    Running Test (mtltest_mtl:81) - Verify the MTL node set parent hash function...  Success
+    Running Test (mtltest_mtl:83) - Verify the MTL node set parent hash function w/null parameters...  Success
+    Running Test (mtltest_mtl:85) - Verify MTL authentication path function w/multiple rungs...  Success
+    Running Test (mtltest_mtl:87) - Verify MTL authentication path function w/null parameters...  Success
+    Running Test (mtltest_mtl:89) - Verify MTL ladder function w/multiple rungs...  Success
+    Running Test (mtltest_mtl:91) - Verify MTL ladder function w/null parameters...  Success
+    Running Test (mtltest_mtl:93) - Verify MTL rung function...  Success
+    Running Test (mtltest_mtl:94) - Verify MTL rung function w/null parameters...  Success
+    Running Test (mtltest_mtl:96) - Verify MTL rung range validation and exact pair selection...  Success
+    Running Test (mtltest_mtl:99) - Verify MTL verify function with randomization...  Success
+    Running Test (mtltest_mtl:101) - Verify MTL verify function w/null parameters...  Success
+    Running Test (mtltest_mtl:103) - Verify MTL verify malformed ranges and 64-sibling proof...  Success
+Testing Module MTL Buffer Tests
+    Running Test (mtltest_buffer:54) - Verify auth_path from buffer...  Success
+    Running Test (mtltest_buffer:55) - Verify auth_path to buffer...  Success
+    Running Test (mtltest_buffer:56) - Verify auth_path rejects malformed flags, bounds and truncation...  Succ[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_auth_path_from_buffer:154): Sibling hash count exceeds 64[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_ladder_from_buffer:285): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_ladder_from_buffer:285): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_ladder_from_buffer:285): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_ladder_to_buffer:398): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_ladder_to_buffer:398): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_ladder_to_buffer:398): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_ladder_to_buffer:407): Invalid ladder parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_ladder_to_buffer:407): Invalid ladder parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_ladder_from_buffer:309): Unsupported ladder flags[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_ladder_from_buffer:327): Empty ladder[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_ladder_from_buffer:361): Ladder rungs are reversed, overlapping or out of order[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_ladder_from_buffer:361): Ladder rungs are reversed, overlapping or out of order[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_ladder_from_buffer:361): Ladder rungs are reversed, overlapping or out of order[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_ladder_from_buffer:361): Ladder rungs are reversed, overlapping or out of order[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_ladder_from_buffer:369): LADDER Buffer is insufficent length[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_ladder_from_buffer:285): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_ladder_from_buffer:285): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_ladder_from_buffer:285): NULL Parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_abstract.c:mtl_generate_randomizer:58): Bad parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_abstract.c:mtl_generate_randomizer:58): Bad parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:307): Attempted to fetch randomizer before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:307): Attempted to fetch randomizer before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:307): Attempted to fetch randomizer before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:307): Attempted to fetch randomizer before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:307): Attempted to fetch randomizer before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:307): Attempted to fetch randomizer before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:307): Attempted to fetch randomizer before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:307): Attempted to fetch randomizer before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:307): Attempted to fetch randomizer before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:307): Attempted to fetch randomizer before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:307): Attempted to fetch randomizer before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:307): Attempted to fetch randomizer before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:307): Attempted to fetch randomizer before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:307): Attempted to fetch randomizer before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:307): Attempted to fetch randomizer before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_get_randomizer:307): Attempted to fetch randomizer before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_node_set.c:mtl_node_set_fetch:251): Attempted to fetch node before insert[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_abstract.c:mtl_hash_and_append:129): NULL Input Pointers[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_abstract.c:mtl_hash_and_append:129): NULL Input Pointers[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_abstract.c:mtl_hash_and_append:129): NULL Input Pointers[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_abstract.c:mtl_hash_and_append:129): NULL Input Pointers[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_abstract.c:mtl_hash_and_verify:213): NULL input to mtl_hash_and_verify[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_abstract.c:mtl_hash_and_verify:213): NULL input to mtl_hash_and_verify[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_abstract.c:mtl_hash_and_verify:213): NULL input to mtl_hash_and_verify[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_abstract.c:mtl_hash_and_verify:213): NULL input to mtl_hash_and_verify[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_abstract.c:mtl_hash_and_verify:213): NULL input to mtl_hash_and_verify[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_abstract.c:mtl_hash_and_verify:213): NULL input to mtl_hash_and_verify[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_abstract.c:mtl_randomizer_and_authpath:160): Null parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_abstract.c:mtl_randomizer_and_authpath:160): Null parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_abstract.c:mtl_randomizer_and_authpath:160): Null parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib_util.c:mtllib_util_setup_sig_scheme_openssl:172): Private key length does not match[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib_util.c:mtllib_util_buffer_read_bytes:326): Buffer length value is invalid![0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib_util.c:mtllib_util_buffer_read_bytes:318): Buffer is invalid![0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib_util.c:mtllib_util_buffer_read_bytes:326): Buffer length value is invalid![0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib_util.c:mtllib_util_buffer_read_bytes:308): NULL parameters![0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib_util.c:mtllib_util_buffer_read_bytes:308): NULL parameters![0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib_util.c:mtllib_util_buffer_read_bytes:308): NULL parameters![0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib_util.c:mtllib_util_buffer_read_bytes:308): NULL parameters![0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib_util.c:mtllib_util_buffer_write_bytes:386): Invalid parameter length[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib_util.c:mtllib_util_buffer_write_bytes:386): Invalid parameter length[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib_util.c:mtllib_util_buffer_write_bytes:386): Invalid parameter length[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_pubkey_from_buffer:166): Bad public key parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_pubkey_from_buffer:166): Bad public key parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_pubkey_from_buffer:166): Bad public key parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_pubkey_from_buffer:166): Bad public key parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib_util.c:mtllib_util_buffer_read_bytes:318): Buffer is invalid![0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib_util.c:mtllib_util_buffer_read_bytes:318): Buffer is invalid![0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_sign_append_with_ctx_str:574): NULL input parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_sign_append_with_ctx_str:574): NULL input parameters[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_sign_append_with_ctx_str:574): NULL input parameters[0m
+ess
+    Running Test (mtltest_buffer:58) - Verify auth_path allows zero siblings and parses 64 siblings...  Success
+    Running Test (mtltest_buffer:60) - Verify ladder from buffer...  Success
+    Running Test (mtltest_buffer:61) - Verify ladder to buffer...  Success
+    Running Test (mtltest_buffer:62) - Verify ladder rejects malformed flags, rungs and bounds...  Success
+Testing Module MTL Abstract Functions
+    Running Test (mtltest_mtl_abstract:56) - Test MTL Randomizer Generation...  Success
+    Running Test (mtltest_mtl_abstract:59) - Test MTL hash and append w/randomization...  Success
+    Running Test (mtltest_mtl_abstract:62) - Test MTL hash and verify w/randomization...  Success
+    Running Test (mtltest_mtl_abstract:66) - Test MTL get randomizer and authpath w/randomization...  Success
+Testing Module MTL Library Utility Tests
+    Running Test (mtltest_mtllib_util:62) - Verify MTL library get algorithm properties function...  Success
+    Running Test (mtltest_mtllib_util:64) - Verify MTL library write all algorithms to *FP function...  Success
+    Running Test (mtltest_mtllib_util:66) - Verify MTL library setup the signature scheme...  Success
+    Running Test (mtltest_mtllib_util:68) - Verify MTL library setup the signature scheme with bad library...  Success
+    Running Test (mtltest_mtllib_util:70) - Verify MTL library setup the signature scheme with null context...  Success
+    Running Test (mtltest_mtllib_util:72) - Verify MTL library setup the signature scheme with given keys...  Success
+    Running Test (mtltest_mtllib_util:74) - Verify MTL library setup the signature scheme with given keys that do not match...  Success
+    Running Test (mtltest_mtllib_util:76) - Verify MTL library read key from buffer function...  Success
+    Running Test (mtltest_mtllib_util:78) - Verify MTL library read key from buffer function with min/max values...  Success
+    Running Test (mtltest_mtllib_util:80) - Verify MTL library read key from buffer function with null parameters...  Success
+    Running Test (mtltest_mtllib_util:82) - Verify MTL library write key to buffer function...  Success
+    Running Test (mtltest_mtllib_util:84) - Verify MTL library write key to buffer function with min/max values...  Success
+    Running Test (mtltest_mtllib_util:86) - Verify MTL library write key to buffer function with null parameters...  Success
+Testing Module MTL Library Tests
+    Running Test (mtltest_mtllib:84) - Verify MTL library key generation function...  Success
+    Running Test (mtltest_mtllib:86) - Verify MTL library key generation function with NULL parameters...  Success
+    Running Test (mtltest_mtllib:88) - Verify MTL library get public key from a key set...  Success
+    Running Test (mtltest_mtllib:90) - Verify MTL library get public key from a key set...  Success
+    Running Test (mtltest_mtllib:92) - Verify MTL library get public key function with NULL parameters...  Success
+    Running Test (mtltest_mtllib:94) - Verify MTL library get public key from a parameter set with NULL parameters...  Success
+    Running Test (mtltest_mtllib:96) - Verify MTL library get a key from a byte buffer...  Success
+    Running Test (mtltest_mtllib:98) - Verify MTL library get a key from a byte buffer with NULL parameters...  Success
+    Running Test (mtltest_mtllib:100) - Verify MTL library write a key to a byte buffer...  Success
+    Running Test (mtltest_mtllib:102) - Verify MTL library write a key to a byte buffer with NULL parameters...  Success
+    Running Test (mtltest_mtllib:104) - Verify MTL library signer append message...  Success
+    Running Test (mtltest_mtllib:106) - Verify MTL library signer append message with NULL parameters...  Success
+    Running Test (mtltest_mtllib:108) - Verify MTL library signer free message handle with NULL parameters...  Success
+    Running Test (mtltest_mtllib:110) - Verify MTL library signer get condensed signature...  Success
+    Running Test (mtltest_mtllib:112) - Verify MTL library signer get condensed signature with NULL parameters...  Success
+    Running Test (mtltest_mtllib:114) - Verify M[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_verify:594): Computed and stored rungs mismatch[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:961): Provided ladder failed validation[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:1047): There is no valid ladder to use for validating this signature.  Please fetch a valid ladder.[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_verify:594): Computed and stored rungs mismatch[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:961): Provided ladder failed validation[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:1047): There is no valid ladder to use for validating this signature.  Please fetch a valid ladder.[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_verify:594): Computed and stored rungs mismatch[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:961): Provided ladder failed validation[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:1047): There is no valid ladder to use for validating this signature.  Please fetch a valid ladder.[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_verify:594): Computed and stored rungs mismatch[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:961): Provided ladder failed validation[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:1047): There is no valid ladder to use for validating this signature.  Please fetch a valid ladder.[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:1047): There is no valid ladder to use for validating this signature.  Please fetch a valid ladder.[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:1047): There is no valid ladder to use for validating this signature.  Please fetch a valid ladder.[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_signed_ladder:1112): Ladder signature verification failed![0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:1040): Unable to validate the provided ladder[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_verify:594): Computed and stored rungs mismatch[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:1015): Ladder was valid, but authpath could not authenticate with the ladder[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_verify:594): Computed and stored rungs mismatch[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:1015): Ladder was valid, but authpath could not authenticate with the ladder[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_verify:594): Computed and stored rungs mismatch[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:1015): Ladder was valid, but authpath could not authenticate with the ladder[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_verify:594): Computed and stored rungs mismatch[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:1015): Ladder was valid, but authpath could not authenticate with the ladder[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_verify:594): Computed and stored rungs mismatch[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:1015): Ladder was valid, but authpath could not authenticate with the ladder[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_signed_ladder:1112): Ladder signature verification failed![0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:1040): Unable to validate the provided ladder[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl.c:mtl_verify:594): Computed and stored rungs mismatch[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:1015): Ladder was valid, but authpath could not authenticate with the ladder[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_auth_path_from_buffer:165): AUTH Path Buffer is insufficent length[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:928): Authentication Path is Invalid[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_auth_path_from_buffer:165): AUTH Path Buffer is insufficent length[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:928): Authentication Path is Invalid[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_auth_path_from_buffer:165): AUTH Path Buffer is insufficent length[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:928): Authentication Path is Invalid[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_ladder_from_buffer:369): LADDER Buffer is insufficent length[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:1047): There is no valid ladder to use for validating this signature.  Please fetch a valid ladder.[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_ladder_from_buffer:369): LADDER Buffer is insufficent length[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtl_buffer.c:mtl_ladder_from_buffer:369): LADDER Buffer is insufficent length[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_signed_ladder:1080): Unable to read ladder from buffer[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_with_ctx_str:1032): Unable to parse the provided ladder[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_signed_ladder:1088): Unable to read ladder from buffer[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_signed_ladder:1112): Ladder signature verification failed![0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_signed_ladder:1072): Unable to read ladder from buffer[0m
+[31m    ERROR (/home/drives/agents/scratch/alg19/MTL-133/src/mtllib.c:mtllib_verify_signed_ladder:1072): Unable to read ladder from buffer[0m
+TL library signer get signed ladder...  Success
+    Running Test (mtltest_mtllib:116) - Verify MTL library signer get signed ladder with NULL parameters...  Success
+    Running Test (mtltest_mtllib:118) - Verify MTL library signer get full signature...  Success
+    Running Test (mtltest_mtllib:120) - Verify MTL library signer get full signature with NULL parameters...  Success
+    Running Test (mtltest_mtllib:122) - Verify MTL library verify a condensed signature...  Success
+    Running Test (mtltest_mtllib:124) - Verify MTL library verify a condensed signature with no ladder...  Success
+    Running Test (mtltest_mtllib:126) - Verify MTL library verify a full signature...  Success
+    Running Test (mtltest_mtllib:128) - Verify MTL library verify a signature with NULL parameters...  Success
+    Running Test (mtltest_mtllib:130) - Verify MTL library verify a signature with unparseable parameters...  Success
+    Running Test (mtltest_mtllib:132) - Verify MTL library verify a signed ladder...  Success
+    Running Test (mtltest_mtllib:134) - Verify MTL library verify a signed ladder missing the signature...  Success
+    Running Test (mtltest_mtllib:136) - Verify MTL library verify a signed ladder that is corrupt...  Success
+    Running Test (mtltest_mtllib:138) - Verify MTL library verify a signed ladder with NULL parameters...  Success
+    Running Test (mtltest_mtllib:140) - Verify MTL library get signed ladder size function...  Success
+    Running Test (mtltest_mtllib:142) - Verify MTL hash size lookup function...  Success
+    Running Test (mtltest_mtllib:144) - Verify MTL signature buffer SID lookup function...  Success
+    Running Test (mtltest_mtllib:146) - Verify MTL signature buffer get leaf index function...  Success
+    Running Test (mtltest_mtllib:148) - Verify MTL signature buffer get condensed signature length function...  Success
+MTL Test completed successfully!
+PASS mtltest (exit status: 0)

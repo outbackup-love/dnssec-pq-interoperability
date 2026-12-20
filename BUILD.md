@@ -5,7 +5,7 @@
 - Python 3.10+ and OpenSSL 3.5+ with ML-DSA-44. Verified with OpenSSL 3.5.3; the lab stack also builds with 4.0.4.
 - Algorithm 17 needs Python only. The optional Unbound algorithm-17 patch needs OpenSSL built with SM2 and SM3 enabled (the OpenSSL default provider).
 - Algorithm 23 needs Python only. The optional Unbound algorithm-23 patch needs the OpenSSL `gostprov` provider module; it loads `default` and `gostprov` programmatically and does not require `OPENSSL_CONF`.
-- Patched NSD 4.10.1 and patched Unbound 1.21.0 for fixture validation and live lab-zone checks.
+- Patched NSD 4.10.1 and patched Unbound (1.26.3 on the `c2ba247` fork base for algorithm 19) for fixture validation and live lab-zone checks.
 - Optional differential tools: Python cryptography, liboqs shared library, BIND 9.21 `dnssec-verify` and patched `ldns-verify-zone`.
 - Optional native cSHAKE128 helper: a C11 compiler (`cc`/`gcc`) for `csrc/mtlcshake.c`. Python cSHAKE128 remains the default reference path; `Assay --hash-backend native` and `Chain-ganger --hash-backend native` require the built shared library, and `auto` falls back to Python when it is absent.
 
@@ -99,10 +99,11 @@ Committed reports: `fixtures/algorithms/validation-report.json` (110 of 110), `f
 ## Patched Verisign stack for public lab zones
 
 - Fedora 45, GCC 16.2.1, OpenSSL 4.0.4, liboqs 0.16.0.
-- `MTL` `fa19f72` plus `patches/alg19-mtl-cshake.patch`.
+- `MTL` `50ad053` (`MTLLIB_1_3_3`) plus `patches/alg19-mtl-cshake.patch`.
 - `mtl-mode-ldns` `29d32aa` plus `patches/alg19-ldns-19.patch`.
 - `mtl-mode-nsd` `e8a1293` plus `patches/alg19-nsd-19.patch`.
-- `mtl-mode-unbound` `15e5744` plus `patches/alg19-unbound-19.patch` and `patches/alg19-unbound-openssl4.patch`.
+- `mtl-mode-unbound` `c2ba247` (Unbound 1.26.3) plus `patches/alg19-unbound-19.patch` and `patches/alg19-unbound-openssl4.patch`. The fork also provides draft 07 framing used by `patches/draft07/`. NLnetLabs `master` `590098ff` is 1.26.4-dev and four commits ahead of fork main; the patches target fork main.
+- The earlier bases `MTL` `fa19f72` and `mtl-mode-unbound` `15e5744` remain recorded for the historical captures and for `patches/alg17-unbound-sm2.patch` and `patches/alg23-unbound-gost.patch`, which are not rebased to `c2ba247`.
 
 Build order: liboqs, MTL, then ldns, NSD and Unbound with the matching include, lib and rpath flags. Patch details and verification notes are in `docs/PATCHES.md`; build evidence is under `evidence/`.
 
