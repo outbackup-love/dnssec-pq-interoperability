@@ -391,6 +391,260 @@ ns1 IN A 192.0.2.53
                     'draft 07 ladder rung order')
         checks += 1
 
+        # Draft 07 condensed signatures are order-independent: reverse the
+        # RRSIG order so every condensed signature precedes its full carrier.
+        dedup_text = open(d07_dedup).readlines()
+        non_sigs = [ln for ln in dedup_text if '\tRRSIG\t' not in ln]
+        sig_only = [ln for ln in dedup_text if '\tRRSIG\t' in ln]
+        reordered = os.path.join(td, 'cds-draft07-reordered.signed')
+        open(reordered, 'w').writelines(non_sigs + list(reversed(sig_only)))
+        res = run_verify(reordered, os.path.join(td, 'v-d07-reordered'), ds_value,
+                         '--at-time', '20261220000000', '--require-algorithms', '19',
+                         '--mtl-draft', '07')
+        if res.returncode != 0 or 'PASS' not in res.stdout:
+            raise AssertionError(f'draft 07 reversed RRSIG order should pass\n{res.stdout}')
+        checks += 1
+
+        # Canonical RRsets exclude duplicate RRs in both Mint and Assay.
+        dup_zone = os.path.join(td, 'vector-alg19-dup.zone')
+        z19_lines = open(z19).read().splitlines()
+        a_line = next(ln for ln in z19_lines
+                      if '\tA\t' in ln and not ln.split('\t')[0].startswith('www.'))
+        open(dup_zone, 'w').write('\n'.join(z19_lines + [a_line]) + '\n')
+        res = run_verify(dup_zone, os.path.join(td, 'v-z19-dup'),
+                         '--at-time', '20261220000000', '--require-algorithms', '19')
+        if res.returncode != 0 or 'PASS' not in res.stdout:
+            raise AssertionError(f'duplicate RR in signed zone should verify\n{res.stdout}')
+        checks += 1
+        dup_cds_zone = os.path.join(td, 'cds-dup.test.zone')
+        open(dup_cds_zone, 'w').write(open(cds_zone).read() +
+                                      'ns1 IN A 192.0.2.53\n')
+        dup_cds_signed = os.path.join(td, 'cds-dup.test.signed')
+        p = subprocess.run([sys.executable, SIGNER, dup_cds_zone, '--algorithm', '19',
+                            '--ksk', ksk, '--zsk', zsk, '--mtl-draft', '07',
+                            '--out', dup_cds_signed, '--inception', '20261215000000',
+                            '--expiration', '20270114000000', '--work-dir',
+                            os.path.join(td, 'cds-dup-sign'), '--deterministic',
+                            '--seed-hex',
+                            'a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf',
+                            '--quiet'], capture_output=True, text=True)
+        if p.returncode != 0:
+            raise AssertionError(f'duplicate RR signing failed\n{p.stdout}\n{p.stderr}')
+        res = run_verify(dup_cds_signed, os.path.join(td, 'v-cds-dup'), ds_value,
+                         '--at-time', '20261220000000', '--require-algorithms', '19',
+                         '--mtl-draft', '07')
+        if res.returncode != 0 or 'PASS' not in res.stdout:
+            raise AssertionError(f'duplicate RR Mint/Assay round trip failed\n{res.stdout}')
+        checks += 1
+
+        def mutate_sig_raw(src, dst, chooser, transform):
+            changed = 0
+            out = []
+            for line in open(src):
+                parts = line.rstrip('\n').split('\t')
+                if not changed and len(parts) >= 5 and parts[3] == 'RRSIG':
+                    f = parts[4].split()
+                    if len(f) >= 9 and f[1] == '19':
+                        raw = bytearray(base64.b64decode(f[8]))
+                        if chooser(raw):
+                            transform(raw)
+                            f[8] = base64.b64encode(bytes(raw)).decode('ascii')
+                            line = '\t'.join(parts[:4] + [' '.join(f)]) + '\n'
+                            changed += 1
+                out.append(line)
+            if changed != 1:
+                raise RuntimeError(f'expected one signature mutation, got {changed}')
+            open(dst, 'w').writelines(out)
+            return dst
+
+        def check_d07_mutation(name, needle, chooser, transform, src=d07_signed):
+            path = os.path.join(td, name + '.signed')
+            mutate_sig_raw(src, path, chooser, transform)
+            r = run_verify(path, os.path.join(td, 'v-' + name), ds_value,
+                           '--at-time', '20261220000000', '--require-algorithms', '19',
+                           '--mtl-draft', '07')
+            expect_fail(r, ['CRYPTO FAIL', needle], name)
+            return r
+
+        full = lambda r: len(r) > 2000
+        def _tail_off(raw):
+            return 76 + 16 * struct.unpack('>H', raw[74:76])[0]
+        def _ladder_count(raw):
+            off = _tail_off(raw)
+            return struct.unpack('>H', raw[off + 34:off + 36])[0]
+        full_multi = lambda r: len(r) > 2000 and _ladder_count(r) >= 2
+
+        # Draft 07 framing mutations.
+        for label, flags in (('cond-low', b'\x00\x01'), ('cond-high', b'\x01\x00')):
+            check_d07_mutation('cds-d07-' + label, 'condensed flags not zero',
+                               full, lambda r, fl=flags: r.__setitem__(slice(0, 2), fl))
+            checks += 1
+        check_d07_mutation('cds-d07-d05-prefix', 'condensed flags not zero',
+                           full, lambda r: r.__setitem__(slice(None), b'\x01' + bytes(r)))
+        checks += 1
+        check_d07_mutation('cds-d07-nsib65', 'sibling hash count too large',
+                           full, lambda r: r.__setitem__(slice(74, 76), struct.pack('>H', 65)))
+        checks += 1
+        check_d07_mutation('cds-d07-rung-set', 'rung size does not match sibling count',
+                           full, lambda r: r.__setitem__(
+                               slice(66, 74),
+                               struct.pack('>Q', struct.unpack('>Q', bytes(r[66:74]))[0] + 1)))
+        checks += 1
+        check_d07_mutation('cds-d07-leaf-out', 'rung does not contain leaf index',
+                           full, lambda r: r.__setitem__(
+                               slice(50, 58),
+                               struct.pack('>Q', struct.unpack('>Q', bytes(r[66:74]))[0] + 1)))
+        checks += 1
+        def truncate_condensed(r):
+            sibs = struct.unpack('>H', bytes(r[74:76]))[0]
+            del r[76 + 16 * sibs - 1:]
+        check_d07_mutation('cds-d07-trunc-condensed', 'truncated condensed signature',
+                           lambda r: len(r) > 2000 and struct.unpack('>H', bytes(r[74:76]))[0] > 0,
+                           truncate_condensed)
+        checks += 1
+        check_d07_mutation('cds-d07-cond-trailing', 'signature too short for ladder',
+                           lambda r: len(r) < 500,
+                           lambda r: r.extend(b'\x00'), src=d07_dedup)
+        checks += 1
+
+        # Ladder framing and rung order mutations.
+        for label, flags in (('low', b'\x00\x01'), ('high', b'\x01\x00')):
+            check_d07_mutation('cds-d07-lflags-' + label, 'ladder flags/SID mismatch',
+                               full, lambda r, fl=flags, off=_tail_off: r.__setitem__(
+                                   slice(off(r), off(r) + 2), fl))
+            checks += 1
+        check_d07_mutation('cds-d07-lsid', 'ladder flags/SID mismatch',
+                           full, lambda r, off=_tail_off: r.__setitem__(
+                               off(r) + 2, r[off(r) + 2] ^ 1))
+        checks += 1
+        for label, count in (('empty', 0), ('truncated', 0xffff)):
+            check_d07_mutation('cds-d07-lcount-' + label,
+                               'empty ladder' if count == 0 else 'truncated ladder',
+                               full, lambda r, c=count, off=_tail_off: r.__setitem__(
+                                   slice(off(r) + 34, off(r) + 36), struct.pack('>H', c)))
+            checks += 1
+        def swap_rungs(r):
+            off = _tail_off(r)
+            rung0, rung1 = off + 36, off + 68
+            take0, take1 = bytes(r[rung0:rung0 + 32]), bytes(r[rung1:rung1 + 32])
+            r[rung0:rung0 + 32] = take1
+            r[rung1:rung1 + 32] = take0
+        check_d07_mutation('cds-d07-rungs-desc', 'ladder rungs overlap or are out of order',
+                           full_multi, swap_rungs)
+        checks += 1
+        def overlap_rungs(r):
+            off = _tail_off(r)
+            rung0, rung1 = off + 36, off + 68
+            r0 = struct.unpack('>Q', bytes(r[rung0 + 8:rung0 + 16]))[0]
+            r1 = struct.unpack('>Q', bytes(r[rung1 + 8:rung1 + 16]))[0]
+            r[rung1:rung1 + 16] = struct.pack('>QQ', r0, r1)
+        check_d07_mutation('cds-d07-rungs-overlap', 'ladder rungs overlap or are out of order',
+                           full_multi, overlap_rungs)
+        checks += 1
+        def duplicate_rungs(r):
+            off = _tail_off(r)
+            rung0, rung1 = off + 36, off + 68
+            r[rung1:rung1 + 32] = r[rung0:rung0 + 32]
+        check_d07_mutation('cds-d07-rungs-dup', 'ladder rungs overlap or are out of order',
+                           full_multi, duplicate_rungs)
+        checks += 1
+        for bad_len in (0, 1, 2419, 2421, 0xffffffff):
+            def set_len(r, bl=bad_len):
+                off = _tail_off(r)
+                roff = off + 36 + 32 * _ladder_count(r)
+                r[roff:roff + 4] = struct.pack('>I', bl)
+            check_d07_mutation(f'cds-d07-inner-{bad_len}',
+                               'inner signature length is not 2420', full, set_len)
+            checks += 1
+        check_d07_mutation('cds-d07-inner-trunc',
+                           'trailing bytes or truncated inner signature',
+                           full, lambda r: r.__delitem__(slice(-1, None)))
+        checks += 1
+        check_d07_mutation('cds-d07-second-ladder',
+                           'trailing bytes or truncated inner signature',
+                           full, lambda r: r.extend(r[_tail_off(r):]))
+        checks += 1
+
+        # An algorithm-19 DNSKEY with a non-1312-byte key is rejected.
+        bad_key_path = os.path.join(td, 'cds-d07-bad-keylen.signed')
+        changed = False
+        out_lines = []
+        for line in open(d07_signed):
+            parts = line.rstrip('\n').split('\t')
+            if not changed and len(parts) >= 5 and parts[3] == 'DNSKEY':
+                f = parts[4].split()
+                if len(f) >= 4 and f[2] == '19':
+                    raw_key = base64.b64decode(''.join(f[3:]))
+                    f[3] = base64.b64encode(raw_key[:-1]).decode('ascii')
+                    line = '\t'.join(parts[:4] + [' '.join(f)]) + '\n'
+                    changed = True
+            out_lines.append(line)
+        if not changed:
+            raise AssertionError('could not shorten alg19 DNSKEY')
+        open(bad_key_path, 'w').writelines(out_lines)
+        res = run_verify(bad_key_path, os.path.join(td, 'v-d07-bad-keylen'), ds_value,
+                         '--at-time', '20261220000000', '--require-algorithms', '19',
+                         '--mtl-draft', '07')
+        expect_fail(res, ['key length 1311', 'must be 1312', 'CRYPTO FAIL'],
+                    'algorithm 19 DNSKEY key length')
+        checks += 1
+
+        # Algorithm 19 ZONEMD is signed in a separate single-leaf node set
+        # with a distinct SID; Assay and ZonedUp both validate it.
+        zmd_dir = os.path.join(td, 'cds-d07-zonemd')
+        zmd_zone = os.path.join(td, 'cds-zonemd.test.signed')
+        zmd_ds = os.path.join(td, 'cds-zonemd.test.ds')
+        p = subprocess.run([sys.executable, SIGNER, cds_zone, '--algorithm', '19',
+                            '--ksk', ksk, '--zsk', zsk, '--mtl-draft', '07',
+                            '--zonemd', 'sha384', '--zonemd', 'sha512',
+                            '--out', zmd_zone, '--ds-out', zmd_ds,
+                            '--inception', '20261215000000',
+                            '--expiration', '20270114000000', '--work-dir',
+                            os.path.join(td, 'cds-zonemd-sign'), '--deterministic',
+                            '--seed-hex',
+                            'a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf'],
+                           capture_output=True, text=True)
+        if p.returncode != 0:
+            raise AssertionError(f'alg19 ZONEMD signing failed\n{p.stdout}\n{p.stderr}')
+        zmd_sig = None
+        other_sig = None
+        for line in open(zmd_zone):
+            parts = line.rstrip('\n').split('\t')
+            if len(parts) >= 5 and parts[3] == 'RRSIG':
+                f = parts[4].split()
+                if len(f) >= 9 and f[1] == '19':
+                    raw = base64.b64decode(f[8])
+                    if f[0] == 'ZONEMD':
+                        zmd_sig = raw
+                    elif len(raw) > 2000 and other_sig is None:
+                        other_sig = raw
+        if zmd_sig is None or other_sig is None:
+            raise AssertionError('alg19 ZONEMD or main full signature missing')
+        if len(zmd_sig) != 2568:
+            raise AssertionError(f'alg19 ZONEMD signature length {len(zmd_sig)} != 2568')
+        if zmd_sig[2:34] == other_sig[2:34]:
+            raise AssertionError('alg19 ZONEMD reused the main node-set SID')
+        checks += 1
+        sid_lines = [ln for ln in p.stderr.splitlines()
+                     if 'SID ' in ln and 'alg 19 ' in ln]
+        sids = [ln.split('SID ')[1].split()[0] for ln in sid_lines]
+        if len(sids) < 2 or len(set(sids)) < 2 or not any('ZONEMD messages 1' in ln for ln in sid_lines):
+            raise AssertionError(f'Mint ZONEMD summary metadata wrong\n{p.stderr}')
+        checks += 1
+        ds_zmd = next(line.split()[6] for line in open(zmd_ds)
+                      if len(line.split()) >= 7 and line.split()[4] == '19')
+        res = run_verify(zmd_zone, os.path.join(td, 'v-cds-zmd'), ds_zmd,
+                         '--at-time', '20261220000000', '--require-algorithms', '19',
+                         '--mtl-draft', '07', '--json')
+        if res.returncode != 0 or 'PASS' not in res.stdout:
+            raise AssertionError(f'alg19 ZONEMD Assay failed\n{res.stdout}')
+        checks += 1
+        res = subprocess.run([sys.executable, VERIFY_ZONEMD, '--require-all', zmd_zone],
+                             capture_output=True, text=True)
+        if res.returncode != 0 or 'valid=2' not in res.stdout:
+            raise AssertionError(f'alg19 ZONEMD ZonedUp failed\n{res.stdout}\n{res.stderr}')
+        checks += 1
+
         # New algorithm vectors: 7, 10, 14, 15, 16, 17, 23 verify and return JSON.
         for alg in (7, 10, 14, 15, 16, 17, 23):
             zpath = os.path.join(VECTORS, f'vector.test.alg{alg}.signed')
@@ -820,6 +1074,24 @@ www IN A 192.0.2.80
         if (obj.get('ok') or obj.get('auth_ok') or obj.get('ds_ok')
                 or obj.get('profile') != 'authenticated'):
             raise AssertionError(f'incorrect DS auto-auth JSON bad: {obj}')
+        checks += 1
+        # --require-dnskey-signers-any uses an ANY policy; KSK B signs DNSKEY.
+        tag_b = ds_lines[0].split()[3]
+        tag_a = ds_lines[1].split()[3]
+        res = run_verify(profile_signed, os.path.join(td, 'v-prof-any-ok'),
+                         '--profile', 'complete', '--require-dnskey-signers-any',
+                         f'8:{tag_a},8:{tag_b}', '--at-time', '20261220000000', '--json')
+        if res.returncode != 0 or 'PASS' not in res.stdout:
+            raise AssertionError(f'ANY DNSKEY signer check should pass\n{res.stdout}')
+        obj = json.loads(res.stdout.strip().splitlines()[-1])
+        if not obj.get('dnskey_signers_ok') or not obj.get('dnskey_signers_any_ok'):
+            raise AssertionError(f'ANY signer JSON bad: {obj}')
+        checks += 1
+        res = run_verify(profile_signed, os.path.join(td, 'v-prof-any-bad'),
+                         '--profile', 'complete', '--require-dnskey-signers-any',
+                         f'8:{tag_a}', '--at-time', '20261220000000')
+        expect_fail(res, ['COVERAGE FAIL', 'MISSING any required DNSKEY signer'],
+                    'ANY DNSKEY signer check failure')
         checks += 1
 
         # profile separation: omitted RRSIG fails coverage/complete, not crypto.

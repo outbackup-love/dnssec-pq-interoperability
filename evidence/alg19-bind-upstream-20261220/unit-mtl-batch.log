@@ -1,0 +1,15 @@
+[==========] dns_mtl_batch: Running 6 test(s).
+[ RUN      ] batch_zero_and_one_request
+[       OK ] batch_zero_and_one_request
+[ RUN      ] batch_multi_leaf_one_key
+[       OK ] batch_multi_leaf_one_key
+[ RUN      ] batch_lifecycle_and_callback_errors
+[       OK ] batch_lifecycle_and_callback_errors
+[ RUN      ] batch_two_keys_distinct_sids
+[       OK ] batch_two_keys_distinct_sids
+[ RUN      ] batch_single_leaf_equivalence
+[       OK ] batch_single_leaf_equivalence
+[ RUN      ] batch_large_rrset_and_lifetime
+[       OK ] batch_large_rrset_and_lifetime
+[==========] dns_mtl_batch: 6 test(s) run.
+[  PASSED  ] 6 test(s).

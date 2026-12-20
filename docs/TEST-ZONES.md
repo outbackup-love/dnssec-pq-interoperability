@@ -1,6 +1,6 @@
 # Public test zones
 
-The `sk8scott.love` test family is served by patched NSD on Kenzie (IPv4, IPv6 and tailnet) and delegated through Porkbun to `ns-mtl.sk8scott.love.` with TTL 300. Every zone publishes RFC 8976 ZONEMD SIMPLE SHA-384 and SHA-512 records signed by its ZSKs. Baseline zones carry the full showme record suite and application profile, and are re-signed by the weekly signer. Feature and failure zones are static fixtures. `rollover19.sk8scott.love` was retired on 2026-12-16.
+The `sk8scott.love` test family is served by patched NSD on a public lab authoritative server (IPv4 and IPv6) and delegated through Porkbun to `ns-mtl.sk8scott.love.` with TTL 300. Every zone publishes RFC 8976 ZONEMD SIMPLE SHA-384 and SHA-512 records signed by its ZSKs. Baseline zones carry the full showme record suite and application profile, and are re-signed by the weekly signer. Feature and failure zones are static fixtures. `rollover19.sk8scott.love` was retired on 2026-12-16.
 
 ## Baseline zones
 
@@ -26,7 +26,7 @@ The six baseline zones use the profile in `fixtures/showme/showme-app-profile.js
 
 ## postquantum.love validation parent
 
-`postquantum.love` is a separate public validation parent bought at Porkbun on 2026-12-16. Porkbun serves the parent with RSA/ECDSA-signature algorithm 13 (DS `2371 13 2 2E77086E…10A52115` at `.love`); the default parking records were removed. Eleven children delegate to `ns.postquantum.love.` on Onesies and are signed with Mint (NSEC, 30-day validity, apex and `www` A/AAAA). `quantum-pentagon.postquantum.love` is signed with algorithms 13, 17, 18, 19 and 23 and carries dual SHA-384 and SHA-512 ZONEMD.
+`postquantum.love` is a separate public validation parent bought at Porkbun on 2026-12-16. Porkbun serves the parent with RSA/ECDSA-signature algorithm 13 (DS `2371 13 2 2E77086E…10A52115` at `.love`); the default parking records were removed. Twelve children delegate to `ns.postquantum.love.` at a public lab nameserver and are signed with Mint (NSEC, 30-day validity, apex and `www` A/AAAA). `quantum-pentagon.postquantum.love` is signed with algorithms 13, 17, 18, 19 and 23 and carries dual SHA-384 and SHA-512 ZONEMD. `nineteen.postquantum.love` and `draft07.postquantum.love` serve draft 07 framing.
 
 | Zone | Algorithms |
 | --- | --- |
@@ -35,7 +35,8 @@ The six baseline zones use the profile in `fixtures/showme/showme-app-profile.js
 | `fifteen.postquantum.love` | 15 |
 | `sixteen.postquantum.love` | 16 |
 | `eighteen.postquantum.love` | 18 |
-| `nineteen.postquantum.love` | 19 |
+| `nineteen.postquantum.love` | 19 (draft 07) |
+| `draft07.postquantum.love` | 19 (draft 07) |
 | `3teen-8teen.postquantum.love` | 13+18 |
 | `3teen-9teen.postquantum.love` | 13+19 |
 | `8teen-9teen.postquantum.love` | 18+19 |
@@ -51,14 +52,28 @@ Resolver AD matrix for `www.<zone>.postquantum.love A +dnssec`:
 | `fifteen` | 15 | AD | AD | AD | AD |
 | `sixteen` | 16 | no AD | no AD | AD | AD |
 | `eighteen` | 18 | AD | no AD | no AD | AD |
-| `nineteen` | 19 | no AD | no AD | no AD | AD |
+| `nineteen` | 19 (draft 07) | no AD | no AD | no AD | AD (draft 07 build) |
+| `draft07` | 19 (draft 07) | no AD | no AD | no AD | AD (draft 07 build) |
 | `3teen-8teen` | 13+18 | AD | AD | AD | AD |
 | `3teen-9teen` | 13+19 | AD | AD | AD | AD |
 | `8teen-9teen` | 18+19 | AD | no AD | no AD | AD |
 | `quanta-classic` | 13+18+19 | AD | AD | AD | AD |
 | `quantum-pentagon` | 13+17+18+19+23 | AD | AD | AD | AD |
 
-Evidence: `evidence/postquantum-love-20261216/` and `evidence/quantum-pentagon-20261216/` (signed snapshots, DS files, resolver AD matrices, `delv`, trace, Assay, Chain-ganger and ZonedUp output). `delv @1.1.1.1` locally validates 13–16 and marks `eighteen`/`nineteen` `unsigned answer`. Porkbun child DS API accepts digest types 1, 2 and 4 only, so the live `quantum-pentagon` parent DS records are SHA-256 type 2; the Mint `.ds` file keeps native digest type 6 for algorithm 17 and type 5 for algorithm 23 and both DS sets pass Assay.
+Evidence: `evidence/postquantum-love-20261216/`, `evidence/quantum-pentagon-20261216/`, `evidence/alg19-draft07-zone-20261217/` and `evidence/alg19-draft07-cutover-20261217/` (signed snapshots, DS files, resolver AD matrices, `delv`, trace, Assay, Chain-ganger and ZonedUp output). `delv @1.1.1.1` locally validates 13–16 and marks `eighteen`/`nineteen` `unsigned answer`. The draft 05 patched Unbound build rejects draft 07 `draft07` and `nineteen`; the draft 07 patched build returns AD for both. Porkbun child DS API accepts digest types 1, 2 and 4 only, so the live `quantum-pentagon` parent DS records are SHA-256 type 2; the Mint `.ds` file keeps native digest type 6 for algorithm 17 and type 5 for algorithm 23 and both DS sets pass Assay.
+
+## BIND algorithm-19 public trial
+
+`9teen-bind.outbackup.love` is the first public algorithm-19 draft 07 trial zone. It is signed with algorithms 13 and 19 by Mint `--mtl-draft 07`, with multi-leaf node sets and separate ZONEMD node sets, and served by patched BIND 9.21.30-dev as primary with a public secondary. Earlier serials used patched BIND `dnssec-signzone -W single` signatures; the current zone is Mint-signed. Serial `2026122004`:
+
+- 35 algorithm-13 and 35 algorithm-19 RRSIGs; DNSKEY tags `35700`/`55357` (alg 13 KSK/ZSK) and `53237`/`62978` (alg 19 KSK/ZSK).
+- Parent publishes DS13 `35700 13 2 CE65C6F7…1F7D5E` only; the parent API refused DS19 (`Invalid field: Algorithm`), so the public chain validates through algorithm 13 while algorithm 19 signatures travel in-zone.
+- Dual RFC 8976 ZONEMD SHA-384 and SHA-512 over the signed zone.
+- NAPTR `SIPS+D2T`, `SIP+D2T`, `SIP+D2U` and SRV `_sips._tcp`/`_sip._tcp`/`_sip._udp` target `sip.outbackup.love.` for `inhuman@9teen-bind.outbackup.love`; SIP OPTIONS returns `200 OK` over IPv4/IPv6 UDP/TCP/TLS. Apex and `www` return HTTP 308 to `https://outbackup.love/quantum-jewels`.
+- Assay authenticated profiles pass with DS13 and with DS19; `ZonedUp --require-all` validates both digests; BIND `dnssec-verify` reports fully signed for `ECDSAP256SHA256` and `MTLMLDSA44`; `named-checkzone` loads serial `2026122004` (DNSSEC signed).
+- Cloudflare, Google and Quad9 return AD for the Mint-signed serial `2026122004` through the algorithm-13 chain; public captures also cover the earlier BIND-signed `2026122002` build.
+
+Evidence: `evidence/alg19-bind-live-20261220/`. BIND upstream scope and limits: `docs/BIND-ALG19.md`.
 
 ## Feature zones
 
@@ -95,9 +110,9 @@ Static fixtures signed with Mint.
 
 ## Resolver matrix
 
-`tools/resolver-matrix.py` queries a zone list through configured resolvers and writes JSON and Markdown. The repository includes a 25-zone snapshot across:
+`tools/resolver-matrix.py` queries a zone list through configured resolvers and writes JSON and Markdown. Its defaults are public resolvers; add authoritative or lab endpoints with `--resolvers-file` (JSON list of `[name, server, port, description]`). The repository includes a 25-zone snapshot across:
 
-- authoritative Kenzie NSD;
+- the authoritative lab NSD server;
 - patched Unbound 1.21.0 with `harden-algo-downgrade: yes`;
 - Cloudflare 1.1.1.1, Google 8.8.8.8 and Quad9 9.9.9.9;
 - stock BIND 9.21.28 and stock Unbound 1.21.0.
@@ -111,6 +126,7 @@ Observed resolver classes:
 | Google 8.8.8.8 | 13, 14, 15 | Returns `ad` for algorithm-13, 14 and 15 paths; no AD for 16, 18 or 19. |
 | Quad9 9.9.9.9 | 13, 14, 15, 16 | Returns `ad` for algorithm-13, 14, 15 and 16 paths; no AD for 18 or 19. |
 | Stock BIND 9.21.28 | 13, 18 | Validates algorithm-18 and algorithm-13 paths; no algorithm 19. |
+| Patched BIND 9.21.30-dev (experimental draft 07) | 13, 18, 19 | Local patched builds sign and validate algorithm-19 draft 07; `dnssec-verify` accepts Mint draft 07 full/multi-leaf and dedup zones and rejects draft 05. Upstream review only; not an ISC-accepted or production release. See `docs/BIND-ALG19.md`. |
 | Stock Unbound 1.21.0 | 13 | Validates algorithm-13 path; treats algorithms 18 and 19 as unsupported. |
 
 Resolver matrix captures: `evidence/alg19-resolver-matrix-20261215-refresh/`. Live application and compact-denial checks: `evidence/showme-applications-20261216/`.

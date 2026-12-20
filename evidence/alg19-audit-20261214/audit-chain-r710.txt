@@ -3,7 +3,7 @@ openssl=OpenSSL 3.5.3 16 Sep 2025 (Library: OpenSSL 3.5.3 16 Sep 2025)
 
 ######## quanta-classic zone + parent chain ########
 zone: evidence/alg19-testzones-20261214/zone/quanta-classic.sk8scott.love.signed
-root anchor: valkyrie/onesies/polkadot/root.key
+root anchor: valkyrie/lab-host/polkadot/root.key
 root anchors: {20326: (257, 8, 260), 38696: (257, 8, 260)}
 root DNSKEY from 198.41.0.4: 3 keys
   root DNSKEY: RRSIG tag=38696 alg=8 OK (Verified OK)
@@ -41,7 +41,7 @@ rc=0
 
 ######## nineteen zone + parent chain ########
 zone: evidence/alg19-testzones-20261214/zone/nineteen.sk8scott.love.signed
-root anchor: valkyrie/onesies/polkadot/root.key
+root anchor: valkyrie/lab-host/polkadot/root.key
 root anchors: {20326: (257, 8, 260), 38696: (257, 8, 260)}
 root DNSKEY from 198.41.0.4: 3 keys
   root DNSKEY: RRSIG tag=38696 alg=8 OK (Verified OK)
@@ -77,7 +77,7 @@ rc=0
 
 ######## quantum-jewels zone + parent chain ########
 zone: evidence/alg19-testzones-20261214/zone/quantum-jewels.sk8scott.love.signed
-root anchor: valkyrie/onesies/polkadot/root.key
+root anchor: valkyrie/lab-host/polkadot/root.key
 root anchors: {20326: (257, 8, 260), 38696: (257, 8, 260)}
 root DNSKEY from 198.41.0.4: 3 keys
   root DNSKEY: RRSIG tag=38696 alg=8 OK (Verified OK)
@@ -114,7 +114,7 @@ rc=0
 
 ######## cccp zone + parent chain ########
 zone: evidence/alg19-testzones-20261214/zone/cccp.sk8scott.love.signed
-root anchor: valkyrie/onesies/polkadot/root.key
+root anchor: valkyrie/lab-host/polkadot/root.key
 root anchors: {20326: (257, 8, 260), 38696: (257, 8, 260)}
 root DNSKEY from 198.41.0.4: 3 keys
   root DNSKEY: RRSIG tag=38696 alg=8 OK (Verified OK)

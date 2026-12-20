@@ -5,8 +5,8 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=kenzie
-Group=kenzie
+User=lab-host
+Group=lab-host
 AmbientCapabilities=CAP_NET_BIND_SERVICE
 CapabilityBoundingSet=CAP_NET_BIND_SERVICE
 ExecStartPre=/opt/alg19/bin/nsd-checkconf /opt/alg19/etc/nsd.conf

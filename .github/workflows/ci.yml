@@ -100,6 +100,7 @@ jobs:
             --at-time 20261220000000 --require-algorithms 19 --mtl-draft 07 --json >/dev/null
 
           mkdir -p "$WORK/assay-tests"
+          python3 tests/test-mldsa44.py --work-dir "$WORK/mldsa44"
           python3 tests/test-assay.py --work-dir "$WORK/assay-tests"
           python3 tests/test-chain-ganger.py --work-dir "$WORK/chain-ganger"
           python3 tests/test-operator-report.py --work-dir "$WORK/operator-report"

@@ -4,7 +4,7 @@ resolver                 status   ad        rrsig_algs answer
 cloudflare               NOERROR  ad        13,17,18,19,23 139.99.227.152
 google                   NOERROR  ad        13,17,18,19,23 139.99.227.152
 quad9                    NOERROR  ad        13,17,18,19,23 139.99.227.152
-kenzie-patched-unbound   NOERROR  ad        13,17,18,19,23 139.99.227.152
+lab-host-patched-unbound   NOERROR  ad        13,17,18,19,23 139.99.227.152
 authoritative            NOERROR  no-ad     13,17,18,19,23 139.99.227.152
 
 All four recursive resolvers returned AD and all five RRSIGs (13, 17, 18, 19, 23).

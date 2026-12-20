@@ -13,9 +13,9 @@ mtl-mode-unbound 15e5744
 liboqs 0.16.0 (5a1a854)
 == versions from runtime-state.txt ==
 captured_utc=2026-12-14T14:32:20Z
-kenzie.outbackup.love
+<lab-host>
 utc=2026-12-14T14:32:25Z
-host=kenzie
+host=lab-host
 PRETTY_NAME="Fedora Linux 45 (Cloud Edition)"
 OpenSSL 4.0.4 1 Dec 2026 (Library: OpenSSL 4.0.4 1 Dec 2026)
 gcc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)

@@ -1,4 +1,4 @@
-kenzie.outbackup.love
+<lab-host>
 == quanta-classic
 Zone is verified and complete
 == nineteen

@@ -1,0 +1,505 @@
+ninja: Entering directory `<workdir>/build-asan'
+[1/375] Compiling C object tests/dns/acl.p/acl_test.c.o
+[2/375] Compiling C object tests/dns/compress.p/compress_test.c.o
+[3/375] Compiling C object tests/dns/journal.p/journal_test.c.o
+[4/375] Compiling C object tests/dns/keymgr.p/keymgr_test.c.o
+[5/375] Compiling C object tests/dns/dns64.p/dns64_test.c.o
+[6/375] Compiling C object tests/dns/dbdiff.p/dbdiff_test.c.o
+[7/375] Compiling C object tests/dns/byaddr.p/byaddr_test.c.o
+[8/375] Compiling C object tests/dns/qpdb.p/meson-generated_.._.._.._sanitize.c.o
+[9/375] Compiling C object tests/dns/dbiterator.p/dbiterator_test.c.o
+[10/375] Compiling C object tests/dns/ncache.p/ncache_test.c.o
+[11/375] Compiling C object tests/dns/dbversion.p/dbversion_test.c.o
+[12/375] Compiling C object tests/dns/kasp.p/kasp_test.c.o
+[13/375] Compiling C object tests/dns/dnssec.p/dnssec_test.c.o
+[14/375] Compiling C object tests/dns/dnssecsignstats.p/dnssecsignstats_test.c.o
+[15/375] Compiling C object tests/dns/db.p/db_test.c.o
+[16/375] Compiling C object tests/dns/message.p/message_test.c.o
+[17/375] Compiling C object tests/dns/keytable.p/keytable_test.c.o
+[18/375] Compiling C object tests/dns/badcache.p/badcache_test.c.o
+[19/375] Compiling C object tests/dns/master.p/master_test.c.o
+[20/375] Compiling C object tests/dns/dsdigest.p/dsdigest_test.c.o
+[21/375] Compiling C object tests/dns/ede.p/ede_test.c.o
+[22/375] Compiling C object tests/dns/dispatch.p/dispatch_test.c.o
+[23/375] Compiling C object tests/dns/nsec3.p/nsec3_test.c.o
+[24/375] Compiling C object tests/dns/nametree.p/nametree_test.c.o
+[25/375] Compiling C object tests/dns/private.p/private_test.c.o
+[26/375] Compiling C object tests/dns/transport.p/transport_test.c.o
+[27/375] Compiling C object tests/dns/qpmulti.p/qpmulti_test.c.o
+[28/375] Compiling C object tests/dns/rdataset.p/rdataset_test.c.o
+[29/375] Compiling C object tests/dns/secalg.p/secalg_test.c.o
+[30/375] Compiling C object tests/dns/rdatasetstats.p/rdatasetstats_test.c.o
+[31/375] Compiling C object tests/dns/time.p/time_test.c.o
+[32/375] Compiling C object tests/dns/nsec3param.p/nsec3param_test.c.o
+[33/375] Compiling C object tests/dns/resolver.p/resolver_test.c.o
+[34/375] Compiling C object tests/isc/ascii.p/meson-generated_.._.._.._sanitize.c.o
+[35/375] Compiling C object tests/dns/viewname.p/viewname_test.c.o
+[36/375] Compiling C object tests/isc/async.p/meson-generated_.._.._.._sanitize.c.o
+[37/375] Compiling C object tests/dns/unreachcache.p/unreachcache_test.c.o
+[38/375] Compiling C object tests/dns/sigs.p/sigs_test.c.o
+[39/375] Compiling C object tests/isc/buffer.p/meson-generated_.._.._.._sanitize.c.o
+[40/375] Compiling C object tests/dns/name.p/name_test.c.o
+[41/375] Compiling C object tests/dns/vecheader.p/vecheader_test.c.o
+[42/375] Compiling C object tests/dns/rsa.p/rsa_test.c.o
+[43/375] Compiling C object tests/isc/counter.p/meson-generated_.._.._.._sanitize.c.o
+[44/375] Compiling C object tests/dns/zoneverify.p/zoneverify_test.c.o
+[45/375] Compiling C object tests/dns/zonefile.p/zonefile_test.c.o
+[46/375] Compiling C object tests/dns/zonemgr.p/zonemgr_test.c.o
+[47/375] Compiling C object tests/isc/crypto.p/meson-generated_.._.._.._sanitize.c.o
+[48/375] Compiling C object tests/isc/counter.p/counter_test.c.o
+[49/375] Compiling C object tests/dns/diff.p/diff_test.c.o
+[50/375] Compiling C object tests/isc/ascii.p/stream_shutdown.c.o
+[51/375] Compiling C object tests/isc/async.p/stream_shutdown.c.o
+[52/375] Compiling C object tests/dns/zt.p/zt_test.c.o
+[53/375] Compiling C object tests/isc/async.p/async_test.c.o
+[54/375] Compiling C object tests/dns/tsig.p/tsig_test.c.o
+[55/375] Compiling C object tests/isc/ascii.p/ascii_test.c.o
+[56/375] Compiling C object tests/isc/errno.p/meson-generated_.._.._.._sanitize.c.o
+[57/375] Compiling C object tests/isc/dnsstream_utils.p/meson-generated_.._.._.._sanitize.c.o
+[58/375] Compiling C object tests/dns/skr.p/skr_test.c.o
+[59/375] Compiling C object tests/isc/file.p/meson-generated_.._.._.._sanitize.c.o
+[60/375] Compiling C object tests/isc/counter.p/stream_shutdown.c.o
+[61/375] Compiling C object tests/isc/crypto.p/crypto_test.c.o
+[62/375] Compiling C object tests/isc/buffer.p/stream_shutdown.c.o
+[63/375] Compiling C object tests/dns/rdata.p/rdata_test.c.o
+[64/375] Compiling C object tests/isc/hash.p/meson-generated_.._.._.._sanitize.c.o
+[65/375] Compiling C object tests/isc/buffer.p/buffer_test.c.o
+[66/375] Compiling C object tests/isc/errno.p/errno_test.c.o
+[67/375] Compiling C object tests/isc/hashmap.p/meson-generated_.._.._.._sanitize.c.o
+[68/375] Compiling C object tests/isc/file.p/file_test.c.o
+[69/375] Compiling C object tests/isc/dnsstream_utils.p/stream_shutdown.c.o
+[70/375] Compiling C object tests/isc/async.p/netmgr_common.c.o
+[71/375] Compiling C object tests/isc/crypto.p/stream_shutdown.c.o
+[72/375] Compiling C object tests/isc/heap.p/meson-generated_.._.._.._sanitize.c.o
+[73/375] Compiling C object tests/isc/ascii.p/netmgr_common.c.o
+[74/375] Compiling C object tests/isc/errno.p/stream_shutdown.c.o
+[75/375] Compiling C object tests/isc/file.p/stream_shutdown.c.o
+[76/375] Compiling C object tests/isc/histo.p/meson-generated_.._.._.._sanitize.c.o
+[77/375] Compiling C object tests/isc/hash.p/hash_test.c.o
+[78/375] Compiling C object tests/isc/counter.p/netmgr_common.c.o
+[79/375] Compiling C object tests/isc/hmac.p/meson-generated_.._.._.._sanitize.c.o
+[80/375] Compiling C object tests/isc/hash.p/stream_shutdown.c.o
+[81/375] Compiling C object tests/isc/heap.p/heap_test.c.o
+[82/375] Compiling C object tests/isc/crypto.p/netmgr_common.c.o
+[83/375] Compiling C object tests/isc/dnsstream_utils.p/netmgr_common.c.o
+[84/375] Compiling C object tests/isc/buffer.p/netmgr_common.c.o
+[85/375] Compiling C object tests/isc/ht.p/meson-generated_.._.._.._sanitize.c.o
+[86/375] Compiling C object tests/isc/heap.p/stream_shutdown.c.o
+[87/375] Compiling C object tests/isc/dnsstream_utils.p/dnsstream_utils_test.c.o
+[88/375] Compiling C object tests/isc/file.p/netmgr_common.c.o
+[89/375] Compiling C object tests/isc/hashmap.p/stream_shutdown.c.o
+[90/375] Compiling C object tests/isc/job.p/meson-generated_.._.._.._sanitize.c.o
+[91/375] Compiling C object tests/isc/histo.p/histo_test.c.o
+[92/375] Compiling C object tests/isc/lex.p/meson-generated_.._.._.._sanitize.c.o
+[93/375] Compiling C object tests/dns/update.p/update_test.c.o
+[94/375] Compiling C object tests/isc/hmac.p/hmac_test.c.o
+[95/375] Compiling C object tests/isc/loop.p/meson-generated_.._.._.._sanitize.c.o
+[96/375] Compiling C object tests/isc/errno.p/netmgr_common.c.o
+[97/375] Compiling C object tests/isc/job.p/job_test.c.o
+[98/375] Compiling C object tests/isc/histo.p/stream_shutdown.c.o
+[99/375] Compiling C object tests/isc/md.p/meson-generated_.._.._.._sanitize.c.o
+[100/375] Compiling C object tests/isc/hashmap.p/netmgr_common.c.o
+[101/375] Compiling C object tests/isc/hashmap.p/hashmap_test.c.o
+[102/375] Compiling C object tests/isc/hash.p/netmgr_common.c.o
+[103/375] Compiling C object tests/isc/mem.p/meson-generated_.._.._.._sanitize.c.o
+[104/375] Compiling C object tests/isc/hmac.p/stream_shutdown.c.o
+[105/375] Compiling C object tests/dns/qpdb.p/qpdb_test.c.o
+[106/375] Compiling C object tests/dns/deleg.p/deleg_test.c.o
+[107/375] Compiling C object tests/isc/mutex.p/meson-generated_.._.._.._sanitize.c.o
+[108/375] Compiling C object tests/isc/lex.p/stream_shutdown.c.o
+[109/375] Compiling C object tests/isc/ht.p/stream_shutdown.c.o
+[110/375] Compiling C object tests/isc/loop.p/stream_shutdown.c.o
+[111/375] Compiling C object tests/isc/job.p/stream_shutdown.c.o
+[112/375] Compiling C object tests/isc/netaddr.p/meson-generated_.._.._.._sanitize.c.o
+[113/375] Compiling C object tests/isc/histo.p/netmgr_common.c.o
+[114/375] Compiling C object tests/isc/lex.p/lex_test.c.o
+[115/375] Compiling C object tests/isc/md.p/stream_shutdown.c.o
+[116/375] Compiling C object tests/isc/parse.p/meson-generated_.._.._.._sanitize.c.o
+[117/375] Compiling C object tests/isc/heap.p/netmgr_common.c.o
+[118/375] Compiling C object tests/isc/hmac.p/netmgr_common.c.o
+[119/375] Compiling C object tests/isc/proxyheader.p/meson-generated_.._.._.._sanitize.c.o
+[120/375] Compiling C object tests/isc/mem.p/stream_shutdown.c.o
+[121/375] Compiling C object tests/isc/mem.p/mem_test.c.o
+[122/375] Compiling C object tests/dns/qp.p/qp_test.c.o
+[123/375] Compiling C object tests/isc/netaddr.p/netaddr_test.c.o
+[124/375] Compiling C object tests/isc/ht.p/ht_test.c.o
+[125/375] Compiling C object tests/isc/proxystream.p/meson-generated_.._.._.._sanitize.c.o
+[126/375] Compiling C object tests/isc/md.p/md_test.c.o
+[127/375] Compiling C object tests/isc/proxyudp.p/meson-generated_.._.._.._sanitize.c.o
+[128/375] Compiling C object tests/isc/loop.p/loop_test.c.o
+[129/375] Compiling C object tests/isc/ht.p/netmgr_common.c.o
+[130/375] Compiling C object tests/isc/job.p/netmgr_common.c.o
+[131/375] Compiling C object tests/isc/netaddr.p/stream_shutdown.c.o
+[132/375] Compiling C object tests/isc/mutex.p/stream_shutdown.c.o
+[133/375] Compiling C object tests/isc/quota.p/meson-generated_.._.._.._sanitize.c.o
+[134/375] Compiling C object tests/isc/parse.p/parse_test.c.o
+[135/375] Compiling C object tests/isc/loop.p/netmgr_common.c.o
+[136/375] Compiling C object tests/isc/lex.p/netmgr_common.c.o
+[137/375] Compiling C object tests/isc/radix.p/meson-generated_.._.._.._sanitize.c.o
+[138/375] Compiling C object tests/isc/parse.p/stream_shutdown.c.o
+[139/375] Compiling C object tests/isc/proxyheader.p/stream_shutdown.c.o
+[140/375] Compiling C object tests/isc/ratelimiter.p/meson-generated_.._.._.._sanitize.c.o
+[141/375] Compiling C object tests/isc/md.p/netmgr_common.c.o
+[142/375] Compiling C object tests/isc/mutex.p/netmgr_common.c.o
+[143/375] Compiling C object tests/isc/proxystream.p/stream_shutdown.c.o
+[144/375] Compiling C object tests/isc/regex.p/meson-generated_.._.._.._sanitize.c.o
+[145/375] Compiling C object tests/isc/mem.p/netmgr_common.c.o
+[146/375] Compiling C object tests/isc/quota.p/quota_test.c.o
+[147/375] Compiling C object tests/isc/mutex.p/mutex_test.c.o
+[148/375] Compiling C object tests/isc/radix.p/radix_test.c.o
+[149/375] Compiling C object tests/isc/result.p/meson-generated_.._.._.._sanitize.c.o
+[150/375] Compiling C object tests/isc/proxyudp.p/stream_shutdown.c.o
+[151/375] Compiling C object tests/isc/rwlock.p/meson-generated_.._.._.._sanitize.c.o
+[152/375] Compiling C object tests/isc/proxyheader.p/proxyheader_test.c.o
+[153/375] Compiling C object tests/isc/radix.p/stream_shutdown.c.o
+[154/375] Compiling C object tests/isc/quota.p/stream_shutdown.c.o
+[155/375] Compiling C object tests/isc/safe.p/meson-generated_.._.._.._sanitize.c.o
+[156/375] Compiling C object tests/isc/ratelimiter.p/stream_shutdown.c.o
+[157/375] Compiling C object tests/isc/result.p/result_test.c.o
+[158/375] Compiling C object tests/isc/parse.p/netmgr_common.c.o
+[159/375] Compiling C object tests/isc/siphash.p/meson-generated_.._.._.._sanitize.c.o
+[160/375] Compiling C object tests/isc/proxyheader.p/netmgr_common.c.o
+[161/375] Compiling C object tests/isc/regex.p/regex_test.c.o
+[162/375] Compiling C object tests/isc/proxyudp.p/netmgr_common.c.o
+[163/375] Compiling C object tests/isc/sockaddr.p/meson-generated_.._.._.._sanitize.c.o
+[164/375] Compiling C object tests/isc/safe.p/safe_test.c.o
+[165/375] Compiling C object tests/isc/proxystream.p/netmgr_common.c.o
+[166/375] Compiling C object tests/isc/proxyudp.p/proxyudp_test.c.o
+[167/375] Compiling C object tests/isc/regex.p/stream_shutdown.c.o
+[168/375] Compiling C object tests/isc/spinlock.p/meson-generated_.._.._.._sanitize.c.o
+[169/375] Compiling C object tests/isc/result.p/stream_shutdown.c.o
+[170/375] Compiling C object tests/isc/netaddr.p/netmgr_common.c.o
+[171/375] Compiling C object tests/isc/ratelimiter.p/ratelimiter_test.c.o
+[172/375] Compiling C object tests/isc/rwlock.p/stream_shutdown.c.o
+[173/375] Compiling C object tests/isc/stats.p/meson-generated_.._.._.._sanitize.c.o
+[174/375] Compiling C object tests/isc/proxystream.p/proxystream_test.c.o
+[175/375] Compiling C object tests/isc/sockaddr.p/sockaddr_test.c.o
+[176/375] Compiling C object tests/isc/string.p/meson-generated_.._.._.._sanitize.c.o
+[177/375] Compiling C object tests/isc/radix.p/netmgr_common.c.o
+[178/375] Compiling C object tests/isc/quota.p/netmgr_common.c.o
+[179/375] Compiling C object tests/isc/symtab.p/meson-generated_.._.._.._sanitize.c.o
+[180/375] Compiling C object tests/isc/safe.p/stream_shutdown.c.o
+[181/375] Compiling C object tests/isc/siphash.p/stream_shutdown.c.o
+[182/375] Compiling C object tests/isc/ratelimiter.p/netmgr_common.c.o
+[183/375] Compiling C object tests/isc/tcp.p/meson-generated_.._.._.._sanitize.c.o
+[184/375] Compiling C object tests/isc/stats.p/stats_test.c.o
+[185/375] Compiling C object tests/isc/sockaddr.p/stream_shutdown.c.o
+[186/375] Compiling C object tests/isc/result.p/netmgr_common.c.o
+[187/375] Compiling C object tests/isc/regex.p/netmgr_common.c.o
+[188/375] Compiling C object tests/isc/tcpdns.p/meson-generated_.._.._.._sanitize.c.o
+[189/375] Compiling C object tests/isc/string.p/string_test.c.o
+[190/375] Compiling C object tests/isc/spinlock.p/stream_shutdown.c.o
+[191/375] Compiling C object tests/isc/siphash.p/siphash_test.c.o
+[192/375] Compiling C object tests/isc/rwlock.p/netmgr_common.c.o
+[193/375] Compiling C object tests/isc/time.p/meson-generated_.._.._.._sanitize.c.o
+[194/375] Compiling C object tests/isc/rwlock.p/rwlock_test.c.o
+[195/375] Compiling C object tests/isc/stats.p/stream_shutdown.c.o
+[196/375] Compiling C object tests/isc/timer.p/meson-generated_.._.._.._sanitize.c.o
+[197/375] Compiling C object tests/isc/safe.p/netmgr_common.c.o
+[198/375] Compiling C object tests/isc/symtab.p/symtab_test.c.o
+[199/375] Compiling C object tests/isc/tls.p/meson-generated_.._.._.._sanitize.c.o
+[200/375] Compiling C object tests/isc/tcp.p/stream_shutdown.c.o
+[201/375] Compiling C object tests/isc/siphash.p/netmgr_common.c.o
+[202/375] Compiling C object tests/isc/string.p/stream_shutdown.c.o
+[203/375] Compiling C object tests/isc/tlsdns.p/meson-generated_.._.._.._sanitize.c.o
+[204/375] Compiling C object tests/isc/spinlock.p/spinlock_test.c.o
+[205/375] Compiling C object tests/isc/symtab.p/stream_shutdown.c.o
+[206/375] Compiling C object tests/isc/spinlock.p/netmgr_common.c.o
+[207/375] Compiling C object tests/isc/time.p/stream_shutdown.c.o
+[208/375] Compiling C object tests/isc/udp.p/meson-generated_.._.._.._sanitize.c.o
+[209/375] Compiling C object tests/isc/tcpdns.p/stream_shutdown.c.o
+[210/375] Compiling C object tests/isc/timer.p/timer_test.c.o
+[211/375] Compiling C object tests/isc/sockaddr.p/netmgr_common.c.o
+[212/375] Compiling C object tests/isc/tcpdns.p/tcpdns_test.c.o
+[213/375] Compiling C object tests/isc/url.p/meson-generated_.._.._.._sanitize.c.o
+[214/375] Compiling C object tests/isc/tls.p/stream_shutdown.c.o
+[215/375] Compiling C object tests/isc/tls.p/tls_test.c.o
+[216/375] Compiling C object tests/isc/symtab.p/netmgr_common.c.o
+[217/375] Compiling C object tests/isc/utf8.p/meson-generated_.._.._.._sanitize.c.o
+[218/375] Compiling C object tests/isc/timer.p/stream_shutdown.c.o
+[219/375] Compiling C object tests/isc/work.p/meson-generated_.._.._.._sanitize.c.o
+[220/375] Compiling C object tests/dns/qpzone.p/qpzone_test.c.o
+[221/375] Compiling C object tests/isc/string.p/netmgr_common.c.o
+[222/375] Compiling C object tests/isccc/checkdup.p/meson-generated_.._.._.._sanitize.c.o
+[223/375] Compiling C object tests/isccfg/duration.p/meson-generated_.._.._.._sanitize.c.o
+[224/375] Compiling C object tests/isc/tcp.p/netmgr_common.c.o
+[225/375] Compiling C object tests/isc/tlsdns.p/stream_shutdown.c.o
+[226/375] Compiling C object tests/isccfg/grammar.p/meson-generated_.._.._.._sanitize.c.o
+[227/375] Compiling C object tests/isc/stats.p/netmgr_common.c.o
+[228/375] Compiling C object tests/isccfg/kaspconf.p/meson-generated_.._.._.._sanitize.c.o
+[229/375] Compiling C object tests/isc/tlsdns.p/tlsdns_test.c.o
+[230/375] Compiling C object tests/isc/time.p/time_test.c.o
+[231/375] Compiling C object tests/isc/utf8.p/utf8_test.c.o
+[232/375] Compiling C object tests/isccfg/parser.p/meson-generated_.._.._.._sanitize.c.o
+[233/375] Compiling C object tests/isc/tls.p/netmgr_common.c.o
+[234/375] Compiling C object tests/ns/interfacemgr.p/meson-generated_.._.._.._sanitize.c.o
+[235/375] Compiling C object tests/isc/timer.p/netmgr_common.c.o
+[236/375] Compiling C object tests/ns/notify.p/meson-generated_.._.._.._sanitize.c.o
+[237/375] Compiling C object tests/isc/time.p/netmgr_common.c.o
+[238/375] Compiling C object tests/isc/work.p/work_test.c.o
+[239/375] Compiling C object tests/isc/url.p/url_test.c.o
+[240/375] Compiling C object tests/isc/tcpdns.p/netmgr_common.c.o
+[241/375] Compiling C object tests/ns/plugin.p/meson-generated_.._.._.._sanitize.c.o
+[242/375] Compiling C object tests/isc/work.p/stream_shutdown.c.o
+[243/375] Compiling C object tests/ns/query.p/meson-generated_.._.._.._sanitize.c.o
+[244/375] Compiling C object tests/isc/tcp.p/tcp_test.c.o
+[245/375] Compiling C object tests/isccfg/grammar.p/grammar_test.c.o
+[246/375] Compiling C object tests/isccc/checkdup.p/checkdup_test.c.o
+[247/375] Compiling C object tests/isc/utf8.p/stream_shutdown.c.o
+[248/375] Compiling C object tests/isc/udp.p/stream_shutdown.c.o
+[249/375] Compiling C object tests/isc/url.p/stream_shutdown.c.o
+[250/375] Compiling C object tests/isccfg/duration.p/duration_test.c.o
+[251/375] Compiling C object tests/isc/tlsdns.p/netmgr_common.c.o
+[252/375] Compiling C object tests/ns/interfacemgr.p/netmgr_wrap.c.o
+[253/375] Compiling C object tests/isc/udp.p/netmgr_common.c.o
+[254/375] Compiling C object tests/isccfg/kaspconf.p/kaspconf_test.c.o
+[255/375] Linking target tests/dns/acl
+[256/375] Linking target tests/dns/db
+[257/375] Linking target tests/dns/badcache
+[258/375] Linking target tests/dns/dbversion
+[259/375] Compiling C object tests/ns/interfacemgr.p/interfacemgr_test.c.o
+[260/375] Compiling C object tests/ns/notify.p/netmgr_wrap.c.o
+[261/375] Linking target tests/dns/dbdiff
+[262/375] Compiling C object tests/isccfg/parser.p/parser_test.c.o
+[263/375] Compiling C object tests/ns/query.p/netmgr_wrap.c.o
+[264/375] Linking target tests/dns/byaddr
+[265/375] Compiling C object tests/isc/url.p/netmgr_common.c.o
+[266/375] Linking target tests/dns/compress
+[267/375] Linking target tests/dns/deleg
+[268/375] Linking target tests/dns/dbiterator
+[269/375] Compiling C object tests/ns/notify.p/notify_test.c.o
+[270/375] Compiling C object tests/ns/plugin.p/netmgr_wrap.c.o
+[271/375] Linking target tests/dns/dns64
+[272/375] Compiling C object tests/isc/work.p/netmgr_common.c.o
+[273/375] Linking target tests/dns/dispatch
+[274/375] Linking target tests/dns/dnssec
+[275/375] Linking target tests/dns/dnssecsignstats
+[276/375] Linking target tests/dns/diff
+[277/375] Linking target tests/dns/kasp
+[278/375] Linking target tests/dns/dsdigest
+[279/375] Linking target tests/dns/ede
+[280/375] Compiling C object tests/isc/utf8.p/netmgr_common.c.o
+[281/375] Linking target tests/dns/keymgr
+[282/375] Linking target tests/dns/message
+[283/375] Linking target tests/dns/keytable
+[284/375] Linking target tests/dns/master
+[285/375] Linking target tests/dns/journal
+[286/375] Linking target tests/dns/qp
+[287/375] Linking target tests/dns/private
+[288/375] Linking target tests/dns/nametree
+[289/375] Linking target tests/dns/qpmulti
+[290/375] Linking target tests/dns/name
+[291/375] Linking target tests/dns/qpzone
+[292/375] Linking target tests/dns/ncache
+[293/375] Compiling C object tests/ns/plugin.p/plugin_test.c.o
+[294/375] Linking target tests/dns/rdata
+[295/375] Linking target tests/dns/qpdb
+[296/375] Linking target tests/dns/rdataset
+[297/375] Linking target tests/dns/nsec3
+[298/375] Linking target tests/dns/nsec3param
+[299/375] Linking target tests/dns/rdatasetstats
+[300/375] Linking target tests/dns/resolver
+[301/375] Linking target tests/dns/resconf
+[302/375] Linking target tests/dns/secalg
+[303/375] Linking target tests/dns/sigs
+[304/375] Linking target tests/dns/skr
+[305/375] Linking target tests/dns/rsa
+[306/375] Linking target tests/dns/time
+[307/375] Linking target tests/dns/transport
+[308/375] Linking target tests/dns/unreachcache
+[309/375] Linking target tests/dns/tsig
+[310/375] Linking target tests/dns/viewname
+[311/375] Compiling C object tests/isc/udp.p/udp_test.c.o
+[312/375] Linking target tests/dns/vecheader
+[313/375] Linking target tests/dns/update
+[314/375] Linking target tests/dns/zonefile
+[315/375] Linking target tests/isc/dnsstream_utils
+[316/375] Linking target tests/dns/zoneverify
+[317/375] Linking target tests/isc/buffer
+[318/375] Linking target tests/isc/ascii
+[319/375] Linking target tests/isc/crypto
+[320/375] Compiling C object tests/ns/query.p/query_test.c.o
+[321/375] Linking target tests/dns/zonemgr
+[322/375] Linking target tests/isc/counter
+[323/375] Linking target tests/isc/errno
+[324/375] Linking target tests/isc/file
+[325/375] Linking target tests/dns/zt
+[326/375] Linking target tests/isc/heap
+[327/375] Linking target tests/isc/hashmap
+[328/375] Linking target tests/isc/async
+[329/375] Linking target tests/isc/hash
+[330/375] Linking target tests/isc/histo
+[331/375] Linking target tests/isc/hmac
+[332/375] Linking target tests/isc/ht
+[333/375] Linking target tests/isc/loop
+[334/375] Linking target tests/isc/mem
+[335/375] Linking target tests/isc/mutex
+[336/375] Linking target tests/isc/md
+[337/375] Linking target tests/isc/lex
+[338/375] Linking target tests/isc/netaddr
+[339/375] Linking target tests/isc/proxystream
+[340/375] Linking target tests/isc/ratelimiter
+[341/375] Linking target tests/isc/proxyheader
+[342/375] Linking target tests/isc/proxyudp
+[343/375] Linking target tests/isc/safe
+[344/375] Linking target tests/isc/quota
+[345/375] Linking target tests/isc/radix
+[346/375] Linking target tests/isc/regex
+[347/375] Linking target tests/isc/parse
+[348/375] Linking target tests/isc/result
+[349/375] Linking target tests/isc/siphash
+[350/375] Linking target tests/isc/stats
+[351/375] Linking target tests/isc/string
+[352/375] Linking target tests/isc/symtab
+[353/375] Linking target tests/isc/tcp
+[354/375] Linking target tests/isc/rwlock
+[355/375] Linking target tests/isc/sockaddr
+[356/375] Linking target tests/isc/spinlock
+[357/375] Linking target tests/isc/job
+[358/375] Linking target tests/isc/tcpdns
+[359/375] Linking target tests/isc/udp
+[360/375] Linking target tests/isc/tlsdns
+[361/375] Linking target tests/isc/tls
+[362/375] Linking target tests/isc/utf8
+[363/375] Linking target tests/isc/time
+[364/375] Linking target tests/isc/url
+[365/375] Linking target tests/isccc/checkdup
+[366/375] Linking target tests/isccfg/kaspconf
+[367/375] Linking target tests/isc/work
+[368/375] Linking target tests/isc/timer
+[369/375] Linking target tests/isccfg/duration
+[370/375] Linking target tests/ns/plugin
+[371/375] Linking target tests/isccfg/grammar
+[372/375] Linking target tests/ns/notify
+[373/375] Linking target tests/ns/query
+[374/375] Linking target tests/isccfg/parser
+[375/375] Linking target tests/ns/interfacemgr
+  1/124 dns+cmocka - bind:acl                     OK               0.19s
+  2/124 dns+cmocka - bind:byaddr                  OK               0.19s
+  3/124 dns+cmocka - bind:compress                OK               0.18s
+  4/124 dns+cmocka - bind:dbdiff                  OK               0.20s
+  5/124 dns+cmocka - bind:dbversion               OK               0.21s
+  6/124 dns+cmocka - bind:dns64                   OK               0.19s
+  7/124 dns+cmocka - bind:dsdigest                OK               0.16s
+  8/124 dns+cmocka - bind:ede                     OK               0.17s
+  9/124 dns+cmocka - bind:kasp                    OK               0.17s
+ 10/124 dns+cmocka - bind:dnssec                  OK               0.21s
+ 11/124 dns+cmocka - bind:message                 OK               0.14s
+ 12/124 dns+cmocka - bind:dbiterator              OK               0.27s
+ 13/124 dns+cmocka - bind:dnssecsignstats         OK               0.24s
+ 14/124 dns+cmocka - bind:nsec3                   OK               0.18s
+ 15/124 dns+cmocka - bind:nametree                OK               0.23s
+ 16/124 dns+cmocka - bind:private                 OK               0.20s
+ 17/124 dns+cmocka - bind:mtl_batch               OK               0.27s
+ 18/124 dns+cmocka - bind:rdataset                OK               0.14s
+ 19/124 dns+cmocka - bind:nsec3param              OK               0.24s
+ 20/124 dns+cmocka - bind:rdata                   OK               0.20s
+ 21/124 dns+cmocka - bind:diff                    OK               0.48s
+ 22/124 dns+cmocka - bind:qp                      OK               0.27s
+ 23/124 dns+cmocka - bind:rdatasetstats           OK               0.15s
+ 24/124 dns+cmocka - bind:resconf                 OK               0.15s
+ 25/124 dns+cmocka - bind:secalg                  OK               0.13s
+ 26/124 dns+cmocka - bind:keymgr                  OK               0.50s
+ 27/124 dns+cmocka - bind:rsa                     OK               0.15s
+ 28/124 dns+cmocka - bind:ncache                  OK               0.44s
+ 29/124 dns+cmocka - bind:transport               OK               0.14s
+ 30/124 dns+cmocka - bind:time                    OK               0.15s
+ 31/124 dns+cmocka - bind:mtl                     OK               0.53s
+ 32/124 dns+cmocka - bind:sigs                    OK               0.24s
+ 33/124 dns+cmocka - bind:vecheader               OK               0.17s
+ 34/124 dns+cmocka - bind:skr                     OK               0.28s
+ 35/124 dns+cmocka - bind:tsig                    OK               0.23s
+ 36/124 dns+cmocka - bind:badcache                OK               0.84s
+ 37/124 dns+cmocka - bind:viewname                OK               0.27s
+ 38/124 isc+cmocka - bind:ascii                   OK               0.13s
+ 39/124 dns+cmocka - bind:keytable                OK               0.80s
+ 40/124 isc+cmocka - bind:counter                 OK               0.14s
+ 41/124 dns+cmocka - bind:zoneverify              OK               0.28s
+ 42/124 isc+cmocka - bind:buffer                  OK               0.19s
+ 43/124 isc+cmocka - bind:crypto                  OK               0.14s
+ 44/124 dns+cmocka - bind:update                  OK               0.39s
+ 45/124 isc+cmocka - bind:dnsstream_utils         OK               0.14s
+ 46/124 isc+cmocka - bind:errno                   OK               0.14s
+ 47/124 isc+cmocka - bind:file                    OK               0.16s
+ 48/124 isc+cmocka - bind:hash                    OK               0.17s
+ 49/124 dns+cmocka - bind:zonemgr                 OK               0.47s
+ 50/124 isc+cmocka - bind:heap                    OK               0.18s
+ 51/124 isc+cmocka - bind:hmac                    OK               0.18s
+ 52/124 isc+cmocka - bind:async                   OK               0.45s
+ 53/124 isc+cmocka - bind:lex                     OK               0.16s
+ 54/124 dns+cmocka - bind:zonefile                OK               0.59s
+ 55/124 dns+cmocka - bind:master                  OK               1.20s
+ 56/124 isc+cmocka - bind:netaddr                 OK               0.15s
+ 57/124 isc+cmocka - bind:parse                   OK               0.16s
+ 58/124 isc+cmocka - bind:proxyheader             OK               0.16s
+ 59/124 dns+cmocka - bind:resolver                OK               0.99s
+ 60/124 dns+cmocka - bind:zt                      OK               0.77s
+ 61/124 dns+cmocka - bind:dst                     OK               1.38s
+ 62/124 isc+cmocka - bind:job                     OK               0.42s
+ 63/124 isc+cmocka - bind:md                      OK               0.43s
+ 64/124 isc+cmocka - bind:radix                   OK               0.15s
+ 65/124 dns+cmocka - bind:journal                 OK               1.48s
+ 66/124 isc+cmocka - bind:result                  OK               0.15s
+ 67/124 isc+cmocka - bind:siphash                 OK               0.14s
+ 68/124 isc+cmocka - bind:safe                    OK               0.15s
+ 69/124 isc+cmocka - bind:sockaddr                OK               0.16s
+ 70/124 isc+cmocka - bind:loop                    OK               0.75s
+ 71/124 isc+cmocka - bind:string                  OK               0.16s
+ 72/124 isc+cmocka - bind:stats                   OK               0.28s
+ 73/124 isc+cmocka - bind:symtab                  OK               0.29s
+ 74/124 isc+cmocka - bind:quota                   OK               1.05s
+ 75/124 isc+cmocka - bind:time                    OK               1.27s
+ 76/124 isc+cmocka - bind:ratelimiter             OK               2.25s
+ 77/124 isc+cmocka - bind:proxyudp                OK               2.70s
+ 78/124 isc+cmocka - bind:url                     OK               0.29s
+ 79/124 isc+cmocka - bind:utf8                    OK               0.25s
+ 80/124 isc+cmocka - bind:tcp                     OK               2.88s
+ 81/124 dns+cmocka - bind:name                    OK               4.77s
+ 82/124 isc+cmocka - bind:work                    OK               0.51s
+ 83/124 isccfg+cmocka - bind:duration             OK               0.22s
+ 84/124 isc+cmocka - bind:tcpdns                  OK               3.54s
+ 85/124 isccfg+cmocka - bind:grammar              OK               0.34s
+ 86/124 isccfg+cmocka - bind:kaspconf             OK               0.42s
+ 87/124 isccfg+cmocka - bind:parser               OK               0.40s
+ 88/124 ns+cmocka - bind:interfacemgr             OK               0.56s
+ 89/124 ns+cmocka - bind:notify                   OK               0.63s
+ 90/124 ns+cmocka - bind:plugin                   OK               0.50s
+ 91/124 dns+cmocka - bind:qpzone                  OK               6.20s
+ 92/124 fuzz - bind:fuzz_dns_message_checksig     OK               0.23s
+ 93/124 fuzz - bind:fuzz_dns_master_load          OK               0.44s
+ 94/124 fuzz - bind:fuzz_dns_mtl                  OK               0.32s
+ 95/124 fuzz - bind:fuzz_dns_name_fromtext_target OK               0.35s
+ 96/124 fuzz - bind:fuzz_dns_name_fromwire        OK               0.29s
+ 97/124 fuzz - bind:fuzz_dns_qpkey_name           OK               0.16s
+ 98/124 dns+cmocka - bind:db                      OK               7.44s
+ 99/124 fuzz - bind:fuzz_dns_message_parse        OK               1.05s
+100/124 fuzz - bind:fuzz_dns_qp                   OK               0.55s
+101/124 fuzz - bind:fuzz_dns_rdata_fromtext       OK               0.34s
+102/124 isc+cmocka+flaky - bind:proxystream       OK               6.40s
+103/124 ns+cmocka - bind:query                    OK               1.70s
+104/124 fuzz - bind:fuzz_isc_lex_getmastertoken   OK               0.25s
+105/124 fuzz - bind:fuzz_dns_rdata_fromwire_text  OK               0.49s
+106/124 fuzz - bind:fuzz_isc_lex_gettoken         OK               0.37s
+107/124 isc+cmocka - bind:udp                     OK               4.48s
+108/124 isc+cmocka - bind:tlsdns                  OK               5.18s
+109/124 isc+cmocka - bind:hashmap                 OK               8.09s
+110/124 isc+cmocka - bind:regex                   OK               8.04s
+111/124 isc+cmocka - bind:spinlock                OK               8.09s
+112/124 isc+cmocka - bind:tls                     OK               7.47s
+113/124 isc+cmocka - bind:mutex                   OK               8.77s
+114/124 isc+cmocka - bind:ht                      OK              12.89s
+115/124 dns+cmocka - bind:deleg                   OK              14.07s
+116/124 isc+cmocka - bind:histo                   OK              14.18s
+117/124 isc+cmocka - bind:timer                   OK              16.59s
+118/124 dns+cmocka - bind:unreachcache            OK              19.42s
+119/124 dns+cmocka - bind:dispatch                OK              21.49s
+120/124 isccc+cmocka - bind:checkdup              OK              17.92s
+121/124 dns+cmocka - bind:qpmulti                 OK              36.56s
+122/124 isc+cmocka - bind:rwlock                  OK              46.56s
+123/124 isc+cmocka - bind:mem                     OK              50.86s
+124/124 dns+cmocka+flaky - bind:qpdb              OK              61.26s
+
+Ok:                124
+Fail:              0
+
+Full log written to <workdir>/build-asan/meson-logs/testlog.txt

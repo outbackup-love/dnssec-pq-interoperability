@@ -100,7 +100,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--evidence-dir', default=os.path.join(
         REPO, 'evidence', 'alg19-cached-unbound-recovery-20261215'))
-    ap.add_argument('--work-dir', default='/home/drives/agents/scratch/alg19/cached-recovery')
+    ap.add_argument('--work-dir', default=os.environ.get(
+        'ROLLOVER_WORK_DIR', os.path.join(REPO, 'work', 'cached-recovery')))
     ap.add_argument('--ttl', type=int, default=5)
     ap.add_argument('--bogus-ttl', type=int, default=8)
     ap.add_argument('--nsd-port', type=int, default=15640)
@@ -110,9 +111,12 @@ def main():
     ap.add_argument('--flush-control-port', type=int, default=15649)
     ap.add_argument('--zone-port', type=int, default=15644)
     ap.add_argument('--zone-control-port', type=int, default=15650)
-    ap.add_argument('--nsd', default='/home/drives/agents/scratch/alg19/stock-nsd/install/sbin/nsd')
-    ap.add_argument('--unbound', default='/home/drives/agents/scratch/alg19/mtl-mode-unbound/src/unbound')
-    ap.add_argument('--unbound-control', default='/home/drives/agents/scratch/alg19/mtl-mode-unbound/src/unbound-control')
+    ap.add_argument('--nsd', default=os.environ.get(
+        'ROLLOVER_NSD', os.path.join(REPO, 'work', 'bin', 'nsd')))
+    ap.add_argument('--unbound', default=os.environ.get(
+        'ROLLOVER_UNBOUND', os.path.join(REPO, 'work', 'bin', 'unbound')))
+    ap.add_argument('--unbound-control', default=os.environ.get(
+        'ROLLOVER_UNBOUND_CONTROL', os.path.join(REPO, 'work', 'bin', 'unbound-control')))
     args = ap.parse_args()
 
     os.makedirs(args.work_dir, exist_ok=True)
@@ -127,7 +131,8 @@ def main():
         if os.path.exists(p):
             os.remove(p)
 
-    creds = os.path.join(REPO, 'valkyrie', 'credentials', 'alg19-rollover-lab')
+    creds = os.environ.get(
+        'ROLLOVER_KEY_DIR', os.path.join(REPO, 'work', 'rollover-keys'))
     k1 = os.path.join(creds, 'k1.pem')
     z1 = os.path.join(creds, 'z1.pem')
     parent_ksk = os.path.join(creds, 'parent-ksk.pem')

@@ -1,20 +1,20 @@
 captured_utc: 2026-12-17T12:41:46Z
-nsd: /home/drives/agents/scratch/alg19/stock-nsd/install/sbin/nsd
+nsd: <workdir>/alg19/stock-nsd/install/sbin/nsd
 nsd_sha256: fb52b68df1ba929b1f78e1047654315caff707cb12f65758288cc9d0d33d0c87
 NSD version 4.10.1
 Written by NLnet Labs.
 
-Configure line: --prefix=/home/drives/agents/scratch/alg19/stock-nsd/install --disable-systemd --without-ssl
+Configure line: --prefix=<workdir>/alg19/stock-nsd/install --disable-systemd --without-ssl
 Event loop: libevent 2.1.13-stable (uses epoll)
 Copyright (C) 2001-2020 NLnet Labs.  This is free software.
 There is NO warranty; not even for MERCHANTABILITY or FITNESS
 FOR A PARTICULAR PURPOSE.
 
-unbound: /home/drives/agents/scratch/draft07-build/unbound/src/.libs/unbound
+unbound: <workdir>/draft07-build/unbound/src/.libs/unbound
 unbound_sha256: 86aefce04e22b4902156cc1a108b502eb7e0a592ac292108383543fdcab41563
 Version 1.21.0
 
-Configure line: --prefix=/home/drives/agents/scratch/alg19/unbound-install --enable-pqc-algo-ml-dsa --enable-pqc-algo-mtl-mode
+Configure line: --prefix=<workdir>/alg19/unbound-install --enable-pqc-algo-ml-dsa --enable-pqc-algo-mtl-mode
 Linked libs: mini-event internal (it uses select), OpenSSL 3.5.3 16 Sep 2025
 Linked modules: dns64 respip validator iterator
 

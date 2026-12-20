@@ -1,5 +1,5 @@
 zone: evidence/alg19-zonemd-20261215/signed/quanta-classic.sk8scott.love.signed
-root anchor: /home/drives/agents/scratch/alg19-public-clone/assay/root-anchors.txt
+root anchor: <workdir>/alg19-public-clone/assay/root-anchors.txt
 root anchors: {20326: (257, 8, 260), 38696: (257, 8, 260)}
 root DNSKEY from 198.41.0.4: 3 keys
   root DNSKEY: RRSIG tag=38696 alg=8 keyid=ea6577280a27b2ea OK (Verified OK)

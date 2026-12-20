@@ -205,7 +205,7 @@ def main():
 
         # Inventory JSON: a missing expected SSHFP record must fail with 0/N served.
         inv = {'domain': 'vector.test', 'records': [
-            {'name': 'kenzie.vector.test', 'type': 'SSHFP', 'content': '4 2 AABB'}]}
+            {'name': 'host.vector.test', 'type': 'SSHFP', 'content': '4 2 AABB'}]}
         inv_path = os.path.join(td, 'inventory.json')
         open(inv_path, 'w').write(json.dumps(inv))
         work4 = os.path.join(td, 'inv-missing')
@@ -227,7 +227,7 @@ def main():
         work5 = os.path.join(td, 'owner-missing')
         os.makedirs(work5)
         p5, j5, _ = run_report(bin_dir, map_path, work5,
-                               '--sshfp-owner', 'kenzie.vector.test')
+                               '--sshfp-owner', 'host.vector.test')
         if p5.returncode != 1:
             fail('missing explicit owner should exit 1, got %s\n%s' % (p5.returncode, p5.stdout))
         d5 = json.load(open(j5))
@@ -243,10 +243,10 @@ def main():
         live_map['vector.test.|NS']['answers'] = [
             'vector.test.\t300\tIN\tNS\tns1.vector.test.',
             'vector.test.\t300\tIN\tNS\tns2.vector.test.']
-        live_map['kenzie.vector.test.|SSHFP'] = {
+        live_map['host.vector.test.|SSHFP'] = {
             'status': 'NOERROR',
             'flags': ['qr', 'aa', 'rd', 'ra', 'ad'],
-            'answers': ['kenzie.vector.test.\t300\tIN\tSSHFP\t4 2 ' + 'AB' * 32]}
+            'answers': ['host.vector.test.\t300\tIN\tSSHFP\t4 2 ' + 'AB' * 32]}
         smimea_owner = (hashlib.sha256(b'showme').digest()[:28].hex()
                         + '._smimecert.vector.test.')
         live_map[smimea_owner + '|SMIMEA'] = {
@@ -258,7 +258,7 @@ def main():
         work6 = os.path.join(td, 'owner-two-ns')
         os.makedirs(work6)
         p6, j6, _ = run_report(bin_dir, two_path, work6,
-                               '--sshfp-owner', 'kenzie.vector.test',
+                               '--sshfp-owner', 'host.vector.test',
                                '--smimea-email', 'showme@vector.test',
                                '--resolver', 'cloudflare=[2606:4700:4700::1111]')
         if p6.returncode != 0:

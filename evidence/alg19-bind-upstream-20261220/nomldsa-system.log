@@ -1,0 +1,136 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- <venv>/bin/python3
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: <workdir>/src-main/bin/tests/system
+configfile: pytest.ini
+plugins: xdist-3.9.0, platformdirs-4.16.0, hypothesis-6.177.1
+collecting ... collected 53 items
+
+mldsa/tests_mldsa.py::test_mldsa_keygen_seed SKIPPED (MLDSA44 is not...) [  1%]
+mldsa/tests_mldsa.py::test_mldsa_verify SKIPPED (MLDSA44 is not supp...) [  3%]
+mldsa/tests_mldsa.py::test_mldsa_authoritative_and_resolver SKIPPED      [  5%]
+mldsa/tests_mldsa.py::test_mldsa_udp_truncation SKIPPED (MLDSA44 is ...) [  7%]
+mldsa/tests_mldsa.py::test_mldsa_draft_ds SKIPPED (MLDSA44 is not su...) [  9%]
+mldsa/tests_mldsa.py::test_mldsa_bad_private_seed[missing] SKIPPED (...) [ 11%]
+mldsa/tests_mldsa.py::test_mldsa_bad_private_seed[short] SKIPPED (ML...) [ 13%]
+mldsa/tests_mldsa.py::test_mldsa_bad_private_seed[long] SKIPPED (MLD...) [ 15%]
+mldsa/tests_mldsa.py::test_mldsa_bad_private_seed[mismatch] SKIPPED      [ 16%]
+mldsa/tests_mldsa.py::test_mldsa_policy_keygen SKIPPED (MLDSA44 is n...) [ 18%]
+mtlmldsa/tests_mtlmldsa.py::test_keygen_seed_and_settime SKIPPED (MT...) [ 20%]
+mtlmldsa/tests_mtlmldsa.py::test_fixture_ds_from_key SKIPPED (MTLMLD...) [ 22%]
+mtlmldsa/tests_mtlmldsa.py::test_policy_keygen SKIPPED (MTLMLDSA44 i...) [ 24%]
+mtlmldsa/tests_mtlmldsa.py::test_bad_private_seed[missing-None] SKIPPED  [ 26%]
+mtlmldsa/tests_mtlmldsa.py::test_bad_private_seed[short-\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00] SKIPPED [ 28%]
+mtlmldsa/tests_mtlmldsa.py::test_bad_private_seed[long-\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00] SKIPPED [ 30%]
+mtlmldsa/tests_mtlmldsa.py::test_bad_private_seed[mismatch-\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00] SKIPPED [ 32%]
+mtlmldsa/tests_mtlmldsa.py::test_single_verify_and_signature_wire SKIPPED [ 33%]
+mtlmldsa/tests_mtlmldsa.py::test_single_default_signzone SKIPPED (MT...) [ 35%]
+mtlmldsa/tests_mtlmldsa.py::test_single_authoritative_and_resolver SKIPPED [ 37%]
+mtlmldsa/tests_mtlmldsa.py::test_single_udp_truncation_and_tcp_fallback SKIPPED [ 39%]
+mtlmldsa/tests_mtlmldsa.py::test_single_large_txt_udp SKIPPED (MTLML...) [ 41%]
+mtlmldsa/tests_mtlmldsa.py::test_batch_verify_and_signature_wire SKIPPED [ 43%]
+mtlmldsa/tests_mtlmldsa.py::test_batch_cli_errors SKIPPED (MTLMLDSA4...) [ 45%]
+mtlmldsa/tests_mtlmldsa.py::test_batch_resign_already_signed_zone SKIPPED [ 47%]
+mtlmldsa/tests_mtlmldsa.py::test_batch_authoritative_and_resolver SKIPPED [ 49%]
+mtlmldsa/tests_mtlmldsa.py::test_batch_udp_truncation_and_tcp SKIPPED    [ 50%]
+mtlmldsa/tests_mtlmldsa.py::test_root_dnskeys_and_trust_anchor_derivation SKIPPED [ 52%]
+mtlmldsa/tests_mtlmldsa.py::test_mixed_zone_verifies_and_validates SKIPPED [ 54%]
+mtlmldsa/tests_mtlmldsa.py::test_mixed_udp_truncation_and_tcp SKIPPED    [ 56%]
+mtlmldsa/tests_mtlmldsa.py::test_nsec3_zone_verifies[nsec3.test-nsec3.test.] SKIPPED [ 58%]
+mtlmldsa/tests_mtlmldsa.py::test_nsec3_zone_verifies[nsec3batch.test-nsec3batch.test.] SKIPPED [ 60%]
+mtlmldsa/tests_mtlmldsa.py::test_nsec3_authoritative_and_resolver SKIPPED [ 62%]
+mtlmldsa/tests_mtlmldsa.py::test_dedup_fixture_verifies SKIPPED (MTL...) [ 64%]
+mtlmldsa/tests_mtlmldsa.py::test_dedup_condensed_only_fake_rejected SKIPPED [ 66%]
+mtlmldsa/tests_mtlmldsa.py::test_cold_cache_downstream_expanded_signature SKIPPED [ 67%]
+mtlmldsa/tests_mtlmldsa.py::test_ladder_preverify_respects_validations_quota SKIPPED [ 69%]
+mtlmldsa/tests_mtlmldsa.py::test_zoneverify_33_ladders_and_condensed_reuse SKIPPED [ 71%]
+mtlmldsa/tests_mtlmldsa.py::test_keytag_collision_preverify SKIPPED      [ 73%]
+mtlmldsa/tests_mtlmldsa.py::test_dedup_resolver_condensed_before_ladder SKIPPED [ 75%]
+mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[trailing-octet-_mut_trailing] SKIPPED [ 77%]
+mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[nonzero-condensed-flags-_mut_condensed_flags] SKIPPED [ 79%]
+mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[truncated-signature-_mut_truncated] SKIPPED [ 81%]
+mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[draft05-prefix-_mut_draft05] SKIPPED [ 83%]
+mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[nonzero-ladder-flags-_mut_ladder_flags] SKIPPED [ 84%]
+mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[ladder-sid-mismatch-_mut_ladder_sid] SKIPPED [ 86%]
+mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[altered-rung-hash-_mut_rung_hash] SKIPPED [ 88%]
+mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[invalid-rung-bounds-_mut_rung_bounds] SKIPPED [ 90%]
+mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[wrong-inner-length-_mut_inner_len] SKIPPED [ 92%]
+mtlmldsa/tests_mtlmldsa.py::test_sig0_refused_for_alg19 SKIPPED (MTL...) [ 94%]
+mtlmldsa/tests_mtlmldsa.py::test_axfr_to_ns3_and_validation SKIPPED      [ 96%]
+mtlprovider/tests_mtlprovider.py::test_mtl_provider_availability
+-------------------------------- live log setup --------------------------------
+2026-12-19 23:26:09 INFO:mtlprovider testing binaries from: <workdir>/build-nomldsa
+2026-12-19 23:26:09 INFO:mtlprovider using Python interpreter at: <venv>/bin/python3 to run the test(s)
+2026-12-19 23:26:09 INFO:mtlprovider switching to tmpdir: <workdir>/src-main/bin/tests/system/mtlprovider-tmp-qwzmb7bd
+2026-12-19 23:26:09 INFO:mtlprovider test started: <workdir>/src-main/bin/tests/system/mtlprovider/tests_mtlprovider.py
+2026-12-19 23:26:09 INFO:mtlprovider using port range: <23496, 23515>
+PASSED                                                                   [ 98%]
+mtlprovider/tests_mtlprovider.py::test_ordinary_dnssec_still_works_without_ml_dsa PASSED [100%]
+
+=============================== warnings summary ===============================
+../../../../venv/lib64/python3.13/site-packages/dns/dnssecalgs/dsa.py:13
+  <venv>/lib64/python3.13/site-packages/dns/dnssecalgs/dsa.py:13: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+    key: dsa.DSAPublicKey
+
+../../../../venv/lib64/python3.13/site-packages/dns/dnssecalgs/dsa.py:14
+  <venv>/lib64/python3.13/site-packages/dns/dnssecalgs/dsa.py:14: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+    key_cls = dsa.DSAPublicKey
+
+../../../../venv/lib64/python3.13/site-packages/dns/dnssecalgs/dsa.py:71
+  <venv>/lib64/python3.13/site-packages/dns/dnssecalgs/dsa.py:71: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+    key: dsa.DSAPrivateKey
+
+../../../../venv/lib64/python3.13/site-packages/dns/dnssecalgs/dsa.py:72
+  <venv>/lib64/python3.13/site-packages/dns/dnssecalgs/dsa.py:72: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+    key_cls = dsa.DSAPrivateKey
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+________________________ test_mtl_provider_availability ________________________
+------------------------------ Captured log setup ------------------------------
+2026-12-19 23:26:09 INFO:mtlprovider testing binaries from: <workdir>/build-nomldsa
+2026-12-19 23:26:09 INFO:mtlprovider using Python interpreter at: <venv>/bin/python3 to run the test(s)
+2026-12-19 23:26:09 INFO:mtlprovider switching to tmpdir: <workdir>/src-main/bin/tests/system/mtlprovider-tmp-qwzmb7bd
+2026-12-19 23:26:09 INFO:mtlprovider test started: <workdir>/src-main/bin/tests/system/mtlprovider/tests_mtlprovider.py
+2026-12-19 23:26:09 INFO:mtlprovider using port range: <23496, 23515>
+=========================== short test summary info ============================
+PASSED mtlprovider/tests_mtlprovider.py::test_mtl_provider_availability
+PASSED mtlprovider/tests_mtlprovider.py::test_ordinary_dnssec_still_works_without_ml_dsa
+SKIPPED [1] mldsa/tests_mldsa.py:58: MLDSA44 is not supported
+SKIPPED [1] mldsa/tests_mldsa.py:73: MLDSA44 is not supported
+SKIPPED [1] mldsa/tests_mldsa.py:77: MLDSA44 is not supported
+SKIPPED [1] mldsa/tests_mldsa.py:94: MLDSA44 is not supported
+SKIPPED [1] mldsa/tests_mldsa.py:114: MLDSA44 is not supported
+SKIPPED [4] mldsa/tests_mldsa.py:124: MLDSA44 is not supported
+SKIPPED [1] mldsa/tests_mldsa.py:149: MLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:306: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:344: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:359: MTLMLDSA44 is not supported
+SKIPPED [4] mtlmldsa/tests_mtlmldsa.py:385: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:416: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:438: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:476: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:508: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:543: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:566: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:608: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:627: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:660: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:676: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:701: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:762: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:806: MTLMLDSA44 is not supported
+SKIPPED [2] mtlmldsa/tests_mtlmldsa.py:831: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:852: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:881: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:899: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:1031: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:1105: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:1180: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:1301: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:1415: MTLMLDSA44 is not supported
+SKIPPED [9] mtlmldsa/tests_mtlmldsa.py:1451: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:1473: MTLMLDSA44 is not supported
+SKIPPED [1] mtlmldsa/tests_mtlmldsa.py:1505: MTLMLDSA44 is not supported
+================== 2 passed, 51 skipped, 4 warnings in 0.72s ===================

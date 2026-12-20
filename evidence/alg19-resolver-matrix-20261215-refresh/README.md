@@ -4,8 +4,8 @@ Captured 2026-12-15T10:12:42Z with `mint/resolver-matrix.py`,
 `mint/public-matrix-config.json` and `resolvers.json`. Read-only
 `dig +dnssec +tcp` against 25 public zones (10 valid, 15 failure/policy).
 
-Resolvers: authoritative Kenzie (`148.113.58.240`), patched Unbound
-`100.104.97.15:5357`, Cloudflare `1.1.1.1`, Google `8.8.8.8`, Quad9
+Resolvers: authoritative lab host (`148.113.58.240`), patched Unbound
+`<lab-validator>:5357`, Cloudflare `1.1.1.1`, Google `8.8.8.8`, Quad9
 `9.9.9.9`, stock BIND 9.21.28 and stock Unbound 1.21.0.
 
 ## Summary

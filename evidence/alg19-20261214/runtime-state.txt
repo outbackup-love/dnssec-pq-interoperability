@@ -1,7 +1,7 @@
 captured_utc=2026-12-14T14:32:20Z
-kenzie.outbackup.love
+<lab-host>
 utc=2026-12-14T14:32:25Z
-host=kenzie
+host=lab-host
 PRETTY_NAME="Fedora Linux 45 (Cloud Edition)"
 OpenSSL 4.0.4 1 Dec 2026 (Library: OpenSSL 4.0.4 1 Dec 2026)
 gcc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)
@@ -18,7 +18,7 @@ counts {13: 7, 18: 7, 19: 7} alg19_first_byte {1: 7}
 == unbound version ==
 Version 1.21.0
 
-Configure line: --prefix=/home/kenzie/alg19/unbound-install --enable-pqc-algo-ml-dsa --enable-pqc-algo-mtl-mode CPPFLAGS=-I/home/kenzie/alg19/local/include LDFLAGS=-L/home/kenzie/alg19/local/lib64 -L/home/kenzie/alg19/src/MTL/src/.libs -Wl,-rpath,/home/kenzie/alg19/local/lib64 -Wl,-rpath,/home/kenzie/alg19/src/MTL/src/.libs
+Configure line: --prefix=<remote-home>/alg19/unbound-install --enable-pqc-algo-ml-dsa --enable-pqc-algo-mtl-mode CPPFLAGS=-I<remote-home>/alg19/local/include LDFLAGS=-L<remote-home>/alg19/local/lib64 -L<remote-home>/alg19/src/MTL/src/.libs -Wl,-rpath,<remote-home>/alg19/local/lib64 -Wl,-rpath,<remote-home>/alg19/src/MTL/src/.libs
 == nft counters ==
 		tcp dport 22 counter packets 49037 bytes 54907026
 		tcp dport 80 counter packets 4787 bytes 372413

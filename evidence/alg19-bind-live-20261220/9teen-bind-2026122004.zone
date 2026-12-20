@@ -1,0 +1,28 @@
+$ORIGIN 9teen-bind.outbackup.love.
+$TTL 300
+@ IN SOA eminem.outbackup.love. inhuman.outbackup.love. 2026122004 300 60 86400 300
+@ IN NS eminem.outbackup.love.
+@ IN NS ns-global.kjsl.com.
+@ IN A 103.100.37.56
+@ IN AAAA 2404:9400:5adc:6500::1
+www IN CNAME 9teen-bind.outbackup.love.
+probe IN TXT "9teen-bind MTL-ML-DSA-44 draft07 BIND 9.21.29 single-leaf 2026-12-19"
+mint IN TXT "Mint multi-leaf cross-check target for 9teen-bind"
+build IN TXT "BIND 9.21.30-dev id 2e83ffd commit 2e83ffde live 2026-12-20"
+deploy IN A 103.100.37.56
+deploy IN AAAA 2404:9400:5adc:6500::1
+deploy IN TXT "newest alg19-conformance build live from Love 2026-12-20"
+proof IN TXT "BIND-9.21.30-dev-2e83ffd-alg19-draft07-live"
+sk8 IN LOC 27 12 29.185 S 153 2 59.186 E 10m 100m 10m 10m
+sk8 IN A 103.100.37.56
+sk8 IN AAAA 2404:9400:5adc:6500::1
+sk8 IN TXT "Crepuscular roos, great sk8n"
+sk8 IN TXT "Deception Bay, Coral Sea, Pacific Ocean"
+; SIP service discovery for inhuman@9teen-bind.outbackup.love (Showme endpoint)
+@ IN NAPTR 10 10 "S" "SIPS+D2T" "" _sips._tcp.9teen-bind.outbackup.love.
+@ IN NAPTR 20 10 "S" "SIP+D2T" "" _sip._tcp.9teen-bind.outbackup.love.
+@ IN NAPTR 30 10 "S" "SIP+D2U" "" _sip._udp.9teen-bind.outbackup.love.
+_sips._tcp IN SRV 0 1 5061 sip.outbackup.love.
+_sip._tcp IN SRV 0 1 5060 sip.outbackup.love.
+_sip._udp IN SRV 0 1 5060 sip.outbackup.love.
+seal IN TXT "Mint draft07 multi-leaf + ZONEMD SHA-384 SHA-512 signed 2026-12-20"

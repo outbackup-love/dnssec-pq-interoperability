@@ -2,6 +2,7 @@
 """Monitor the public draft 07 lab zone: expiry, serial parity, DS and optional validator AD."""
 import argparse
 import datetime
+import os
 import subprocess
 import sys
 
@@ -41,7 +42,7 @@ def status_line(out):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--zone', default='draft07.postquantum.love')
-    ap.add_argument('--primary', default='139.99.227.152')
+    ap.add_argument('--primary', default=os.environ.get('DRAFT07_PRIMARY', 'ns.postquantum.love'))
     ap.add_argument('--secondary', default='ns-global.kjsl.com')
     ap.add_argument('--resolver', default=None, help='optional draft 07 validator host')
     ap.add_argument('--resolver-port', type=int, default=15492)

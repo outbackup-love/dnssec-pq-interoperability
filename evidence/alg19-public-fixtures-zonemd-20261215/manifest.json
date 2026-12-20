@@ -288,8 +288,8 @@
       "faults": [],
       "keys": {
         "18": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/bad-ds18/ksk18.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/bad-ds18/zsk18.pem"
+          "ksk": "<credentials>/alg19-fixtures/bad-ds18/ksk18.pem",
+          "zsk": "<credentials>/alg19-fixtures/bad-ds18/zsk18.pem"
         }
       },
       "mutation": null,
@@ -320,8 +320,8 @@
       "faults": [],
       "keys": {
         "19": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/bad-ds19/ksk19.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/bad-ds19/zsk19.pem"
+          "ksk": "<credentials>/alg19-fixtures/bad-ds19/ksk19.pem",
+          "zsk": "<credentials>/alg19-fixtures/bad-ds19/zsk19.pem"
         }
       },
       "mutation": null,
@@ -352,8 +352,8 @@
       ],
       "keys": {
         "18": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/bad-key18/ksk18.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/bad-key18/zsk18.pem"
+          "ksk": "<credentials>/alg19-fixtures/bad-key18/ksk18.pem",
+          "zsk": "<credentials>/alg19-fixtures/bad-key18/zsk18.pem"
         }
       },
       "mutation": null,
@@ -384,8 +384,8 @@
       ],
       "keys": {
         "19": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/bad-key19/ksk19.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/bad-key19/zsk19.pem"
+          "ksk": "<credentials>/alg19-fixtures/bad-key19/ksk19.pem",
+          "zsk": "<credentials>/alg19-fixtures/bad-key19/zsk19.pem"
         }
       },
       "mutation": null,
@@ -415,12 +415,12 @@
       "faults": [],
       "keys": {
         "13": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/cccp13-19/ksk13.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/cccp13-19/zsk13.pem"
+          "ksk": "<credentials>/alg19-fixtures/cccp13-19/ksk13.pem",
+          "zsk": "<credentials>/alg19-fixtures/cccp13-19/zsk13.pem"
         },
         "19": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/cccp13-19/ksk19.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/cccp13-19/zsk19.pem"
+          "ksk": "<credentials>/alg19-fixtures/cccp13-19/ksk19.pem",
+          "zsk": "<credentials>/alg19-fixtures/cccp13-19/zsk19.pem"
         }
       },
       "mutation": "bad-www-a:19",
@@ -450,8 +450,8 @@
       "faults": [],
       "keys": {
         "18": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/cccp18/ksk18.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/cccp18/zsk18.pem"
+          "ksk": "<credentials>/alg19-fixtures/cccp18/ksk18.pem",
+          "zsk": "<credentials>/alg19-fixtures/cccp18/zsk18.pem"
         }
       },
       "mutation": "bad-www-a:18",
@@ -480,8 +480,8 @@
       "faults": [],
       "keys": {
         "19": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/cccp19/ksk19.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/cccp19/zsk19.pem"
+          "ksk": "<credentials>/alg19-fixtures/cccp19/ksk19.pem",
+          "zsk": "<credentials>/alg19-fixtures/cccp19/zsk19.pem"
         }
       },
       "mutation": "bad-www-a:19",
@@ -511,12 +511,12 @@
       "faults": [],
       "keys": {
         "18": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/downgrade-pq/ksk18.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/downgrade-pq/zsk18.pem"
+          "ksk": "<credentials>/alg19-fixtures/downgrade-pq/ksk18.pem",
+          "zsk": "<credentials>/alg19-fixtures/downgrade-pq/zsk18.pem"
         },
         "19": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/downgrade-pq/ksk19.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/downgrade-pq/zsk19.pem"
+          "ksk": "<credentials>/alg19-fixtures/downgrade-pq/ksk19.pem",
+          "zsk": "<credentials>/alg19-fixtures/downgrade-pq/zsk19.pem"
         }
       },
       "mutation": "bad-www-a:19",
@@ -547,12 +547,12 @@
       "faults": [],
       "keys": {
         "13": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/downgrade19/ksk13.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/downgrade19/zsk13.pem"
+          "ksk": "<credentials>/alg19-fixtures/downgrade19/ksk13.pem",
+          "zsk": "<credentials>/alg19-fixtures/downgrade19/zsk13.pem"
         },
         "19": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/downgrade19/ksk19.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/downgrade19/zsk19.pem"
+          "ksk": "<credentials>/alg19-fixtures/downgrade19/ksk19.pem",
+          "zsk": "<credentials>/alg19-fixtures/downgrade19/zsk19.pem"
         }
       },
       "mutation": "omit-www-a:19",
@@ -585,8 +585,8 @@
       ],
       "keys": {
         "18": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/expired18/ksk18.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/expired18/zsk18.pem"
+          "ksk": "<credentials>/alg19-fixtures/expired18/ksk18.pem",
+          "zsk": "<credentials>/alg19-fixtures/expired18/zsk18.pem"
         }
       },
       "mutation": null,
@@ -618,8 +618,8 @@
       ],
       "keys": {
         "19": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/expired19/ksk19.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/expired19/zsk19.pem"
+          "ksk": "<credentials>/alg19-fixtures/expired19/ksk19.pem",
+          "zsk": "<credentials>/alg19-fixtures/expired19/zsk19.pem"
         }
       },
       "mutation": null,
@@ -651,8 +651,8 @@
       ],
       "keys": {
         "18": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/future18/ksk18.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/future18/zsk18.pem"
+          "ksk": "<credentials>/alg19-fixtures/future18/ksk18.pem",
+          "zsk": "<credentials>/alg19-fixtures/future18/zsk18.pem"
         }
       },
       "mutation": null,
@@ -684,8 +684,8 @@
       ],
       "keys": {
         "19": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/future19/ksk19.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/future19/zsk19.pem"
+          "ksk": "<credentials>/alg19-fixtures/future19/ksk19.pem",
+          "zsk": "<credentials>/alg19-fixtures/future19/zsk19.pem"
         }
       },
       "mutation": null,
@@ -718,8 +718,8 @@
       "faults": [],
       "keys": {
         "18": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/nsec3-18/ksk18.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/nsec3-18/zsk18.pem"
+          "ksk": "<credentials>/alg19-fixtures/nsec3-18/ksk18.pem",
+          "zsk": "<credentials>/alg19-fixtures/nsec3-18/zsk18.pem"
         }
       },
       "mutation": null,
@@ -752,8 +752,8 @@
       "faults": [],
       "keys": {
         "19": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/nsec3-19/ksk19.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/nsec3-19/zsk19.pem"
+          "ksk": "<credentials>/alg19-fixtures/nsec3-19/ksk19.pem",
+          "zsk": "<credentials>/alg19-fixtures/nsec3-19/zsk19.pem"
         }
       },
       "mutation": null,
@@ -783,12 +783,12 @@
       "faults": [],
       "keys": {
         "18": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/reverse-pq/ksk18.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/reverse-pq/zsk18.pem"
+          "ksk": "<credentials>/alg19-fixtures/reverse-pq/ksk18.pem",
+          "zsk": "<credentials>/alg19-fixtures/reverse-pq/zsk18.pem"
         },
         "19": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/reverse-pq/ksk19.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/reverse-pq/zsk19.pem"
+          "ksk": "<credentials>/alg19-fixtures/reverse-pq/ksk19.pem",
+          "zsk": "<credentials>/alg19-fixtures/reverse-pq/zsk19.pem"
         }
       },
       "mutation": "bad-www-a:18",
@@ -819,12 +819,12 @@
       "faults": [],
       "keys": {
         "13": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/upgrade19/ksk13.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/upgrade19/zsk13.pem"
+          "ksk": "<credentials>/alg19-fixtures/upgrade19/ksk13.pem",
+          "zsk": "<credentials>/alg19-fixtures/upgrade19/zsk13.pem"
         },
         "19": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/upgrade19/ksk19.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/upgrade19/zsk19.pem"
+          "ksk": "<credentials>/alg19-fixtures/upgrade19/ksk19.pem",
+          "zsk": "<credentials>/alg19-fixtures/upgrade19/zsk19.pem"
         }
       },
       "mutation": "bad-www-a:13",
@@ -857,8 +857,8 @@
       "faults": [],
       "keys": {
         "18": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/wildcard18/ksk18.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/wildcard18/zsk18.pem"
+          "ksk": "<credentials>/alg19-fixtures/wildcard18/ksk18.pem",
+          "zsk": "<credentials>/alg19-fixtures/wildcard18/zsk18.pem"
         }
       },
       "mutation": null,
@@ -890,8 +890,8 @@
       "faults": [],
       "keys": {
         "19": {
-          "ksk": "valkyrie/credentials/alg19-fixtures/wildcard19/ksk19.pem",
-          "zsk": "valkyrie/credentials/alg19-fixtures/wildcard19/zsk19.pem"
+          "ksk": "<credentials>/alg19-fixtures/wildcard19/ksk19.pem",
+          "zsk": "<credentials>/alg19-fixtures/wildcard19/zsk19.pem"
         }
       },
       "mutation": null,

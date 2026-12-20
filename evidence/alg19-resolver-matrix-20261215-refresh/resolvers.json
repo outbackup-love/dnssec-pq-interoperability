@@ -1,6 +1,6 @@
 [
-  ["auth", "148.113.58.240", 53, "Kenzie authoritative (patched NSD)"],
-  ["patched-unbound", "100.104.97.15", 5357, "Kenzie patched Unbound 1.21.0 (harden-algo-downgrade)"],
+  ["auth", "148.113.58.240", 53, "lab host authoritative (patched NSD)"],
+  ["patched-unbound", "<lab-validator>", 5357, "lab host patched Unbound 1.21.0 (harden-algo-downgrade)"],
   ["cloudflare", "1.1.1.1", 53, "Cloudflare 1.1.1.1"],
   ["google", "8.8.8.8", 53, "Google 8.8.8.8"],
   ["quad9", "9.9.9.9", 53, "Quad9 9.9.9.9"],

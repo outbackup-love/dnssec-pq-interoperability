@@ -15,8 +15,8 @@ import subprocess
 import sys
 
 ZONE = sys.argv[1] if len(sys.argv) > 1 else \
-    "/home/drives/agents/scratch/alg19/nineteen/nineteen.polkadot.signed"
-WORK = os.environ.get("MTL19_WORK", "/home/drives/agents/scratch/alg19/verify-run")
+    "<workdir>/alg19/nineteen/nineteen.polkadot.signed"
+WORK = os.environ.get("MTL19_WORK", "<workdir>/alg19/verify-run")
 os.makedirs(WORK, exist_ok=True)
 
 # ---------- Keccak / cSHAKE128 (SP 800-185) ----------

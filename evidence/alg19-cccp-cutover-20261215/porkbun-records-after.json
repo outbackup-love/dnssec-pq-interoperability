@@ -58,7 +58,7 @@
     {
       "content": "139.99.227.152",
       "id": "610437098",
-      "name": "onesies.sk8scott.love",
+      "name": "lab-host.sk8scott.love",
       "notes": "",
       "prio": "0",
       "ttl": "600",
@@ -157,7 +157,7 @@
     {
       "content": "2402:1f00:8102:100::93f",
       "id": "610437104",
-      "name": "onesies.sk8scott.love",
+      "name": "lab-host.sk8scott.love",
       "notes": "",
       "prio": "0",
       "ttl": "600",

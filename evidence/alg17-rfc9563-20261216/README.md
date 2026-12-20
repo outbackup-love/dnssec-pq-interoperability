@@ -47,7 +47,7 @@ production keys or credentials are included.
   Mint RRSIGs and both vector KSK DS digests is recorded in
   `openssl-validation.txt` by `verify-openssl-sm2.py`.
 - Algorithm fixture validation with NSD 4.10.1 and patched Unbound 1.21.0 on
-  Kenzie: 110 scenarios, 0 failed checks against the committed
+  lab host: 110 scenarios, 0 failed checks against the committed
   `fixtures/algorithms` tree. Algorithm 23 used the OpenSSL 4.0.4 `gostprov`
   provider; algorithm 17 used a lab-built OpenSSL 4.0.4 with SM2 and SM3
   enabled because the Fedora 45 package is configured with

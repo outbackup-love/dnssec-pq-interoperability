@@ -1,5 +1,5 @@
 captured_utc=2026-12-14T15:51:24Z
-kenzie.outbackup.love
+<lab-host>
 OpenSSL 4.0.4 1 Dec 2026 (Library: OpenSSL 4.0.4 1 Dec 2026)
 ### quanta-classic
 owner: quanta-classic.sk8scott.love.

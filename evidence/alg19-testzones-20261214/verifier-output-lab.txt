@@ -1,6 +1,6 @@
 captured_utc=2026-12-14T14:54:32Z
 verifier_sha256=81c57255491c2af8ba30648ca541cae3ad298365c4a4c15456b154505fc66d91
-kenzie.outbackup.love
+<lab-host>
 OpenSSL 4.0.4 1 Dec 2026 (Library: OpenSSL 4.0.4 1 Dec 2026)
 
 ### quanta-classic

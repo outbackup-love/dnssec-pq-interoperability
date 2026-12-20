@@ -127,9 +127,9 @@ cccp19.sk8scott.love.	300	IN	RRSIG	NS 19 3 300 20270114013315 20261215013315 607
 ;; WHEN: Tue Dec 15 18:41:57 AEST 2026
 ;; MSG SIZE  rcvd: 5444
 
---- @100.104.97.15:5357 www.cccp19
+--- @<lab-validator>:5357 www.cccp19
 
-; <<>> DiG 9.20.30 <<>> @100.104.97.15 -p 5357 www.cccp19.sk8scott.love A +dnssec +tcp +time=3 +tries=1
+; <<>> DiG 9.20.30 <<>> @<lab-validator> -p 5357 www.cccp19.sk8scott.love A +dnssec +tcp +time=3 +tries=1
 ; (1 server found)
 ;; global options: +cmd
 ;; Got answer:
@@ -142,7 +142,7 @@ cccp19.sk8scott.love.	300	IN	RRSIG	NS 19 3 300 20270114013315 20261215013315 607
 ;www.cccp19.sk8scott.love.	IN	A
 
 ;; Query time: 466 msec
-;; SERVER: 100.104.97.15#5357(100.104.97.15) (TCP)
+;; SERVER: <lab-validator>#5357(<lab-validator>) (TCP)
 ;; WHEN: Tue Dec 15 18:41:58 AEST 2026
 ;; MSG SIZE  rcvd: 53
 

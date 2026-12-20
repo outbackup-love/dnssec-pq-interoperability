@@ -4,7 +4,7 @@ Start with [`../README.md`](../README.md) for the tools and quick start.
 
 | Guide | Contents |
 |---|---|
-| [`TOOLS.md`](TOOLS.md) | Command reference for Mint, Assay, Chain-ganger, ZonedUp, Zone-Codecs and helpers. |
+| [`TOOLS.md`](TOOLS.md) | Command reference for Mint, Assay, Chain-ganger, ZonedUp, Zone-Codecs, Operator-Report and helpers. |
 | [`WORKFLOWS.md`](WORKFLOWS.md) | Task recipes for signing, verification, fixtures, rollover and live tests. |
 | [`ALGORITHMS.md`](ALGORITHMS.md) | Supported algorithms, key formats, vectors and fixtures. |
 | [`RELEASING.md`](RELEASING.md) | Version, tag and GitHub Release convention and checklist. |
@@ -16,5 +16,6 @@ Start with [`../README.md`](../README.md) for the tools and quick start.
 | [`ROLLOVER.md`](ROLLOVER.md) | Rollover tools, stage model, cache behaviour and retired zone. |
 | [`ZONEMD.md`](ZONEMD.md) | RFC 8976 ZONEMD support and commands. |
 | [`PATCHES.md`](PATCHES.md) | MTL, ldns, NSD, Unbound and algorithm-17/23 patches and verification notes. |
+| [`BIND-ALG19.md`](BIND-ALG19.md) | Native BIND algorithm-19 draft 07 implementation, upstream MR/package, limits and cross-implementation evidence. |
 | [`../BUILD.md`](../BUILD.md) | Requirements, build steps and patched-stack commands. |
 | [`../CLAIMS.md`](../CLAIMS.md) | Demonstrated capabilities and explicit non-claims. |

@@ -1,6 +1,6 @@
 {
-  "base_zone": "/home/drives/NomCertAlles/valkyrie/alg19-independent/vectors/vector.test.alg19.signed",
-  "ldns_verify_zone": "/home/drives/agents/scratch/alg19/mtl-mode-ldns/src/examples/.libs/ldns-verify-zone",
+  "base_zone": "<workspace>/alg19-independent/vectors/vector.test.alg19.signed",
+  "ldns_verify_zone": "<workdir>/alg19/mtl-mode-ldns/src/examples/.libs/ldns-verify-zone",
   "meta": {
     "apex": "vector.test.",
     "ksk_tags": [

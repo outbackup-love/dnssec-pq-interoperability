@@ -1,0 +1,32 @@
+# 9teen-bind web redirect and certificate — 2026-12-20
+
+== http://9teen-bind.outbackup.love/
+HTTP/1.1 308 Permanent Redirect
+Location: https://9teen-bind.outbackup.love/
+Server: Caddy
+Date: Sun, 20 Dec 2026 03:48:31 GMT
+
+== https://9teen-bind.outbackup.love/
+HTTP/2 308
+location: https://outbackup.love/quantum-jewels
+server: Caddy
+date: Sun, 20 Dec 2026 03:48:32 GMT
+
+== https://www.9teen-bind.outbackup.love/
+HTTP/2 308
+location: https://outbackup.love/quantum-jewels
+server: Caddy
+date: Sun, 20 Dec 2026 03:48:34 GMT
+
+== https://outbackup.love/quantum-jewels
+HTTP/2 200
+date: Sun, 20 Dec 2026 03:48:35 GMT
+strict-transport-security: max-age=31536000; includeSubDomains
+
+== certificate SANs and validity
+subject=CN=9teen-bind.outbackup.love
+issuer=C=US, O=Let's Encrypt, CN=YE2
+notBefore=Dec 20 02:29:38 2026 GMT
+notAfter=Mar 20 02:29:37 2027 GMT
+X509v3 Subject Alternative Name:
+    DNS:9teen-bind.outbackup.love

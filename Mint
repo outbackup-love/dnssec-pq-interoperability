@@ -205,8 +205,13 @@ def make_rrsig_rdata_wo_sig(rrsig):
 
 def signed_message(rrset, rrsig):
     data = make_rrsig_rdata_wo_sig(rrsig)
+    seen = set()
     for rr in sorted(rrset, key=rdata_wire):
         rd = rdata_wire(rr)
+        dedupe = (rr['owner'].lower(), TYPE_BY_NAME[rr['type']], rd)
+        if dedupe in seen:
+            continue
+        seen.add(dedupe)
         data += (wire_name(rr['owner']) + struct.pack('>HHIH', TYPE_BY_NAME[rr['type']],
                                                       1, rrsig['ottl'], len(rd)) + rd)
     return data
@@ -706,10 +711,13 @@ def full_mtl_signatures(messages, key, workdir, sid=None, randomizers=None, dete
         if (1 << depth) != size:
             raise AssertionError('rung not power of two')
         siblings = []
+        offset = i - rl
         for k in range(1, depth + 1):
-            li = i & ~((1 << k) - 1)
-            ri = li + (1 << k) - 1
-            mid = li + (1 << (k - 1))
+            size_k = 1 << k
+            start = rl + (offset & ~(size_k - 1))
+            li = start
+            ri = start + size_k - 1
+            mid = start + (size_k >> 1)
             if i < mid:
                 siblings.append(node_hash(mid, ri))
             else:
@@ -1138,11 +1146,24 @@ def main():
             sid = None
             randomizers = None
             if seed is not None:
-                sid = hashlib.shake_128(seed + b'SID' + struct.pack('>H', tag)).digest(32)
-                randomizers = [
-                    hashlib.shake_128(seed + b'RND' + struct.pack('>HI', tag, i)).digest(16)
-                    for i in range(len(messages))
-                ]
+                if args.mtl_draft == '07':
+                    # Draft 07 test seed material binds SID/randomizers to the
+                    # public key so colliding key tags cannot share a SID.
+                    key_id = hashlib.sha256(key.rdata).digest()
+                    sid = hashlib.shake_128(
+                        seed + b'SID' + struct.pack('>H', tag) + key_id).digest(32)
+                    randomizers = [
+                        hashlib.shake_128(seed + b'RND' + struct.pack('>H', tag) +
+                                          key_id + struct.pack('>I', i)).digest(16)
+                        for i in range(len(messages))
+                    ]
+                else:
+                    # Draft 05 deterministic vector output stays frozen.
+                    sid = hashlib.shake_128(seed + b'SID' + struct.pack('>H', tag)).digest(32)
+                    randomizers = [
+                        hashlib.shake_128(seed + b'RND' + struct.pack('>HI', tag, i)).digest(16)
+                        for i in range(len(messages))
+                    ]
             results, rungs, ladder_len = full_mtl_signatures(
                 messages, key, workdir, sid=sid, randomizers=randomizers,
                 deterministic=args.deterministic, draft=args.mtl_draft,
@@ -1238,28 +1259,45 @@ def main():
                 sid = None
                 randomizers = None
                 if seed is not None:
-                    sid = hashlib.shake_128(
-                        seed + b'SID-ZONEMD' + struct.pack('>H', key.tag)).digest(32)
-                    randomizers = [hashlib.shake_128(
-                        seed + b'RND-ZONEMD' + struct.pack('>H', key.tag)).digest(16)]
-                results, _, _ = full_mtl_signatures(
+                    if args.mtl_draft == '07':
+                        key_id = hashlib.sha256(key.rdata).digest()
+                        sid = hashlib.shake_128(
+                            seed + b'SID-ZONEMD' + struct.pack('>H', key.tag) +
+                            key_id).digest(32)
+                        randomizers = [hashlib.shake_128(
+                            seed + b'RND-ZONEMD' + struct.pack('>H', key.tag) +
+                            key_id).digest(16)]
+                    else:
+                        sid = hashlib.shake_128(
+                            seed + b'SID-ZONEMD' + struct.pack('>H', key.tag)).digest(32)
+                        randomizers = [hashlib.shake_128(
+                            seed + b'RND-ZONEMD' + struct.pack('>H', key.tag)).digest(16)]
+                results, zonemd_rungs, zonemd_ladder_len = full_mtl_signatures(
                     [item['msg']], key, workdir, sid=sid, randomizers=randomizers,
                     deterministic=args.deterministic, draft=args.mtl_draft,
                     dedup=args.mtl_dedup)
                 item['rrsig']['sig'] = results[0]['sig']
+                item['mtl_summary'] = {
+                    'sid': results[0]['sid'].hex(),
+                    'rungs': [(l, r, h.hex()) for l, r, h in zonemd_rungs],
+                    'ladder_len': zonemd_ladder_len,
+                    'full_sig_len': len(results[0]['sig']),
+                }
             else:
                 item['rrsig']['sig'] = key.sign(
                     item['msg'], workdir,
                     deterministic=args.deterministic if key.algorithm in (17, 18, 23) else False,
                     seed=seed)
         for s in summary:
-            count = len([x for x in zonemd_pending if x['key'].algorithm == s['algorithm']
-                         and x['key'].tag == s['tag']])
-            if count:
-                s['messages'] += count
-                s['full_sig_len'] = len([x for x in zonemd_pending
-                                         if x['key'].algorithm == s['algorithm']
-                                         and x['key'].tag == s['tag']][0]['rrsig']['sig'])
+            item = next((x for x in zonemd_pending if x['key'].algorithm == s['algorithm']
+                         and x['key'].tag == s['tag']), None)
+            if item is not None and item['key'].algorithm == 19:
+                s['zonemd'] = item.get('mtl_summary')
+            elif item is not None:
+                s['zonemd'] = {
+                    'sid': '-', 'rungs': [], 'ladder_len': 0,
+                    'full_sig_len': len(item['rrsig']['sig']),
+                }
         pending.extend(zonemd_pending)
 
     out_lines = []
@@ -1304,6 +1342,12 @@ def main():
             print(f"alg {s['algorithm']} key tag {s['tag']} flags {s['flags']} "
                   f"messages {s['messages']} SID {s['sid']} rungs {len(s['rungs'])} "
                   f"ladder {s['ladder_len']} full_sig {s['full_sig_len']}", file=sys.stderr)
+            if s.get('zonemd'):
+                z = s['zonemd']
+                print(f"alg {s['algorithm']} key tag {s['tag']} flags {s['flags']} "
+                      f"ZONEMD messages 1 SID {z['sid']} rungs {len(z['rungs'])} "
+                      f"ladder {z['ladder_len']} full_sig {z['full_sig_len']}",
+                      file=sys.stderr)
 
 
 if __name__ == '__main__':

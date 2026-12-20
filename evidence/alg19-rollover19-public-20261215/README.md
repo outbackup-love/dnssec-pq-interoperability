@@ -7,7 +7,7 @@ completion and final state are in
 
 ## State at S0 capture
 
-- Child `rollover19.sk8scott.love.` on Kenzie patched NSD port 53, TTL 300,
+- Child `rollover19.sk8scott.love.` on lab host patched NSD port 53, TTL 300,
   serial `2026121501`; parent `sk8scott.love.` hosted/signed by Porkbun.
 - Porkbun NS `ns-mtl.sk8scott.love.` id `611414895`; DS1 `12597 19 2
   67903D5479903F0CA0BA5EC4A610638C1EE5C81F8E687457B9196EC810B2E1CE`

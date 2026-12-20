@@ -3,5 +3,5 @@ NS-Global request: https://ns-global.zone/cgi/confirmzone?reqid=53b236a9-a6ad-46
 Porkbun NS primary: 611997011 ns.postquantum.love.
 Porkbun DS: 611997058 60998 19 2 50f92ee8e04c1134fe53601a4fad9763f82f24d7cd5a798860e17de6661bc532
 Porkbun NS NS-Global: 611997375 ns-global.kjsl.com.
-Primary: 139.99.227.152 (Onesies BIND named-onesies.service)
+Primary: 139.99.227.152 (lab host BIND named-lab-host.service)
 NS-Global secondary: ns-global.kjsl.com

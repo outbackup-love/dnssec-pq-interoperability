@@ -1,0 +1,14 @@
+# SUMMARY
+
+* Bad licenses: 0
+* Deprecated licenses: 0
+* Licenses without file extension: 0
+* Missing licenses: 0
+* Unused licenses: 0
+* Used licenses: Apache-2.0, BSD-2-Clause, BSD-3-Clause, CC0-1.0, ISC, LLVM-exception, MIT, MPL-2.0
+* Read errors: 0
+* Invalid SPDX License Expressions: 0
+* Files with copyright information: 5705 / 5705
+* Files with license information: 5705 / 5705
+
+Congratulations! Your project is compliant with version 3.3 of the REUSE Specification :-)

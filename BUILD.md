@@ -17,7 +17,9 @@ for alg in 7 8 10 13 14 15 16 17 19 23; do
   python3 tools/verify-vectors.py "fixtures/vectors/alg${alg}-vectors.json" --work-dir ./work
 done
 python3 tools/gen-vectors.py --out-dir ./vectors-new --work-dir ./work
+python3 tests/test-mldsa44.py --work-dir ./work/mldsa44
 python3 tests/test-assay.py --work-dir ./work/assay-tests
+python3 tests/test-chain-ganger.py --work-dir ./work/chain-ganger
 python3 tests/test-service-auth.py --work-dir ./work/service-auth
 python3 tests/test-new-records.py --work-dir ./work/new-records
 python3 tests/test-openpgp-rfc9980.py --work-dir ./work/openpgp-rfc9980
@@ -47,6 +49,15 @@ python3 tests/differential.py --work-dir ./work/differential \
   --liboqs <path-to-liboqs.so> \
   --ldns-verify <patched-ldns-verify-zone>
 ```
+
+Optional patched-BIND draft 07 cross-check:
+
+```sh
+python3 tests/test-bind-crosscheck.py \
+  --bind-bin <patched-bind-build-dir> --work-dir ./work/bind-crosscheck
+```
+
+BIND implementation scope, upstream MR and limits: `docs/BIND-ALG19.md`.
 
 ## Fixtures
 
@@ -78,7 +89,7 @@ Committed reports: `fixtures/algorithms/validation-report.json` (110 of 110), `f
 
 Build order: liboqs, MTL, then ldns, NSD and Unbound with the matching include, lib and rpath flags. Patch details and verification notes are in `docs/PATCHES.md`; build evidence is under `evidence/`.
 
-Algorithm 17 fixture validation uses `patches/alg17-unbound-sm2.patch` on top of `patches/alg23-unbound-gost.patch`. It requires OpenSSL built with SM2 and SM3 enabled in the default provider; the SM2/SM3 code is compiled out when `OPENSSL_NO_SM2` or `OPENSSL_NO_SM3` is set. On Kenzie the Fedora 45 OpenSSL 4.0.4 package is built with both disabled, so a lab OpenSSL 4.0.4 build with SM2/SM3 enabled was used for the algorithm 17 fixture validation. Evidence: `evidence/alg17-rfc9563-20261216/`.
+Algorithm 17 fixture validation uses `patches/alg17-unbound-sm2.patch` on top of `patches/alg23-unbound-gost.patch`. It requires OpenSSL built with SM2 and SM3 enabled in the default provider; the SM2/SM3 code is compiled out when `OPENSSL_NO_SM2` or `OPENSSL_NO_SM3` is set. The Fedora 45 OpenSSL 4.0.4 package is built with both disabled, so a lab OpenSSL 4.0.4 build with SM2/SM3 enabled was used for the algorithm 17 fixture validation. Evidence: `evidence/alg17-rfc9563-20261216/`.
 
 Algorithm 23 fixture validation also uses `patches/alg23-unbound-gost.patch` with the OpenSSL `gostprov` provider module (`gost-engine` provider build). The patch loads `default` and `gostprov` programmatically in a dedicated `OSSL_LIB_CTX`; no provider configuration is required. On Fedora 45, the algorithm 7 fixture pair also needs `rh-allow-sha1-signatures = yes` in `OPENSSL_CONF`; the algorithm 23 tests pass with `OPENSSL_CONF` unset. The combined algorithm 17 and 23 validation on the lab OpenSSL build records 110 of 110 scenarios passing. Evidence: `evidence/alg23-rfc9558-20261216/` and `evidence/alg17-rfc9563-20261216/`.
 

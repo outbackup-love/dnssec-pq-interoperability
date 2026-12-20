@@ -1,6 +1,6 @@
 captured_utc=2026-12-14T15:01:27Z
-note: Kenzie auto-update reboot at 2026-12-14T15:00Z (03:00 local); post-reboot checks
-kenzie.outbackup.love
+note: lab host auto-update reboot at 2026-12-14T15:00Z (03:00 local); post-reboot checks
+<lab-host>
 utc=2026-12-14T15:01:32Z
  03:01:32 up 1 min,  2 users,  load average: 0.15, 0.05, 0.01
 active

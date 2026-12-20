@@ -173,8 +173,13 @@ def signed_message(rrset, rsig):
     data = (struct.pack(">HBBIIIH", TYPE[rsig["covered"]], rsig["alg"], rsig["labels"],
                         rsig["ottl"], rsig["exp"], rsig["inc"], rsig["tag"]) +
             wire_name(rsig["signer"]))
+    seen = set()
     for rr in sorted(rrset, key=rdata_wire):
         rd = rdata_wire(rr)
+        dedupe = (rr["owner"].lower(), TYPE[rr["type"]], rd)
+        if dedupe in seen:
+            continue
+        seen.add(dedupe)
         data += (wire_name(rr["owner"]) +
                  struct.pack(">HHIH", TYPE[rr["type"]], 1, rsig["ottl"], len(rd)) + rd)
     return data
@@ -351,7 +356,7 @@ def parse_anchor(path):
 
 
 def verify_sigs(rrset, sigs, keys, label, expected_signer=None,
-                require_keyids=None, required_algs=None):
+                require_keyids=None, required_algs=None, ladder_cache=None):
     crypto_ok = True
     coverage_ok = True
     auth_ok = True
@@ -368,7 +373,23 @@ def verify_sigs(rrset, sigs, keys, label, expected_signer=None,
     for k in keys:
         if key_is_usable(k):
             by_key.setdefault((k["alg"], k["tag"]), []).append(k)
-    mtl_ladders = {}
+    mtl_ladders = ladder_cache if ladder_cache is not None else {}
+    # Pre-scan full signed ladders so RRSIG order inside a response does not
+    # decide whether a condensed signature can be verified.
+    if args.mtl_draft == '07':
+        for rsig in sigs:
+            if rsig["alg"] != 19:
+                continue
+            if expected_signer is not None and rsig["signer"].lower() != expected_signer.lower():
+                continue
+            for k in by_key.get((rsig["alg"], rsig["tag"]), []):
+                if expected_signer is not None and k["owner"].lower() != expected_signer.lower():
+                    continue
+                try:
+                    _pq.mtl_preverify(rsig["sig"], k["key"], WORK,
+                                      draft='07', ladder_cache=mtl_ladders)
+                except Exception:
+                    pass
     for rsig in sigs:
         if expected_signer is not None and rsig["signer"].lower() != expected_signer.lower():
             print(f"  {label}: signer mismatch {rsig['signer']} != {expected_signer}")
@@ -445,12 +466,20 @@ def verify_sigs(rrset, sigs, keys, label, expected_signer=None,
 
 
 def matching_ds(child_apex, child_keys, ds_rrset):
+    """Match a DS RRset against usable child DNSKEYs.
+
+    A DS RRset may carry several records during rollover.  Any DS record that
+    matches a child zone key (tag, algorithm, exact digest) authorizes that key;
+    unsupported digest types or non-matching records are reported and skipped,
+    and the chain fails only when no DS record matches.
+    """
     matched = []
     seen = set()
     for ds in ds_rrset:
         kt, alg, dt = int(ds["rdata"][0]), int(ds["rdata"][1]), int(ds["rdata"][2])
         digest = ds["rdata"][3].upper()
         hit = None
+        unsupported = False
         for k in child_keys:
             if not key_is_usable(k):
                 continue
@@ -469,20 +498,24 @@ def matching_ds(child_apex, child_keys, ds_rrset):
             elif dt == 6:
                 exp = _sm2.sm3(wire_name(child_apex) + k["rdata"]).hex().upper()
             else:
-                exp = "UNSUPPORTED"
-            if exp == digest:
+                exp = None
+                unsupported = True
+            if exp is not None and exp == digest:
                 hit = k
                 break
         if hit is None:
-            print(f"  DS {kt} {alg} {dt} does not match any child KSK")
-            return None
+            if unsupported:
+                print(f"  DS {kt} {alg} {dt}: unsupported digest type, skipped")
+            else:
+                print(f"  DS {kt} {alg} {dt}: does not match any child zone key, skipped")
+            continue
         if hit["keyid"] not in seen:
             seen.add(hit["keyid"])
             matched.append(hit)
         print(f"  DS {kt} {alg} {dt}: matches child DNSKEY tag {hit['tag']} "
               f"keyid={hit['keyid'][:16]}")
     if not matched:
-        print("  DS RRset matched no child KSK")
+        print("  DS RRset matched no child zone key")
         return None
     return matched
 
@@ -594,9 +627,10 @@ def main():
     if not root_algs:
         print("FAIL: no usable root DNSKEY algorithm")
         return finish(1, False, True, True)
+    chain_ladders = {}
     res = verify_sigs(root_rr, root_sigs, root_keys, "root DNSKEY",
                       expected_signer=".", require_keyids=anchor_present,
-                      required_algs=root_algs)
+                      required_algs=root_algs, ladder_cache=chain_ladders)
     chain_ok = res["auth_ok"]
     crypto_ok = res["crypto_ok"]
     coverage_ok = res["coverage_ok"]
@@ -631,7 +665,8 @@ def main():
         print(f"\n== {zone} ==")
         print(f"DS from {ds_srv}")
         res = verify_sigs(ds_rr, ds_sigs, prev_keys, f"DS {zone}",
-                          expected_signer=prev_name, required_algs=prev_algs)
+                          expected_signer=prev_name, required_algs=prev_algs,
+                          ladder_cache=chain_ladders)
         chain_ok &= res["auth_ok"]
         crypto_ok &= res["crypto_ok"]
         coverage_ok &= res["coverage_ok"]
@@ -655,7 +690,7 @@ def main():
                 f"{k['alg']}:{k['tag']}:{k['keyid']}" for k in matched)
             req_algs = args.require_algorithms.strip() or ",".join(str(a) for a in child_algs)
             cmd = [sys.executable, VERIFY, ZONE,
-                   '--require-dnskey-signers', signer_arg,
+                   '--require-dnskey-signers-any', signer_arg,
                    '--require-algorithms', req_algs,
                    '--mtl-draft', args.mtl_draft, '--json']
             if args.at_time:
@@ -707,7 +742,8 @@ def main():
             chain_ok = False
             return finish(1, chain_ok, crypto_ok, coverage_ok)
         res = verify_sigs(dnskey_rr, dnskey_sigs, keys, f"DNSKEY {zone}",
-                          expected_signer=zone, required_algs=zone_algs)
+                          expected_signer=zone, required_algs=zone_algs,
+                          ladder_cache=chain_ladders)
         chain_ok &= res["auth_ok"]
         crypto_ok &= res["crypto_ok"]
         coverage_ok &= res["coverage_ok"]

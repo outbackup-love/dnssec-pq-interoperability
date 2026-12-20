@@ -28,4 +28,4 @@ Live verification `live-suite-check.txt`: **PASS 276 checks**.
     `quanta-classic`), no AD on 18-only/19-only/18+19.
   - Patched Unbound: AD on all six.
 
-Kenzie backup: `/home/kenzie/alg19/backups-20261216-suite-migration/`.
+lab host backup: `<remote-home>/alg19/backups-20261216-suite-migration/`.

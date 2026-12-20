@@ -2,7 +2,7 @@
 
 `postquantum.love` is a public validation parent bought at Porkbun. The
 Porkbun zone is signed with algorithm 13 and delegates ten signed children to
-`ns.postquantum.love.` (Onesies, IPv4 `139.99.227.152`, IPv6
+`ns.postquantum.love.` (lab host, IPv4 `139.99.227.152`, IPv6
 `2402:1f00:8102:100::93f`). The parent DS at `.love` is
 `2371 13 2 2E77086E0D6D6249A74729DFF28B5CAE9FFA0C4F524AE1555D07CAAD10A52115`.
 The default Porkbun parking ALIAS and wildcard CNAME were removed.
@@ -10,7 +10,7 @@ The default Porkbun parking ALIAS and wildcard CNAME were removed.
 ## Children
 
 Signed with `Mint` from this repository (`v0.3.2`, `9a00f8a`), NSEC, 30-day
-validity, with apex and `www` A/AAAA records pointing at Onesies. `Assay`
+validity, with apex and `www` A/AAAA records pointing at lab host. `Assay`
 passes every DS digest with `--require-algorithms`. Snapshots of signed zones
 and DS files are in `zones/`.
 
@@ -31,7 +31,7 @@ and DS files are in `zones/`.
 
 `matrix.json` and `matrix.md` record `dig +dnssec www.<zone>.postquantum.love A`
 against Cloudflare `1.1.1.1`, Google `8.8.8.8`, Quad9 `9.9.9.9` and the
-patched Unbound on Kenzie `100.104.97.15:5357`. All ten names answer NOERROR
+patched Unbound on lab host `<lab-validator>:5357`. All ten names answer NOERROR
 `139.99.227.152` at every resolver. AD flags:
 
 - Cloudflare sets AD for 13, 14, 15, 18 and mixed zones with a supported path;

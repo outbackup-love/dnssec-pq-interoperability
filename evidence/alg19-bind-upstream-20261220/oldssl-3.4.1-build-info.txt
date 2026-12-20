@@ -1,0 +1,28 @@
+# Actual older OpenSSL build test (finding 4.4)
+
+Build directory: <workdir>/build-oldssl
+Source: src-main at commit 2e83ffde
+
+OpenSSL source: openssl-3.4.1.tar.gz, configured with --prefix=<openssl-3.4.1> --libdir=lib no-tests no-docs shared
+
+## Runtime OpenSSL version
+OpenSSL 3.4.1 11 Feb 2025 (Library: OpenSSL 3.4.1 11 Feb 2025)
+
+## BIND config.h ML-DSA define
+HAVE_OPENSSL_MLDSA44 is not defined
+
+## Linked crypto library
+	libcrypto.so.3 => <openssl-3.4.1>/lib/libcrypto.so.3 (0x00007f91e5e00000)
+
+## Algorithm 19 keygen
+dnssec-keygen: fatal: unsupported algorithm: MTLMLDSA44
+exit: 1 (clean unsupported algorithm)
+
+## Unit results
+dst: [==========] dns_dst: Running 16 test(s). [  SKIPPED ] mldsa_wire [  SKIPPED ] mtlmldsa_wire [  SKIPPED ] mtlmldsa_private_seed_errors [  SKIPPED ] mtlmldsa_fixtures [  SKIPPED ] mtlmldsa_ctx_many_ladders [  SKIPPED ] mtlmldsa_ctx_concurrent [==========] dns_dst: 16 test(s) run. [  PASSED  ] 10 test(s). [  SKIPPED ] dns_dst: 6 test(s), listed below: [  SKIPPED ] mldsa_wire [  SKIPPED ] mtlmldsa_wire [  SKIPPED ] mtlmldsa_private_seed_errors [  SKIPPED ] mtlmldsa_fixtures [  SKIPPED ] mtlmldsa_ctx_many_ladders [  SKIPPED ] mtlmldsa_ctx_concurrent
+mtl: [==========] dns_mtl: Running 10 test(s). [==========] dns_mtl: 10 test(s) run. [  PASSED  ] 10 test(s).
+mtl_batch: [==========] dns_mtl_batch: Running 6 test(s). [  SKIPPED ] batch_zero_and_one_request [  SKIPPED ] batch_multi_leaf_one_key [  SKIPPED ] batch_lifecycle_and_callback_errors [  SKIPPED ] batch_two_keys_distinct_sids [  SKIPPED ] batch_single_leaf_equivalence [  SKIPPED ] batch_large_rrset_and_lifetime [==========] dns_mtl_batch: 6 test(s) run. [  PASSED  ] 0 test(s). [  SKIPPED ] dns_mtl_batch: 6 test(s), listed below: [  SKIPPED ] batch_zero_and_one_request [  SKIPPED ] batch_multi_leaf_one_key [  SKIPPED ] batch_lifecycle_and_callback_errors [  SKIPPED ] batch_two_keys_distinct_sids [  SKIPPED ] batch_single_leaf_equivalence [  SKIPPED ] batch_large_rrset_and_lifetime
+
+## System tests
+mldsa + mtlmldsa + mtlprovider: 2 passed, 51 skipped (mtlprovider passed; ML-DSA/MTL tests skipped as unsupported)
+Logs: oldssl-3.4.1-system.log, oldssl-3.4.1-unit-*.log, oldssl-3.4.1-keygen.log

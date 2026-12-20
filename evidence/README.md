@@ -1,0 +1,49 @@
+# Evidence index
+
+Archived public capture bundles. Lab host paths and credentials in historical captures are normalized to `<workdir>`, `<workspace>`, `<remote-home>`, `<credentials>`, `<lab-host>` and `<lab-validator>`. Directory names carry capture dates. Entries with `SHA256SUMS` or `MANIFEST.sha256` can be checked from the directory, or from the repository root for manifests using `evidence/...` paths.
+
+| Directory | Contents |
+|---|---|
+| `evidence/alg17-rfc9563-20261216/` | Algorithm 17 (RFC 9563) evidence — 2026-12-16 |
+| `evidence/alg19-20261214/` | Algorithm-19 public test-zone snapshot — 2026-12-14 |
+| `evidence/alg19-audit-20261214/` | Algorithm-13/18/19 audit and chain evidence — 2026-12-14 |
+| `evidence/alg19-bind-live-20261220/` | Live `9teen-bind.outbackup.love` trial — serial `2026122004` |
+| `evidence/alg19-bind-upstream-20261220/` | BIND algorithm 19 draft 07 public evidence — 2026-12-20 |
+| `evidence/alg19-cached-unbound-recovery-20261215/` | Cached Unbound bogus recovery probe — 2026-12-15 |
+| `evidence/alg19-cccp-cutover-20261215/` | Legacy `cccp` retirement and `cccp19` cutover — 2026-12-15 |
+| `evidence/alg19-cshake-review-20261215/` | cSHAKE patch review evidence — 2026-12-15 |
+| `evidence/alg19-draft07-cutover-20261217/` | nineteen.postquantum.love draft 07 cutover — 2026-12-17 |
+| `evidence/alg19-draft07-ldns-20261217/` | Algorithm 19 draft 07 ldns verification check — 2026-12-17 |
+| `evidence/alg19-draft07-server-20261217/` | Algorithm 19 draft 07 isolated server check — 2026-12-17 |
+| `evidence/alg19-draft07-server-strict-20261217/` | Algorithm 19 draft 07 strict server check — 2026-12-17 |
+| `evidence/alg19-draft07-zone-20261217/` | draft07.postquantum.love public lab zone — 2026-12-17 |
+| `evidence/alg19-independent-signer-20261215/` | Independent signer vectors and capture files |
+| `evidence/alg19-independent-wire-20261215/` | Independent signer on the wire with stock NSD — 2026-12-15 |
+| `evidence/alg19-polkadot-rollover-20261215/` | Live `.polkadot` algorithm-19 KSK rollover — 2026-12-15 |
+| `evidence/alg19-public-fixtures-zonemd-20261215/` | Public algorithm 18/19 fixtures with ZONEMD — 2026-12-15 |
+| `evidence/alg19-resolver-matrix-20261215/` | Public resolver behaviour matrix — snapshot 2026-12-15T01:47Z |
+| `evidence/alg19-resolver-matrix-20261215-refresh/` | Public resolver behaviour matrix refresh — 2026-12-15 |
+| `evidence/alg19-rollover-lab-20261215/` | Algorithm 19 ZSK/KSK rollover — R710 loopback lab — 2026-12-15 |
+| `evidence/alg19-rollover19-cycle-20261215/` | Public `rollover19.sk8scott.love` KSK rollover S1–S5 — 2026-12-15 |
+| `evidence/alg19-rollover19-public-20261215/` | Public `rollover19.sk8scott.love` baseline snapshot — 2026-12-15 |
+| `evidence/alg19-testzones-20261214/` | Algorithm-19 test-zone snapshot — 2026-12-14 |
+| `evidence/alg19-testzones-20261215-baseline/` | Algorithm 18/19 baseline zones — 2026-12-15 |
+| `evidence/alg19-zonemd-20261215/` | ZONEMD SHA-384 and SHA-512 on public test zones — 2026-12-15 |
+| `evidence/alg23-rfc9558-20261216/` | Algorithm 23 (RFC 9558) evidence — 2026-12-16 |
+| `evidence/algorithm-support-20261216/` | Algorithms 7, 10, 14, 15 and 16 — 2026-12-16 |
+| `evidence/cds-cdnskey-20261215/` | CDS/CDNSKEY support in Mint and Assay — 2026-12-15 |
+| `evidence/denial-proofs-20261216/` | Denial-proof verification — 2026-12-16 |
+| `evidence/differential-20261216/` | Differential testing and service-authentication record coverage — 2026-12-16 |
+| `evidence/ldns-ladder-cache-20261215/` | `ldns-verify-zone` ladder-cache four-test reproduction — 2026-12-15 |
+| `evidence/new-record-standards-20261216/` | New record standards evidence — 2026-12-16 |
+| `evidence/postquantum-love-20261216/` | postquantum.love public validation parent — 2026-12-16 |
+| `evidence/quantum-pentagon-20261216/` | Quantum Pentagon — 2026-12-16 |
+| `evidence/queensland-ods-alg18-20261216/` | Queensland OpenDNSSEC/libhsm algorithm 18 signing — 2026-12-16 |
+| `evidence/queensland-ods-mldsa-20261216/` | Queensland OpenDNSSEC/libhsm ML-DSA algorithms 18 and 19 — 2026-12-16/17 |
+| `evidence/showme-applications-20261216/` | Showme live application and compact-denial checks — 2026-12-16 |
+| `evidence/showme-existing-suite-20261216/` | Showme suite on existing sk8scott.love zones — 2026-12-16 |
+| `evidence/showme-operational-suite-20261216/` | Showme operational NSD/Unbound suite — 2026-12-16 |
+| `evidence/verifier-fixes-20261215/` | Independent verifier review fixes — 2026-12-15 |
+| `evidence/verifier-trust-hardening-20261215/` | Verifier trust-binding and input-hardening evidence — 2026-12-15 |
+
+Complete test-suite and evidence documentation: `docs/TESTING.md`.

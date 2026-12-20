@@ -2,7 +2,7 @@
 
 `dig +dnssec @resolver www.<zone>.postquantum.love A`; all returned NOERROR and `139.99.227.152`.
 
-| zone | algs | Cloudflare 1.1.1.1 | Google 8.8.8.8 | Quad9 9.9.9.9 | Kenzie patched Unbound :5357 |
+| zone | algs | Cloudflare 1.1.1.1 | Google 8.8.8.8 | Quad9 9.9.9.9 | lab host patched Unbound :5357 |
 | --- | --- | --- | --- | --- | --- |
 | `thirteen.postquantum.love` | 13 | AD | AD | AD | AD |
 | `fourteen.postquantum.love` | 14 | AD | AD | AD | AD |

@@ -16,12 +16,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 
 RESOLVERS = [
-    ('auth', '148.113.58.240', 53, 'Kenzie authoritative'),
-    ('patched-unbound', '100.104.97.15', 5357, 'Kenzie patched Unbound (harden)'),
     ('cloudflare', '1.1.1.1', 53, 'Cloudflare 1.1.1.1'),
     ('google', '8.8.8.8', 53, 'Google 8.8.8.8'),
     ('quad9', '9.9.9.9', 53, 'Quad9 9.9.9.9'),
 ]
+
+# Add authoritative or lab validator endpoints with --resolvers-file
+# (JSON list of [name, server, port, description]).
 
 
 def run_dig(dig_bin, server, port, name, rtype, use_tcp=True):

@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Live lab-first algorithm 19 KSK rollover through Namingo/Onesies + R710.
+"""Live lab-first algorithm 19 KSK rollover through registry EPP + lab host.
 
 Private lab only: rollover19.polkadot under .polkadot.
-No public/Porkbun/Kenzie changes.
+No public zones or registrar records are changed. Remote host, paths and EPP
+settings come from environment variables (POLKADOT_SSH_HOST,
+POLKADOT_REMOTE_USER, POLKADOT_REMOTE_HOME, POLKADOT_REMOTE_BACKUP,
+POLKADOT_REMOTE_LIVE, POLKADOT_REMOTE_PARENT, POLKADOT_REMOTE_PARENT_KEYS,
+POLKADOT_EPP_CREDS, POLKADOT_EPP_ADDR, POLKADOT_EPP_PORT, POLKADOT_EPP_HOST,
+POLKADOT_EPP_CLIENT, POLKADOT_KEY_DIR, POLKADOT_WRITER_ZONE,
+POLKADOT_REGISTRY_USER, POLKADOT_REGISTRY_WRITER).
 """
 import argparse
 import base64
@@ -26,9 +32,29 @@ sys.path.insert(0, HERE)
 import validate_stages as vs  # noqa: E402
 
 mod = vs.mod
-SSH = ['ssh', '-o', 'BatchMode=yes', 'onesies', 'bash -s']
-REMOTE_BACKUP = '/home/onesies/pre-rollover19-20261215'
-REMOTE_LIVE = '/home/onesies/alg18/rollover-live'
+SSH_HOST = os.environ.get('POLKADOT_SSH_HOST', 'lab-host')
+SSH_BASE = ['ssh', '-o', 'BatchMode=yes']
+REMOTE_USER = os.environ.get('POLKADOT_REMOTE_USER', 'lab')
+REMOTE_HOME = os.environ.get('POLKADOT_REMOTE_HOME', f'/home/{REMOTE_USER}')
+REMOTE_BACKUP = os.environ.get(
+    'POLKADOT_REMOTE_BACKUP', f'{REMOTE_HOME}/pre-rollover19-20261215')
+REMOTE_LIVE = os.environ.get(
+    'POLKADOT_REMOTE_LIVE', f'{REMOTE_HOME}/alg18/rollover-live')
+REMOTE_PARENT = os.environ.get(
+    'POLKADOT_REMOTE_PARENT', f'{REMOTE_HOME}/alg18')
+REMOTE_PARENT_KEYS = os.environ.get(
+    'POLKADOT_REMOTE_PARENT_KEYS', f'{REMOTE_HOME}/polkadot/parent-keys')
+REMOTE_WRITER_ZONE = os.environ.get(
+    'POLKADOT_WRITER_ZONE', '/var/lib/bind/polkadot.zone')
+REGISTRY_USER = os.environ.get('POLKADOT_REGISTRY_USER', 'registry')
+REGISTRY_WRITER = os.environ.get(
+    'POLKADOT_REGISTRY_WRITER', '/opt/registry/automation/write-zone.php')
+EPP_CREDS = os.environ.get(
+    'POLKADOT_EPP_CREDS', os.path.join(REPO, 'work', 'polkadot-epp-password.txt'))
+EPP_ADDR = os.environ.get('POLKADOT_EPP_ADDR', '127.0.0.1')
+EPP_PORT = int(os.environ.get('POLKADOT_EPP_PORT', '700'))
+EPP_HOST = os.environ.get('POLKADOT_EPP_HOST', 'epp.example.invalid')
+EPP_CLIENT = os.environ.get('POLKADOT_EPP_CLIENT', 'lab-reg')
 NSD_PORT = 15356
 UB_PORT = 15357
 FRESH_PORT = 15358
@@ -36,7 +62,8 @@ TUNNEL_PORT = 15355
 
 
 def ssh(script, check=True):
-    p = subprocess.run(SSH, input=script, text=True, capture_output=True)
+    p = subprocess.run(SSH_BASE + [SSH_HOST, 'bash -s'], input=script, text=True,
+                       capture_output=True)
     if check and p.returncode != 0:
         raise RuntimeError(f'remote failed:\n{p.stdout}\n{p.stderr}')
     return p
@@ -47,7 +74,7 @@ def ssh_cat(path, check=True):
 
 
 def local_write_remote(path, text):
-    p = subprocess.run(['ssh', '-o', 'BatchMode=yes', 'onesies', f'cat > {path}'],
+    p = subprocess.run(SSH_BASE + [SSH_HOST, f'cat > {path}'],
                        input=text, text=True, capture_output=True)
     if p.returncode != 0:
         raise RuntimeError(f'upload failed: {p.stdout}\n{p.stderr}')
@@ -62,12 +89,11 @@ def run(cmd, check=True, input_text=None):
 
 class EPP:
     def __init__(self):
-        self.pw = open(os.path.join(
-            REPO, 'valkyrie', 'credentials', 'onesies-polkadot-registrar-epp')).read().strip()
-        self.sock = socket.create_connection(('139.99.227.152', 700), timeout=10)
+        self.pw = open(EPP_CREDS).read().strip()
+        self.sock = socket.create_connection((EPP_ADDR, EPP_PORT), timeout=10)
         self.sock.settimeout(10)
         self.s = ssl.create_default_context().wrap_socket(
-            self.sock, server_hostname='epp.namingo.sk8scott.love')
+            self.sock, server_hostname=EPP_HOST)
         self.seq = 0
         self.greeting = self.recv()
 
@@ -103,13 +129,13 @@ class EPP:
         return ok, codes, reply
 
     def login(self):
-        body = ('<login><clID>polkadot-reg</clID><pw>%s</pw>'
+        body = ('<login><clID>%s</clID><pw>%s</pw>'
                 '<options><version>1.0</version><lang>en</lang></options>'
                 '<svcs><objURI>urn:ietf:params:xml:ns:domain-1.0</objURI>'
                 '<objURI>urn:ietf:params:xml:ns:contact-1.0</objURI>'
                 '<objURI>urn:ietf:params:xml:ns:host-1.0</objURI>'
                 '<svcExtension><extURI>urn:ietf:params:xml:ns:secDNS-1.1</extURI>'
-                '</svcExtension></svcs></login>' % self.pw)
+                '</svcExtension></svcs></login>' % (EPP_CLIENT, self.pw))
         ok, codes, _ = self.run('login', body)
         if not ok:
             raise RuntimeError(f'EPP login failed {codes}')
@@ -323,8 +349,8 @@ def remote_parent_update(name, local_parent, stage_dir):
 cd {REMOTE_LIVE}
 /usr/local/bin/dnssec-signzone921 -S -z -K keys -o polkadot -f polkadot.signed polkadot.zone >/dev/null
 /opt/bind921/bin/named-checkzone polkadot polkadot.signed >/dev/null
-sudo -n install -m 0644 -o root -g root polkadot.zone /home/onesies/alg18/polkadot.zone
-sudo -n install -m 0644 -o root -g root polkadot.signed /home/onesies/alg18/polkadot.signed
+sudo -n install -m 0644 -o root -g root polkadot.zone {REMOTE_PARENT}/polkadot.zone
+sudo -n install -m 0644 -o root -g root polkadot.signed {REMOTE_PARENT}/polkadot.signed
 sudo -n systemctl restart alg18-auth.service
 sleep 1
 systemctl is-active alg18-auth.service
@@ -390,10 +416,13 @@ def main():
     global NSD, UB
     ap = argparse.ArgumentParser()
     ap.add_argument('--evidence-dir', default=os.path.join(REPO, 'evidence', 'alg19-polkadot-rollover-20261215'))
-    ap.add_argument('--work-dir', default='/home/drives/agents/scratch/alg19/polkadot-rollover-live')
+    ap.add_argument('--work-dir', default=os.environ.get(
+        'POLKADOT_WORK_DIR', os.path.join(REPO, 'work', 'polkadot-rollover-live')))
     ap.add_argument('--ttl', type=int, default=30)
-    ap.add_argument('--nsd', default='/home/drives/agents/scratch/alg19/stock-nsd/install/sbin/nsd')
-    ap.add_argument('--unbound', default='/home/drives/agents/scratch/alg19/mtl-mode-unbound/src/unbound')
+    ap.add_argument('--nsd', default=os.environ.get(
+        'POLKADOT_NSD', os.path.join(REPO, 'work', 'bin', 'nsd')))
+    ap.add_argument('--unbound', default=os.environ.get(
+        'POLKADOT_UNBOUND', os.path.join(REPO, 'work', 'bin', 'unbound')))
     ap.add_argument('--resume-existing', action='store_true',
                     help='resume a failed run where rollover19.polkadot already exists with DS1')
     args = ap.parse_args()
@@ -405,7 +434,8 @@ def main():
     os.makedirs(os.path.join(args.evidence_dir, 'queries'), exist_ok=True)
 
     # Keys and DS identity are needed for both fresh and resume preflight.
-    keys_dir = os.path.join(REPO, 'valkyrie', 'credentials', 'alg19-rollover-lab')
+    keys_dir = os.environ.get(
+        'POLKADOT_KEY_DIR', os.path.join(REPO, 'work', 'rollover-keys'))
     k1, k2, z1 = (os.path.join(keys_dir, n) for n in ('k1.pem', 'k2.pem', 'z1.pem'))
     key_hashes_before = {os.path.basename(p): sha256_file(p) for p in (k1, k2, z1)}
     apex = 'rollover19.polkadot.'
@@ -435,13 +465,13 @@ done
 sudo -n mkdir -p {REMOTE_BACKUP}
 if [ ! -s {REMOTE_BACKUP}/registry.sql ]; then sudo -n sh -c "mariadb-dump registry > {REMOTE_BACKUP}/registry.sql"; fi
 for f in polkadot.zone polkadot.signed; do
-  if [ ! -f {REMOTE_BACKUP}/${{f}}.active ]; then sudo -n cp -a /home/onesies/alg18/$f {REMOTE_BACKUP}/${{f}}.active; fi
+  if [ ! -f {REMOTE_BACKUP}/${{f}}.active ]; then sudo -n cp -a {REMOTE_PARENT}/$f {REMOTE_BACKUP}/${{f}}.active; fi
 done
-if [ ! -f {REMOTE_BACKUP}/polkadot.zone.writer ]; then sudo -n cp -a /var/lib/bind/polkadot.zone {REMOTE_BACKUP}/polkadot.zone.writer; fi
+if [ ! -f {REMOTE_BACKUP}/polkadot.zone.writer ]; then sudo -n cp -a {REMOTE_WRITER_ZONE} {REMOTE_BACKUP}/polkadot.zone.writer; fi
 rm -rf {REMOTE_LIVE}
 mkdir -p {REMOTE_LIVE}/keys
-sudo -n cp -a /home/onesies/polkadot/parent-keys/Kpolkadot.+013+44276.key /home/onesies/polkadot/parent-keys/Kpolkadot.+013+44276.private {REMOTE_LIVE}/keys/
-sudo -n chown -R onesies:onesies {REMOTE_LIVE}
+sudo -n cp -a {REMOTE_PARENT_KEYS}/Kpolkadot.+013+44276.key {REMOTE_PARENT_KEYS}/Kpolkadot.+013+44276.private {REMOTE_LIVE}/keys/
+sudo -n chown -R {REMOTE_USER}:{REMOTE_USER} {REMOTE_LIVE}
 ''')
     orig_zone = ssh_cat(f'{REMOTE_BACKUP}/polkadot.zone.active').stdout
     if 'rollover19.polkadot.' in orig_zone:
@@ -483,8 +513,10 @@ sudo -n chown -R onesies:onesies {REMOTE_LIVE}
 
     # local services
     tunnel_log = open(os.path.join(args.evidence_dir, 'logs', 'tunnel.log'), 'w')
-    tunnel = subprocess.Popen(['ssh', '-o', 'BatchMode=yes', '-o', 'ExitOnForwardFailure=yes',
-                               '-N', '-L', f'127.0.0.1:{TUNNEL_PORT}:127.0.0.1:5355', 'onesies'],
+    tunnel = subprocess.Popen(SSH_BASE + ['-o', 'ExitOnForwardFailure=yes',
+                                          '-N', '-L',
+                                          f'127.0.0.1:{TUNNEL_PORT}:127.0.0.1:5355',
+                                          SSH_HOST],
                               stdout=tunnel_log, stderr=subprocess.STDOUT)
     for _ in range(50):
         st, ad, out = vs.dig('dig', TUNNEL_PORT, 'polkadot.', 'SOA')
@@ -492,7 +524,7 @@ sudo -n chown -R onesies:onesies {REMOTE_LIVE}
             break
         time.sleep(0.1)
     else:
-        raise RuntimeError('SSH tunnel to Onesies did not answer')
+        raise RuntimeError('SSH tunnel to remote lab host did not answer')
     cached_ub = None
     cached_log = None
     nsd_proc = None
@@ -543,9 +575,9 @@ sudo -n chown -R onesies:onesies {REMOTE_LIVE}
                 got_ds = parse_db_ds(db)
                 if sorted(x.lower() for x in got_ds) != sorted(x.lower() for x in stage['ds']):
                     raise RuntimeError(f'{name}: DB DS {got_ds} != expected {stage["ds"]}')
-                parent_signed = ssh_cat('/home/onesies/alg18/polkadot.signed').stdout
+                parent_signed = ssh_cat(f'{REMOTE_PARENT}/polkadot.signed').stdout
                 open(os.path.join(stage_dir, 'parent.signed'), 'w').write(parent_signed)
-                remote_parent_zone = ssh_cat('/home/onesies/alg18/polkadot.zone').stdout
+                remote_parent_zone = ssh_cat(f'{REMOTE_PARENT}/polkadot.zone').stdout
                 open(os.path.join(stage_dir, 'polkadot.zone'), 'w').write(remote_parent_zone)
                 if current_parent_text is None:
                     current_parent_text = remote_parent_zone
@@ -553,8 +585,8 @@ sudo -n chown -R onesies:onesies {REMOTE_LIVE}
                 expected_serial = current_parent_serial
             else:
                 # run parent writer and verify DB
-                ssh('sudo -n -u namingo /usr/bin/php8.5 /opt/registry/automation/write-zone.php >/dev/null 2>&1')
-                writer_zone = ssh_cat('/var/lib/bind/polkadot.zone').stdout
+                ssh(f'sudo -n -u {REGISTRY_USER} /usr/bin/php8.5 {REGISTRY_WRITER} >/dev/null 2>&1')
+                writer_zone = ssh_cat(REMOTE_WRITER_ZONE).stdout
                 open(os.path.join(stage_dir, 'writer.zone'), 'w').write(writer_zone)
                 db = ssh(db_query).stdout
                 open(os.path.join(stage_dir, 'db-secdns.txt'), 'w').write(db)
@@ -717,7 +749,7 @@ sudo -n chown -R onesies:onesies {REMOTE_LIVE}
                            and keys_present and keys_unchanged
                            and backups_nonempty and all_monitoring_ok)
         summary = {
-            'description': 'Live Namingo/Onesies .polkadot algorithm-19 KSK rollover drill with rollback and restore',
+            'description': 'Live registry/lab-host .polkadot algorithm-19 KSK rollover drill with rollback and restore',
             'domain': apex, 'ttl': args.ttl, 'base_time': base, 'expiration': exp,
             'parent_zone': 'polkadot.', 'child_zone': apex,
             'trust_anchor_parent_dnskey': '7Alg4tlGtEuWydZunwoR5EYJnwlBhrkCJDXb/m65CtmAul0PDbXqdfMQa8pJXPLSHZ3wOdMrwrfUtU823m4/yQ==',

@@ -26,8 +26,8 @@ Captured 2026-12-15T01:47:01Z. Read-only dig queries (`+dnssec +tcp`).
 | reverse-pq.sk8scott.love | www.reverse-pq.sk8scott.love | 18+19 | bogus | NOERROR sig:18+19 | SERVFAIL | SERVFAIL EDE:6 | NOERROR sig:18+19 | NOERROR sig:18+19 |
 
 Resolver list:
-- auth: @148.113.58.240 (Kenzie authoritative)
-- patched-unbound: @100.104.97.15 -p 5357 (Kenzie patched Unbound (harden))
+- auth: @148.113.58.240 (lab host authoritative)
+- patched-unbound: @<lab-validator> -p 5357 (lab host patched Unbound (harden))
 - cloudflare: @1.1.1.1 (Cloudflare 1.1.1.1)
 - google: @8.8.8.8 (Google 8.8.8.8)
 - quad9: @9.9.9.9 (Quad9 9.9.9.9)

@@ -1,14 +1,14 @@
 # Algorithm-19 public test-zone snapshot — 2026-12-14
 
-Initial `nineteen.sk8scott.love` snapshot on Kenzie; public data only.
+Initial `nineteen.sk8scott.love` snapshot on lab host; public data only.
 Current zone inventory and state are in `docs/ALG19-TEST-ZONES.md`.
 
 - `zone/` — unsigned and signed `nineteen.sk8scott.love` (13+18+19,
   serial `2026121503`).
-- `dns-queries.txt`, `dns-queries-kenzie.txt` — authoritative and public
-  resolver queries, including IPv6 from Kenzie.
+- `dns-queries.txt`, `dns-queries-lab.txt` — authoritative and public
+  resolver queries, including IPv6 from lab host.
 - `doh/` — Cloudflare and Google DoH responses with headers.
-- `verifier-output.txt`, `verifier-output-kenzie.txt` — Assay results on
+- `verifier-output.txt`, `verifier-output-lab.txt` — Assay results on
   OpenSSL 3.5 and 4.0.4.
 - `unbound-validation-log.txt` — fresh patched-Unbound validation chain.
 - `runtime-state.txt`, `build-and-patches.txt`, `porkbun-records.json`.

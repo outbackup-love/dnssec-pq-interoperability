@@ -5,8 +5,8 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=kenzie
-Group=kenzie
+User=lab-host
+Group=lab-host
 Environment=LD_LIBRARY_PATH=/opt/alg19/lib
 ExecStart=/opt/alg19/bin/unbound -d -c /opt/alg19/etc/unbound.conf
 Restart=on-failure

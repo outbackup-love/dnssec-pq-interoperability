@@ -2,6 +2,8 @@
 
 Mint, Assay, Chain-ganger, ZonedUp and Zone-Codecs are independent tools. The files in `patches/` modify the Verisign MTL, ldns, NSD and Unbound forks used to serve and validate the public algorithm-19 lab zones, and add algorithm 17 and algorithm 23 support to Unbound for the algorithm fixture suite. The algorithm-19 patches in `patches/` implement `draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05` full `0x01` signatures. Separate draft 07 copies live in `patches/draft07/` and apply to the same base commits.
 
+BIND is a separate native upstream implementation of algorithm 19 draft 07, not a Verisign-stack patch. GitLab.com MR `isc-projects/bind9!1`, the public package, local test results and residual limits are recorded in `docs/BIND-ALG19.md`.
+
 | Patch | Target | Change |
 |---|---|---|
 | `alg19-mtl-cshake.patch` | `verisign/MTL` `fa19f72` | Implements SP 800-185 cSHAKE128 and cSHAKE256 in place of the upstream SHAKE placeholder: streaming bytepad, empty-customization SHAKE behaviour, `MTLLEAF` and `MTLINT` dispatch, regenerated tests and known-answer vectors. |
@@ -42,4 +44,5 @@ These files are separate from the draft 05 patches and apply to the same base co
 - OpenDNSSEC ML-DSA patch validation: on Queensland with SoftHSM `main` `ad79831`, patched OpenDNSSEC 2.1.14 generated ML-DSA-44 keys and signed `eighteen.queensland.sk8scott.love` (algorithm 18) and `nineteen.queensland.sk8scott.love` (algorithm 19). `Assay --require-algorithms 18` and `--require-algorithms 19` pass all nine RRSIGs of each zone; all algorithm-19 RRSIGs are 2569-byte full `0x01` MTL signatures with a single-leaf rung, 2420-byte inner ML-DSA-44 signature and distinct SIDs. Evidence: `evidence/queensland-ods-mldsa-20261216/`.
 - Draft 07 strict server check: stock NSD served valid draft 07 and a deduplicated negative response to patched Unbound with AD; draft 05, trailing-octet, nonzero-Flags and truncated-signature controls returned SERVFAIL. Evidence: `evidence/alg19-draft07-server-strict-20261217/`.
 - Draft 07 ldns check: patched ldns 1.8.3 verified the draft 07 vector and dedup fixtures; draft 05, trailing-octet, nonzero-Flags and truncated-signature controls failed. Evidence: `evidence/alg19-draft07-ldns-20261217/`.
-- Build order and tool versions are in `BUILD.md`. Evidence bundles: `evidence/alg19-audit-20261214/`, `evidence/alg19-cshake-review-20261215/`, `evidence/alg17-rfc9563-20261216/` and `evidence/alg23-rfc9558-20261216/`.
+- BIND draft 07 implementation: native BIND 9.21.30-dev signing/validation, 124/124 Meson and 53/53 system tests, ASan+UBSan and fuzz clean locally, Mint draft 07 multi-leaf dedup zone accepted by `dnssec-verify` and draft 05 rejected. Upstream review only, local results not ISC CI; see `docs/BIND-ALG19.md` and `evidence/alg19-bind-upstream-20261220/`.
+- Build order and tool versions are in `BUILD.md`. Evidence bundles: `evidence/alg19-audit-20261214/`, `evidence/alg19-cshake-review-20261215/`, `evidence/alg17-rfc9563-20261216/`, `evidence/alg23-rfc9558-20261216/` and `evidence/alg19-bind-upstream-20261220/`.

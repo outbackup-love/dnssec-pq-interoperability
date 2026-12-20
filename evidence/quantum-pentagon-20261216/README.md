@@ -3,7 +3,7 @@
 `quantum-pentagon.postquantum.love` is a public zone signed by algorithms
 13, 17, 18, 19 and 23 in one zone: ECDSA P-256, SM2/SM3, ML-DSA-44,
 MTL-ML-DSA-44 and GOST R 34.10-2012 256-bit. It is served by BIND 9.21.28 on
-Onesies (`ns.postquantum.love.`, IPv4 `139.99.227.152`, IPv6
+lab host (`ns.postquantum.love.`, IPv4 `139.99.227.152`, IPv6
 `2402:1f00:8102:100::93f`). The parent `postquantum.love` at Porkbun delegates
 it with five DS records.
 
@@ -50,7 +50,7 @@ Assay: `assay-native-ds.txt` and `assay-parent-ds.txt`.
 - ZonedUp: both apex ZONEMD records validate, SHA-384 and SHA-512. See
   `zonemd.txt`.
 - Resolver check: Cloudflare `1.1.1.1`, Google `8.8.8.8`, Quad9 `9.9.9.9`
-  and patched Unbound on Kenzie `100.104.97.15:5357` return NOERROR with AD
+  and patched Unbound on lab host `<lab-validator>:5357` return NOERROR with AD
   and all five RRSIGs for `www.quantum-pentagon.postquantum.love A +dnssec`.
   The authoritative server returns all five RRSIGs without AD. See
   `resolver-ad.txt` and `dig-www-cloudflare.txt`.
@@ -63,7 +63,7 @@ Assay: `assay-native-ds.txt` and `assay-parent-ds.txt`.
 - `parent-ds.txt`: live DS RRset served by the parent.
 - `digest-types.txt`: Porkbun child DS digest-type observations and requests.
 - `porkbun-records.json`: parent-zone records for the delegation.
-- `dnskey-authoritative.txt`: apex DNSKEY RRset and RRSIGs from Onesies.
+- `dnskey-authoritative.txt`: apex DNSKEY RRset and RRSIGs from lab host.
 - `dig-www-cloudflare.txt`: full answer and five RRSIGs from Cloudflare.
 - `resolver-ad.txt`: resolver AD and RRSIG algorithm summary.
 - `assay-native-ds.txt`, `assay-parent-ds.txt`: Assay output for each DS set.

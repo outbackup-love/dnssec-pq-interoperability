@@ -1114,11 +1114,11 @@ Answer the Algorithm all operators, registrars, resolvers and signers.<br>
 Answer 18 is DNSSEC signed with ML-DSA-44, It works❣</p>
 
 <h2 style="color:#e0a86a">What is already true</h2>
-<p>The records are in <a href="/18-dealer">18-Dealer</a>, <a href="https://kenzie.outbackup.love">Kenzie</a>
+<p>The records are in <a href="/18-dealer">18-Dealer</a>, <a href="https://<lab-host>">lab host</a>
 and the public evidence repository
 <a href="https://github.com/outbackup-love/dnssec-pq-interoperability">github.com/outbackup-love/dnssec-pq-interoperability</a>;
-the working notes stay in <code>NomCertAlles</code>.</p>
-<div class="tablewrap"><table class="vectors tokens defaults apostle-true" style="table-layout:fixed"><colgroup><col style="width:33.33%"><col style="width:33.33%"><col style="width:33.34%"></colgroup><thead><tr><th>what</th><th>where</th><th>the receipt</th></tr></thead><tbody><tr><td>zone signing</td><td>BIND 9.21.28 on the love squadron</td><td>dnssec-verify: zone fully signed, MLDSA44, one active KSK and one active ZSK</td></tr><tr><td>validation</td><td>BIND 9.21.28 validator with a static-key anchor</td><td>ad, RRSIG A 18, answer on 127.0.0.1:5354</td></tr><tr><td>registry</td><td>Namingo 1.0.40, EPP secDNS</td><td>DS 28914 18 2 written to secdns and published in the parent</td></tr><tr><td>live load</td><td>sk8scott.love children</td><td>mail, DKIM2, DANE, SSHFP and an RFC 9980 OpenPGP key, dual-signed 13 and 18</td></tr><tr><td>fixtures</td><td>Cloudflare mldsa44.dnstest.dev</td><td>valid, dual-valid and downgrade shapes to test a validator against</td></tr><tr><td>zone signing, independent</td><td>sign-mtl19.py: cSHAKE128, MTL ladders and ML-DSA-44 via OpenSSL, no BIND, ldns, NSD or Unbound code</td><td>algorithm 19 and algorithm 18 test zones signed from scratch; 8 RRSIGs pass, DS matches, patched Unbound returns ad</td></tr></tbody></table></div>
+the working notes stay in <code><workspace></code>.</p>
+<div class="tablewrap"><table class="vectors tokens defaults apostle-true" style="table-layout:fixed"><colgroup><col style="width:33.33%"><col style="width:33.33%"><col style="width:33.34%"></colgroup><thead><tr><th>what</th><th>where</th><th>the receipt</th></tr></thead><tbody><tr><td>zone signing</td><td>BIND 9.21.28 on the lab host</td><td>dnssec-verify: zone fully signed, MLDSA44, one active KSK and one active ZSK</td></tr><tr><td>validation</td><td>BIND 9.21.28 validator with a static-key anchor</td><td>ad, RRSIG A 18, answer on 127.0.0.1:5354</td></tr><tr><td>registry</td><td>Namingo 1.0.40, EPP secDNS</td><td>DS 28914 18 2 written to secdns and published in the parent</td></tr><tr><td>live load</td><td>sk8scott.love children</td><td>mail, DKIM2, DANE, SSHFP and an RFC 9980 OpenPGP key, dual-signed 13 and 18</td></tr><tr><td>fixtures</td><td>Cloudflare mldsa44.dnstest.dev</td><td>valid, dual-valid and downgrade shapes to test a validator against</td></tr><tr><td>zone signing, independent</td><td>sign-mtl19.py: cSHAKE128, MTL ladders and ML-DSA-44 via OpenSSL, no BIND, ldns, NSD or Unbound code</td><td>algorithm 19 and algorithm 18 test zones signed from scratch; 8 RRSIGs pass, DS matches, patched Unbound returns ad</td></tr></tbody></table></div>
 
 <h2 style="color:#e0a86a">A fresh found quantum jewel</h2>
 <p class="lede">Look what came up in the lattice: <strong class="jewel-19">Algorithm 19</strong> 🎉<br>
@@ -1140,7 +1140,7 @@ Merkle Tree Ladder(MTL)-ML-DSA-44, with both post-quantum paths and the old fait
   <a href="/quantum-jewels"><span class="jn-k">The evidence</span><span class="jn-v">twenty zones, five resolvers: the matrix, the signer, the patches</span></a>
   <a href="https://github.com/outbackup-love/dnssec-pq-interoperability"><span class="jn-k">GitHub</span><span class="jn-v">signer, vectors, fixtures, patches, verifier, evidence</span></a>
 </div>
-<p>Six public test zones live on Kenzie under <code>sk8scott.love</code>, served by patched NSD
+<p>Six public test zones live on lab host under <code>sk8scott.love</code>, served by patched NSD
 (port 53) and validated by patched Unbound (port 5357).<br> Every zone has its DS at Porkbun
 (TTL 300).</p>
 <div class="tablewrap"><table class="vectors tokens defaults apostle-true apostle-jewel" style="table-layout:fixed"><colgroup><col style="width:33.33%"><col style="width:33.33%"><col style="width:33.34%"></colgroup><thead><tr><th>zone</th><th>what it is</th><th>what we can prove</th></tr></thead><tbody><tr><td>quanta-classic.sk8scott.love</td><td>13 + 18 + 19 in one public zone</td><td>DS 13/18/19 at Porkbun; 7 RRSIGs for each algorithm; 1.1.1.1, 8.8.8.8 and 9.9.9.9 return ad; every signature independently verified</td></tr><tr><td>nineteen.sk8scott.love</td><td>19 only, valid</td><td>DS 19 only; RRSIGs are algorithm 19 only; patched Unbound returns ad and logs MTL full-signature success; resolvers without 19 report it insecure</td></tr><tr><td>quantum-jewels.sk8scott.love</td><td>18 + 19, both post-quantum algorithms</td><td>DS 18/19; 7 RRSIGs each; 1.1.1.1 returns ad via algorithm 18; patched Unbound validates both 18 and 19</td></tr><tr><td>cccp19.sk8scott.love</td><td>19 only, deliberately broken</td><td>corrupted www A RRSIG; patched Unbound returns SERVFAIL and logs MTL full-signature FAILED; apex A still ad; resolvers without 19 serve the bad A as insecure</td></tr><tr><td>eighteen.sk8scott.love</td><td>18 only, valid</td><td>DS 8449 18 2 at Porkbun; 7 alg-18 RRSIGs pass independent verification; 1.1.1.1 and patched Unbound return ad; Google and Quad9 return no ad</td></tr><tr><td>3teen-9teen.sk8scott.love</td><td>13 + 19, classical and MTL side by side</td><td>DS 22257 13 2 and 64905 19 2; 7 alg-13 and 7 alg-19 RRSIGs pass; 1.1.1.1, 8.8.8.8 and 9.9.9.9 return ad via 13; patched Unbound validates both and logs MTL signature (19) success</td></tr></tbody></table></div>
@@ -1185,7 +1185,7 @@ Imagine🎵</p>
 
 <p class="stamp">
 <a href="/18-dealer">18-dealer</a> ·
-<a href="https://kenzie.outbackup.love">kenzie.outbackup.love</a> ·
+<a href="https://<lab-host>"><lab-host></a> ·
 <a href="https://github.com/outbackup-love/dnssec-pq-interoperability">dnssec-pq-interoperability</a> ·
 <a href="https://github.com/paulehoffman/ml-dsa-in-dnssec">ml-dsa-in-dnssec</a>
 </p>

@@ -1,0 +1,23 @@
+[==========] dns_mtl: Running 10 test(s).
+[ RUN      ] cshake128_known_answers
+[       OK ] cshake128_known_answers
+[ RUN      ] cshake128_empty_custom
+[       OK ] cshake128_empty_custom
+[ RUN      ] leaf_node_hash_vectors
+[       OK ] leaf_node_hash_vectors
+[ RUN      ] tree_build_and_proofs
+[       OK ] tree_build_and_proofs
+[ RUN      ] signature_construction
+[       OK ] signature_construction
+[ RUN      ] parser_positive_cases
+[       OK ] parser_positive_cases
+[ RUN      ] parser_negative_cases
+[       OK ] parser_negative_cases
+[ RUN      ] proof_verification
+[       OK ] proof_verification
+[ RUN      ] proof_unaligned_rung
+[       OK ] proof_unaligned_rung
+[ RUN      ] ladder_stubs
+[       OK ] ladder_stubs
+[==========] dns_mtl: 10 test(s) run.
+[  PASSED  ] 10 test(s).

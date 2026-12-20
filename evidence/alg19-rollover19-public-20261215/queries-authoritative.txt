@@ -105,7 +105,7 @@ ns-mtl.sk8scott.love.	300	IN	AAAA	2402:1f00:8303::7ae
 ;; WHEN: Tue Dec 15 18:41:36 AEST 2026
 ;; MSG SIZE  rcvd: 275
 
-== child authoritative Kenzie ==
+== child authoritative lab host ==
 --- rollover19.sk8scott.love DNSKEY
 
 ; <<>> DiG 9.20.30 <<>> @148.113.58.240 rollover19.sk8scott.love DNSKEY +dnssec +tcp +time=3 +tries=1

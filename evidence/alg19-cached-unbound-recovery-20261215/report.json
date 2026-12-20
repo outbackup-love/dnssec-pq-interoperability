@@ -1,5 +1,5 @@
 {
-  "binary": "/home/drives/agents/scratch/alg19/mtl-mode-unbound/src/unbound",
+  "binary": "<workdir>/alg19/mtl-mode-unbound/src/unbound",
   "checks": {
     "all_warm_validators_bogus_before_fix": true,
     "authoritative_correct_ds_served": true,

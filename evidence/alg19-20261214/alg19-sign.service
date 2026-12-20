@@ -4,6 +4,6 @@ After=network-online.target
 
 [Service]
 Type=oneshot
-User=kenzie
-Group=kenzie
+User=lab-host
+Group=lab-host
 ExecStart=/opt/alg19/bin/sign-zone.sh

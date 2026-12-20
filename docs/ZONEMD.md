@@ -31,11 +31,11 @@ python3 ZonedUp --require-all zone.signed
 
 ## Reference checks
 
-`ZonedUp` reproduces RFC 8976 Appendix A.1, A.2 and A.3 digests. `ldns-verify-zone -ZZ` is accepted as a cross-check on valid zones. All 25 public `sk8scott.love` zones carry both SHA-384 and SHA-512 ZONEMD records.
+`ZonedUp` reproduces RFC 8976 Appendix A.1, A.2 and A.3 digests. `ldns-verify-zone -ZZ` is accepted as a cross-check on valid zones. All 25 public `sk8scott.love` zones carry both SHA-384 and SHA-512 ZONEMD records. `9teen-bind.outbackup.love` serial `2026122004` carries Mint-signed SHA-384 and SHA-512 ZONEMD over a zone signed with algorithms 13 and 19 draft 07; `ZonedUp --require-all` reports both valid and algorithm-19 ZONEMD is signed in a separate single-leaf MTL node set with a distinct SID. Evidence: `evidence/alg19-bind-live-20261220/`.
 
 Digest codes:
 
 - ZONEMD hash algorithms: `1` = SHA-384, `2` = SHA-512.
 - DNSSEC DS digest types: `1` = SHA-1, `2` = SHA-256, `4` = SHA-384, `5` = GOST R 34.11-2012.
 
-Evidence: `evidence/alg19-zonemd-20261215/` and `evidence/alg19-public-fixtures-zonemd-20261215/`.
+Evidence: `evidence/alg19-zonemd-20261215/`, `evidence/alg19-public-fixtures-zonemd-20261215/` and `evidence/alg19-bind-live-20261220/`.

@@ -45,7 +45,7 @@ the build container has no Java/trang.
 
 - Config prefix `/opt/opendnssec-mldsa`, state `/var/opendnssec-mldsa`, token
   `queensland-mldsa` with module `/opt/softhsm-mldsa/lib/softhsm/libsofthsm2.so`
-  and PIN from `valkyrie/credentials/queensland-softhsm` (`conf.xml.example`
+  and PIN from `<credentials>/queensland-softhsm` (`conf.xml.example`
   redacts it).
 - `kasp.xml` policy `lab18` uses algorithm 18 length 1312 in repository
   `SoftHSMMLDSA`; zone `eighteen.queensland.sk8scott.love` is the test zone.

@@ -24,7 +24,7 @@ ZONE = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
     HERE, "../../../evidence/alg19-testzones-20261214/zone/quanta-classic.sk8scott.love.signed")
 ROOT_ANCHOR = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "root-anchors.txt")
 VERIFY = os.path.join(HERE, "verify-mtl19.py")
-WORK = os.environ.get("CHAIN_WORK", "/home/drives/agents/scratch/alg19/verify-chain-run")
+WORK = os.environ.get("CHAIN_WORK", "<workdir>/alg19/verify-chain-run")
 os.makedirs(WORK, exist_ok=True)
 
 TYPE = {"A": 1, "NS": 2, "SOA": 6, "DS": 43, "RRSIG": 46, "NSEC": 47, "DNSKEY": 48}

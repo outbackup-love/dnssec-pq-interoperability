@@ -1,7 +1,7 @@
 NSD version 4.10.1
 Written by NLnet Labs.
 
-Configure line: --prefix=/home/drives/agents/scratch/alg19/stock-nsd/install --disable-systemd --without-ssl
+Configure line: --prefix=<workdir>/alg19/stock-nsd/install --disable-systemd --without-ssl
 Event loop: libevent 2.1.13-stable (uses epoll)
 Copyright (C) 2001-2020 NLnet Labs.  This is free software.
 There is NO warranty; not even for MERCHANTABILITY or FITNESS

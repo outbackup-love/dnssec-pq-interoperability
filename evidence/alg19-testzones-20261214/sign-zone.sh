@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Re-sign the algorithm-19 test zones on Kenzie.
+# Re-sign the algorithm-19 test zones on lab host.
 #   quanta-classic.sk8scott.love : 13 + 18 + 19 (valid)
 #   nineteen.sk8scott.love       : 19 only (valid)
 #   quantum-jewels.sk8scott.love : 18 + 19 (valid)

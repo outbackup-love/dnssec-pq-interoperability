@@ -5,15 +5,15 @@ at a time. The same keys and parent DS were retained; the draft 05 signed
 snapshot, unsigned zone and backup copy were kept for rollback.
 
 - Before: serial `2026121702`, draft 05 signatures (`AQA...` base64 prefix,
-  leading `0x01`), draft 05 patched Unbound on Kenzie returned `ad`, local
+  leading `0x01`), draft 05 patched Unbound on lab host returned `ad`, local
   draft 07 patched Unbound rejected the draft 05 signature.
 - After: serial `2026121703`, Mint re-signed with `--mtl-draft 07`, RRSIG A 19
   expiry `2027-01-16 10:50:54 UTC` (`AAB...` base64 prefix, Flags `0x0000`,
-  no type octet), deployed to Onesies BIND and propagated to NS-Global.
+  no type octet), deployed to lab host BIND and propagated to NS-Global.
 - NS-Global copies match primary for SOA, NS, DNSKEY, apex A and `www A`, with
   the draft 07 algorithm-19 RRSIG preserved.
 - Resolver results after cutover: Cloudflare, Google and Quad9 return NOERROR
-  without `ad`; Kenzie draft 05 patched Unbound returns SERVFAIL; local draft
+  without `ad`; lab host draft 05 patched Unbound returns SERVFAIL; local draft
   07 patched Unbound returns NOERROR with `ad` and logs `MTL signature (19) -
   Full Signature Verification SUCCESS!`.
 - Monitor: `tools/monitor-draft07-zone.py --zone nineteen.postquantum.love

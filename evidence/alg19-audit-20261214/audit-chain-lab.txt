@@ -1,9 +1,9 @@
 captured_utc=2026-12-14T15:50:47Z
-kenzie.outbackup.love
+<lab-host>
 OpenSSL 4.0.4 1 Dec 2026 (Library: OpenSSL 4.0.4 1 Dec 2026)
 ### quanta-classic
 zone: /opt/alg19/zone/quanta-classic.sk8scott.love.signed
-root anchor: /home/kenzie/alg19/root.key
+root anchor: <remote-home>/alg19/root.key
 root anchors: {20326: (257, 8, 260), 38696: (257, 8, 260)}
 root DNSKEY from 198.41.0.4: 3 keys
   root DNSKEY: RRSIG tag=38696 alg=8 OK (Verified OK)

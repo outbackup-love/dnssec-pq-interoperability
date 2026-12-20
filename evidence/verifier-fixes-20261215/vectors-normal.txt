@@ -1,1 +1,1 @@
-PASS 87 checks: /home/drives/NomCertAlles/valkyrie/alg19-independent/vectors/alg19-vectors.json
+PASS 87 checks: <workspace>/alg19-independent/vectors/alg19-vectors.json

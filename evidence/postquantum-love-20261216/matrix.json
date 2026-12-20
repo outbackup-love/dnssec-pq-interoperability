@@ -19,8 +19,8 @@
       "port": 53
     },
     {
-      "name": "Kenzie patched Unbound",
-      "address": "100.104.97.15",
+      "name": "lab host patched Unbound",
+      "address": "<lab-validator>",
       "port": 5357
     }
   ],
@@ -50,7 +50,7 @@
           "answer": "139.99.227.152"
         },
         {
-          "resolver": "Kenzie patched Unbound",
+          "resolver": "lab host patched Unbound",
           "status": "NOERROR",
           "ad": true,
           "answer": "139.99.227.152"
@@ -82,7 +82,7 @@
           "answer": "139.99.227.152"
         },
         {
-          "resolver": "Kenzie patched Unbound",
+          "resolver": "lab host patched Unbound",
           "status": "NOERROR",
           "ad": true,
           "answer": "139.99.227.152"
@@ -114,7 +114,7 @@
           "answer": "139.99.227.152"
         },
         {
-          "resolver": "Kenzie patched Unbound",
+          "resolver": "lab host patched Unbound",
           "status": "NOERROR",
           "ad": true,
           "answer": "139.99.227.152"
@@ -146,7 +146,7 @@
           "answer": "139.99.227.152"
         },
         {
-          "resolver": "Kenzie patched Unbound",
+          "resolver": "lab host patched Unbound",
           "status": "NOERROR",
           "ad": true,
           "answer": "139.99.227.152"
@@ -178,7 +178,7 @@
           "answer": "139.99.227.152"
         },
         {
-          "resolver": "Kenzie patched Unbound",
+          "resolver": "lab host patched Unbound",
           "status": "NOERROR",
           "ad": true,
           "answer": "139.99.227.152"
@@ -210,7 +210,7 @@
           "answer": "139.99.227.152"
         },
         {
-          "resolver": "Kenzie patched Unbound",
+          "resolver": "lab host patched Unbound",
           "status": "NOERROR",
           "ad": true,
           "answer": "139.99.227.152"
@@ -243,7 +243,7 @@
           "answer": "139.99.227.152"
         },
         {
-          "resolver": "Kenzie patched Unbound",
+          "resolver": "lab host patched Unbound",
           "status": "NOERROR",
           "ad": true,
           "answer": "139.99.227.152"
@@ -276,7 +276,7 @@
           "answer": "139.99.227.152"
         },
         {
-          "resolver": "Kenzie patched Unbound",
+          "resolver": "lab host patched Unbound",
           "status": "NOERROR",
           "ad": true,
           "answer": "139.99.227.152"
@@ -309,7 +309,7 @@
           "answer": "139.99.227.152"
         },
         {
-          "resolver": "Kenzie patched Unbound",
+          "resolver": "lab host patched Unbound",
           "status": "NOERROR",
           "ad": true,
           "answer": "139.99.227.152"
@@ -343,7 +343,7 @@
           "answer": "139.99.227.152"
         },
         {
-          "resolver": "Kenzie patched Unbound",
+          "resolver": "lab host patched Unbound",
           "status": "NOERROR",
           "ad": true,
           "answer": "139.99.227.152"

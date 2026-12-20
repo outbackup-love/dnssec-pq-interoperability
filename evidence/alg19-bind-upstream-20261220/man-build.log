@@ -1,0 +1,2 @@
+ninja: Entering directory `build-docs'
+[1/1] Generating man with a custom command (wrapped by meson because command contains newlines, to set env)

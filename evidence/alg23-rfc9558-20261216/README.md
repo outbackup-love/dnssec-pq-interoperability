@@ -28,7 +28,7 @@ validator patch. No private production keys or credentials are included.
 ## Independent checks
 
 - OpenSSL 4.0.4 with `gostprov` (gost-engine master `a7e5b58`, provider module
-  built on Kenzie in `/home/kenzie/alg23-lab`) reproduces RFC 6986 Streebog
+  built on lab host in `<remote-home>/alg23-lab`) reproduces RFC 6986 Streebog
   digests, derives the RFC 9558 ZSK public key, verifies the RFC 9558 MX
   signature, computes the RFC 9558 KSK DS digest type 5 and verifies all 7
   Mint-signed algorithm 23 RRSIGs in `fixtures/vectors/vector.test.alg23.signed`.
@@ -47,7 +47,7 @@ validator patch. No private production keys or credentials are included.
   `fixtures/algorithms/validation-report.json`. The full run used an
   `OPENSSL_CONF` containing only Fedora's `rh-allow-sha1-signatures = yes`
   property for the algorithm 7 fixture pair and no `gostprov` entry.
-- Programmatic provider loading tests on Kenzie (`provider-loading.txt`):
+- Programmatic provider loading tests on lab host (`provider-loading.txt`):
   with `OPENSSL_CONF` unset and the provider module path supplied only for the
   lab build, algorithm 23 validates with AD and logs
   `verify result: sec_status_secure`; with no provider available algorithm 23

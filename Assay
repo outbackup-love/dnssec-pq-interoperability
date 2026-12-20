@@ -60,6 +60,8 @@ ap.add_argument('--at-time', default=None,
                 help='evaluation time as YYYYMMDDHHMMSS or Unix time (default: now)')
 ap.add_argument('--require-dnskey-signers', default='',
                 help='ALG:TAG[:RDATA_SHA256],... list; every listed key must validly sign DNSKEY RRset')
+ap.add_argument('--require-dnskey-signers-any', default='',
+                help='ALG:TAG[:RDATA_SHA256],... list; at least one listed key must validly sign DNSKEY RRset')
 ap.add_argument('--compact-denial', metavar='QNAME', default=None,
                 help='verify an RFC 9824 compact-denial response fixture for nonexistent QNAME')
 ap.add_argument('--mtl-draft', choices=('05', '07'), default='05',
@@ -456,8 +458,13 @@ def rrsig_rdata_wo_sig(rr, sig_override=None):
 
 def signed_message(rrset, rrsig):
     data = rrsig_rdata_wo_sig(rrsig)
+    seen = set()
     for rr in sorted(rrset, key=rdata_wire):
         rd = rdata_wire(rr)
+        dedupe = (rr['owner'].lower(), type_code(rr['type']), rd)
+        if dedupe in seen:
+            continue
+        seen.add(dedupe)
         data += (wire_name(rr['owner']) + struct.pack('>HHIH', type_code(rr['type']), 1,
                                                       rrsig['ottl'], len(rd)) + rd)
     return data
@@ -617,26 +624,34 @@ for rr in rrs:
         by_type.setdefault((rr['type'], rr['owner'].lower()), []).append(rr)
 
 required_algs = [int(x.strip()) for x in args.require_algorithms.split(',') if x.strip()]
-required_dnskey_signers = set()
-for item in args.require_dnskey_signers.split(','):
-    item = item.strip()
-    if not item:
-        continue
-    parts = item.split(':')
-    if len(parts) not in (2, 3):
-        print(f'FAIL: malformed required DNSKEY signer {item!r}')
-        sys.exit(1)
-    try:
-        req_alg = int(parts[0])
-        req_tag = int(parts[1])
-    except ValueError:
-        print(f'FAIL: malformed required DNSKEY signer {item!r}')
-        sys.exit(1)
-    req_keyid = parts[2].lower() if len(parts) == 3 else None
-    if req_keyid is not None and not re.fullmatch(r'[0-9a-f]{64}', req_keyid):
-        print(f'FAIL: malformed DNSKEY key id in {item!r}')
-        sys.exit(1)
-    required_dnskey_signers.add((req_alg, req_tag, req_keyid))
+
+
+def parse_signer_specs(text):
+    specs = set()
+    for item in text.split(','):
+        item = item.strip()
+        if not item:
+            continue
+        parts = item.split(':')
+        if len(parts) not in (2, 3):
+            print(f'FAIL: malformed required DNSKEY signer {item!r}')
+            sys.exit(1)
+        try:
+            req_alg = int(parts[0])
+            req_tag = int(parts[1])
+        except ValueError:
+            print(f'FAIL: malformed required DNSKEY signer {item!r}')
+            sys.exit(1)
+        req_keyid = parts[2].lower() if len(parts) == 3 else None
+        if req_keyid is not None and not re.fullmatch(r'[0-9a-f]{64}', req_keyid):
+            print(f'FAIL: malformed DNSKEY key id in {item!r}')
+            sys.exit(1)
+        specs.add((req_alg, req_tag, req_keyid))
+    return specs
+
+
+required_dnskey_signers = parse_signer_specs(args.require_dnskey_signers)
+required_dnskey_signers_any = parse_signer_specs(args.require_dnskey_signers_any)
 
 if not by_type:
     print('FAIL: empty signed zone')
@@ -662,6 +677,11 @@ for rr in dnskey_rrset:
         usable = False
     elif not (flags & 0x0100):
         key_errors.append(f'DNSKEY tag={tag} alg={alg} flags={flags} lacks Zone Key flag')
+        usable = False
+    elif alg in (18, 19) and len(key) != _pq.MLDSA44_PUBLIC_KEY_SIZE:
+        key_errors.append(
+            f'DNSKEY tag={tag} alg={alg} key length {len(key)} '
+            f'(must be {_pq.MLDSA44_PUBLIC_KEY_SIZE})')
         usable = False
     if flags & 0x0080:
         usable = False
@@ -706,6 +726,23 @@ valid_dnskey_signers = set()
 crypto_ok = not key_errors
 coverage_ok = True
 mtl_ladders = {}
+
+# Draft 07 response/transfer scope: authenticate every full signed ladder for
+# every candidate key before verifying RRSIGs in file order.  A condensed RRSIG
+# can therefore reference a ladder carried by an earlier or later RRSIG, and
+# key-tag collisions are resolved by trying each matching candidate key.
+if args.mtl_draft == '07':
+    for rsig in rrsigs:
+        if rsig['alg'] != 19:
+            continue
+        for candidate in dnskey_by_tag.get(rsig['tag'], []):
+            if candidate['alg'] != 19 or not candidate['usable']:
+                continue
+            try:
+                _pq.mtl_preverify(rsig['sig'], candidate['key'], WORK,
+                                  draft='07', ladder_cache=mtl_ladders)
+            except Exception:
+                pass
 
 for rsig in rrsigs:
     alg = rsig['alg']
@@ -824,24 +861,38 @@ for alg in required_algs:
     if missing:
         coverage_ok = False
 
-dnskey_signers_ok = True
+dnskey_signers_all_ok = True
 for alg, tag, keyid in sorted(required_dnskey_signers,
                               key=lambda x: (x[0], x[1], x[2] or '')):
     if keyid is not None:
         if (alg, tag, keyid) not in valid_dnskey_signers:
             print(f'MISSING required DNSKEY signer alg={alg} tag={tag} keyid={keyid}')
             coverage_ok = False
-            dnskey_signers_ok = False
+            dnskey_signers_all_ok = False
     elif not any(a == alg and t == tag for a, t, _k in valid_dnskey_signers):
         print(f'MISSING required DNSKEY signer alg={alg} tag={tag}')
         coverage_ok = False
-        dnskey_signers_ok = False
+        dnskey_signers_all_ok = False
+dnskey_signers_any_ok = True
+if required_dnskey_signers_any:
+    def _signer_present(alg, tag, keyid):
+        if keyid is not None:
+            return (alg, tag, keyid) in valid_dnskey_signers
+        return any(a == alg and t == tag for a, t, _k in valid_dnskey_signers)
+    if not any(_signer_present(*spec) for spec in required_dnskey_signers_any):
+        specs = sorted(required_dnskey_signers_any, key=lambda x: (x[0], x[1], x[2] or ''))
+        print('MISSING any required DNSKEY signer: ' + ','.join(
+            f'alg={a} tag={t}' + (f' keyid={k}' if k else '') for a, t, k in specs))
+        coverage_ok = False
+        dnskey_signers_any_ok = False
+dnskey_signers_ok = dnskey_signers_all_ok and dnskey_signers_any_ok
 
-# DS digests for every KSK, and optional expected DS digest check.
+# DS digests for every usable zone key (SEP is not required to match a DS),
+# and optional expected DS digest check.
 ksks = []
 for tag, entries in dnskey_by_tag.items():
     for k in entries:
-        if k['flags'] == 257:
+        if k['usable']:
             ksks.append((tag, k))
 expected_ds = args.expected_ds.upper() if args.expected_ds is not None else None
 expected_ds_keyids = set()
@@ -1232,6 +1283,8 @@ if args.json:
         'ds_ok': ds_ok,
         'auth_ok': auth_ok,
         'dnskey_signers_ok': dnskey_signers_ok,
+        'dnskey_signers_all_ok': dnskey_signers_all_ok,
+        'dnskey_signers_any_ok': dnskey_signers_any_ok,
         'denial_ok': denial_ok,
         'ok': ok,
     }, sort_keys=True))

@@ -8,6 +8,6 @@ Added two public valid baselines:
 | `3teen-9teen.sk8scott.love` | 13 KSK 22257/ZSK 61585; 19 KSK 64905/ZSK 38278 | `22257 13 2 e787cba5a4ef8a8913e4631fe27b97c0eebb3e58494cf556be22291044b00994`; `64905 19 2 4a2ecaaeef62c6bf2623aadc4e16fb4202e7c038bb019ab14a1ddab262c99534` |
 
 - `verify-baseline.txt` — Assay PASS for both zones.
-- `dns-public.txt` — `eighteen` `ad` at Cloudflare/Kenzie Unbound, no `ad`
-  at Google/Quad9; `3teen-9teen` `ad` via algorithm 13 and Kenzie Unbound.
+- `dns-public.txt` — `eighteen` `ad` at Cloudflare/lab host Unbound, no `ad`
+  at Google/Quad9; `3teen-9teen` `ad` via algorithm 13 and lab host Unbound.
 - `SHA256SUMS` covers zone files and evidence.

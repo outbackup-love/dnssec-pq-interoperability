@@ -1,49 +1,49 @@
 captured_utc=2026-12-14T14:54:37Z
 host_timezone=+12 (journal timestamps local UTC+12)
-kenzie.outbackup.love
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: validated DS love. DS IN
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: validated DNSKEY love. DNSKEY IN
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: validated DS sk8scott.love. DS IN
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: validated DNSKEY sk8scott.love. DNSKEY IN
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: validated DS quanta-classic.sk8scott.love. DS IN
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: validated DNSKEY quanta-classic.sk8scott.love. DNSKEY IN
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: validation success www.quanta-classic.sk8scott.love. A IN
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: validated DS nineteen.sk8scott.love. DS IN
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: validated DNSKEY nineteen.sk8scott.love. DNSKEY IN
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: validation success www.nineteen.sk8scott.love. A IN
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: validated DS quantum-jewels.sk8scott.love. DS IN
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: validated DNSKEY quantum-jewels.sk8scott.love. DNSKEY IN
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: validation success www.quantum-jewels.sk8scott.love. A IN
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: validated DS cccp.sk8scott.love. DS IN
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: validated DNSKEY cccp.sk8scott.love. DNSKEY IN
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification FAILED!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification FAILED!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification FAILED!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification FAILED!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification FAILED!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification FAILED!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
-Dec 15 02:54:30 kenzie unbound[78529]: [1797260070] unbound[78529:0] info: validation success cccp.sk8scott.love. A IN
+<lab-host>
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: validated DS love. DS IN
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: validated DNSKEY love. DNSKEY IN
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: validated DS sk8scott.love. DS IN
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: validated DNSKEY sk8scott.love. DNSKEY IN
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: validated DS quanta-classic.sk8scott.love. DS IN
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: validated DNSKEY quanta-classic.sk8scott.love. DNSKEY IN
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: validation success www.quanta-classic.sk8scott.love. A IN
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: validated DS nineteen.sk8scott.love. DS IN
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: validated DNSKEY nineteen.sk8scott.love. DNSKEY IN
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: validation success www.nineteen.sk8scott.love. A IN
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: validated DS quantum-jewels.sk8scott.love. DS IN
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: validated DNSKEY quantum-jewels.sk8scott.love. DNSKEY IN
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: validation success www.quantum-jewels.sk8scott.love. A IN
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: validated DS cccp.sk8scott.love. DS IN
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: validated DNSKEY cccp.sk8scott.love. DNSKEY IN
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification FAILED!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification FAILED!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification FAILED!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification FAILED!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification FAILED!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification FAILED!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+Dec 15 02:54:30 lab-host unbound[78529]: [1797260070] unbound[78529:0] info: validation success cccp.sk8scott.love. A IN

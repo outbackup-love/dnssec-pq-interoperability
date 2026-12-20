@@ -1,1 +1,0 @@
-zone "draft07.postquantum.love" { type primary; file "/home/onesies/alg18/postquantum/draft07.postquantum.love.signed"; allow-transfer { 204.87.183.53; 2607:7c80:54:6::53; }; also-notify { 204.87.183.53; 2607:7c80:54:6::53; }; };

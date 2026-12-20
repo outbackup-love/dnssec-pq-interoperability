@@ -1,0 +1,4 @@
+testing 92 bytes from <source>/fuzz/dns_mtl.in/mtl-batch.condensed
+testing 2568 bytes from <source>/fuzz/dns_mtl.in/mtl-single.sig
+testing 76 bytes from <source>/fuzz/dns_mtl.in/truncated
+testing 2616 bytes from <source>/fuzz/dns_mtl.in/mtl-batch.sig

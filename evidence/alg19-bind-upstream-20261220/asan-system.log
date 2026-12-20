@@ -1,0 +1,179 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- <venv>/bin/python3
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: <workdir>/src-main/bin/tests/system
+configfile: pytest.ini
+plugins: xdist-3.9.0, platformdirs-4.16.0, hypothesis-6.177.1
+collecting ... collected 53 items
+
+mldsa/tests_mldsa.py::test_mldsa_keygen_seed
+-------------------------------- live log setup --------------------------------
+2026-12-19 23:25:24 INFO:mldsa testing binaries from: <workdir>/build-asan
+2026-12-19 23:25:24 INFO:mldsa using Python interpreter at: <venv>/bin/python3 to run the test(s)
+2026-12-19 23:25:24 INFO:mldsa switching to tmpdir: <workdir>/src-main/bin/tests/system/mldsa-tmp-ya48lsz1
+2026-12-19 23:25:24 INFO:mldsa test started: <workdir>/src-main/bin/tests/system/mldsa/tests_mldsa.py
+2026-12-19 23:25:24 INFO:mldsa using port range: <23456, 23475>
+PASSED                                                                   [  1%]
+mldsa/tests_mldsa.py::test_mldsa_verify PASSED                           [  3%]
+mldsa/tests_mldsa.py::test_mldsa_authoritative_and_resolver PASSED       [  5%]
+mldsa/tests_mldsa.py::test_mldsa_udp_truncation PASSED                   [  7%]
+mldsa/tests_mldsa.py::test_mldsa_draft_ds PASSED                         [  9%]
+mldsa/tests_mldsa.py::test_mldsa_bad_private_seed[missing] PASSED        [ 11%]
+mldsa/tests_mldsa.py::test_mldsa_bad_private_seed[short] PASSED          [ 13%]
+mldsa/tests_mldsa.py::test_mldsa_bad_private_seed[long] PASSED           [ 15%]
+mldsa/tests_mldsa.py::test_mldsa_bad_private_seed[mismatch] PASSED       [ 16%]
+mldsa/tests_mldsa.py::test_mldsa_policy_keygen PASSED                    [ 18%]
+mtlmldsa/tests_mtlmldsa.py::test_keygen_seed_and_settime
+-------------------------------- live log setup --------------------------------
+2026-12-19 23:25:28 INFO:mtlmldsa testing binaries from: <workdir>/build-asan
+2026-12-19 23:25:28 INFO:mtlmldsa using Python interpreter at: <venv>/bin/python3 to run the test(s)
+2026-12-19 23:25:28 INFO:mtlmldsa switching to tmpdir: <workdir>/src-main/bin/tests/system/mtlmldsa-tmp-ko4rfrsd
+2026-12-19 23:25:28 INFO:mtlmldsa test started: <workdir>/src-main/bin/tests/system/mtlmldsa/tests_mtlmldsa.py
+2026-12-19 23:25:28 INFO:mtlmldsa using port range: <23476, 23495>
+PASSED                                                                   [ 20%]
+mtlmldsa/tests_mtlmldsa.py::test_fixture_ds_from_key PASSED              [ 22%]
+mtlmldsa/tests_mtlmldsa.py::test_policy_keygen PASSED                    [ 24%]
+mtlmldsa/tests_mtlmldsa.py::test_bad_private_seed[missing-None] PASSED   [ 26%]
+mtlmldsa/tests_mtlmldsa.py::test_bad_private_seed[short-\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00] PASSED [ 28%]
+mtlmldsa/tests_mtlmldsa.py::test_bad_private_seed[long-\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00] PASSED [ 30%]
+mtlmldsa/tests_mtlmldsa.py::test_bad_private_seed[mismatch-\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00] PASSED [ 32%]
+mtlmldsa/tests_mtlmldsa.py::test_single_verify_and_signature_wire PASSED [ 33%]
+mtlmldsa/tests_mtlmldsa.py::test_single_default_signzone PASSED          [ 35%]
+mtlmldsa/tests_mtlmldsa.py::test_single_authoritative_and_resolver PASSED [ 37%]
+mtlmldsa/tests_mtlmldsa.py::test_single_udp_truncation_and_tcp_fallback PASSED [ 39%]
+mtlmldsa/tests_mtlmldsa.py::test_single_large_txt_udp PASSED             [ 41%]
+mtlmldsa/tests_mtlmldsa.py::test_batch_verify_and_signature_wire PASSED  [ 43%]
+mtlmldsa/tests_mtlmldsa.py::test_batch_cli_errors PASSED                 [ 45%]
+mtlmldsa/tests_mtlmldsa.py::test_batch_resign_already_signed_zone PASSED [ 47%]
+mtlmldsa/tests_mtlmldsa.py::test_batch_authoritative_and_resolver PASSED [ 49%]
+mtlmldsa/tests_mtlmldsa.py::test_batch_udp_truncation_and_tcp PASSED     [ 50%]
+mtlmldsa/tests_mtlmldsa.py::test_root_dnskeys_and_trust_anchor_derivation PASSED [ 52%]
+mtlmldsa/tests_mtlmldsa.py::test_mixed_zone_verifies_and_validates PASSED [ 54%]
+mtlmldsa/tests_mtlmldsa.py::test_mixed_udp_truncation_and_tcp PASSED     [ 56%]
+mtlmldsa/tests_mtlmldsa.py::test_nsec3_zone_verifies[nsec3.test-nsec3.test.] PASSED [ 58%]
+mtlmldsa/tests_mtlmldsa.py::test_nsec3_zone_verifies[nsec3batch.test-nsec3batch.test.] PASSED [ 60%]
+mtlmldsa/tests_mtlmldsa.py::test_nsec3_authoritative_and_resolver PASSED [ 62%]
+mtlmldsa/tests_mtlmldsa.py::test_dedup_fixture_verifies PASSED           [ 64%]
+mtlmldsa/tests_mtlmldsa.py::test_dedup_condensed_only_fake_rejected PASSED [ 66%]
+mtlmldsa/tests_mtlmldsa.py::test_cold_cache_downstream_expanded_signature PASSED [ 67%]
+mtlmldsa/tests_mtlmldsa.py::test_ladder_preverify_respects_validations_quota PASSED [ 69%]
+mtlmldsa/tests_mtlmldsa.py::test_zoneverify_33_ladders_and_condensed_reuse PASSED [ 71%]
+mtlmldsa/tests_mtlmldsa.py::test_keytag_collision_preverify PASSED       [ 73%]
+mtlmldsa/tests_mtlmldsa.py::test_dedup_resolver_condensed_before_ladder PASSED [ 75%]
+mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[trailing-octet-_mut_trailing] PASSED [ 77%]
+mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[nonzero-condensed-flags-_mut_condensed_flags] PASSED [ 79%]
+mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[truncated-signature-_mut_truncated] PASSED [ 81%]
+mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[draft05-prefix-_mut_draft05] PASSED [ 83%]
+mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[nonzero-ladder-flags-_mut_ladder_flags] PASSED [ 84%]
+mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[ladder-sid-mismatch-_mut_ladder_sid] PASSED [ 86%]
+mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[altered-rung-hash-_mut_rung_hash] PASSED [ 88%]
+mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[invalid-rung-bounds-_mut_rung_bounds] PASSED [ 90%]
+mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[wrong-inner-length-_mut_inner_len] PASSED [ 92%]
+mtlmldsa/tests_mtlmldsa.py::test_sig0_refused_for_alg19 PASSED           [ 94%]
+mtlmldsa/tests_mtlmldsa.py::test_axfr_to_ns3_and_validation PASSED       [ 96%]
+mtlprovider/tests_mtlprovider.py::test_mtl_provider_availability
+-------------------------------- live log setup --------------------------------
+2026-12-19 23:25:58 INFO:mtlprovider testing binaries from: <workdir>/build-asan
+2026-12-19 23:25:58 INFO:mtlprovider using Python interpreter at: <venv>/bin/python3 to run the test(s)
+2026-12-19 23:25:58 INFO:mtlprovider switching to tmpdir: <workdir>/src-main/bin/tests/system/mtlprovider-tmp-dw12su3g
+2026-12-19 23:25:58 INFO:mtlprovider test started: <workdir>/src-main/bin/tests/system/mtlprovider/tests_mtlprovider.py
+2026-12-19 23:25:58 INFO:mtlprovider using port range: <23496, 23515>
+PASSED                                                                   [ 98%]
+mtlprovider/tests_mtlprovider.py::test_ordinary_dnssec_still_works_without_ml_dsa PASSED [100%]
+
+=============================== warnings summary ===============================
+../../../../venv/lib64/python3.13/site-packages/dns/dnssecalgs/dsa.py:13
+  <venv>/lib64/python3.13/site-packages/dns/dnssecalgs/dsa.py:13: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+    key: dsa.DSAPublicKey
+
+../../../../venv/lib64/python3.13/site-packages/dns/dnssecalgs/dsa.py:14
+  <venv>/lib64/python3.13/site-packages/dns/dnssecalgs/dsa.py:14: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+    key_cls = dsa.DSAPublicKey
+
+../../../../venv/lib64/python3.13/site-packages/dns/dnssecalgs/dsa.py:71
+  <venv>/lib64/python3.13/site-packages/dns/dnssecalgs/dsa.py:71: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+    key: dsa.DSAPrivateKey
+
+../../../../venv/lib64/python3.13/site-packages/dns/dnssecalgs/dsa.py:72
+  <venv>/lib64/python3.13/site-packages/dns/dnssecalgs/dsa.py:72: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+    key_cls = dsa.DSAPrivateKey
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+==================================== PASSES ====================================
+____________________________ test_mldsa_keygen_seed ____________________________
+------------------------------ Captured log setup ------------------------------
+2026-12-19 23:25:24 INFO:mldsa testing binaries from: <workdir>/build-asan
+2026-12-19 23:25:24 INFO:mldsa using Python interpreter at: <venv>/bin/python3 to run the test(s)
+2026-12-19 23:25:24 INFO:mldsa switching to tmpdir: <workdir>/src-main/bin/tests/system/mldsa-tmp-ya48lsz1
+2026-12-19 23:25:24 INFO:mldsa test started: <workdir>/src-main/bin/tests/system/mldsa/tests_mldsa.py
+2026-12-19 23:25:24 INFO:mldsa using port range: <23456, 23475>
+_________________________ test_keygen_seed_and_settime _________________________
+------------------------------ Captured log setup ------------------------------
+2026-12-19 23:25:28 INFO:mtlmldsa testing binaries from: <workdir>/build-asan
+2026-12-19 23:25:28 INFO:mtlmldsa using Python interpreter at: <venv>/bin/python3 to run the test(s)
+2026-12-19 23:25:28 INFO:mtlmldsa switching to tmpdir: <workdir>/src-main/bin/tests/system/mtlmldsa-tmp-ko4rfrsd
+2026-12-19 23:25:28 INFO:mtlmldsa test started: <workdir>/src-main/bin/tests/system/mtlmldsa/tests_mtlmldsa.py
+2026-12-19 23:25:28 INFO:mtlmldsa using port range: <23476, 23495>
+________________________ test_mtl_provider_availability ________________________
+------------------------------ Captured log setup ------------------------------
+2026-12-19 23:25:58 INFO:mtlprovider testing binaries from: <workdir>/build-asan
+2026-12-19 23:25:58 INFO:mtlprovider using Python interpreter at: <venv>/bin/python3 to run the test(s)
+2026-12-19 23:25:58 INFO:mtlprovider switching to tmpdir: <workdir>/src-main/bin/tests/system/mtlprovider-tmp-dw12su3g
+2026-12-19 23:25:58 INFO:mtlprovider test started: <workdir>/src-main/bin/tests/system/mtlprovider/tests_mtlprovider.py
+2026-12-19 23:25:58 INFO:mtlprovider using port range: <23496, 23515>
+=========================== short test summary info ============================
+PASSED mldsa/tests_mldsa.py::test_mldsa_keygen_seed
+PASSED mldsa/tests_mldsa.py::test_mldsa_verify
+PASSED mldsa/tests_mldsa.py::test_mldsa_authoritative_and_resolver
+PASSED mldsa/tests_mldsa.py::test_mldsa_udp_truncation
+PASSED mldsa/tests_mldsa.py::test_mldsa_draft_ds
+PASSED mldsa/tests_mldsa.py::test_mldsa_bad_private_seed[missing]
+PASSED mldsa/tests_mldsa.py::test_mldsa_bad_private_seed[short]
+PASSED mldsa/tests_mldsa.py::test_mldsa_bad_private_seed[long]
+PASSED mldsa/tests_mldsa.py::test_mldsa_bad_private_seed[mismatch]
+PASSED mldsa/tests_mldsa.py::test_mldsa_policy_keygen
+PASSED mtlmldsa/tests_mtlmldsa.py::test_keygen_seed_and_settime
+PASSED mtlmldsa/tests_mtlmldsa.py::test_fixture_ds_from_key
+PASSED mtlmldsa/tests_mtlmldsa.py::test_policy_keygen
+PASSED mtlmldsa/tests_mtlmldsa.py::test_bad_private_seed[missing-None]
+PASSED mtlmldsa/tests_mtlmldsa.py::test_bad_private_seed[short-\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00]
+PASSED mtlmldsa/tests_mtlmldsa.py::test_bad_private_seed[long-\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00]
+PASSED mtlmldsa/tests_mtlmldsa.py::test_bad_private_seed[mismatch-\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00]
+PASSED mtlmldsa/tests_mtlmldsa.py::test_single_verify_and_signature_wire
+PASSED mtlmldsa/tests_mtlmldsa.py::test_single_default_signzone
+PASSED mtlmldsa/tests_mtlmldsa.py::test_single_authoritative_and_resolver
+PASSED mtlmldsa/tests_mtlmldsa.py::test_single_udp_truncation_and_tcp_fallback
+PASSED mtlmldsa/tests_mtlmldsa.py::test_single_large_txt_udp
+PASSED mtlmldsa/tests_mtlmldsa.py::test_batch_verify_and_signature_wire
+PASSED mtlmldsa/tests_mtlmldsa.py::test_batch_cli_errors
+PASSED mtlmldsa/tests_mtlmldsa.py::test_batch_resign_already_signed_zone
+PASSED mtlmldsa/tests_mtlmldsa.py::test_batch_authoritative_and_resolver
+PASSED mtlmldsa/tests_mtlmldsa.py::test_batch_udp_truncation_and_tcp
+PASSED mtlmldsa/tests_mtlmldsa.py::test_root_dnskeys_and_trust_anchor_derivation
+PASSED mtlmldsa/tests_mtlmldsa.py::test_mixed_zone_verifies_and_validates
+PASSED mtlmldsa/tests_mtlmldsa.py::test_mixed_udp_truncation_and_tcp
+PASSED mtlmldsa/tests_mtlmldsa.py::test_nsec3_zone_verifies[nsec3.test-nsec3.test.]
+PASSED mtlmldsa/tests_mtlmldsa.py::test_nsec3_zone_verifies[nsec3batch.test-nsec3batch.test.]
+PASSED mtlmldsa/tests_mtlmldsa.py::test_nsec3_authoritative_and_resolver
+PASSED mtlmldsa/tests_mtlmldsa.py::test_dedup_fixture_verifies
+PASSED mtlmldsa/tests_mtlmldsa.py::test_dedup_condensed_only_fake_rejected
+PASSED mtlmldsa/tests_mtlmldsa.py::test_cold_cache_downstream_expanded_signature
+PASSED mtlmldsa/tests_mtlmldsa.py::test_ladder_preverify_respects_validations_quota
+PASSED mtlmldsa/tests_mtlmldsa.py::test_zoneverify_33_ladders_and_condensed_reuse
+PASSED mtlmldsa/tests_mtlmldsa.py::test_keytag_collision_preverify
+PASSED mtlmldsa/tests_mtlmldsa.py::test_dedup_resolver_condensed_before_ladder
+PASSED mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[trailing-octet-_mut_trailing]
+PASSED mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[nonzero-condensed-flags-_mut_condensed_flags]
+PASSED mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[truncated-signature-_mut_truncated]
+PASSED mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[draft05-prefix-_mut_draft05]
+PASSED mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[nonzero-ladder-flags-_mut_ladder_flags]
+PASSED mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[ladder-sid-mismatch-_mut_ladder_sid]
+PASSED mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[altered-rung-hash-_mut_rung_hash]
+PASSED mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[invalid-rung-bounds-_mut_rung_bounds]
+PASSED mtlmldsa/tests_mtlmldsa.py::test_malformed_signatures_rejected[wrong-inner-length-_mut_inner_len]
+PASSED mtlmldsa/tests_mtlmldsa.py::test_sig0_refused_for_alg19
+PASSED mtlmldsa/tests_mtlmldsa.py::test_axfr_to_ns3_and_validation
+PASSED mtlprovider/tests_mtlprovider.py::test_mtl_provider_availability
+PASSED mtlprovider/tests_mtlprovider.py::test_ordinary_dnssec_still_works_without_ml_dsa
+======================= 53 passed, 4 warnings in 35.40s ========================

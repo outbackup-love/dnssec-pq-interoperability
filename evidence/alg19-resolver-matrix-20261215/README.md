@@ -5,7 +5,7 @@ Earlier 20-zone, five-resolver snapshot. Current matrix:
 
 Captured with `mint/resolver-matrix.py` and
 `mint/public-matrix-config.json`; read-only `dig +dnssec +tcp` against
-authoritative Kenzie, patched Unbound, Cloudflare, Google and Quad9.
+authoritative lab host, patched Unbound, Cloudflare, Google and Quad9.
 
 Files: `matrix.md` (table), `matrix.json` (full results), config and
 `SHA256SUMS`. This snapshot predates the `cccp` retirement, `cccp19`,

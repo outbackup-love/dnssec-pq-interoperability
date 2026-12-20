@@ -1,0 +1,151 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3182885311
+INFO: Loaded 3 modules   (372084 inline 8-bit counters): 63396 [0x7fd4a7433c68, 0x7fd4a744340c), 308672 [0x7fd4a9e57d58, 0x7fd4a9ea3318), 16 [0x555ca0da3a88, 0x555ca0da3a98),
+INFO: Loaded 3 PC tables (372084 PCs): 63396 [0x7fd4a7443410,0x7fd4a753ae50), 308672 [0x7fd4a9ea3318,0x7fd4aa358f18), 16 [0x555ca0da3a98,0x555ca0da3b98),
+INFO:        4 files found in scratch/fuzz-corpus
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 4096 bytes
+INFO: seed corpus: files: 4 min: 76b max: 2616b total: 5352b rss: 83Mb
+#5	INITED cov: 468 ft: 741 corp: 3/5260b exec/s: 0 rss: 86Mb
+#6	NEW    cov: 470 ft: 772 corp: 4/6186b lim: 2616 exec/s: 0 rss: 86Mb L: 926/2616 MS: 1 CrossOver-
+#7	NEW    cov: 470 ft: 797 corp: 5/7643b lim: 2616 exec/s: 0 rss: 86Mb L: 1457/2616 MS: 1 CopyPart-
+#15	NEW    cov: 471 ft: 798 corp: 6/7681b lim: 2616 exec/s: 0 rss: 86Mb L: 38/2616 MS: 3 CMP-ShuffleBytes-EraseBytes- DE: "=\000"-
+#29	NEW    cov: 472 ft: 799 corp: 7/8612b lim: 2616 exec/s: 0 rss: 86Mb L: 931/2616 MS: 4 ShuffleBytes-EraseBytes-ChangeBinInt-EraseBytes-
+#30	NEW    cov: 473 ft: 824 corp: 8/11182b lim: 2616 exec/s: 0 rss: 86Mb L: 2570/2616 MS: 1 PersAutoDict- DE: "=\000"-
+#34	NEW    cov: 473 ft: 833 corp: 9/12777b lim: 2616 exec/s: 0 rss: 86Mb L: 1595/2616 MS: 4 ShuffleBytes-ChangeASCIIInt-ChangeASCIIInt-EraseBytes-
+#37	NEW    cov: 473 ft: 909 corp: 10/13065b lim: 2616 exec/s: 0 rss: 86Mb L: 288/2616 MS: 3 ChangeBit-CopyPart-CrossOver-
+#54	NEW    cov: 474 ft: 961 corp: 11/14259b lim: 2616 exec/s: 0 rss: 86Mb L: 1194/2616 MS: 2 InsertByte-CrossOver-
+#62	NEW    cov: 474 ft: 982 corp: 12/14712b lim: 2616 exec/s: 0 rss: 86Mb L: 453/2616 MS: 3 ChangeBit-CopyPart-CrossOver-
+#65	REDUCE cov: 474 ft: 982 corp: 12/14711b lim: 2616 exec/s: 0 rss: 86Mb L: 930/2616 MS: 3 CMP-ShuffleBytes-EraseBytes- DE: "\000\000\000\000\000\000\000("-
+#66	NEW    cov: 475 ft: 983 corp: 13/15637b lim: 2616 exec/s: 0 rss: 86Mb L: 926/2616 MS: 1 CopyPart-
+#67	REDUCE cov: 475 ft: 983 corp: 13/14886b lim: 2616 exec/s: 0 rss: 86Mb L: 179/2616 MS: 1 CrossOver-
+#73	REDUCE cov: 475 ft: 983 corp: 13/14868b lim: 2616 exec/s: 0 rss: 87Mb L: 270/2616 MS: 1 EraseBytes-
+#80	NEW    cov: 475 ft: 1018 corp: 14/16Kb lim: 2616 exec/s: 0 rss: 87Mb L: 2249/2616 MS: 2 CopyPart-EraseBytes-
+#91	REDUCE cov: 475 ft: 1018 corp: 14/16Kb lim: 2616 exec/s: 0 rss: 87Mb L: 353/2616 MS: 1 EraseBytes-
+#119	NEW    cov: 475 ft: 1021 corp: 15/18Kb lim: 2616 exec/s: 0 rss: 87Mb L: 1913/2616 MS: 3 EraseBytes-ChangeBinInt-CrossOver-
+#122	REDUCE cov: 475 ft: 1023 corp: 16/20Kb lim: 2616 exec/s: 0 rss: 87Mb L: 2138/2616 MS: 3 CrossOver-ChangeASCIIInt-CrossOver-
+#128	NEW    cov: 476 ft: 1024 corp: 17/20Kb lim: 2616 exec/s: 0 rss: 87Mb L: 32/2616 MS: 1 EraseBytes-
+#133	NEW    cov: 477 ft: 1025 corp: 18/21Kb lim: 2616 exec/s: 0 rss: 87Mb L: 1398/2616 MS: 5 CopyPart-EraseBytes-ChangeBit-EraseBytes-InsertRepeatedBytes-
+#152	REDUCE cov: 477 ft: 1025 corp: 18/21Kb lim: 2616 exec/s: 0 rss: 87Mb L: 2540/2616 MS: 4 ChangeBinInt-ChangeBinInt-InsertByte-EraseBytes-
+#153	NEW    cov: 477 ft: 1046 corp: 19/21Kb lim: 2616 exec/s: 0 rss: 87Mb L: 25/2616 MS: 1 EraseBytes-
+#161	NEW    cov: 478 ft: 1047 corp: 20/22Kb lim: 2616 exec/s: 0 rss: 87Mb L: 77/2616 MS: 3 ChangeBinInt-ShuffleBytes-InsertByte-
+#175	NEW    cov: 479 ft: 1048 corp: 21/22Kb lim: 2616 exec/s: 0 rss: 87Mb L: 187/2616 MS: 4 ChangeBinInt-ChangeASCIIInt-ChangeByte-CrossOver-
+#188	REDUCE cov: 479 ft: 1048 corp: 21/22Kb lim: 2616 exec/s: 188 rss: 87Mb L: 30/2616 MS: 3 ChangeBinInt-ChangeBit-EraseBytes-
+#195	NEW    cov: 479 ft: 1056 corp: 22/22Kb lim: 2616 exec/s: 195 rss: 87Mb L: 566/2616 MS: 2 InsertByte-EraseBytes-
+#207	REDUCE cov: 479 ft: 1056 corp: 22/22Kb lim: 2616 exec/s: 207 rss: 88Mb L: 828/2616 MS: 1 CrossOver-
+#248	REDUCE cov: 479 ft: 1056 corp: 22/22Kb lim: 2616 exec/s: 248 rss: 88Mb L: 133/2616 MS: 1 EraseBytes-
+#255	NEW    cov: 480 ft: 1057 corp: 23/22Kb lim: 2616 exec/s: 255 rss: 88Mb L: 187/2616 MS: 2 ShuffleBytes-CrossOver-
+#267	NEW    cov: 483 ft: 1060 corp: 24/22Kb lim: 2616 exec/s: 133 rss: 88Mb L: 263/2616 MS: 2 CMP-CopyPart- DE: "\000\000\000\200"-
+#302	REDUCE cov: 483 ft: 1060 corp: 24/22Kb lim: 2616 exec/s: 151 rss: 88Mb L: 30/2616 MS: 5 PersAutoDict-CMP-CMP-ChangeBinInt-EraseBytes- DE: "=\000"-"\000\000\000\000\000\000\000("-"\177\000\000\000"-
+#303	NEW    cov: 484 ft: 1061 corp: 25/22Kb lim: 2616 exec/s: 151 rss: 88Mb L: 263/2616 MS: 1 CopyPart-
+#306	REDUCE cov: 484 ft: 1061 corp: 25/22Kb lim: 2616 exec/s: 153 rss: 88Mb L: 756/2616 MS: 3 ChangeBit-PersAutoDict-EraseBytes- DE: "\000\000\000\200"-
+#309	REDUCE cov: 484 ft: 1061 corp: 25/22Kb lim: 2616 exec/s: 154 rss: 88Mb L: 562/2616 MS: 3 ChangeBit-CrossOver-EraseBytes-
+#340	NEW    cov: 485 ft: 1062 corp: 26/22Kb lim: 2616 exec/s: 170 rss: 88Mb L: 81/2616 MS: 1 PersAutoDict- DE: "\000\000\000\200"-
+#352	REDUCE cov: 485 ft: 1062 corp: 26/22Kb lim: 2616 exec/s: 117 rss: 88Mb L: 753/2616 MS: 2 InsertRepeatedBytes-EraseBytes-
+#436	REDUCE cov: 485 ft: 1062 corp: 26/22Kb lim: 2616 exec/s: 145 rss: 88Mb L: 883/2616 MS: 4 CrossOver-CopyPart-InsertRepeatedBytes-CrossOver-
+#440	NEW    cov: 486 ft: 1063 corp: 27/22Kb lim: 2616 exec/s: 146 rss: 88Mb L: 108/2616 MS: 4 CopyPart-InsertRepeatedBytes-InsertByte-ChangeBit-
+#512	pulse  cov: 486 ft: 1063 corp: 27/22Kb lim: 2616 exec/s: 128 rss: 88Mb
+#531	REDUCE cov: 486 ft: 1063 corp: 27/22Kb lim: 2616 exec/s: 132 rss: 88Mb L: 551/2616 MS: 1 EraseBytes-
+#533	REDUCE cov: 486 ft: 1063 corp: 27/22Kb lim: 2616 exec/s: 133 rss: 88Mb L: 97/2616 MS: 2 CMP-EraseBytes- DE: "\011\000"-
+#554	REDUCE cov: 486 ft: 1063 corp: 27/22Kb lim: 2616 exec/s: 138 rss: 89Mb L: 103/2616 MS: 1 EraseBytes-
+#573	NEW    cov: 487 ft: 1064 corp: 28/24Kb lim: 2616 exec/s: 143 rss: 89Mb L: 1668/2616 MS: 4 ChangeBinInt-EraseBytes-ChangeBit-CopyPart-
+#592	REDUCE cov: 487 ft: 1064 corp: 28/23Kb lim: 2616 exec/s: 148 rss: 89Mb L: 863/2616 MS: 4 CMP-CopyPart-ChangeASCIIInt-EraseBytes- DE: "\026\246\327B\327f\303\254\276\270\264\034\007\261z\217"-
+#617	REDUCE cov: 487 ft: 1064 corp: 28/23Kb lim: 2616 exec/s: 154 rss: 89Mb L: 23/2616 MS: 5 ShuffleBytes-PersAutoDict-CopyPart-ChangeByte-EraseBytes- DE: "\011\000"-
+#658	REDUCE cov: 487 ft: 1064 corp: 28/23Kb lim: 2616 exec/s: 164 rss: 89Mb L: 2086/2616 MS: 1 EraseBytes-
+#719	REDUCE cov: 487 ft: 1064 corp: 28/23Kb lim: 2616 exec/s: 179 rss: 89Mb L: 248/2616 MS: 1 EraseBytes-
+#781	REDUCE cov: 487 ft: 1064 corp: 28/23Kb lim: 2616 exec/s: 156 rss: 89Mb L: 28/2616 MS: 2 InsertByte-EraseBytes-
+#796	REDUCE cov: 487 ft: 1064 corp: 28/23Kb lim: 2616 exec/s: 159 rss: 89Mb L: 78/2616 MS: 5 InsertByte-ChangeBinInt-CopyPart-EraseBytes-InsertByte-
+#921	REDUCE cov: 487 ft: 1064 corp: 28/23Kb lim: 2616 exec/s: 184 rss: 89Mb L: 336/2616 MS: 5 ChangeByte-InsertRepeatedBytes-ShuffleBytes-ChangeByte-EraseBytes-
+#939	REDUCE cov: 487 ft: 1064 corp: 28/23Kb lim: 2616 exec/s: 187 rss: 89Mb L: 2202/2616 MS: 3 ChangeBit-ShuffleBytes-EraseBytes-
+#987	NEW    cov: 488 ft: 1065 corp: 29/23Kb lim: 2616 exec/s: 197 rss: 89Mb L: 198/2616 MS: 3 ChangeBit-CopyPart-InsertRepeatedBytes-
+#1024	pulse  cov: 488 ft: 1065 corp: 29/23Kb lim: 2616 exec/s: 204 rss: 89Mb
+#1039	REDUCE cov: 488 ft: 1065 corp: 29/22Kb lim: 2616 exec/s: 207 rss: 89Mb L: 145/2616 MS: 2 ShuffleBytes-CrossOver-
+#1075	REDUCE cov: 488 ft: 1065 corp: 29/22Kb lim: 2616 exec/s: 179 rss: 89Mb L: 693/2616 MS: 1 CrossOver-
+#1086	REDUCE cov: 488 ft: 1065 corp: 29/22Kb lim: 2616 exec/s: 181 rss: 89Mb L: 1389/2616 MS: 1 EraseBytes-
+#1102	REDUCE cov: 488 ft: 1065 corp: 29/22Kb lim: 2616 exec/s: 183 rss: 89Mb L: 365/2616 MS: 1 EraseBytes-
+#1138	REDUCE cov: 488 ft: 1076 corp: 30/22Kb lim: 2616 exec/s: 189 rss: 89Mb L: 15/2616 MS: 1 EraseBytes-
+#1199	REDUCE cov: 488 ft: 1076 corp: 30/22Kb lim: 2616 exec/s: 199 rss: 89Mb L: 101/2616 MS: 1 EraseBytes-
+#1317	REDUCE cov: 488 ft: 1076 corp: 30/21Kb lim: 2616 exec/s: 219 rss: 90Mb L: 766/2616 MS: 3 InsertByte-InsertByte-EraseBytes-
+#1327	REDUCE cov: 488 ft: 1076 corp: 30/21Kb lim: 2616 exec/s: 221 rss: 90Mb L: 23/2616 MS: 5 ChangeByte-InsertByte-CrossOver-EraseBytes-EraseBytes-
+#1548	REDUCE cov: 488 ft: 1076 corp: 30/21Kb lim: 2616 exec/s: 221 rss: 90Mb L: 24/2616 MS: 1 EraseBytes-
+#1622	REDUCE cov: 488 ft: 1076 corp: 30/21Kb lim: 2616 exec/s: 202 rss: 90Mb L: 172/2616 MS: 4 ChangeBit-ChangeByte-ChangeBinInt-EraseBytes-
+#1633	REDUCE cov: 488 ft: 1076 corp: 30/21Kb lim: 2616 exec/s: 204 rss: 90Mb L: 23/2616 MS: 1 EraseBytes-
+#1663	REDUCE cov: 488 ft: 1076 corp: 30/21Kb lim: 2616 exec/s: 207 rss: 90Mb L: 1877/2616 MS: 5 ChangeByte-ChangeBit-PersAutoDict-InsertRepeatedBytes-EraseBytes- DE: "\000\000\000\200"-
+#1684	REDUCE cov: 488 ft: 1076 corp: 30/21Kb lim: 2616 exec/s: 210 rss: 90Mb L: 10/2616 MS: 1 EraseBytes-
+#1741	REDUCE cov: 488 ft: 1076 corp: 30/21Kb lim: 2616 exec/s: 217 rss: 90Mb L: 21/2616 MS: 2 CMP-EraseBytes- DE: "\260\333\025\244\324{\000\000"-
+#2038	REDUCE cov: 488 ft: 1076 corp: 30/21Kb lim: 2616 exec/s: 203 rss: 91Mb L: 18/2616 MS: 2 PersAutoDict-EraseBytes- DE: "\011\000"-
+#2048	pulse  cov: 488 ft: 1076 corp: 30/21Kb lim: 2616 exec/s: 204 rss: 91Mb
+#2073	REDUCE cov: 488 ft: 1076 corp: 30/21Kb lim: 2616 exec/s: 207 rss: 91Mb L: 155/2616 MS: 5 ChangeByte-PersAutoDict-InsertByte-CMP-EraseBytes- DE: "\000\000\000\000\000\000\000("-"\006\000"-
+#2117	REDUCE cov: 488 ft: 1076 corp: 30/21Kb lim: 2616 exec/s: 211 rss: 91Mb L: 9/2616 MS: 4 InsertByte-ShuffleBytes-ChangeBinInt-EraseBytes-
+#2149	REDUCE cov: 488 ft: 1076 corp: 30/21Kb lim: 2616 exec/s: 214 rss: 91Mb L: 1347/2616 MS: 2 CopyPart-EraseBytes-
+#2350	REDUCE cov: 488 ft: 1076 corp: 30/21Kb lim: 2616 exec/s: 213 rss: 91Mb L: 166/2616 MS: 1 EraseBytes-
+#2471	REDUCE cov: 488 ft: 1076 corp: 30/21Kb lim: 2616 exec/s: 224 rss: 91Mb L: 1543/2616 MS: 1 EraseBytes-
+#2497	REDUCE cov: 488 ft: 1076 corp: 30/21Kb lim: 2616 exec/s: 227 rss: 91Mb L: 17/2616 MS: 1 EraseBytes-
+#2524	REDUCE cov: 488 ft: 1076 corp: 30/21Kb lim: 2616 exec/s: 229 rss: 92Mb L: 866/2616 MS: 2 ChangeByte-EraseBytes-
+#2637	REDUCE cov: 488 ft: 1076 corp: 30/21Kb lim: 2616 exec/s: 219 rss: 92Mb L: 15/2616 MS: 3 ChangeBit-CMP-EraseBytes- DE: "\000\011"-
+#2640	REDUCE cov: 488 ft: 1076 corp: 30/21Kb lim: 2616 exec/s: 220 rss: 92Mb L: 167/2616 MS: 3 ChangeByte-CrossOver-EraseBytes-
+#2763	REDUCE cov: 488 ft: 1076 corp: 30/21Kb lim: 2616 exec/s: 230 rss: 92Mb L: 80/2616 MS: 3 ShuffleBytes-CrossOver-EraseBytes-
+#2827	REDUCE cov: 488 ft: 1076 corp: 30/21Kb lim: 2616 exec/s: 217 rss: 92Mb L: 14/2616 MS: 4 ChangeASCIIInt-ChangeASCIIInt-InsertByte-EraseBytes-
+#2833	REDUCE cov: 488 ft: 1087 corp: 31/21Kb lim: 2616 exec/s: 217 rss: 92Mb L: 5/2616 MS: 1 EraseBytes-
+#2912	REDUCE cov: 488 ft: 1087 corp: 31/21Kb lim: 2616 exec/s: 224 rss: 92Mb L: 1869/2616 MS: 4 CrossOver-CopyPart-CopyPart-CrossOver-
+#2973	REDUCE cov: 488 ft: 1087 corp: 31/21Kb lim: 2616 exec/s: 228 rss: 92Mb L: 8/2616 MS: 1 EraseBytes-
+#3077	REDUCE cov: 488 ft: 1087 corp: 31/21Kb lim: 2616 exec/s: 219 rss: 92Mb L: 8/2616 MS: 4 ChangeBit-EraseBytes-ChangeBinInt-CMP- DE: "\377\004"-
+#3083	REDUCE cov: 488 ft: 1087 corp: 31/21Kb lim: 2616 exec/s: 220 rss: 92Mb L: 4/2616 MS: 1 EraseBytes-
+#3095	REDUCE cov: 488 ft: 1087 corp: 31/21Kb lim: 2616 exec/s: 221 rss: 92Mb L: 12/2616 MS: 2 InsertByte-EraseBytes-
+#3180	REDUCE cov: 488 ft: 1087 corp: 31/21Kb lim: 2616 exec/s: 227 rss: 92Mb L: 5/2616 MS: 5 ChangeByte-ChangeBit-CrossOver-CopyPart-EraseBytes-
+#3184	REDUCE cov: 488 ft: 1087 corp: 31/21Kb lim: 2616 exec/s: 227 rss: 92Mb L: 78/2616 MS: 4 CrossOver-InsertRepeatedBytes-InsertRepeatedBytes-EraseBytes-
+#3211	REDUCE cov: 488 ft: 1098 corp: 32/21Kb lim: 2616 exec/s: 229 rss: 93Mb L: 3/2616 MS: 2 ChangeBinInt-EraseBytes-
+#3270	REDUCE cov: 488 ft: 1109 corp: 33/21Kb lim: 2616 exec/s: 233 rss: 93Mb L: 2/2616 MS: 4 EraseBytes-CrossOver-ChangeBit-EraseBytes-
+#3277	REDUCE cov: 488 ft: 1109 corp: 33/21Kb lim: 2616 exec/s: 234 rss: 93Mb L: 3/2616 MS: 2 ChangeByte-EraseBytes-
+#3368	REDUCE cov: 488 ft: 1109 corp: 33/21Kb lim: 2616 exec/s: 240 rss: 93Mb L: 537/2616 MS: 1 EraseBytes-
+#3389	REDUCE cov: 488 ft: 1109 corp: 33/21Kb lim: 2616 exec/s: 225 rss: 93Mb L: 2/2616 MS: 1 EraseBytes-
+#3397	REDUCE cov: 488 ft: 1109 corp: 33/21Kb lim: 2616 exec/s: 226 rss: 93Mb L: 2532/2616 MS: 3 ChangeBinInt-PersAutoDict-EraseBytes- DE: "\377\004"-
+#3820	REDUCE cov: 488 ft: 1109 corp: 33/21Kb lim: 2616 exec/s: 238 rss: 94Mb L: 2017/2616 MS: 3 CrossOver-InsertRepeatedBytes-EraseBytes-
+#3856	NEW    cov: 488 ft: 1120 corp: 34/21Kb lim: 2616 exec/s: 241 rss: 94Mb L: 1/2616 MS: 1 EraseBytes-
+#4096	pulse  cov: 488 ft: 1120 corp: 34/21Kb lim: 2616 exec/s: 240 rss: 94Mb
+#4447	REDUCE cov: 488 ft: 1120 corp: 34/20Kb lim: 2616 exec/s: 247 rss: 95Mb L: 243/2616 MS: 1 EraseBytes-
+#4543	REDUCE cov: 488 ft: 1120 corp: 34/20Kb lim: 2616 exec/s: 252 rss: 95Mb L: 1534/2616 MS: 1 EraseBytes-
+#4573	REDUCE cov: 488 ft: 1120 corp: 34/20Kb lim: 2616 exec/s: 254 rss: 95Mb L: 105/2616 MS: 5 ChangeASCIIInt-ShuffleBytes-ShuffleBytes-InsertByte-EraseBytes-
+#4592	REDUCE cov: 488 ft: 1120 corp: 34/20Kb lim: 2616 exec/s: 255 rss: 95Mb L: 217/2616 MS: 4 CopyPart-EraseBytes-ChangeByte-InsertRepeatedBytes-
+#4721	REDUCE cov: 488 ft: 1120 corp: 34/20Kb lim: 2616 exec/s: 262 rss: 95Mb L: 175/2616 MS: 4 ChangeBit-ChangeBit-InsertRepeatedBytes-EraseBytes-
+#4950	REDUCE cov: 488 ft: 1120 corp: 34/20Kb lim: 2616 exec/s: 260 rss: 95Mb L: 1/2616 MS: 4 ChangeBit-ChangeBit-ChangeByte-EraseBytes-
+#5177	REDUCE cov: 488 ft: 1120 corp: 34/20Kb lim: 2616 exec/s: 258 rss: 95Mb L: 77/2616 MS: 2 CMP-EraseBytes- DE: "\013\000\000\000\000\000\000\000"-
+#5192	REDUCE cov: 488 ft: 1120 corp: 34/20Kb lim: 2616 exec/s: 259 rss: 96Mb L: 16/2616 MS: 5 ChangeBinInt-InsertByte-ChangeByte-EraseBytes-InsertByte-
+#5417	REDUCE cov: 488 ft: 1120 corp: 34/20Kb lim: 2616 exec/s: 270 rss: 96Mb L: 169/2616 MS: 5 CMP-EraseBytes-ChangeASCIIInt-ShuffleBytes-CrossOver- DE: "\000\000\000\000\000\000\000\020"-
+#5713	REDUCE cov: 488 ft: 1120 corp: 34/20Kb lim: 2616 exec/s: 272 rss: 96Mb L: 206/2616 MS: 1 EraseBytes-
+#6105	REDUCE cov: 488 ft: 1120 corp: 34/20Kb lim: 2616 exec/s: 277 rss: 97Mb L: 512/2616 MS: 2 ChangeASCIIInt-EraseBytes-
+#6108	REDUCE cov: 488 ft: 1120 corp: 34/20Kb lim: 2616 exec/s: 277 rss: 97Mb L: 77/2616 MS: 3 InsertRepeatedBytes-EraseBytes-EraseBytes-
+#6276	REDUCE cov: 491 ft: 1125 corp: 35/23Kb lim: 2616 exec/s: 285 rss: 97Mb L: 2616/2616 MS: 3 InsertRepeatedBytes-InsertByte-CrossOver-
+#6358	REDUCE cov: 491 ft: 1125 corp: 35/23Kb lim: 2616 exec/s: 276 rss: 97Mb L: 99/2616 MS: 2 InsertByte-EraseBytes-
+#6730	REDUCE cov: 491 ft: 1125 corp: 35/23Kb lim: 2616 exec/s: 280 rss: 98Mb L: 693/2616 MS: 2 InsertByte-EraseBytes-
+#7042	REDUCE cov: 491 ft: 1125 corp: 35/23Kb lim: 2616 exec/s: 293 rss: 98Mb L: 9/2616 MS: 2 ShuffleBytes-EraseBytes-
+#7350	REDUCE cov: 491 ft: 1125 corp: 35/23Kb lim: 2616 exec/s: 294 rss: 98Mb L: 8/2616 MS: 3 CMP-ChangeBit-EraseBytes- DE: "\001\000\000\000\000\000\000\020"-
+#7716	REDUCE cov: 491 ft: 1125 corp: 35/23Kb lim: 2616 exec/s: 296 rss: 98Mb L: 4/2616 MS: 1 EraseBytes-
+#8012	REDUCE cov: 491 ft: 1125 corp: 35/23Kb lim: 2616 exec/s: 308 rss: 99Mb L: 3/2616 MS: 1 EraseBytes-
+#8192	pulse  cov: 491 ft: 1125 corp: 35/23Kb lim: 2616 exec/s: 303 rss: 99Mb
+#8270	REDUCE cov: 491 ft: 1125 corp: 35/23Kb lim: 2616 exec/s: 306 rss: 99Mb L: 858/2616 MS: 3 CMP-CopyPart-EraseBytes- DE: "\000\000\000\017"-
+#9139	REDUCE cov: 491 ft: 1125 corp: 35/23Kb lim: 2616 exec/s: 315 rss: 100Mb L: 169/2616 MS: 4 ChangeByte-CrossOver-InsertByte-EraseBytes-
+#9146	REDUCE cov: 491 ft: 1125 corp: 35/23Kb lim: 2616 exec/s: 315 rss: 100Mb L: 143/2616 MS: 2 InsertRepeatedBytes-EraseBytes-
+#9425	REDUCE cov: 491 ft: 1125 corp: 35/23Kb lim: 2616 exec/s: 314 rss: 101Mb L: 2/2616 MS: 4 ChangeBinInt-ShuffleBytes-ChangeByte-EraseBytes-
+#9785	DONE   cov: 491 ft: 1125 corp: 35/23Kb lim: 2616 exec/s: 315 rss: 101Mb
+###### Recommended dictionary. ######
+"=\000" # Uses: 79
+"\000\000\000\000\000\000\000(" # Uses: 78
+"\000\000\000\200" # Uses: 88
+"\177\000\000\000" # Uses: 96
+"\011\000" # Uses: 78
+"\026\246\327B\327f\303\254\276\270\264\034\007\261z\217" # Uses: 83
+"\260\333\025\244\324{\000\000" # Uses: 47
+"\006\000" # Uses: 53
+"\000\011" # Uses: 59
+"\377\004" # Uses: 36
+"\013\000\000\000\000\000\000\000" # Uses: 37
+"\000\000\000\000\000\000\000\020" # Uses: 34
+"\001\000\000\000\000\000\000\020" # Uses: 8
+"\000\000\000\017" # Uses: 11
+###### End of recommended dictionary. ######
+Done 9785 runs in 31 second(s)
+stat::number_of_executed_units: 9785
+stat::average_exec_per_sec:     315
+stat::new_units_added:          115
+stat::slowest_unit_time_sec:    0
+stat::peak_rss_mb:              101

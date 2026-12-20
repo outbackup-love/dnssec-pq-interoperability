@@ -131,14 +131,20 @@ def parse_mtl_signature(sig, draft='05'):
     }
 
 
-def mtl_path_root(leaf, siblings, leaf_hash, sid):
+def mtl_path_root(leaf, siblings, leaf_hash, sid, rung_left=0):
     h = leaf_hash
-    if len(siblings) == 0:
+    if not siblings:
         return h
+    offset = leaf - rung_left
     for i in range(1, len(siblings) + 1):
-        li = leaf & ~((1 << i) - 1)
-        ri = li + (1 << i) - 1
-        mid = li + (1 << (i - 1))
+        if i == 64:
+            li, ri, mid = 0, (1 << 64) - 1, 1 << 63
+        else:
+            size_i = 1 << i
+            start = rung_left + (offset & ~(size_i - 1))
+            li = start
+            ri = start + size_i - 1
+            mid = start + (size_i >> 1)
         sib = siblings[i - 1]
         data = sid + struct.pack('>QQ', li, ri)
         data += (h + sib) if leaf < mid else (sib + h)
@@ -171,7 +177,8 @@ def make_vector_rrsig(records, rsig, draft='05'):
         p = parse_mtl_signature(rsig['sig'], draft=draft)
         leaf_data = p['sid'] + p['randomizer'] + struct.pack('>Q', p['leaf']) + b'\x00' + msg
         leaf_hash = mod.cshake128(leaf_data, 16, s=b'MTLLEAF')
-        rung_hash = mtl_path_root(p['leaf'], p['siblings'], leaf_hash, p['sid'])
+        rung_hash = mtl_path_root(p['leaf'], p['siblings'], leaf_hash, p['sid'],
+                                  rung_left=p['rung_left'])
         stored = next((r['hash'] for r in p['rungs']
                        if r['left'] == p['rung_left'] and r['right'] == p['rung_right']), None)
         if stored != rung_hash:

@@ -12,8 +12,6 @@ op = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(op)
 
 ZONE = 'nxname.thirteen.sk8scott.love.'
-AUTH = '139.99.222.241'
-VALIDATOR = ('148.113.58.240', 5357)
 
 
 def q(host, port, name, qtype, do=True):
@@ -35,7 +33,13 @@ def decode_name(data, off):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--report')
+    ap.add_argument('--auth', default=os.environ.get('LIVE_AUTH', 'ns-mtl.sk8scott.love'))
+    ap.add_argument('--validator', default=os.environ.get('LIVE_VALIDATOR', '1.1.1.1'))
+    ap.add_argument('--validator-port', type=int,
+                    default=int(os.environ.get('LIVE_VALIDATOR_PORT', '53')))
     args = ap.parse_args()
+    AUTH = args.auth
+    VALIDATOR = (args.validator, args.validator_port)
     lines = []
     checks = 0
 

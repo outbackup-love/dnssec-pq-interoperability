@@ -1,5 +1,5 @@
 {
-  "backups": "/home/kenzie/alg19/backups-20261215-rollover19-cycle",
+  "backups": "<remote-home>/alg19/backups-20261215-rollover19-cycle",
   "canary_complete_cycle": true,
   "description": "Public rollover19.sk8scott.love KSK rollover S1-S5",
   "failures": 0,

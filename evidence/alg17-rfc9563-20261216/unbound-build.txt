@@ -11,7 +11,7 @@ Lab OpenSSL source tarball:
 88224ea8adb1e1802465e2c9095decc7ab8b44b55b9bcf734745bfc2acfa4cd2  openssl-4.0.4.tar.gz
 
 Configure command:
-./Configure --prefix=/home/kenzie/alg17-lab/openssl --libdir=lib no-docs no-tests
+./Configure --prefix=<remote-home>/alg17-lab/openssl --libdir=lib no-docs no-tests
 
 Lab OpenSSL version:
 OpenSSL 4.0.4 1 Dec 2026 (Library: OpenSSL 4.0.4 1 Dec 2026)
@@ -21,20 +21,20 @@ SM3(stdin)= becbbfaae6548b8bf0cfcad5a27183cd1be6093b1cceccc303d9c61d0a645268
 SM2 genpkey: ok
 
 Unbound patches applied (base: mtl-mode-unbound 15e5744 + alg19 patches):
-ece53b4b59d72a6e46382b1e78c78c49f5d867c5c9d43cc1e61adeda1d605c01  /home/kenzie/alg23-lab/alg23-unbound-gost.patch
-3445d43c39957e6b440bf10ca1f5e1630672f3a04916f7e07686e0b0cee6e0a5  /home/kenzie/alg17-lab/alg17-unbound-sm2.patch
+ece53b4b59d72a6e46382b1e78c78c49f5d867c5c9d43cc1e61adeda1d605c01  <remote-home>/alg23-lab/alg23-unbound-gost.patch
+3445d43c39957e6b440bf10ca1f5e1630672f3a04916f7e07686e0b0cee6e0a5  <remote-home>/alg17-lab/alg17-unbound-sm2.patch
 
 Unbound configure command:
-./configure --prefix=/home/kenzie/alg17-lab/unbound-install --with-ssl=/home/kenzie/alg17-lab/openssl --enable-pqc-algo-ml-dsa --enable-pqc-algo-mtl-mode CPPFLAGS=-I/home/kenzie/alg19/local/include LDFLAGS=-L/home/kenzie/alg19/local/lib64 -L/home/kenzie/alg19/src/MTL/src/.libs -Wl,-rpath,/home/kenzie/alg17-lab/openssl/lib -Wl,-rpath,/home/kenzie/alg19/local/lib64 -Wl,-rpath,/home/kenzie/alg19/src/MTL/src/.libs
+./configure --prefix=<remote-home>/alg17-lab/unbound-install --with-ssl=<remote-home>/alg17-lab/openssl --enable-pqc-algo-ml-dsa --enable-pqc-algo-mtl-mode CPPFLAGS=-I<remote-home>/alg19/local/include LDFLAGS=-L<remote-home>/alg19/local/lib64 -L<remote-home>/alg19/src/MTL/src/.libs -Wl,-rpath,<remote-home>/alg17-lab/openssl/lib -Wl,-rpath,<remote-home>/alg19/local/lib64 -Wl,-rpath,<remote-home>/alg19/src/MTL/src/.libs
 
 Unbound linked OpenSSL:
-	libssl.so.4 => /home/kenzie/alg17-lab/openssl/lib/libssl.so.4 (0x00007f2c26573000)
-	libcrypto.so.4 => /home/kenzie/alg17-lab/openssl/lib/libcrypto.so.4 (0x00007f2c25800000)
+	libssl.so.4 => <remote-home>/alg17-lab/openssl/lib/libssl.so.4 (0x00007f2c26573000)
+	libcrypto.so.4 => <remote-home>/alg17-lab/openssl/lib/libcrypto.so.4 (0x00007f2c25800000)
 
 gostprov module used for algorithm 23:
--rwxr-xr-x. 1 kenzie kenzie 3167544 Dec 16 18:25 /home/kenzie/alg23-lab/install/lib64/ossl-modules/gostprov.so
-OPENSSL_MODULES=/home/kenzie/alg23-lab/install/lib64/ossl-modules
-OPENSSL_CONF=/home/kenzie/alg23-lab/openssl-sha1-only.cnf (algorithm 7 SHA-1 property for Fedora-style builds)
+-rwxr-xr-x. 1 lab-host lab-host 3167544 Dec 16 18:25 <remote-home>/alg23-lab/install/lib64/ossl-modules/gostprov.so
+OPENSSL_MODULES=<remote-home>/alg23-lab/install/lib64/ossl-modules
+OPENSSL_CONF=<remote-home>/alg23-lab/openssl-sha1-only.cnf (algorithm 7 SHA-1 property for Fedora-style builds)
 
 Validation command:
-OPENSSL_MODULES=/home/kenzie/alg23-lab/install/lib64/ossl-modules OPENSSL_CONF=/home/kenzie/alg23-lab/openssl-sha1-only.cnf python3 tools/validate-fixtures.py --fixtures fixtures/algorithms --nsd /opt/alg19/bin/nsd --unbound /home/kenzie/alg17-lab/unbound-src-v4/.libs/unbound --work-dir /home/kenzie/alg17-lab/so-run --report fixtures/algorithms/validation-report.json
+OPENSSL_MODULES=<remote-home>/alg23-lab/install/lib64/ossl-modules OPENSSL_CONF=<remote-home>/alg23-lab/openssl-sha1-only.cnf python3 tools/validate-fixtures.py --fixtures fixtures/algorithms --nsd /opt/alg19/bin/nsd --unbound <remote-home>/alg17-lab/unbound-src-v4/.libs/unbound --work-dir <remote-home>/alg17-lab/so-run --report fixtures/algorithms/validation-report.json

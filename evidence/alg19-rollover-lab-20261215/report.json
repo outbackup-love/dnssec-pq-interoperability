@@ -11,12 +11,12 @@
     "expiration": "20261215044110",
     "inception": "20261215023910",
     "keys": {
-      "k1": "valkyrie/credentials/alg19-rollover-lab/k1.pem",
-      "k2": "valkyrie/credentials/alg19-rollover-lab/k2.pem",
-      "parent_ksk": "valkyrie/credentials/alg19-rollover-lab/parent-ksk.pem",
-      "parent_zsk": "valkyrie/credentials/alg19-rollover-lab/parent-zsk.pem",
-      "z1": "valkyrie/credentials/alg19-rollover-lab/z1.pem",
-      "z2": "valkyrie/credentials/alg19-rollover-lab/z2.pem"
+      "k1": "<credentials>/alg19-rollover-lab/k1.pem",
+      "k2": "<credentials>/alg19-rollover-lab/k2.pem",
+      "parent_ksk": "<credentials>/alg19-rollover-lab/parent-ksk.pem",
+      "parent_zsk": "<credentials>/alg19-rollover-lab/parent-zsk.pem",
+      "z1": "<credentials>/alg19-rollover-lab/z1.pem",
+      "z2": "<credentials>/alg19-rollover-lab/z2.pem"
     },
     "parent_zone": "polkadot.",
     "stages": [

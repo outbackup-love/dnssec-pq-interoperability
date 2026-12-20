@@ -8,11 +8,11 @@ A Git tag is a Git ref. The GitHub Releases sidebar reads GitHub Release objects
 
 | Place | Value | Example |
 |---|---|---|
-| `VERSION` | plain version without a `v` prefix | `0.3.20` |
-| README heading | `# DNSSEC toolkit x.y.z` | `# DNSSEC toolkit 0.3.20` |
+| `VERSION` | plain version without a `v` prefix | `0.3.23` |
+| README heading | `# DNSSEC toolkit x.y.z` | `# DNSSEC toolkit 0.3.23` |
 | Versioned docs | status line and release table | `docs/MTL-DRAFT-07.md` |
-| Git tag | `vX.Y.Z` at the release commit | `v0.3.20` |
-| GitHub Release | same tag and a `vX.Y.Z: summary` title | `v0.3.20: ...` |
+| Git tag | `vX.Y.Z` at the release commit | `v0.3.23` |
+| GitHub Release | same tag and a `vX.Y.Z: summary` title | `v0.3.23: ...` |
 
 The latest GitHub Release tag, `VERSION` and the README heading name the same version.
 

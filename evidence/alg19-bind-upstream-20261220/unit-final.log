@@ -1,0 +1,131 @@
+ninja: Entering directory `<workdir>/build-main'
+ninja: no work to do.
+  1/124 dns+cmocka - bind:acl                     OK               0.17s
+  2/124 dns+cmocka - bind:byaddr                  OK               0.16s
+  3/124 dns+cmocka - bind:compress                OK               0.16s
+  4/124 dns+cmocka - bind:dbdiff                  OK               0.15s
+  5/124 dns+cmocka - bind:dbversion               OK               0.15s
+  6/124 dns+cmocka - bind:diff                    OK               0.14s
+  7/124 dns+cmocka - bind:dns64                   OK               0.13s
+  8/124 dns+cmocka - bind:dnssecsignstats         OK               0.12s
+  9/124 dns+cmocka - bind:dsdigest                OK               0.12s
+ 10/124 dns+cmocka - bind:ede                     OK               0.11s
+ 11/124 dns+cmocka - bind:kasp                    OK               0.10s
+ 12/124 dns+cmocka - bind:message                 OK               0.04s
+ 13/124 dns+cmocka - bind:dbiterator              OK               0.25s
+ 14/124 dns+cmocka - bind:dnssec                  OK               0.24s
+ 15/124 dns+cmocka - bind:mtl_batch               OK               0.12s
+ 16/124 dns+cmocka - bind:nsec3                   OK               0.10s
+ 17/124 dns+cmocka - bind:nsec3param              OK               0.10s
+ 18/124 dns+cmocka - bind:rdataset                OK               0.05s
+ 19/124 dns+cmocka - bind:rdata                   OK               0.07s
+ 20/124 dns+cmocka - bind:private                 OK               0.12s
+ 21/124 dns+cmocka - bind:nametree                OK               0.16s
+ 22/124 dns+cmocka - bind:qp                      OK               0.11s
+ 23/124 dns+cmocka - bind:rdatasetstats           OK               0.07s
+ 24/124 dns+cmocka - bind:resconf                 OK               0.08s
+ 25/124 dns+cmocka - bind:rsa                     OK               0.07s
+ 26/124 dns+cmocka - bind:master                  OK               0.26s
+ 27/124 dns+cmocka - bind:secalg                  OK               0.08s
+ 28/124 dns+cmocka - bind:time                    OK               0.07s
+ 29/124 dns+cmocka - bind:ncache                  OK               0.22s
+ 30/124 dns+cmocka - bind:transport               OK               0.08s
+ 31/124 dns+cmocka - bind:sigs                    OK               0.11s
+ 32/124 dns+cmocka - bind:skr                     OK               0.12s
+ 33/124 dns+cmocka - bind:keytable                OK               0.35s
+ 34/124 dns+cmocka - bind:tsig                    OK               0.11s
+ 35/124 dns+cmocka - bind:vecheader               OK               0.08s
+ 36/124 dns+cmocka - bind:viewname                OK               0.10s
+ 37/124 dns+cmocka - bind:journal                 OK               0.43s
+ 38/124 dns+cmocka - bind:badcache                OK               0.53s
+ 39/124 isc+cmocka - bind:ascii                   OK               0.07s
+ 40/124 dns+cmocka - bind:zoneverify              OK               0.11s
+ 41/124 isc+cmocka - bind:buffer                  OK               0.07s
+ 42/124 isc+cmocka - bind:counter                 OK               0.07s
+ 43/124 dns+cmocka - bind:dst                     OK               0.51s
+ 44/124 dns+cmocka - bind:update                  OK               0.19s
+ 45/124 isc+cmocka - bind:crypto                  OK               0.08s
+ 46/124 isc+cmocka - bind:dnsstream_utils         OK               0.08s
+ 47/124 isc+cmocka - bind:errno                   OK               0.08s
+ 48/124 isc+cmocka - bind:file                    OK               0.08s
+ 49/124 isc+cmocka - bind:async                   OK               0.16s
+ 50/124 isc+cmocka - bind:hash                    OK               0.08s
+ 51/124 isc+cmocka - bind:heap                    OK               0.10s
+ 52/124 isc+cmocka - bind:hmac                    OK               0.11s
+ 53/124 dns+cmocka - bind:zonefile                OK               0.30s
+ 54/124 dns+cmocka - bind:keymgr                  OK               0.63s
+ 55/124 isc+cmocka - bind:lex                     OK               0.12s
+ 56/124 dns+cmocka - bind:zonemgr                 OK               0.32s
+ 57/124 dns+cmocka - bind:mtl                     OK               0.62s
+ 58/124 isc+cmocka - bind:netaddr                 OK               0.08s
+ 59/124 isc+cmocka - bind:parse                   OK               0.08s
+ 60/124 isc+cmocka - bind:proxyheader             OK               0.08s
+ 61/124 isc+cmocka - bind:job                     OK               0.22s
+ 62/124 isc+cmocka - bind:radix                   OK               0.05s
+ 63/124 isc+cmocka - bind:result                  OK               0.02s
+ 64/124 isc+cmocka - bind:safe                    OK               0.02s
+ 65/124 isc+cmocka - bind:siphash                 OK               0.04s
+ 66/124 isc+cmocka - bind:quota                   OK               0.16s
+ 67/124 isc+cmocka - bind:sockaddr                OK               0.04s
+ 68/124 isc+cmocka - bind:md                      OK               0.32s
+ 69/124 isc+cmocka - bind:loop                    OK               0.39s
+ 70/124 dns+cmocka - bind:resolver                OK               0.71s
+ 71/124 isc+cmocka - bind:string                  OK               0.07s
+ 72/124 dns+cmocka - bind:zt                      OK               0.64s
+ 73/124 isc+cmocka - bind:stats                   OK               0.17s
+ 74/124 isc+cmocka - bind:symtab                  OK               0.21s
+ 75/124 dns+cmocka - bind:qpzone                  OK               1.02s
+ 76/124 isc+cmocka - bind:time                    OK               1.06s
+ 77/124 isc+cmocka - bind:ratelimiter             OK               1.62s
+ 78/124 isc+cmocka - bind:url                     OK               0.11s
+ 79/124 dns+cmocka - bind:name                    OK               2.40s
+ 80/124 isc+cmocka - bind:utf8                    OK               0.10s
+ 81/124 isc+cmocka - bind:mutex                   OK               2.02s
+ 82/124 isccfg+cmocka - bind:duration             OK               0.07s
+ 83/124 isc+cmocka - bind:work                    OK               0.22s
+ 84/124 isccfg+cmocka - bind:grammar              OK               0.08s
+ 85/124 isccfg+cmocka - bind:kaspconf             OK               0.07s
+ 86/124 isc+cmocka - bind:spinlock                OK               1.97s
+ 87/124 isc+cmocka - bind:proxyudp                OK               2.21s
+ 88/124 isccfg+cmocka - bind:parser               OK               0.15s
+ 89/124 ns+cmocka - bind:plugin                   OK               0.06s
+ 90/124 isc+cmocka - bind:regex                   OK               2.26s
+ 91/124 ns+cmocka - bind:notify                   OK               0.18s
+ 92/124 fuzz - bind:fuzz_dns_message_checksig     OK               0.06s
+ 93/124 fuzz - bind:fuzz_dns_master_load          OK               0.10s
+ 94/124 ns+cmocka - bind:interfacemgr             OK               0.27s
+ 95/124 fuzz - bind:fuzz_dns_mtl                  OK               0.07s
+ 96/124 fuzz - bind:fuzz_dns_name_fromtext_target OK               0.09s
+ 97/124 fuzz - bind:fuzz_dns_name_fromwire        OK               0.11s
+ 98/124 fuzz - bind:fuzz_dns_qpkey_name           OK               0.07s
+ 99/124 fuzz - bind:fuzz_dns_rdata_fromtext       OK               0.07s
+100/124 fuzz - bind:fuzz_dns_rdata_fromwire_text  OK               0.09s
+101/124 fuzz - bind:fuzz_isc_lex_getmastertoken   OK               0.09s
+102/124 fuzz - bind:fuzz_isc_lex_gettoken         OK               0.06s
+103/124 fuzz - bind:fuzz_dns_qp                   OK               0.35s
+104/124 isc+cmocka - bind:tcp                     OK               2.56s
+105/124 isc+cmocka - bind:tcpdns                  OK               2.61s
+106/124 ns+cmocka - bind:query                    OK               0.88s
+107/124 fuzz - bind:fuzz_dns_message_parse        OK               0.80s
+108/124 isc+cmocka - bind:tlsdns                  OK               3.41s
+109/124 isc+cmocka+flaky - bind:proxystream       OK               4.17s
+110/124 isc+cmocka - bind:udp                     OK               2.83s
+111/124 isc+cmocka - bind:hashmap                 OK               4.79s
+112/124 isc+cmocka - bind:tls                     OK               4.14s
+113/124 isc+cmocka - bind:ht                      OK               4.97s
+114/124 dns+cmocka - bind:deleg                   OK               6.96s
+115/124 dns+cmocka - bind:db                      OK               7.20s
+116/124 isc+cmocka - bind:histo                   OK              13.75s
+117/124 isc+cmocka - bind:timer                   OK              15.94s
+118/124 dns+cmocka - bind:unreachcache            OK              19.21s
+119/124 isccc+cmocka - bind:checkdup              OK              17.25s
+120/124 isc+cmocka - bind:rwlock                  OK              20.04s
+121/124 dns+cmocka - bind:dispatch                OK              21.23s
+122/124 dns+cmocka - bind:qpmulti                 OK              25.47s
+123/124 dns+cmocka+flaky - bind:qpdb              OK              27.21s
+124/124 isc+cmocka - bind:mem                     OK              30.54s
+
+Ok:                124
+Fail:              0
+
+Full log written to <workdir>/build-main/meson-logs/testlog.txt

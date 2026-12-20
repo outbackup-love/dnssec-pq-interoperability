@@ -1,5 +1,5 @@
 # OpenSSL GOST provider cross-check (algorithm 23, RFC 9558)
-# Host: kenzie; date UTC: 2026-12-16T07:21:29Z
+# Host: lab-host; date UTC: 2026-12-16T07:21:29Z
 
 == openssl version ==
 OpenSSL 4.0.4 1 Dec 2026 (Library: OpenSSL 4.0.4 1 Dec 2026)

@@ -2,14 +2,26 @@
 
 Used by Assay and Chain-ganger for algorithms 18 and 19.  cSHAKE128 is
 implemented from SP 800-185; ML-DSA-44 verification is delegated to OpenSSL.
+
 MTL draft 05 is the default and starts the RRSIG signature with the 0x01
 MTL-Type octet.  Draft 07 omits that octet and starts with the condensed
-signature Flags field.
+signature Flags field.  A verifier cache is keyed by SID and public key and
+retains every authenticated signed ladder by exact tail hash, matching the
+BIND draft 07 implementation.  Condensed signatures can therefore reuse any
+compatible retained ladder, and repeated full signatures reuse an exact
+authenticated tail.  Rung proofs use offsets relative to rung_left, so an
+unaligned perfect-binary rung such as (1, 2) is accepted.
 """
 import hashlib
 import os
 import struct
 import subprocess
+
+MLDSA44_PUBLIC_KEY_SIZE = 1312
+MLDSA44_SIGNATURE_SIZE = 2420
+MTL_CONDENSED_BASE_SIZE = 76
+MTL_LADDER_BASE_SIZE = 36
+MTL_MAX_SIBLINGS = 64
 
 # ---------- Keccak / cSHAKE128 (SP 800-185) ----------
 MASK = (1 << 64) - 1
@@ -94,6 +106,12 @@ def der_len(n):
 
 
 def mldsa_verify(msg, pub, sig, workdir):
+    if len(pub) != MLDSA44_PUBLIC_KEY_SIZE:
+        return False, (f'ML-DSA-44 public key length {len(pub)} '
+                       f'(must be {MLDSA44_PUBLIC_KEY_SIZE})')
+    if len(sig) != MLDSA44_SIGNATURE_SIZE:
+        return False, (f'ML-DSA-44 signature length {len(sig)} '
+                       f'(must be {MLDSA44_SIGNATURE_SIZE})')
     oid = bytes.fromhex('0609608648016503040311')  # id-ml-dsa-44
     algid = bytes.fromhex('300b') + oid
     bitstr = b'\x03' + der_len(len(pub) + 1) + b'\x00' + pub
@@ -114,110 +132,218 @@ def mldsa_verify(msg, pub, sig, workdir):
     return p.returncode == 0, p.stdout.strip() + p.stderr.strip()
 
 
+def _parse_signature(sig, draft):
+    if draft not in ('05', '07'):
+        return None, f'unsupported MTL draft {draft}'
+    if draft == '05':
+        if not sig or sig[0] != 1:
+            return None, 'not full (0x01)'
+        body = sig[1:]
+    else:
+        if not sig:
+            return None, 'empty signature'
+        body = sig
+    if len(body) < MTL_CONDENSED_BASE_SIZE:
+        return None, 'signature too short'
+    flags = struct.unpack('>H', body[0:2])[0]
+    if flags != 0:
+        return None, 'condensed flags not zero'
+    sid = body[2:34]
+    randomizer = body[34:50]
+    leaf, rung_left, rung_right, sibs = struct.unpack('>QQQH', body[50:76])
+    if sibs > MTL_MAX_SIBLINGS:
+        return None, 'sibling hash count too large'
+    if sibs == MTL_MAX_SIBLINGS:
+        if rung_left != 0 or rung_right != (1 << 64) - 1:
+            return None, 'rung size does not match sibling count'
+    else:
+        expected_size = 1 << sibs
+        if rung_right < rung_left or (rung_right - rung_left + 1) != expected_size:
+            return None, 'rung size does not match sibling count'
+    if not (rung_left <= leaf <= rung_right):
+        return None, 'rung does not contain leaf index'
+    condensed_len = MTL_CONDENSED_BASE_SIZE + 16 * sibs
+    if len(body) < condensed_len:
+        return None, 'truncated condensed signature'
+    siblings = [body[MTL_CONDENSED_BASE_SIZE + 16 * i:
+                     MTL_CONDENSED_BASE_SIZE + 16 * (i + 1)]
+                for i in range(sibs)]
+    return {
+        'flags': flags, 'sid': sid, 'randomizer': randomizer, 'leaf': leaf,
+        'rung_left': rung_left, 'rung_right': rung_right, 'sibs': sibs,
+        'siblings': siblings, 'condensed': body[:condensed_len],
+        'tail': body[condensed_len:],
+    }, None
+
+
 def _parse_signed_ladder(data, expected_sid):
-    if len(data) < 38:
+    if len(data) < MTL_LADDER_BASE_SIZE + 4:
         return None, 'signature too short for ladder'
-    lflags, lsid = struct.unpack('>H', data[0:2])[0], data[2:34]
+    lflags = struct.unpack('>H', data[0:2])[0]
+    lsid = data[2:34]
     if lflags != 0 or lsid != expected_sid:
         return None, 'ladder flags/SID mismatch'
     rcount = struct.unpack('>H', data[34:36])[0]
     if rcount == 0:
         return None, 'empty ladder'
-    roff = 36
+    roff = MTL_LADDER_BASE_SIZE
     if len(data) < roff + 32 * rcount + 4:
         return None, 'truncated ladder'
     rungs = {}
+    prev_right = None
     for _ in range(rcount):
         l, r = struct.unpack('>QQ', data[roff:roff + 16])
         if l > r:
             return None, 'ladder rung indexes reversed'
+        if prev_right is not None and l <= prev_right:
+            return None, 'ladder rungs overlap or are out of order'
+        prev_right = r
         rungs[(l, r)] = data[roff + 16:roff + 32]
         roff += 32
     signed_ladder = data[:roff]
     siglen = struct.unpack('>I', data[roff:roff + 4])[0]
-    if siglen != 2420:
+    if siglen != MLDSA44_SIGNATURE_SIZE:
         return None, 'inner signature length is not 2420'
     if roff + 4 + siglen != len(data):
         return None, 'trailing bytes or truncated inner signature'
     inner_sig = data[roff + 4:roff + 4 + siglen]
-    return {'signed_ladder': signed_ladder, 'rungs': rungs, 'inner_sig': inner_sig}, None
+    return {
+        'signed_ladder': signed_ladder, 'rungs': rungs, 'inner_sig': inner_sig,
+        'tail': data, 'tailhash': hashlib.sha256(data).digest(),
+    }, None
+
+
+def _cache_bucket(ladder_cache, sid, pubkey, create=False):
+    if ladder_cache is None:
+        return None
+    key = (sid, pubkey)
+    bucket = ladder_cache.get(key)
+    if bucket is None and create:
+        bucket = {}
+        ladder_cache[key] = bucket
+    return bucket
+
+
+def _store_ladder(ladder_cache, sid, pubkey, ladder):
+    bucket = _cache_bucket(ladder_cache, sid, pubkey, create=True)
+    if bucket is not None:
+        bucket[ladder['tailhash']] = ladder
+
+
+def _proof_root(parsed, msg, rung_left, rung_right):
+    leaf = parsed['leaf']
+    if not (rung_left <= leaf <= rung_right):
+        return None
+    sid = parsed['sid']
+    leaf_data = sid + parsed['randomizer'] + struct.pack('>Q', leaf) + b'\x00' + msg
+    h = cshake128(leaf_data, 16, s=b'MTLLEAF')
+    li = ri = leaf
+    offset = leaf - rung_left
+    for k in range(1, parsed['sibs'] + 1):
+        sib = parsed['siblings'][k - 1]
+        if k == MTL_MAX_SIBLINGS:
+            li = 0
+            ri = (1 << 64) - 1
+            mid = 1 << 63
+        else:
+            size_k = 1 << k
+            start = rung_left + (offset & ~(size_k - 1))
+            li = start
+            ri = start + size_k - 1
+            mid = start + (size_k >> 1)
+        data = sid + struct.pack('>QQ', li, ri)
+        data += (h + sib) if leaf < mid else (sib + h)
+        h = cshake128(data, 16, s=b'MTLINT')
+    if (li, ri) != (rung_left, rung_right):
+        return None
+    return h
+
+
+def mtl_preverify(sig, pubkey, workdir, draft='07', ladder_cache=None):
+    """Authenticate the signed ladder in a full signature and retain it.
+
+    This is the pre-scan pass used before per-RRset verification so condensed
+    signatures are independent of RRSIG order.  The cache is keyed by SID and
+    public key and every authenticated tail is retained.
+    """
+    parsed, err = _parse_signature(sig, draft)
+    if err:
+        return False, err
+    if not parsed['tail']:
+        return False, 'condensed signature has no signed ladder'
+    ladder, err = _parse_signed_ladder(parsed['tail'], parsed['sid'])
+    if err:
+        return False, err
+    bucket = _cache_bucket(ladder_cache, parsed['sid'], pubkey)
+    if bucket is not None and ladder['tailhash'] in bucket:
+        return True, 'cached signed ladder for SID ' + parsed['sid'].hex()
+    ok, out = mldsa_verify(ladder['signed_ladder'], pubkey, ladder['inner_sig'], workdir)
+    if ok:
+        _store_ladder(ladder_cache, parsed['sid'], pubkey, ladder)
+    return ok, out
 
 
 def mtl_verify(msg, sig, pubkey, workdir, draft='05', ladder_cache=None):
-    if draft not in ('05', '07'):
-        return False, False, f'unsupported MTL draft {draft}'
-    if draft == '05':
-        if not sig or sig[0] != 1:
-            return False, False, 'not full (0x01)'
-        b = sig[1:]
-    else:
-        if not sig:
-            return False, False, 'empty signature'
-        b = sig
-    if len(b) < 76:
-        return False, False, 'signature too short'
-    flags, sid = struct.unpack('>H', b[0:2])[0], b[2:34]
-    if flags != 0:
-        return False, False, 'condensed flags not zero'
-    randomizer = b[34:50]
-    leaf = struct.unpack('>Q', b[50:58])[0]
-    rung_left = struct.unpack('>Q', b[58:66])[0]
-    rung_right = struct.unpack('>Q', b[66:74])[0]
-    sibs = struct.unpack('>H', b[74:76])[0]
-    if sibs > 64:
-        return False, False, 'sibling hash count too large'
-    expected_size = 1 << sibs
-    if rung_right < rung_left or (rung_right - rung_left + 1) != expected_size:
-        return False, False, 'rung size does not match sibling count'
-    if (leaf & ~(expected_size - 1)) != rung_left:
-        return False, False, 'rung left index does not contain leaf'
-    condensed_len = 76 + 16 * sibs
-    if len(b) < condensed_len:
-        return False, False, 'truncated condensed signature'
-    siblings = [b[76 + 16 * i:76 + 16 * (i + 1)] for i in range(sibs)]
-    tail = b[condensed_len:]
-    cache_key = (sid, pubkey)
-    if tail:
-        ladder, err = _parse_signed_ladder(tail, sid)
+    parsed, err = _parse_signature(sig, draft)
+    if err:
+        return False, False, err
+    sid = parsed['sid']
+    rung_left = parsed['rung_left']
+    rung_right = parsed['rung_right']
+    rung = (rung_left, rung_right)
+    if parsed['tail']:
+        ladder, err = _parse_signed_ladder(parsed['tail'], sid)
         if err:
             return False, False, err
-        reused = False
-    else:
-        if draft == '05':
-            return False, False, 'signature too short for ladder'
-        ladder = ladder_cache.get(cache_key) if ladder_cache is not None else None
-        if ladder is None:
-            return False, False, 'condensed signature has no signed ladder'
-        reused = True
-    rungs = ladder['rungs']
-    signed_ladder = ladder['signed_ladder']
-    inner_sig = ladder['inner_sig']
+        root = _proof_root(parsed, msg, rung_left, rung_right)
+        if root is None or root != ladder['rungs'].get(rung):
+            return False, False, 'Merkle path mismatch'
+        bucket = _cache_bucket(ladder_cache, sid, pubkey)
+        if bucket is not None and ladder['tailhash'] in bucket:
+            return True, True, 'signed ladder reused for SID ' + sid.hex()
+        ok, out = mldsa_verify(ladder['signed_ladder'], pubkey, ladder['inner_sig'], workdir)
+        if ok:
+            _store_ladder(ladder_cache, sid, pubkey, ladder)
+        return True, ok, out
+    if draft == '05':
+        return False, False, 'signature too short for ladder'
+    bucket = _cache_bucket(ladder_cache, sid, pubkey)
+    if not bucket:
+        return False, False, 'condensed signature has no signed ladder'
+    for ladder in bucket.values():
+        if rung not in ladder['rungs']:
+            continue
+        root = _proof_root(parsed, msg, rung_left, rung_right)
+        if root is not None and root == ladder['rungs'][rung]:
+            return True, True, 'signed ladder reused for SID ' + sid.hex()
+    return False, False, 'no signed ladder matches condensed signature'
 
-    leaf_data = sid + randomizer + struct.pack('>Q', leaf) + b'\x00' + msg
-    h = cshake128(leaf_data, 16, s=b'MTLLEAF')
-    matched = False
-    if sibs == 0:
-        if (leaf, leaf) != (rung_left, rung_right):
-            return False, False, 'zero-sibling path has wrong rung'
-        matched = h == rungs.get((rung_left, rung_right))
-    else:
-        for i in range(1, sibs + 1):
-            li = leaf & ~((1 << i) - 1)
-            ri = li + (1 << i) - 1
-            mid = li + (1 << (i - 1))
-            sib = siblings[i - 1]
-            data = sid + struct.pack('>QQ', li, ri)
-            data += (h + sib) if leaf < mid else (sib + h)
-            h = cshake128(data, 16, s=b'MTLINT')
-            if i == sibs:
-                if (li, ri) != (rung_left, rung_right):
-                    return False, False, 'path did not end at target rung'
-                matched = (h == rungs.get((rung_left, rung_right)))
-    if not matched:
-        return False, False, 'Merkle path mismatch'
-    if reused:
-        return matched, True, 'signed ladder reused for SID ' + sid.hex()
-    ok, out = mldsa_verify(signed_ladder, pubkey, inner_sig, workdir)
-    if ok and ladder_cache is not None:
-        ladder_cache[cache_key] = ladder
-    return matched, ok, out
+
+def mtl_expand(sig, msg, pubkey, workdir, draft='07', ladder_cache=None):
+    """Expand a verified condensed draft 07 signature to full form.
+
+    The retained ladder must belong to the same SID and public key and its
+    Merkle proof must match this message and rung.  A full signature is
+    verified before being returned.  Returns (full_signature, message).
+    """
+    parsed, err = _parse_signature(sig, draft)
+    if err:
+        return None, err
+    if parsed['tail']:
+        path_ok, sig_ok, out = mtl_verify(msg, sig, pubkey, workdir,
+                                          draft=draft, ladder_cache=ladder_cache)
+        return (sig if path_ok and sig_ok else None), out
+    if draft == '05':
+        return None, 'signature too short for ladder'
+    bucket = _cache_bucket(ladder_cache, parsed['sid'], pubkey)
+    if not bucket:
+        return None, 'condensed signature has no signed ladder'
+    rung = (parsed['rung_left'], parsed['rung_right'])
+    for ladder in bucket.values():
+        if rung not in ladder['rungs']:
+            continue
+        root = _proof_root(parsed, msg, rung[0], rung[1])
+        if root is not None and root == ladder['rungs'][rung]:
+            return parsed['condensed'] + ladder['tail'], (
+                'signed ladder reused for SID ' + parsed['sid'].hex())
+    return None, 'no signed ladder matches condensed signature'

@@ -246,9 +246,9 @@ The report prints a summary line; open the Markdown or JSON for sections. Add `-
 Compare a record inventory against every delegated nameserver and check an explicit SSHFP owner:
 
 ```sh
-python3 Operator-Report outbackup.love \
-  --inventory /home/drives/NomCertAlles/records/zone-expected.json \
-  --sshfp-owner kenzie.outbackup.love \
+python3 Operator-Report example.love \
+  --inventory ./work/expected.json \
+  --sshfp-owner host.example \
   --work-dir ./work/report \
   --out-json ./work/report/report.json --out-md ./work/report/report.md
 ```

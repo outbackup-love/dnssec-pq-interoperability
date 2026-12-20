@@ -1,12 +1,12 @@
 {
   "active_ds": "DS1 (K1 tag 12597, digest type 2)",
   "backups": {
-    "kenzie": "/home/kenzie/alg19/backups-20261215-rollover19/",
+    "lab-host": "<remote-home>/alg19/backups-20261215-rollover19/",
     "porkbun_after": "porkbun-records-after.json",
     "porkbun_before": "porkbun-records-before.json"
   },
-  "child_auth": "Kenzie patched NSD 4.10.1, port 53",
-  "credential_path": "valkyrie/credentials/alg19-public-rollover/",
+  "child_auth": "lab host patched NSD 4.10.1, port 53",
+  "credential_path": "<credentials>/alg19-public-rollover/",
   "description": "Public baseline S0 for rollover19.sk8scott.love algorithm-19 KSK rollover",
   "keys": {
     "k1_ksk": {
@@ -39,7 +39,7 @@
     "cccp19_patched_unbound": "SERVFAIL (expected corrupted RRSIG control)",
     "cloudflare_1.1.1.1": "NOERROR no ad, EDE 1 Unsupported DNSKEY Algorithm",
     "google_8.8.8.8": "NOERROR no ad",
-    "patched_unbound_100.104.97.15_5357": "NOERROR ad for www A, DNSKEY and DS",
+    "patched_unbound_<lab-validator>_5357": "NOERROR ad for www A, DNSKEY and DS",
     "quad9_9.9.9.9": "NOERROR no ad"
   },
   "signed_zone_sha256": "8ede2604cc5df1142bdd2962244a30119baf8a9c8da7cb10b27a5af98d53a40a",

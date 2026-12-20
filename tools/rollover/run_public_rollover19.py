@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Public rollover19.sk8scott.love S1-S5 staged KSK rollover controller.
 
-Authorised 2026-12-15 public test-zone fleet action.
-Uses patched ldns-signzone on Kenzie, Porkbun DNS API for DS edits, and
-patched Unbound on Kenzie port 5357 plus the independent verifier.
+Uses patched ldns-signzone on a remote lab host, Porkbun DNS API for DS
+edits, and a configured patched Unbound validator plus the independent
+verifier. Remote target, paths and credentials come from environment
+variables:
+  ROLLOVER_SSH_TARGET, ROLLOVER_SSH_KEY, ROLLOVER_SSH_CERT,
+  ROLLOVER_REMOTE_USER, ROLLOVER_REMOTE_BACKUP, ROLLOVER_PB_CREDS,
+  ROLLOVER_AUTH_SERVER, ROLLOVER_VALIDATOR, ROLLOVER_VALIDATOR_PORT.
 """
 import argparse
 import base64
@@ -24,15 +28,15 @@ REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 import validate_stages as vs  # noqa: E402
 
-KEY = os.path.join(REPO, 'valkyrie', 'credentials', 'kenzie-fedora-mldsa44')
-CERT = os.path.join(REPO, 'valkyrie', 'credentials', 'kenzie-cert.pub')
-KENZIE_HOST = 'fedora@148.113.58.240'
-SSH = ['ssh', '-o', 'BatchMode=yes', '-o', 'IdentitiesOnly=yes',
-       '-i', KEY, '-o', f'CertificateFile={CERT}', KENZIE_HOST]
+REMOTE_USER = os.environ.get('ROLLOVER_REMOTE_USER', 'lab')
+SSH_KEY = os.environ.get('ROLLOVER_SSH_KEY', '')
+SSH_CERT = os.environ.get('ROLLOVER_SSH_CERT', '')
+SSH_TARGET = os.environ.get('ROLLOVER_SSH_TARGET', 'lab-host')
 VERIFY = os.path.join(REPO, 'Assay')
 PB_BASE = 'https://api.porkbun.com/api/json/v3'
 PB_DOMAIN = 'sk8scott.love'
-PB_CREDS = '/home/drives/NomCertAlles/valkyrie/credentials/NomCertAlles-fromporkbun.txt'
+PB_CREDS = os.environ.get(
+    'ROLLOVER_PB_CREDS', os.path.join(REPO, 'work', 'porkbun-credentials.txt'))
 ZONE = 'rollover19.sk8scott.love.'
 K1 = 'Krollover19.sk8scott.love.+019+12597'
 K2 = 'Krollover19.sk8scott.love.+019+22027'
@@ -40,7 +44,10 @@ Z1 = 'Krollover19.sk8scott.love.+019+33421'
 TAG1, TAG2, ZTAG = 12597, 22027, 33421
 DS1 = '12597 19 2 67903D5479903F0CA0BA5EC4A610638C1EE5C81F8E687457B9196EC810B2E1CE'
 DS2 = '22027 19 2 64EAF2B29B9AA30058DB3F6614AA009E68C8375E89666115D1390D7626D26487'
-BACKUP = '/home/kenzie/alg19/backups-20261215-rollover19-cycle'
+BACKUP = os.environ.get('ROLLOVER_REMOTE_BACKUP', '/var/tmp/rollover19-cycle')
+AUTH_CHILD = os.environ.get('ROLLOVER_AUTH_SERVER', '127.0.0.1')
+VALIDATOR_SERVER = os.environ.get('ROLLOVER_VALIDATOR', '127.0.0.1')
+VALIDATOR_PORT = int(os.environ.get('ROLLOVER_VALIDATOR_PORT', '5357'))
 
 
 def run(cmd, check=True, input_text=None):
@@ -50,23 +57,36 @@ def run(cmd, check=True, input_text=None):
     return p
 
 
+def ssh_cmd():
+    cmd = ['ssh', '-o', 'BatchMode=yes', '-o', 'IdentitiesOnly=yes']
+    if SSH_KEY:
+        cmd += ['-i', SSH_KEY]
+    if SSH_CERT:
+        cmd += ['-o', f'CertificateFile={SSH_CERT}']
+    cmd.append(SSH_TARGET)
+    return cmd
+
+
 def ssh(script, check=True, input_text=None):
-    p = run(SSH + ['bash -s'], check=check, input_text=script if input_text is None else input_text)
+    p = run(ssh_cmd() + ['bash -s'], check=check,
+            input_text=script if input_text is None else input_text)
     return p
 
 
 def kssh(script):
-    return ssh(script)  # remote script can call sudo -n -u kenzie where needed
+    return ssh(script)
 
 
-def kssh_kenzie(script):
-    return run(SSH + ['sudo -n -u kenzie bash -s'], input_text=script)
+def kssh_worker(script):
+    return run(ssh_cmd() + [f'sudo -n -u {REMOTE_USER} bash -s'],
+               input_text=script)
 
 
 def remote_cat(path):
     p = ssh(f'sudo -n cat {path}')
     out = p.stdout
-    if out.startswith('kenzie.outbackup.love\n'):
+    host = SSH_TARGET.split('@')[-1]
+    if out.startswith(host + '\n'):
         out = out.split('\n', 1)[1]
     return out
 
@@ -172,7 +192,7 @@ def wait_secure(name, rtype, timeout=60):
     end = time.time() + timeout
     last = (None, False, '')
     while time.time() < end:
-        last = query_dig(name, rtype, '100.104.97.15', 5357)
+        last = query_dig(name, rtype, VALIDATOR_SERVER, VALIDATOR_PORT)
         if last[0] == 'NOERROR' and last[1]:
             return last
         time.sleep(1)
@@ -220,7 +240,7 @@ PY
 /opt/alg19/bin/ldns-verify-zone rollover19.sk8scott.love.signed.new
 mv rollover19.sk8scott.love.signed.new rollover19.sk8scott.love.signed
 '''
-    p = kssh_kenzie(script)
+    p = kssh_worker(script)
     ssh('sudo -n systemctl restart alg19-nsd.service; sleep 1; systemctl is-active alg19-nsd.service')
     return p.stdout + p.stderr
 
@@ -241,9 +261,9 @@ def main():
         progress.write(line + '\n')
         progress.flush()
 
-    # Pre-cycle backup on Kenzie (only on a fresh run)
+    # Pre-cycle backup on the remote lab host (only on a fresh run)
     if args.start_index == 0:
-        kssh_kenzie(f'''set -euo pipefail
+        kssh_worker(f'''set -euo pipefail
 mkdir -p {BACKUP}/s0
 cd /opt/alg19/zone
 cp -a rollover19.sk8scott.love.signed rollover19.sk8scott.love.zone {K1}.key {K1}.private {K1}.ds {K2}.key {K2}.private {K2}.ds {Z1}.key {Z1}.private {BACKUP}/s0/
@@ -325,13 +345,13 @@ cp -a rollover19.sk8scott.love.signed rollover19.sk8scott.love.zone {K1}.key {K1
             qtext = []
             auth = {}
             for label, server, port, qname, rtype in [
-                ('auth-child', '148.113.58.240', None, ZONE, 'DNSKEY'),
-                ('auth-child', '148.113.58.240', None, 'www.' + ZONE, 'A'),
+                ('auth-child', AUTH_CHILD, None, ZONE, 'DNSKEY'),
+                ('auth-child', AUTH_CHILD, None, 'www.' + ZONE, 'A'),
                 ('auth-parent', 'maceio.ns.porkbun.com', None, ZONE, 'DS'),
                 ('auth-parent', 'curitiba.ns.porkbun.com', None, ZONE, 'DS'),
-                ('patched-unbound', '100.104.97.15', 5357, 'www.' + ZONE, 'A'),
-                ('patched-unbound', '100.104.97.15', 5357, ZONE, 'DNSKEY'),
-                ('patched-unbound', '100.104.97.15', 5357, ZONE, 'DS'),
+                ('patched-unbound', VALIDATOR_SERVER, VALIDATOR_PORT, 'www.' + ZONE, 'A'),
+                ('patched-unbound', VALIDATOR_SERVER, VALIDATOR_PORT, ZONE, 'DNSKEY'),
+                ('patched-unbound', VALIDATOR_SERVER, VALIDATOR_PORT, ZONE, 'DS'),
                 ('cloudflare', '1.1.1.1', None, 'www.' + ZONE, 'A'),
                 ('google', '8.8.8.8', None, 'www.' + ZONE, 'A'),
                 ('quad9', '9.9.9.9', None, 'www.' + ZONE, 'A'),
@@ -345,9 +365,9 @@ cp -a rollover19.sk8scott.love.signed rollover19.sk8scott.love.zone {K1}.key {K1
             open(os.path.join(sd, 'queries.txt'), 'w').write('\n'.join(qtext) + '\n')
             pu = {q['type'] if q['name'] == ZONE else 'www': q for q in auth['patched-unbound']}
             # fetch raw outputs again from qtext? we kept auth only summary; parse from last queries by re-running quick
-            _, _, dk_raw = query_dig(ZONE, 'DNSKEY', '100.104.97.15', 5357)
-            _, _, www_raw = query_dig('www.' + ZONE, 'A', '100.104.97.15', 5357)
-            _, _, ds_raw = query_dig(ZONE, 'DS', '100.104.97.15', 5357)
+            _, _, dk_raw = query_dig(ZONE, 'DNSKEY', VALIDATOR_SERVER, VALIDATOR_PORT)
+            _, _, www_raw = query_dig('www.' + ZONE, 'A', VALIDATOR_SERVER, VALIDATOR_PORT)
+            _, _, ds_raw = query_dig(ZONE, 'DS', VALIDATOR_SERVER, VALIDATOR_PORT)
             got_tags = vs.parse_dnskeys(dk_raw)
             got_sig = vs.parse_dnskey_rrsig_tags(dk_raw)
             got_ds = vs.parse_ds_tags(ds_raw)
@@ -389,7 +409,7 @@ cp -a rollover19.sk8scott.love.signed rollover19.sk8scott.love.zone {K1}.key {K1
             if not ok:
                 raise RuntimeError(f'stage failed: {name}')
         # final backup keys and summary
-        kssh_kenzie(f'''set -euo pipefail
+        kssh_worker(f'''set -euo pipefail
 mkdir -p {BACKUP}/final
 cd /opt/alg19/zone
 cp -a rollover19.sk8scott.love.signed rollover19.sk8scott.love.zone {K1}.key {K1}.private {K1}.ds {K2}.key {K2}.private {K2}.ds {Z1}.key {Z1}.private {BACKUP}/final/

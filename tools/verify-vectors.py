@@ -772,18 +772,21 @@ def main():
                     leaf_input = p['sid'] + p['rand'] + struct.pack('>Q', p['leaf']) + b'\x00' + msg
                     h = mod.cshake128(leaf_input, 16, s=b'MTLLEAF')
                     assert h.hex() == m['leaf_hash_hex']
-                    if not p['siblings']:
-                        root = h
-                    else:
-                        root = h
-                        for i in range(1, len(p['siblings']) + 1):
-                            li = p['leaf'] & ~((1 << i) - 1)
-                            ri = li + (1 << i) - 1
-                            mid = li + (1 << (i - 1))
-                            sib = p['siblings'][i - 1]
-                            data = p['sid'] + struct.pack('>QQ', li, ri)
-                            data += (root + sib) if p['leaf'] < mid else (sib + root)
-                            root = mod.cshake128(data, 16, s=b'MTLINT')
+                    root = h
+                    offset = p['leaf'] - p['rl']
+                    for i in range(1, len(p['siblings']) + 1):
+                        if i == 64:
+                            li, ri, mid = 0, (1 << 64) - 1, 1 << 63
+                        else:
+                            size_i = 1 << i
+                            start = p['rl'] + (offset & ~(size_i - 1))
+                            li = start
+                            ri = start + size_i - 1
+                            mid = start + (size_i >> 1)
+                        sib = p['siblings'][i - 1]
+                        data = p['sid'] + struct.pack('>QQ', li, ri)
+                        data += (root + sib) if p['leaf'] < mid else (sib + root)
+                        root = mod.cshake128(data, 16, s=b'MTLINT')
                     rung_hash = next(x[2] for x in p['rungs']
                                      if (x[0], x[1]) == (p['rl'], p['rr']))
                     assert root == rung_hash

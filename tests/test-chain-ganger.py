@@ -39,7 +39,7 @@ def gen_ml_dsa(path, seed_hex):
          '-pkeyopt', f'hexseed:{seed_hex}', '-out', path])
 
 
-def sign_zone(td, name, alg, zone_text, keys, mtl_draft='05'):
+def sign_zone(td, name, alg, zone_text, keys, mtl_draft='05', extra_args=None):
     zone = os.path.join(td, f'{name}.zone')
     signed = os.path.join(td, f'{name}.signed')
     ds = os.path.join(td, f'{name}.ds')
@@ -53,11 +53,14 @@ def sign_zone(td, name, alg, zone_text, keys, mtl_draft='05'):
         cmd += ['--mtl-draft', mtl_draft]
     if alg in (18, 19):
         cmd += ['--deterministic', '--seed-hex', 'c0' * 32]
+    if extra_args:
+        cmd += extra_args
     run(cmd)
     return signed, ds
 
 
-def make_chain(td, label, root_alg, tld_alg, mid_alg, child_alg, multi=True, mtl_draft='05'):
+def make_chain(td, label, root_alg, tld_alg, mid_alg, child_alg, multi=True, mtl_draft='05',
+               child_extra_ksk=False, all_child_ds=False, bad_child_ds=False):
     key_dir = os.path.join(td, 'keys')
     os.makedirs(key_dir, exist_ok=True)
     keys = {}
@@ -92,8 +95,23 @@ $TTL 300
 ns1 IN A 192.0.2.60
 www IN A 192.0.2.80
 '''
-    child_signed, child_ds = sign_zone(td, f'{label}-child', child_alg, child_zone, keys['child'], mtl_draft)
-    child_ds_rdata = open(child_ds).read().strip().split('\t', 3)[3]
+    child_extra_args = []
+    if child_extra_ksk:
+        extra_child = os.path.join(key_dir, f'{label}-child-extra-ksk.pem')
+        gen_ml_dsa(extra_child, hashlib.sha256(f'{label}-child-extra-k'.encode()).hexdigest())
+        child_extra_args = ['--extra-ksk', f'19:{extra_child}']
+    child_signed, child_ds = sign_zone(td, f'{label}-child', child_alg, child_zone,
+                                       keys['child'], mtl_draft, extra_args=child_extra_args)
+    child_ds_lines = [ln.split('\t', 3)[3] for ln in open(child_ds) if ln.strip()]
+    if not child_ds_lines:
+        raise AssertionError('child DS file is empty')
+    child_ds_rdata = child_ds_lines[0]
+    parent_child_ds = list(child_ds_lines) if all_child_ds else [child_ds_rdata]
+    if bad_child_ds:
+        fields = child_ds_rdata.split()
+        bad_ds = ' '.join(fields[:3] + ['F' * len(fields[3])])
+        parent_child_ds = [child_ds_rdata, bad_ds]
+    child_ds_block = ''.join(f'{child_apex} IN DS {rd}\n' for rd in parent_child_ds)
 
     if mid_apex is not None:
         mid_zone = f'''$ORIGIN {mid_apex}
@@ -102,8 +120,7 @@ $TTL 300
 @ IN NS ns1.{mid_apex}
 ns1 IN A 192.0.2.53
 {child_apex} IN NS ns.{child_apex}
-{child_apex} IN DS {child_ds_rdata}
-ns.{child_apex} IN A 192.0.2.61
+{child_ds_block}ns.{child_apex} IN A 192.0.2.61
 '''
         mid_signed, mid_ds = sign_zone(td, f'{label}-mid', mid_alg, mid_zone, keys['mid'], mtl_draft)
         mid_ds_rdata = open(mid_ds).read().strip().split('\t', 3)[3]
@@ -115,14 +132,17 @@ ns.{child_apex} IN A 192.0.2.61
         parent_name = 'child'
         parent_ds_rdata = child_ds_rdata
 
+    if mid_apex is None:
+        parent_ds_line = child_ds_block
+    else:
+        parent_ds_line = f'{parent_apex} IN DS {parent_ds_rdata}\n'
     tld_zone = f'''$ORIGIN {tld_apex}
 $TTL 300
 @ IN SOA ns1.{tld_apex} hostmaster.{tld_apex} 1 300 60 86400 300
 @ IN NS ns1.{tld_apex}
 ns1 IN A 192.0.2.52
 {parent_apex} IN NS ns.{parent_apex}
-{parent_apex} IN DS {parent_ds_rdata}
-ns.{parent_apex} IN A 192.0.2.54
+{parent_ds_line}ns.{parent_apex} IN A 192.0.2.54
 '''
     tld_signed, tld_ds = sign_zone(td, f'{label}-tld', tld_alg, tld_zone, keys['tld'], mtl_draft)
     tld_ds_rdata = open(tld_ds).read().strip().split('\t', 3)[3]
@@ -253,6 +273,50 @@ def main():
                 if p.returncode == 0 or '"ok": false' not in p.stdout or 'CRYPTO FAIL' not in p.stdout:
                     raise AssertionError(f'mismatched intermediate DS accepted\n{p.stdout}')
                 checks += 1
+        # A valid DS beside a non-matching DS (signed in the parent zone)
+        # still authorizes the matching child key.
+        label = 'mixed-extra-ds'
+        child_signed, anchor, mapping, _keys = make_chain(
+            td, label, 13, 18, 19, 18, mtl_draft='05', bad_child_ds=True)
+        map_path = os.path.join(td, f'{label}.map.json')
+        open(map_path, 'w').write(json.dumps(mapping))
+        env = dict(os.environ)
+        env['PATH'] = bin_dir + os.pathsep + env.get('PATH', '')
+        env['FAKE_DIG_MAP'] = map_path
+        env['CHAIN_WORK'] = os.path.join(td, f'chain-{label}')
+        p = subprocess.run([sys.executable, CHAIN, child_signed, anchor,
+                            '--at-time', '20261220000000', '--json'],
+                           capture_output=True, text=True, env=env)
+        if p.returncode != 0 or 'CHAIN PASS' not in p.stdout:
+            raise AssertionError(f'{label}: valid DS beside bad DS failed\n{p.stdout}\n{p.stderr}')
+        if 'does not match any child zone key, skipped' not in p.stdout:
+            raise AssertionError(f'{label}: non-matching DS was not reported\n{p.stdout}')
+        checks += 1
+        # Two child KSKs published with two DS records; only the primary KSK
+        # signs child DNSKEY.  Any matching DS-bound signer satisfies the chain.
+        label = 'alg19-d07-2ksk'
+        child_signed, anchor, mapping, _keys = make_chain(
+            td, label, 19, 19, None, 19, mtl_draft='07',
+            child_extra_ksk=True, all_child_ds=True)
+        child_apex = 'research.department.test.'
+        if len(mapping.get(child_apex + '|DS', [])) != 2:
+            raise AssertionError('two-KSK child DS RRset does not have two DS records')
+        checks += 1
+        map_path = os.path.join(td, f'{label}.map.json')
+        open(map_path, 'w').write(json.dumps(mapping))
+        env = dict(os.environ)
+        env['PATH'] = bin_dir + os.pathsep + env.get('PATH', '')
+        env['FAKE_DIG_MAP'] = map_path
+        env['CHAIN_WORK'] = os.path.join(td, f'chain-{label}')
+        cmd = [sys.executable, CHAIN, child_signed, anchor,
+               '--mtl-draft', '07', '--at-time', '20261220000000', '--json']
+        p = subprocess.run(cmd, capture_output=True, text=True, env=env)
+        if p.returncode != 0 or 'CHAIN PASS' not in p.stdout:
+            raise AssertionError(f'{label}: two-KSK Chain-ganger failed\n{p.stdout}\n{p.stderr}')
+        obj = json.loads(p.stdout.strip().splitlines()[-1])
+        if not obj.get('ok') or not obj.get('chain_ok'):
+            raise AssertionError(f'{label}: bad JSON result {obj}')
+        checks += 1
     print(f'PASS {checks} checks')
     return 0
 

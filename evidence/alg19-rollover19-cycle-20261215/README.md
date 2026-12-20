@@ -12,7 +12,7 @@ Completed the public algorithm-19 KSK rollover cycle from S0 to S5 with
 | `s4-remove-ds1` | 12597, 22027, 33421 | 12597, 22027 | 22027 | 33421 | PASS |
 | `s5-retire-k1` | 22027, 33421 | 22027 | 22027 | 33421 | PASS |
 
-Every stage: patched Unbound `100.104.97.15:5357` returned `ad` for `www`,
+Every stage: patched Unbound `<lab-validator>:5357` returned `ad` for `www`,
 DNSKEY and DS; parent DS matched; Assay passed with full `0x01` signatures;
 Cloudflare/Google/Quad9 returned NOERROR without `ad` (alg 19 unsupported).
 Final queries and verifier recheck passed.

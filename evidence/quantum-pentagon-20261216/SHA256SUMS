@@ -1,7 +1,7 @@
 00bd501713542e1df7a373aeb6b348a954de3ce6aee8ba7d68bc97c2be9f4273  ./assay-native-ds.txt
 9d962b9a4555ea05623b12a1954c71a212b9cc3015e08023c0b79fe24a4c1bf6  ./assay-parent-ds.txt
 5da4965fa9025b12e6104efa4e07768d4d0cfc65d63427ac3bc7b23c19863c25  ./captured-at.txt
-c28f4c0fba0c0dde2c9b1bcb9a57580a237ce932801f42eabdd03a3ffd456a2a  ./chain-ganger.txt
+872198cf8095821ee0bcdf166189e010b9159fc99d44ab7a770739cbea3f3f79  ./chain-ganger.txt
 81d034b4713c33d825f9e8da51dd53c90263c0fce726ba5b94dc48c361903177  ./digest-types.txt
 6a8c5826800af4fc9704c8fe5a72134b8b4521e0627fce8731c7b7bafd1ab3fb  ./dig-www-cloudflare.txt
 7054bfea5ea739c7ab916736db3c3121444423589eccba2812b659240f2aa840  ./dnskey-authoritative.txt
@@ -10,6 +10,6 @@ be285f73e9adc592e31ef0a2b8b3b9cfa743d3c066d759e8ed81d08b156bfd52  ./parent-ds.tx
 c8b89e26ab9ee2b0f15ac7a09c0a005e4d9ed75a23924ea77d1cb4e97ac825d5  ./quantum-pentagon.postquantum.love.ds
 28caebe877b3517e02ec138a558623a9b6b9ccd772c1b745a067c55fadd7170c  ./quantum-pentagon.postquantum.love.signed
 b41ca45b8b03a7963a0178c42e6eb1ab3a9ad0cf5fba2533e631ba70052d6cc2  ./quantum-pentagon.postquantum.love.zone
-acf7f49a4c10a5c31308ea27a61380de6fd03a7427c639a22b9f58d20603b068  ./README.md
-d6abd9443183ef486f2d50099e52a90b352689acef65da6b96f36e0a01c1a299  ./resolver-ad.txt
+ab5792667e19793385c155125d5227c467f9b85c1aaf96e879a612bdd1889fba  ./README.md
+0977a44f0aceb75297648fc4d013efc683734f9c42065a2ac760d8b2abb6d3c2  ./resolver-ad.txt
 667a0ccca4a7275fb849cd1cccb5a5cba8465d7c490df485486a2ec5c548f939  ./zonemd.txt

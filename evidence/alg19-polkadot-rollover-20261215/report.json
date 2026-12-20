@@ -18,7 +18,7 @@
   "base_time": "20261215031612",
   "canary_complete_cycle": true,
   "child_zone": "rollover19.polkadot.",
-  "description": "Live Namingo/Onesies .polkadot algorithm-19 KSK rollover drill with rollback and restore",
+  "description": "Live Namingo/lab host .polkadot algorithm-19 KSK rollover drill with rollback and restore",
   "domain": "rollover19.polkadot.",
   "ds": {
     "k1": "59830 19 2 66DFD06D15AC153E16D5FBCE19CFD58010C840B3310B244BC98F4E956C6CCC58",

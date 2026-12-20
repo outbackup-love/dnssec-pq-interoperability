@@ -1,0 +1,43 @@
+[==========] dns_dst: Running 18 test(s).
+[ RUN      ] algorithm_fromdata
+[       OK ] algorithm_fromdata
+[ RUN      ] algorithm_format
+[       OK ] algorithm_format
+[ RUN      ] algorithm_totext
+[       OK ] algorithm_totext
+[ RUN      ] algorithm_fromtext
+[       OK ] algorithm_fromtext
+[ RUN      ] key_format
+[       OK ] key_format
+[ RUN      ] sig_test
+[       OK ] sig_test
+[ RUN      ] mldsa_wire
+[       OK ] mldsa_wire
+[ RUN      ] mtlmldsa_wire
+[       OK ] mtlmldsa_wire
+[ RUN      ] mtlmldsa_private_seed_errors
+[       OK ] mtlmldsa_private_seed_errors
+[ RUN      ] mtlmldsa_fixtures
+[       OK ] mtlmldsa_fixtures
+[ RUN      ] mtlmldsa_ctx_many_ladders
+[       OK ] mtlmldsa_ctx_many_ladders
+[ RUN      ] mtlmldsa_ctx_concurrent
+[       OK ] mtlmldsa_ctx_concurrent
+[ RUN      ] mtlmldsa_provider_status
+[  SKIPPED ] mtlmldsa_provider_status
+[ RUN      ] mldsa_noretain
+[       OK ] mldsa_noretain
+[ RUN      ] mtlmldsa_noretain
+[       OK ] mtlmldsa_noretain
+[ RUN      ] cmp_test
+[       OK ] cmp_test
+[ RUN      ] ecdsa_determinism_test
+[       OK ] ecdsa_determinism_test
+[ RUN      ] ecdsa_fromdns_invalid_test
+[       OK ] ecdsa_fromdns_invalid_test
+[==========] dns_dst: 18 test(s) run.
+[  PASSED  ] 17 test(s).
+[  SKIPPED ] dns_dst: 1 test(s), listed below:
+[  SKIPPED ] mtlmldsa_provider_status
+
+ 1 SKIPPED TEST(S)

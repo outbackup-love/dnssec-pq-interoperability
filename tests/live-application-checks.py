@@ -115,8 +115,9 @@ def check_openssl_dane(args, connect_args, host, port, tlsa_text, label):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--work-dir', required=True)
-    ap.add_argument('--validator', default='148.113.58.240')
-    ap.add_argument('--validator-port', type=int, default=5357)
+    ap.add_argument('--validator', default=os.environ.get('LIVE_VALIDATOR', '1.1.1.1'))
+    ap.add_argument('--validator-port', type=int,
+                    default=int(os.environ.get('LIVE_VALIDATOR_PORT', '53')))
     ap.add_argument('--report')
     args = ap.parse_args()
     os.makedirs(args.work_dir, exist_ok=True)

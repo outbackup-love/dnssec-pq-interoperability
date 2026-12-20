@@ -1,9 +1,10 @@
 # MTL-ML-DSA draft 07 migration plan
 
-Status: 2026-12-18 at toolkit 0.3.22. Draft 05 remains the default and
-the live baseline. Draft 07 work proceeds in small steps. Each completed code
-change increments the version by 0.0.1 and keeps the draft 05 vectors and
-evidence frozen.
+Status: 2026-12-20 at toolkit 0.3.23. Draft 05 remains the tool default and
+the frozen vector/evidence baseline. Draft 07 is the live framing for
+`draft07.postquantum.love`, `nineteen.postquantum.love` and
+`9teen-bind.outbackup.love`. Each completed code change increments the version
+by 0.0.1 and keeps the draft 05 vectors and evidence frozen.
 
 ## References
 
@@ -22,14 +23,34 @@ evidence frozen.
   exactly one `signed ladder`. The signature starts with the two-octet
   condensed Flags field, which MUST be `0x0000`; the signed ladder Flags MUST
   also be `0x0000`, its SID matches the condensed SID, rung_count is positive,
-  rung indexes are ordered, and the inner ML-DSA-44 signature is 2420 octets.
-  Any octets after the condensed signature that do not form exactly one signed
-  ladder make the RRSIG malformed.
+  rung indexes are strictly ascending, non-overlapping and unique, and the
+  inner ML-DSA-44 signature is 2420 octets. Any octets after the condensed
+  signature that do not form exactly one signed ladder make the RRSIG
+  malformed. An algorithm-19 DNSKEY carries a 1312-octet ML-DSA-44 public key.
+- Rung proofs use offsets relative to `rung_left`; a perfect-binary rung such
+  as `(1,2)` is accepted in addition to power-of-two aligned rungs. A sibling
+  count of 64 covers the full `(0, UINT64_MAX)` index space.
+- Assay and Chain-ganger pre-authenticate full signed ladders and cache them
+  per SID and public key by exact tail hash, retaining every authenticated
+  ladder for a duplicate SID. Repeated full signatures reuse an exact
+  authenticated tail; altered tails are re-verified and rejected. Condensed
+  signatures can appear before their carrier in a zone file, resolve against
+  any compatible retained ladder, and expand to exact full signatures through
+  `mldsa44.mtl_expand`. The cache is scoped to one verifier invocation or
+  chain traversal.
+- Mint and Assay exclude duplicate RRs from the RFC 4034 canonical RRset.
+  Draft 07 deterministic test seeds bind SID and randomizer derivation to the
+  public key so colliding key tags cannot share a SID; draft 05 deterministic
+  output stays frozen. Algorithm 19 ZONEMD is signed in a second node set with
+  a distinct SID.
 - Draft 07 responses and transfers may deduplicate a shared signed ladder.
   Servers that do not deduplicate still send full signatures. A secondary
   without deduplication support must not receive a deduplicated transfer.
   Deduplication is per response or transfer; `Mint --mtl-dedup` output is a
-  verifier fixture and is not a serving format.
+  verifier fixture and is not a serving format. No toolkit AXFR/IXFR receiver
+  implements deduplicated-transfer processing; the patched BIND draft 07
+  implementation does not implement outgoing deduplication, deduplicated
+  transfer processing or persistent ladder storage; see `docs/BIND-ALG19.md`.
 
 ## Release steps
 
@@ -44,7 +65,7 @@ the default until the cutover row.
 | 0.3.10 | Assay verifies draft 07 condensed signatures by reusing a verified signed ladder from an earlier RRSIG with the same SID and key; Mint `--mtl-dedup` emits the first full RRSIG and later condensed RRSIGs for a node set; missing-ladder, malformed trailing-octet and draft 05 rejection tests are added. | Done in 0.3.10 |
 | 0.3.11 | Draft 07 copies of the Verisign MTL, ldns, NSD and Unbound patches and the OpenDNSSEC patch are added under `patches/draft07/`; the draft 05 patch files keep their names and behaviour. | Done in 0.3.11 |
 | 0.3.12 | Isolated server step: a Mint draft 07 test zone is served without deduplication by stock NSD and validated by a draft 07 patched Unbound; the draft 05 control is rejected; resolver output, binaries and rollback are captured. No live zone changes. | Done in 0.3.12 |
-| 0.3.13 | Lab zone step: `draft07.postquantum.love` is created beside the eleven draft 05 children, served by Onesies BIND without deduplication, delegated through NS-Global and Porkbun, and checked by the draft 07 monitor, expiry, serial parity and resolver matrix; existing draft 05 zones stay live. | Done in 0.3.13 |
+| 0.3.13 | Lab zone step: `draft07.postquantum.love` is created beside the eleven draft 05 children, served by a public lab BIND server without deduplication, delegated through NS-Global and Porkbun, and checked by the draft 07 monitor, expiry, serial parity and resolver matrix; existing draft 05 zones stay live. | Done in 0.3.13 |
 | 0.3.14 | Live cutover step: `nineteen.postquantum.love` re-signed to draft 07 with serial `2026121703`, same keys and DS; draft 05 snapshot and keys retained; NS-Global pass-through parity confirmed; draft 07 Unbound returns `ad`, draft 05 Unbound rejects; monitor passes and evidence is captured. | Done in 0.3.14 |
 | 0.3.15 | Assay profile guard: expected DS selects `authenticated`; explicit `crypto`/`complete` with a DS exits 2; wrong DS exits 1; regression covers correct and incorrect DS. | Done in 0.3.15 |
 | 0.3.16 | Draft 07 Unbound strict validation: condensed Flags `0x0000`, ladder Flags `0x0000`, ladder SID and rung fields, exact single-ladder length and 2420-byte inner signature; server check adds dedup positive and trailing-octet, nonzero-Flags and truncated-signature controls. No live zone changes. | Done in 0.3.16 |
@@ -53,7 +74,8 @@ the default until the cutover row.
 | 0.3.19 | Assay draft 07 ladder strictness: signed-ladder rung indexes must be ordered and the algorithm-19 inner signature length must be 2420 octets; regression adds nonzero ladder-Flags and reversed rung-index rejection. No live zone changes. | Done in 0.3.19 |
 | 0.3.20 | Release documentation: adds `docs/RELEASING.md`, documents the version, tag and GitHub Release convention, and aligns the GitHub Release objects for tags `v0.3.3` through `v0.3.19`. No tool code or live zone changes. | Done in 0.3.20 |
 | 0.3.21 | Operator-Report v0.2: full non-RRSIG record inventory from zone file or `--inventory` JSON against every delegated nameserver with served-by/missing-from/unanswered counts; all-nameserver TLSA/SSHFP owner queries that fail missing explicit owners; retry on silent queries; regression suite extended to 21 checks. No live zone or server changes. | Done in 0.3.21 |
-| 0.3.22 | Operator-Report v0.3: SMIMEA service-auth checks with RFC 8162 email owner hash, TLSA/SMIMEA/SSHFP all-nameserver checks, IPv6 resolver endpoint parsing; `tools/dhcid.py` RFC 4701 helper and `tests/test-dhcid.py` RFC examples plus dual-stack lease values; Operator-Report regression extended to 27 checks. No live zone or server changes. | Done in this release |
+| 0.3.22 | Operator-Report v0.3: SMIMEA service-auth checks with RFC 8162 email owner hash, TLSA/SMIMEA/SSHFP all-nameserver checks, IPv6 resolver endpoint parsing; `tools/dhcid.py` RFC 4701 helper and `tests/test-dhcid.py` RFC examples plus dual-stack lease values; Operator-Report regression extended to 27 checks. No live zone or server changes. | Done in 0.3.22 |
+| 0.3.23 | Draft 07 BIND-parity hardening: relative rung proof offsets (unaligned perfect-binary rungs), strict ascending non-overlapping ladder rungs, per-SID/key exact-tail cache retaining every authenticated ladder, key-bound condensed expansion, order-independent Assay/Chain-ganger verification, duplicate-RR canonicalization, 1312-byte ML-DSA-44 DNSKEY check, draft 07 deterministic SID key binding, ZONEMD node-set summary metadata, any-DS-signer binding and multi-DS skip of nonmatching records. Adds `tests/test-mldsa44.py`, optional `tests/test-bind-crosscheck.py`, BIND algorithm-19 docs/evidence, and the Mint-signed `9teen-bind.outbackup.love` trial record (serial `2026122004`, ZONEMD, SIP discovery, web redirect). No toolkit live zone cutover or server redeploy in this release. | Done in this release |
 
 ## Zone and server rules for the steps
 
@@ -62,3 +84,8 @@ the default until the cutover row.
   NS-Global, does not implement draft 07 ladder reuse.
 - A draft 07 zone uses its own evidence capture and version label.
 - Do not change live zones before the isolated server step passes.
+- `9teen-bind.outbackup.love` is the public BIND draft 07 trial zone. Its
+  parent publishes DS13 only; algorithm 19 signatures travel in-zone. Keep
+  draft 07 zones non-deduplicated while public secondaries lack ladder reuse.
+  BIND upstream scope, residual limits and evidence are in
+  `docs/BIND-ALG19.md`.

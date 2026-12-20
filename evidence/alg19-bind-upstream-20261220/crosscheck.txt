@@ -1,0 +1,20 @@
+BIND algorithm 19 cross-implementation checks 2026-12-19T10:06:27Z
+BIND build: build-main; Mint/Assay: alg19-public-clone
+
+== BIND keygen and single/batch sign
+signzone -W single: rc=0
+signzone -W batch: rc=0
+BIND dnssec-verify single: PASS
+BIND dnssec-verify batch: PASS
+Assay --mtl-draft 07 on BIND single: rc=0; CRYPTO PASS COVERAGE PASS DENIAL PASS PASS
+Assay draft 05 default on BIND single: rc=1 (expected nonzero)
+Assay --mtl-draft 07 on BIND batch: rc=0; CRYPTO PASS COVERAGE PASS DENIAL PASS PASS
+Assay draft 05 default on BIND batch: rc=1 (expected nonzero)
+
+== Mint multi-leaf draft 07 into BIND verifier
+BIND dnssec-verify Mint draft07 dedup: PASS
+Assay --mtl-draft 07 on Mint draft07: PASS
+BIND dnssec-verify Mint draft05: rejected as expected
+
+== Dedup witness zone verify
+BIND dnssec-verify Mint dedup zone: PASS

@@ -1,5 +1,5 @@
 ZONEMD live checks — 2026-12-15
-auth=148.113.58.240:53, resolver=100.104.97.15:5357
+auth=148.113.58.240:53, resolver=<lab-validator>:5357
 quanta-classic zonemd=2 serial=2026121505 hash=1,2 rrsig=13,18,19 | patched_unbound=NOERROR ad
 quantum-jewels zonemd=2 serial=2026121505 hash=1,2 rrsig=18,19 | patched_unbound=NOERROR ad
 nineteen       zonemd=2 serial=2026121507 hash=1,2 rrsig=19 | patched_unbound=NOERROR ad

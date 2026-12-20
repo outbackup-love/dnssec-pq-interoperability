@@ -1,0 +1,50 @@
+1/9 lint - bind:gitignore                 RUNNING
+>>> MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MESON_TEST_ITERATION=1 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MALLOC_PERTURB_=84 /usr/bin/sh util/check-gitignore.sh
+
+2/9 lint - bind:trailing-whitespace       RUNNING
+>>> MALLOC_PERTURB_=16 MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MESON_TEST_ITERATION=1 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 /usr/bin/sh util/check-trailing-whitespace.sh
+
+3/9 lint - bind:conf-indentation          RUNNING
+>>> MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MESON_TEST_ITERATION=1 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 MALLOC_PERTURB_=199 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 /usr/bin/sh util/check-conf-indentation.sh
+
+4/9 lint - bind:jinja-include-indentation RUNNING
+>>> MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MESON_TEST_ITERATION=1 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MALLOC_PERTURB_=190 /usr/bin/sh util/check-jinja-include-indentation.sh
+
+5/9 lint - bind:checklibs                 RUNNING
+>>> MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MESON_TEST_ITERATION=1 MALLOC_PERTURB_=69 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 /usr/bin/sh util/checklibs.sh
+
+6/9 lint - bind:unused-headers            RUNNING
+>>> MALLOC_PERTURB_=249 MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MESON_TEST_ITERATION=1 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 /usr/bin/sh util/unused-headers.sh
+
+7/9 lint - bind:categories                RUNNING
+>>> MALLOC_PERTURB_=231 MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MESON_TEST_ITERATION=1 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 /usr/bin/sh util/check-categories.sh
+
+8/9 lint - bind:rdata-registration        RUNNING
+>>> MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MESON_TEST_ITERATION=1 MALLOC_PERTURB_=15 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 /usr/bin/bash util/check-rdata-registration.sh <workdir>/build-main
+
+9/9 lint - bind:dangling-symlink          RUNNING
+>>> MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 MALLOC_PERTURB_=191 MESON_TEST_ITERATION=1 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 /usr/bin/sh -c 'if find . -type l ! -exec test -e {} \; -print | grep .; then exit 1; fi'
+
+1/9 lint - bind:gitignore                 OK              0.06s
+
+3/9 lint - bind:conf-indentation          OK              0.05s
+
+4/9 lint - bind:jinja-include-indentation OK              0.05s
+
+7/9 lint - bind:categories                OK              0.06s
+
+8/9 lint - bind:rdata-registration        OK              0.06s
+
+9/9 lint - bind:dangling-symlink          OK              0.09s
+
+6/9 lint - bind:unused-headers            OK              0.13s
+
+5/9 lint - bind:checklibs                 OK              0.29s
+
+2/9 lint - bind:trailing-whitespace       OK              0.64s
+
+
+Ok:                9
+Fail:              0
+
+Full log written to <workdir>/build-main/meson-logs/testlog.txt
