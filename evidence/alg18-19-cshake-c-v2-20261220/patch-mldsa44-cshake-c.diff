@@ -1,0 +1,149 @@
+--- <workdir>/instrumented/instrumented-toolkit/mldsa44.py	2026-12-20 18:44:03.813198790 +1000
++++ toolkit/mldsa44.py	2026-12-20 23:38:37.615569598 +1000
+@@ -12,6 +12,7 @@
+ authenticated tail.  Rung proofs use offsets relative to rung_left, so an
+ unaligned perfect-binary rung such as (1, 2) is accepted.
+ """
++import ctypes
+ import hashlib
+ import os
+ import struct
+@@ -25,6 +26,112 @@
+     sys.path.insert(0, _HERE)
+ import mtl_counters as _mc
+ 
++# Diagnostic cSHAKE128 primitive swap (local proof only).
++# MTL_CSHAKE_C unset: unchanged pure-Python path.
++# MTL_CSHAKE_C=generic: C helper generic cSHAKE128 path for all inputs.
++# MTL_CSHAKE_C=prefix (or 1/yes/true/on): C helper with precomputed MTL
++#   prefix states for n=b'' and s=b'MTLLEAF' or b'MTLINT'; other inputs use
++#   the generic C path.
++# MTL_CSHAKE_C=/path/to/lib.so: explicit library; mode from
++#   MTL_CSHAKE_C_MODE (generic|prefix, default prefix).
++_CSHAKE_C_ENV = os.environ.get('MTL_CSHAKE_C', '')
++_CSHAKE_C_LIB = None
++_CSHAKE_C_FUNCS = None
++_CSHAKE_C_MODE = None
++
++
++class _MtlCounts(ctypes.Structure):
++    _fields_ = [('keccak_f', ctypes.c_uint64),
++                ('cshake128', ctypes.c_uint64)]
++
++
++def _cshake_c_load():
++    global _CSHAKE_C_LIB, _CSHAKE_C_FUNCS, _CSHAKE_C_MODE
++    if _CSHAKE_C_FUNCS is not None:
++        return _CSHAKE_C_LIB, _CSHAKE_C_MODE, _CSHAKE_C_FUNCS
++    raw = _CSHAKE_C_ENV
++    low = raw.lower()
++    if low in ('1', 'yes', 'true', 'on'):
++        path = os.path.join(_HERE, 'libmtlcshake.so')
++        mode = os.environ.get('MTL_CSHAKE_C_MODE', 'prefix').lower()
++    elif low in ('generic', 'prefix'):
++        path = os.path.join(_HERE, 'libmtlcshake.so')
++        mode = low
++    else:
++        path = raw
++        mode = os.environ.get('MTL_CSHAKE_C_MODE', 'prefix').lower()
++    if mode not in ('generic', 'prefix'):
++        raise ValueError('unknown MTL_CSHAKE_C_MODE: ' + mode)
++    lib = ctypes.CDLL(path)
++    funcs = {}
++    for name in ('mtl_cshake128_counted', 'mtl_cshake128_mtlleaf_counted',
++                 'mtl_cshake128_mtlint_counted'):
++        fn = getattr(lib, name)
++        if name == 'mtl_cshake128_counted':
++            fn.argtypes = [
++                ctypes.c_char_p, ctypes.c_size_t,
++                ctypes.c_char_p, ctypes.c_size_t,
++                ctypes.c_char_p, ctypes.c_size_t,
++                ctypes.c_size_t, ctypes.c_void_p, ctypes.c_void_p,
++            ]
++        else:
++            fn.argtypes = [
++                ctypes.c_char_p, ctypes.c_size_t,
++                ctypes.c_size_t, ctypes.c_void_p, ctypes.c_void_p,
++            ]
++        fn.restype = None
++        funcs[name] = fn
++    for name in ('mtl_keccak_f_count', 'mtl_cshake128_count',
++                 'mtl_prefix_setup_keccak_f'):
++        fn = getattr(lib, name)
++        fn.argtypes = []
++        fn.restype = ctypes.c_uint64
++        funcs[name] = fn
++    fn = lib.mtl_instrumentation_enabled
++    fn.argtypes = []
++    fn.restype = ctypes.c_int
++    funcs['mtl_instrumentation_enabled'] = fn
++    fn = lib.mtl_counters_reset
++    fn.argtypes = []
++    fn.restype = None
++    funcs['mtl_counters_reset'] = fn
++    _CSHAKE_C_LIB = lib
++    _CSHAKE_C_MODE = mode
++    _CSHAKE_C_FUNCS = funcs
++    if _mc.ENABLED:
++        _mc.set_meta('cshake_c_path', path)
++        _mc.set_meta('cshake_c_mode', mode)
++        _mc.set_meta('cshake_c_instrumentation_enabled',
++                     funcs['mtl_instrumentation_enabled']())
++        _mc.set_meta('cshake_c_prefix_setup_keccak_f',
++                     funcs['mtl_prefix_setup_keccak_f']())
++    return lib, mode, funcs
++
++
++def _cshake128_c_dispatch(data, outlen, n, s):
++    lib, mode, funcs = _cshake_c_load()
++    if mode == 'prefix' and not n and s in (b'MTLLEAF', b'MTLINT'):
++        name = ('mtl_cshake128_mtlleaf_counted' if s == b'MTLLEAF'
++                else 'mtl_cshake128_mtlint_counted')
++        fn = funcs[name]
++        kind = 'prefix'
++    else:
++        fn = funcs['mtl_cshake128_counted']
++        kind = 'generic'
++    out = ctypes.create_string_buffer(outlen) if outlen else None
++    counts = _MtlCounts()
++    if kind == 'prefix':
++        fn(data, len(data), outlen, out, ctypes.byref(counts))
++    else:
++        fn(data, len(data), n, len(n), s, len(s), outlen, out,
++           ctypes.byref(counts))
++    return (out.raw if out is not None else b''), counts.keccak_f, kind
++
++
++def _cshake128_c(data, outlen, n, s):
++    out, kf, _kind = _cshake128_c_dispatch(data, outlen, n, s)
++    return out, kf
++
+ MLDSA44_PUBLIC_KEY_SIZE = 1312
+ MLDSA44_SIGNATURE_SIZE = 2420
+ MTL_CONDENSED_BASE_SIZE = 76
+@@ -107,6 +214,16 @@
+         _t0 = time.perf_counter()
+         _mc.inc('cshake128_calls_total')
+         try:
++            if _CSHAKE_C_ENV:
++                _mc.inc('cshake128_calls_c')
++                out, kf, kind = _cshake128_c_dispatch(data, outlen, n, s)
++                _mc.inc('keccak_f_calls', kf)
++                _mc.inc('keccak_f_c_calls', kf)
++                if kind == 'prefix':
++                    _mc.inc('cshake128_calls_c_prefix')
++                else:
++                    _mc.inc('cshake128_calls_c_generic')
++                return out
+             if not n and not s:
+                 _mc.inc('cshake128_calls_hashlib_fast')
+                 return hashlib.shake_128(data).digest(outlen)
+@@ -114,6 +231,8 @@
+             return keccak(bytepad(encode_string(n) + encode_string(s), 168) + data, outlen)
+         finally:
+             _mc.add_timer('cshake128_seconds', time.perf_counter() - _t0)
++    if _CSHAKE_C_ENV:
++        return _cshake128_c(data, outlen, n, s)[0]
+     if not n and not s:
+         return hashlib.shake_128(data).digest(outlen)
+     return keccak(bytepad(encode_string(n) + encode_string(s), 168) + data, outlen)

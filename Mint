@@ -304,10 +304,24 @@ def parse_zone(path):
                 raise ValueError(f'{path}:{lineno}: unsupported zone RR type {rtype}')
             if tokens and tokens[0] in ('\\#', '#'):
                 try:
-                    rdata_wire({'type': rtype, 'rdata': tokens})
+                    wire = _rdata.parse_generic_rdata(tokens)
+                    if rtype in _rdata.TYPE_CODES:
+                        _rdata.validate_rdata_wire(rtype, wire)
+                        wire = _rdata.canonical_rdata_wire(rtype, wire)
+                    if rtype == 'SOA':
+                        mname, off = _rdata.wire_name_text(wire, 0)
+                        rname, off = _rdata.wire_name_text(wire, off)
+                        serial, refresh, retry, expire, minimum = struct.unpack('>IIIII', wire[off:off + 20])
+                        decoded = [mname, rname, str(serial), str(refresh), str(retry),
+                                   str(expire), str(minimum)]
+                    elif rtype == 'ZONEMD':
+                        serial, scheme, halg = struct.unpack('>IBB', wire[:6])
+                        decoded = [str(serial), str(scheme), str(halg), wire[6:].hex().upper()]
+                    else:
+                        decoded = tokens
                 except Exception as exc:
                     raise ValueError(f'{path}:{lineno}: bad {rtype} RDATA: {exc}')
-                records.append({'owner': owner, 'ttl': ttl, 'type': rtype, 'rdata': tokens})
+                records.append({'owner': owner, 'ttl': ttl, 'type': rtype, 'rdata': decoded})
                 continue
             if rtype not in SUPPORTED_INPUT:
                 raise ValueError(f'{path}:{lineno}: unsupported type {rtype}')

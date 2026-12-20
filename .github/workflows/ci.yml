@@ -107,6 +107,7 @@ jobs:
           python3 tests/test-operator-report.py --work-dir "$WORK/operator-report"
           python3 tests/test-dhcid.py --work-dir "$WORK/dhcid"
           python3 tests/test-mtl-counters.py --work-dir "$WORK/mtl-counters"
+          python3 tests/test-generic-canonical.py --work-dir "$WORK/generic-canonical"
           python3 tests/test-service-auth.py --work-dir "$WORK/service-auth"
           python3 tests/test-new-records.py --work-dir "$WORK/new-records"
           python3 tests/test-openpgp-rfc9980.py --work-dir "$WORK/openpgp-rfc9980"

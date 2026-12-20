@@ -28,6 +28,7 @@ python3 tests/test-openpgp-rfc9980.py --work-dir ./work/openpgp-rfc9980
 python3 tests/test-operator-report.py --work-dir ./work/operator-report
 python3 tests/test-dhcid.py --work-dir ./work/dhcid
 python3 tests/test-mtl-counters.py --work-dir ./work/mtl-counters
+python3 tests/test-generic-canonical.py --work-dir ./work/generic-canonical
 ```
 
 External algorithm 17 validation with gmssl:

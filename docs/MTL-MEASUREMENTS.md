@@ -1,6 +1,6 @@
 # Algorithm 18 and 19 MTL measurements
 
-Status: 2026-12-20, toolkit 0.4.0. The single-run table is the first-run
+Status: 2026-12-20, toolkit 0.4.1. The single-run table is the first-run
 capture from `evidence/alg18-19-mtl-measurements-20261220/` (recorded on
 toolkit 0.3.24). The repeated instrumented sweeps ran on an instrumented copy
 of toolkit 0.3.25 (HEAD `2a4c617`); 0.4.0 ships the same instrumentation and
@@ -163,34 +163,54 @@ handling. Algorithm 19 `proof_root` carries a cSHAKE128 subset of 10.3970 s
 calls. At 512 RRsets the combined medians for `proof_root` are 22.5645 s
 (full) and 22.4911 s (dedup).
 
-## cSHAKE128 C-helper diagnostic
+## cSHAKE128 C-helper diagnostic (v2)
 
 Local diagnostic only; not an upstream toolkit change, and the C helper is not
-shippable production code unless merged. A local copy of Assay moved only the
-cSHAKE128 primitive to a compiled C Keccak helper called through ctypes. The
-helper matched the Python cSHAKE128 byte for byte on 1,286 primitive cases
-(28 standard/toolkit vectors, 96 rate-boundary cases, 162 long-customization
-cases and 1,000 seeded random cases) and on 3,104 signed-zone RRSIG proof roots
-covering 32,840 cSHAKE128 calls across the 256 and 512 full and dedup zones,
-with 0 mismatches. Assay returned `ok: true` with identical JSON in both modes
-and the same counters (5,138 cSHAKE128 calls, 10,294 `keccak_f` permutations,
-520 proof roots and 3 ML-DSA verify calls at 256 RRsets).
+shippable production code unless merged. The v2 helper addresses review §8:
+all sponge state is per call, per-call `mtl_counts_t` counters are returned by
+the counted APIs, aggregate counters use C11 `_Atomic uint64_t` relaxed
+increments, and `-DMTL_DISABLE_COUNTERS` compiles aggregate instrumentation
+out. cSHAKE128 customization prefixes for `MTLLEAF` and `MTLINT` are absorbed
+once into precomputed Keccak states (2 setup permutations total) and the state
+is cloned per call; message absorption, finalisation and squeezing remain per
+call.
+
+Differential correctness: 1,286 primitive cases, 140 dedicated prefix-matrix
+cases and 3,104 signed-zone RRSIG proof roots covering 32,840 cSHAKE128 calls
+matched Python and generic-C implementations with 0 mismatches. Concurrency
+tests with instrumentation enabled ran 137,600 direct ctypes calls across
+threads plus 5,280 wrapper calls per run with 0 output or counter errors;
+per-call and atomic totals matched exactly. With instrumentation compiled out,
+per-call counts remained exact and aggregate accessors returned 0.
+
+Permutation accounting: at 256 RRsets, generic C cSHAKE runs 10,294 `keccak_f`
+permutations per verification and the prefix-cached path runs 5,156, saving
+5,138 per-call permutations; at 512 RRsets 22,582 becomes 11,300, saving
+11,282. The two label states cost 2 setup permutations per process.
 
 Medians of five alternating recorded repeats after one warm-up per mode:
 
-| RRsets | Variant | cSHAKE mode | Verify wall s | `proof_root` s | cSHAKE128 s |
-|---:|---|---|---:|---:|---:|
-| 256 | alg19-full | Python | 11.3004 | 10.3710 | 10.3495 |
-| 256 | alg19-full | C helper | 1.0018 | 0.0969 | 0.0814 |
-| 256 | alg19-dedup | Python | 10.5593 | 10.1425 | 10.1225 |
-| 256 | alg19-dedup | C helper | 0.4880 | 0.0985 | 0.0840 |
-| 512 | alg19-full | Python | 24.1369 | 22.4182 | 22.3737 |
-| 512 | alg19-full | C helper | 1.8921 | 0.2190 | 0.1861 |
-| 512 | alg19-dedup | Python | 22.9653 | 22.2762 | 22.2316 |
-| 512 | alg19-dedup | C helper | 0.8541 | 0.2101 | 0.1781 |
+| RRsets | Variant | Mode | Verify wall s | cSHAKE128 s |
+|---:|---|---|---:|---:|
+| 256 | alg19-full | Python | 11.3609 | 10.4206 |
+| 256 | alg19-full | C generic | 1.0199 | 0.0886 |
+| 256 | alg19-full | C prefix-cached | 1.0117 | 0.0654 |
+| 256 | alg19-dedup | Python | 10.8077 | 10.3494 |
+| 256 | alg19-dedup | C generic | 0.4954 | 0.0886 |
+| 256 | alg19-dedup | C prefix-cached | 0.4726 | 0.0639 |
+| 512 | alg19-full | Python | 24.5311 | 22.7772 |
+| 512 | alg19-full | C generic | 1.9044 | 0.1886 |
+| 512 | alg19-full | C prefix-cached | 1.8304 | 0.1386 |
+| 512 | alg19-dedup | Python | 23.6381 | 22.8777 |
+| 512 | alg19-dedup | C generic | 0.8713 | 0.1850 |
+| 512 | alg19-dedup | C prefix-cached | 0.8164 | 0.1379 |
 
-The compiled shared library is not archived; the C source, patch, build
-command and raw records are in `evidence/alg18-19-cshake-c-20261220/`.
+Direct real-proof call streams (both zones per suite) measured 0.10211 s
+generic vs 0.05354 s prefix-cached at 256 RRsets, and 0.22102 s vs 0.11791 s
+at 512. The compiled shared library is not archived; C source, patches,
+scripts, summary and raw records are in
+`evidence/alg18-19-cshake-c-v2-20261220/` (v1 in
+`evidence/alg18-19-cshake-c-20261220/`).
 
 ## Patched BIND `dnssec-verify` on Love
 
@@ -269,7 +289,7 @@ signatures are available together.
   `evidence/alg18-19-mtl-sweeps-20261220/`.
 - Counter/timer instrumentation, invariants and 256 accounting:
   `evidence/alg18-19-mtl-instrumentation-20261220/`.
-- cSHAKE128 C diagnostic: `evidence/alg18-19-cshake-c-20261220/`.
+- cSHAKE128 C diagnostic: `evidence/alg18-19-cshake-c-20261220/` (v1) and `evidence/alg18-19-cshake-c-v2-20261220/` (v2).
 - Patched BIND `dnssec-verify` benchmark: `evidence/alg18-19-bind-verify-20261220/`.
 - Live DNS wire and fresh confirmation:
   `evidence/alg18-19-live-wire-20261220/`.

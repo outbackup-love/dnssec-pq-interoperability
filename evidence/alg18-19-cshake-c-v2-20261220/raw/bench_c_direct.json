@@ -1,0 +1,255 @@
+{
+  "description": "Direct ctypes benchmark on real alg19 proof cSHAKE call streams",
+  "libraries": {
+    "enabled": "<workdir>/cshake-proof-v2/toolkit/libmtlcshake.so",
+    "nocount": "<workdir>/cshake-proof-v2/toolkit/libmtlcshake_nocount.so"
+  },
+  "suites": {
+    "256": {
+      "generic_calls": 0,
+      "int_calls": 9236,
+      "leaf_calls": 1040,
+      "order_log": [
+        {
+          "order": [
+            "c_generic_enabled",
+            "c_generic_nocount",
+            "c_prefix_enabled",
+            "c_prefix_nocount"
+          ],
+          "repeat": 1
+        },
+        {
+          "order": [
+            "c_prefix_nocount",
+            "c_prefix_enabled",
+            "c_generic_nocount",
+            "c_generic_enabled"
+          ],
+          "repeat": 2
+        },
+        {
+          "order": [
+            "c_generic_enabled",
+            "c_generic_nocount",
+            "c_prefix_enabled",
+            "c_prefix_nocount"
+          ],
+          "repeat": 3
+        },
+        {
+          "order": [
+            "c_prefix_nocount",
+            "c_prefix_enabled",
+            "c_generic_nocount",
+            "c_generic_enabled"
+          ],
+          "repeat": 4
+        },
+        {
+          "order": [
+            "c_generic_enabled",
+            "c_generic_nocount",
+            "c_prefix_enabled",
+            "c_prefix_nocount"
+          ],
+          "repeat": 5
+        }
+      ],
+      "total_calls": 10276,
+      "variants": {
+        "c_generic_enabled": {
+          "max_seconds": 0.1040978510864079,
+          "median_seconds": 0.10211216402240098,
+          "min_seconds": 0.09990115603432059,
+          "repeats_seconds": [
+            0.10268478700891137,
+            0.1040978510864079,
+            0.09990115603432059,
+            0.09991166787222028,
+            0.10211216402240098
+          ],
+          "stdev_seconds": 0.0018244673308797676
+        },
+        "c_generic_nocount": {
+          "max_seconds": 0.10251801111735404,
+          "median_seconds": 0.1003061830997467,
+          "min_seconds": 0.09934361884370446,
+          "repeats_seconds": [
+            0.10233878996223211,
+            0.09934361884370446,
+            0.1003061830997467,
+            0.10251801111735404,
+            0.09987234906293452
+          ],
+          "stdev_seconds": 0.0014591224481647228
+        },
+        "c_prefix_enabled": {
+          "max_seconds": 0.05468427296727896,
+          "median_seconds": 0.05354208778589964,
+          "min_seconds": 0.052372829988598824,
+          "repeats_seconds": [
+            0.05468427296727896,
+            0.052850931184366345,
+            0.05354208778589964,
+            0.052372829988598824,
+            0.054446808993816376
+          ],
+          "stdev_seconds": 0.000995114672350295
+        },
+        "c_prefix_nocount": {
+          "max_seconds": 0.053961794124916196,
+          "median_seconds": 0.05255822604522109,
+          "min_seconds": 0.05228111008182168,
+          "repeats_seconds": [
+            0.053961794124916196,
+            0.05255822604522109,
+            0.05246022203937173,
+            0.05228111008182168,
+            0.05291915498673916
+          ],
+          "stdev_seconds": 0.0006709316990187238
+        }
+      },
+      "zone_stats": {
+        "alg19-dedup-256": {
+          "calls": 5138,
+          "int_calls": 4618,
+          "leaf_calls": 520,
+          "path": "<workdir>/zones/alg19-dedup-256.signed",
+          "roots": 520
+        },
+        "alg19-full-256": {
+          "calls": 5138,
+          "int_calls": 4618,
+          "leaf_calls": 520,
+          "path": "<workdir>/zones/alg19-full-256.signed",
+          "roots": 520
+        }
+      }
+    },
+    "512": {
+      "generic_calls": 0,
+      "int_calls": 20500,
+      "leaf_calls": 2064,
+      "order_log": [
+        {
+          "order": [
+            "c_generic_enabled",
+            "c_generic_nocount",
+            "c_prefix_enabled",
+            "c_prefix_nocount"
+          ],
+          "repeat": 1
+        },
+        {
+          "order": [
+            "c_prefix_nocount",
+            "c_prefix_enabled",
+            "c_generic_nocount",
+            "c_generic_enabled"
+          ],
+          "repeat": 2
+        },
+        {
+          "order": [
+            "c_generic_enabled",
+            "c_generic_nocount",
+            "c_prefix_enabled",
+            "c_prefix_nocount"
+          ],
+          "repeat": 3
+        },
+        {
+          "order": [
+            "c_prefix_nocount",
+            "c_prefix_enabled",
+            "c_generic_nocount",
+            "c_generic_enabled"
+          ],
+          "repeat": 4
+        },
+        {
+          "order": [
+            "c_generic_enabled",
+            "c_generic_nocount",
+            "c_prefix_enabled",
+            "c_prefix_nocount"
+          ],
+          "repeat": 5
+        }
+      ],
+      "total_calls": 22564,
+      "variants": {
+        "c_generic_enabled": {
+          "max_seconds": 0.2218024730682373,
+          "median_seconds": 0.2210160419344902,
+          "min_seconds": 0.2181429190095514,
+          "repeats_seconds": [
+            0.221041469136253,
+            0.2208304600790143,
+            0.2218024730682373,
+            0.2210160419344902,
+            0.2181429190095514
+          ],
+          "stdev_seconds": 0.0014052342018513067
+        },
+        "c_generic_nocount": {
+          "max_seconds": 0.22245083400048316,
+          "median_seconds": 0.22126421402208507,
+          "min_seconds": 0.21830020123161376,
+          "repeats_seconds": [
+            0.22184210713021457,
+            0.22126421402208507,
+            0.21830020123161376,
+            0.21866209618747234,
+            0.22245083400048316
+          ],
+          "stdev_seconds": 0.0018978907557438743
+        },
+        "c_prefix_enabled": {
+          "max_seconds": 0.11971852509304881,
+          "median_seconds": 0.11790625611320138,
+          "min_seconds": 0.11735165095888078,
+          "repeats_seconds": [
+            0.11864354321733117,
+            0.11790625611320138,
+            0.11747207515873015,
+            0.11735165095888078,
+            0.11971852509304881
+          ],
+          "stdev_seconds": 0.000979388906993772
+        },
+        "c_prefix_nocount": {
+          "max_seconds": 0.11851408379152417,
+          "median_seconds": 0.11626857705414295,
+          "min_seconds": 0.11475378111936152,
+          "repeats_seconds": [
+            0.11626857705414295,
+            0.11475378111936152,
+            0.11851408379152417,
+            0.11716914107091725,
+            0.11618254403583705
+          ],
+          "stdev_seconds": 0.0013854394623591996
+        }
+      },
+      "zone_stats": {
+        "alg19-dedup-512": {
+          "calls": 11282,
+          "int_calls": 10250,
+          "leaf_calls": 1032,
+          "path": "<workdir>/bind/zones-extra/alg19-dedup-512.signed",
+          "roots": 1032
+        },
+        "alg19-full-512": {
+          "calls": 11282,
+          "int_calls": 10250,
+          "leaf_calls": 1032,
+          "path": "<workdir>/bind/zones-extra/alg19-full-512.signed",
+          "roots": 1032
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5149 @@
+{
+  "concurrency": {
+    "direct": {
+      "all_ok": true,
+      "description": "concurrent ctypes threads against libmtlcshake v2",
+      "instrumentation_enabled": 1,
+      "instrumentation_nocount": 0,
+      "library_enabled": "<workdir>/cshake-proof-v2/toolkit/libmtlcshake.so",
+      "library_nocount": "<workdir>/cshake-proof-v2/toolkit/libmtlcshake_nocount.so",
+      "prefix_setup_keccak_f_enabled": 2,
+      "prefix_setup_keccak_f_nocount": 2,
+      "runs": [
+        {
+          "aggregate_cshake128_calls": 13760,
+          "aggregate_keccak_f": 28160,
+          "calls": 13760,
+          "error_examples": [],
+          "errors": 0,
+          "label": "enabled_r1",
+          "ok": true,
+          "passes": 20,
+          "per_call_keccak_f_sum": 28160,
+          "repeat": 1,
+          "tasks": 43,
+          "threads": 16,
+          "variant": "enabled",
+          "wall_seconds": 0.27755365800112486
+        },
+        {
+          "aggregate_cshake128_calls": 0,
+          "aggregate_keccak_f": 0,
+          "calls": 13760,
+          "error_examples": [],
+          "errors": 0,
+          "label": "nocount_r1",
+          "nocount_aggregate_returns_zero": true,
+          "ok": true,
+          "passes": 20,
+          "per_call_keccak_f_sum": 28160,
+          "repeat": 1,
+          "tasks": 43,
+          "threads": 16,
+          "variant": "nocount",
+          "wall_seconds": 0.28033481794409454
+        },
+        {
+          "aggregate_cshake128_calls": 0,
+          "aggregate_keccak_f": 0,
+          "calls": 13760,
+          "error_examples": [],
+          "errors": 0,
+          "label": "nocount_r2",
+          "nocount_aggregate_returns_zero": true,
+          "ok": true,
+          "passes": 20,
+          "per_call_keccak_f_sum": 28160,
+          "repeat": 2,
+          "tasks": 43,
+          "threads": 16,
+          "variant": "nocount",
+          "wall_seconds": 0.27706656511873007
+        },
+        {
+          "aggregate_cshake128_calls": 13760,
+          "aggregate_keccak_f": 28160,
+          "calls": 13760,
+          "error_examples": [],
+          "errors": 0,
+          "label": "enabled_r2",
+          "ok": true,
+          "passes": 20,
+          "per_call_keccak_f_sum": 28160,
+          "repeat": 2,
+          "tasks": 43,
+          "threads": 16,
+          "variant": "enabled",
+          "wall_seconds": 0.2756029989104718
+        },
+        {
+          "aggregate_cshake128_calls": 13760,
+          "aggregate_keccak_f": 28160,
+          "calls": 13760,
+          "error_examples": [],
+          "errors": 0,
+          "label": "enabled_r3",
+          "ok": true,
+          "passes": 20,
+          "per_call_keccak_f_sum": 28160,
+          "repeat": 3,
+          "tasks": 43,
+          "threads": 16,
+          "variant": "enabled",
+          "wall_seconds": 0.2779183159582317
+        },
+        {
+          "aggregate_cshake128_calls": 0,
+          "aggregate_keccak_f": 0,
+          "calls": 13760,
+          "error_examples": [],
+          "errors": 0,
+          "label": "nocount_r3",
+          "nocount_aggregate_returns_zero": true,
+          "ok": true,
+          "passes": 20,
+          "per_call_keccak_f_sum": 28160,
+          "repeat": 3,
+          "tasks": 43,
+          "threads": 16,
+          "variant": "nocount",
+          "wall_seconds": 0.2791899158619344
+        },
+        {
+          "aggregate_cshake128_calls": 0,
+          "aggregate_keccak_f": 0,
+          "calls": 13760,
+          "error_examples": [],
+          "errors": 0,
+          "label": "nocount_r4",
+          "nocount_aggregate_returns_zero": true,
+          "ok": true,
+          "passes": 20,
+          "per_call_keccak_f_sum": 28160,
+          "repeat": 4,
+          "tasks": 43,
+          "threads": 16,
+          "variant": "nocount",
+          "wall_seconds": 0.27849422907456756
+        },
+        {
+          "aggregate_cshake128_calls": 13760,
+          "aggregate_keccak_f": 28160,
+          "calls": 13760,
+          "error_examples": [],
+          "errors": 0,
+          "label": "enabled_r4",
+          "ok": true,
+          "passes": 20,
+          "per_call_keccak_f_sum": 28160,
+          "repeat": 4,
+          "tasks": 43,
+          "threads": 16,
+          "variant": "enabled",
+          "wall_seconds": 0.27742268797010183
+        },
+        {
+          "aggregate_cshake128_calls": 13760,
+          "aggregate_keccak_f": 28160,
+          "calls": 13760,
+          "error_examples": [],
+          "errors": 0,
+          "label": "enabled_r5",
+          "ok": true,
+          "passes": 20,
+          "per_call_keccak_f_sum": 28160,
+          "repeat": 5,
+          "tasks": 43,
+          "threads": 16,
+          "variant": "enabled",
+          "wall_seconds": 0.29104615608230233
+        },
+        {
+          "aggregate_cshake128_calls": 0,
+          "aggregate_keccak_f": 0,
+          "calls": 13760,
+          "error_examples": [],
+          "errors": 0,
+          "label": "nocount_r5",
+          "nocount_aggregate_returns_zero": true,
+          "ok": true,
+          "passes": 20,
+          "per_call_keccak_f_sum": 28160,
+          "repeat": 5,
+          "tasks": 43,
+          "threads": 16,
+          "variant": "nocount",
+          "wall_seconds": 0.2796286048833281
+        }
+      ],
+      "total_calls_all_runs": 137600,
+      "total_errors_all_runs": 0,
+      "total_tasks": 43
+    },
+    "direct_ok": true,
+    "wrapper_counters": {
+      "aggregate_cshake128_calls_c": 5280,
+      "aggregate_keccak_f_c": 10080,
+      "all_ok": true,
+      "c_aggregate_exact": true,
+      "calls": 5280,
+      "description": "concurrent mldsa44.cshake128 wrapper threads",
+      "expected_keccak_f_sum": 10080,
+      "instrumentation_enabled_c": 1,
+      "mtl_counters_enabled_python": true,
+      "output_errors": 0,
+      "passes": 20,
+      "python_counter_deltas": {
+        "cshake128_calls_c": 5280,
+        "cshake128_calls_c_generic": 1440,
+        "cshake128_calls_c_prefix": 3840,
+        "cshake128_calls_total": 5280,
+        "keccak_f_c_calls": 10080,
+        "keccak_f_calls": 10080
+      },
+      "python_counters_exact": true,
+      "tasks": 22,
+      "threads": 12,
+      "wall_seconds": 0.12984245899133384,
+      "wrapper_mode": "prefix"
+    },
+    "wrapper_nocount": {
+      "aggregate_cshake128_calls_c": 5280,
+      "aggregate_keccak_f_c": 10080,
+      "all_ok": true,
+      "c_aggregate_exact": true,
+      "calls": 5280,
+      "description": "concurrent mldsa44.cshake128 wrapper threads",
+      "expected_keccak_f_sum": 10080,
+      "instrumentation_enabled_c": 1,
+      "mtl_counters_enabled_python": false,
+      "output_errors": 0,
+      "passes": 20,
+      "tasks": 22,
+      "threads": 12,
+      "wall_seconds": 0.1101316821295768,
+      "wrapper_mode": "prefix"
+    },
+    "wrapper_ok": true
+  },
+  "differential": {
+    "categories": {
+      "long_customization": {
+        "cases": 162,
+        "mismatches": 0
+      },
+      "random_1000": {
+        "cases": 1000,
+        "mismatches": 0
+      },
+      "rate_boundaries": {
+        "cases": 96,
+        "mismatches": 0
+      },
+      "standard_vectors": {
+        "cases": 28,
+        "mismatches": 0
+      }
+    },
+    "description": "C cSHAKE128 (generic and precomputed prefix) vs toolkit Python cSHAKE128 differential",
+    "fixture_vectors": 3,
+    "label": "local diagnostic only; not an upstream toolkit change",
+    "libraries": {
+      "instrumented": "<workdir>/cshake-proof-v2/toolkit/libmtlcshake.so",
+      "nocount": "<workdir>/cshake-proof-v2/toolkit/libmtlcshake_nocount.so"
+    },
+    "mismatch_examples": [],
+    "prefix_direct_cases": 263,
+    "prefix_matrix": {
+      "cases": 140,
+      "mismatches": 0
+    },
+    "total_cases": 0,
+    "total_cshake_calls_compared": 32840,
+    "total_mismatches": 0,
+    "total_primitive_cases": 1286,
+    "zero_mismatches": true,
+    "zones": {
+      "alg19-dedup-256.signed": {
+        "alg19_rrsigs": 520,
+        "internal_hash_calls": 4618,
+        "leaf_hash_calls": 520,
+        "mismatches": 0,
+        "path": "<workdir>/zones/alg19-dedup-256.signed",
+        "proof_roots_compared": 520,
+        "total_cshake_calls": 5138
+      },
+      "alg19-dedup-512.signed": {
+        "alg19_rrsigs": 1032,
+        "internal_hash_calls": 10250,
+        "leaf_hash_calls": 1032,
+        "mismatches": 0,
+        "path": "<workdir>/bind/zones-extra/alg19-dedup-512.signed",
+        "proof_roots_compared": 1032,
+        "total_cshake_calls": 11282
+      },
+      "alg19-full-256.signed": {
+        "alg19_rrsigs": 520,
+        "internal_hash_calls": 4618,
+        "leaf_hash_calls": 520,
+        "mismatches": 0,
+        "path": "<workdir>/zones/alg19-full-256.signed",
+        "proof_roots_compared": 520,
+        "total_cshake_calls": 5138
+      },
+      "alg19-full-512.signed": {
+        "alg19_rrsigs": 1032,
+        "internal_hash_calls": 10250,
+        "leaf_hash_calls": 1032,
+        "mismatches": 0,
+        "path": "<workdir>/bind/zones-extra/alg19-full-512.signed",
+        "proof_roots_compared": 1032,
+        "total_cshake_calls": 11282
+      }
+    }
+  },
+  "differential_ok": true,
+  "direct_c_benchmark": {
+    "description": "Direct ctypes benchmark on real alg19 proof cSHAKE call streams",
+    "libraries": {
+      "enabled": "<workdir>/cshake-proof-v2/toolkit/libmtlcshake.so",
+      "nocount": "<workdir>/cshake-proof-v2/toolkit/libmtlcshake_nocount.so"
+    },
+    "suites": {
+      "256": {
+        "generic_calls": 0,
+        "int_calls": 9236,
+        "leaf_calls": 1040,
+        "order_log": [
+          {
+            "order": [
+              "c_generic_enabled",
+              "c_generic_nocount",
+              "c_prefix_enabled",
+              "c_prefix_nocount"
+            ],
+            "repeat": 1
+          },
+          {
+            "order": [
+              "c_prefix_nocount",
+              "c_prefix_enabled",
+              "c_generic_nocount",
+              "c_generic_enabled"
+            ],
+            "repeat": 2
+          },
+          {
+            "order": [
+              "c_generic_enabled",
+              "c_generic_nocount",
+              "c_prefix_enabled",
+              "c_prefix_nocount"
+            ],
+            "repeat": 3
+          },
+          {
+            "order": [
+              "c_prefix_nocount",
+              "c_prefix_enabled",
+              "c_generic_nocount",
+              "c_generic_enabled"
+            ],
+            "repeat": 4
+          },
+          {
+            "order": [
+              "c_generic_enabled",
+              "c_generic_nocount",
+              "c_prefix_enabled",
+              "c_prefix_nocount"
+            ],
+            "repeat": 5
+          }
+        ],
+        "total_calls": 10276,
+        "variants": {
+          "c_generic_enabled": {
+            "max_seconds": 0.1040978510864079,
+            "median_seconds": 0.10211216402240098,
+            "min_seconds": 0.09990115603432059,
+            "repeats_seconds": [
+              0.10268478700891137,
+              0.1040978510864079,
+              0.09990115603432059,
+              0.09991166787222028,
+              0.10211216402240098
+            ],
+            "stdev_seconds": 0.0018244673308797676
+          },
+          "c_generic_nocount": {
+            "max_seconds": 0.10251801111735404,
+            "median_seconds": 0.1003061830997467,
+            "min_seconds": 0.09934361884370446,
+            "repeats_seconds": [
+              0.10233878996223211,
+              0.09934361884370446,
+              0.1003061830997467,
+              0.10251801111735404,
+              0.09987234906293452
+            ],
+            "stdev_seconds": 0.0014591224481647228
+          },
+          "c_prefix_enabled": {
+            "max_seconds": 0.05468427296727896,
+            "median_seconds": 0.05354208778589964,
+            "min_seconds": 0.052372829988598824,
+            "repeats_seconds": [
+              0.05468427296727896,
+              0.052850931184366345,
+              0.05354208778589964,
+              0.052372829988598824,
+              0.054446808993816376
+            ],
+            "stdev_seconds": 0.000995114672350295
+          },
+          "c_prefix_nocount": {
+            "max_seconds": 0.053961794124916196,
+            "median_seconds": 0.05255822604522109,
+            "min_seconds": 0.05228111008182168,
+            "repeats_seconds": [
+              0.053961794124916196,
+              0.05255822604522109,
+              0.05246022203937173,
+              0.05228111008182168,
+              0.05291915498673916
+            ],
+            "stdev_seconds": 0.0006709316990187238
+          }
+        },
+        "zone_stats": {
+          "alg19-dedup-256": {
+            "calls": 5138,
+            "int_calls": 4618,
+            "leaf_calls": 520,
+            "path": "<workdir>/zones/alg19-dedup-256.signed",
+            "roots": 520
+          },
+          "alg19-full-256": {
+            "calls": 5138,
+            "int_calls": 4618,
+            "leaf_calls": 520,
+            "path": "<workdir>/zones/alg19-full-256.signed",
+            "roots": 520
+          }
+        }
+      },
+      "512": {
+        "generic_calls": 0,
+        "int_calls": 20500,
+        "leaf_calls": 2064,
+        "order_log": [
+          {
+            "order": [
+              "c_generic_enabled",
+              "c_generic_nocount",
+              "c_prefix_enabled",
+              "c_prefix_nocount"
+            ],
+            "repeat": 1
+          },
+          {
+            "order": [
+              "c_prefix_nocount",
+              "c_prefix_enabled",
+              "c_generic_nocount",
+              "c_generic_enabled"
+            ],
+            "repeat": 2
+          },
+          {
+            "order": [
+              "c_generic_enabled",
+              "c_generic_nocount",
+              "c_prefix_enabled",
+              "c_prefix_nocount"
+            ],
+            "repeat": 3
+          },
+          {
+            "order": [
+              "c_prefix_nocount",
+              "c_prefix_enabled",
+              "c_generic_nocount",
+              "c_generic_enabled"
+            ],
+            "repeat": 4
+          },
+          {
+            "order": [
+              "c_generic_enabled",
+              "c_generic_nocount",
+              "c_prefix_enabled",
+              "c_prefix_nocount"
+            ],
+            "repeat": 5
+          }
+        ],
+        "total_calls": 22564,
+        "variants": {
+          "c_generic_enabled": {
+            "max_seconds": 0.2218024730682373,
+            "median_seconds": 0.2210160419344902,
+            "min_seconds": 0.2181429190095514,
+            "repeats_seconds": [
+              0.221041469136253,
+              0.2208304600790143,
+              0.2218024730682373,
+              0.2210160419344902,
+              0.2181429190095514
+            ],
+            "stdev_seconds": 0.0014052342018513067
+          },
+          "c_generic_nocount": {
+            "max_seconds": 0.22245083400048316,
+            "median_seconds": 0.22126421402208507,
+            "min_seconds": 0.21830020123161376,
+            "repeats_seconds": [
+              0.22184210713021457,
+              0.22126421402208507,
+              0.21830020123161376,
+              0.21866209618747234,
+              0.22245083400048316
+            ],
+            "stdev_seconds": 0.0018978907557438743
+          },
+          "c_prefix_enabled": {
+            "max_seconds": 0.11971852509304881,
+            "median_seconds": 0.11790625611320138,
+            "min_seconds": 0.11735165095888078,
+            "repeats_seconds": [
+              0.11864354321733117,
+              0.11790625611320138,
+              0.11747207515873015,
+              0.11735165095888078,
+              0.11971852509304881
+            ],
+            "stdev_seconds": 0.000979388906993772
+          },
+          "c_prefix_nocount": {
+            "max_seconds": 0.11851408379152417,
+            "median_seconds": 0.11626857705414295,
+            "min_seconds": 0.11475378111936152,
+            "repeats_seconds": [
+              0.11626857705414295,
+              0.11475378111936152,
+              0.11851408379152417,
+              0.11716914107091725,
+              0.11618254403583705
+            ],
+            "stdev_seconds": 0.0013854394623591996
+          }
+        },
+        "zone_stats": {
+          "alg19-dedup-512": {
+            "calls": 11282,
+            "int_calls": 10250,
+            "leaf_calls": 1032,
+            "path": "<workdir>/bind/zones-extra/alg19-dedup-512.signed",
+            "roots": 1032
+          },
+          "alg19-full-512": {
+            "calls": 11282,
+            "int_calls": 10250,
+            "leaf_calls": 1032,
+            "path": "<workdir>/bind/zones-extra/alg19-full-512.signed",
+            "roots": 1032
+          }
+        }
+      }
+    }
+  },
+  "findings": [
+    "Differential: 1286 primitive cases across 4 categories, 0 mismatches; 4 signed zones, 3104 proof roots / 32840 real-RRSIG cSHAKE128 calls, 0 proof-root mismatches; prefix vs generic C path on all cases and 140 dedicated prefix-matrix cases: 0 mismatches.",
+    "Prefix precompute: state after absorbing the 168-byte bytepad(encode_string(n)||encode_string(s),168) block and applying keccak_f (pos=0) is stored once per MTL label at library load; each call clones the 25-word state. Per-call keccak_f saving is 1 prefix-block permutation per MTL call; setup cost is 2 keccak_f total for both labels (reported by mtl_prefix_setup_keccak_f=2).",
+    "Concurrency (direct ctypes): 137600 calls across 10 runs, 16 threads, 0 output/count errors; enabled C11 atomic aggregate exact on every run (keccak_f=28160, calls=13760 per run), compiled-out build returns 0 aggregate with exact per-call counts; wrapper threads: 5280 calls, 0 output errors, C aggregate exact 10080/5280, Python counters exact in this run.",
+    "Timing alg19-dedup-256: verify wall median python 10.8077s, c_generic 0.4954s, c_prefix 0.4726s; cSHAKE median python 10.3494s, c_generic 0.0886s, c_prefix 0.0639s; per-call keccak_f python/generic/prefix = 10294/10294/5156.",
+    "Timing alg19-full-256: verify wall median python 11.3609s, c_generic 1.0199s, c_prefix 1.0117s; cSHAKE median python 10.4206s, c_generic 0.0886s, c_prefix 0.0654s; per-call keccak_f python/generic/prefix = 10294/10294/5156.",
+    "Timing alg19-dedup-512: verify wall median python 23.6381s, c_generic 0.8713s, c_prefix 0.8164s; cSHAKE median python 22.8777s, c_generic 0.1850s, c_prefix 0.1379s; per-call keccak_f python/generic/prefix = 22582/22582/11300.",
+    "Timing alg19-full-512: verify wall median python 24.5311s, c_generic 1.9044s, c_prefix 1.8304s; cSHAKE median python 22.7772s, c_generic 0.1886s, c_prefix 0.1386s; per-call keccak_f python/generic/prefix = 22582/22582/11300."
+  ],
+  "generated_utc": "2026-12-20T13:41:53Z",
+  "invariants_ok": true,
+  "label": "LOCAL DIAGNOSTIC ONLY; not an upstream toolkit change",
+  "meta": {
+    "assay_command": "python3 toolkit/Assay <zone> --profile complete --require-algorithms 19 --at-time 20261220000000 --json --mtl-draft 07",
+    "caveats": [
+      "Timers overlap: proof_root includes cshake128; additive sum = zone parse + canonicalise + ladder parse + mldsa verify + proof_root; other residual includes process startup/import/signature parsing/Assay output.",
+      "Host load average was 3.5 on 24 CPUs during timing and an unrelated drives python3 process was using ~100% of one core; alternating repeat order was used. Recorded repeats only; warmups excluded from statistics.",
+      "Python baseline uses hashlib.shake_128 for n=s=\"\" and pure-Python keccak for MTL labels; zone workloads use MTL labels.",
+      "Direct ctypes benchmark times real proof call streams from both zones per suite (10276 calls for 256, 22564 for 512) and reuses preallocated output buffers; outputs are not compared inside its timed loop (differential covers correctness).",
+      "Python mtl_counters dict counter updates observed exact in the concurrent wrapper run; the C helper per-call mtl_counts_t and C11 atomic aggregate counters are the thread-safety guarantee (Python counter helper is unchanged).",
+      "The 2 keccak_f prefix setup permutations run at library load; in c_generic mode they are paid but unused. Net saving per process is 5138 - 2 = 5136 keccak_f at 256 and 11282 - 2 = 11280 at 512 relative to a generic helper without setup."
+    ],
+    "compile_enabled": "gcc -O2 -shared -fPIC -Wall -Wextra -Werror -o toolkit/libmtlcshake.so csrc/mtlcshake.c",
+    "compile_nocount": "gcc -O2 -shared -fPIC -Wall -Wextra -Werror -DMTL_DISABLE_COUNTERS -o toolkit/libmtlcshake_nocount.so csrc/mtlcshake.c",
+    "gcc": "gcc (SUSE Linux) 16.2.1 20261106",
+    "modes": {
+      "c_generic": "MTL_CSHAKE_C=generic",
+      "c_prefix": "MTL_CSHAKE_C=prefix",
+      "python": "MTL_CSHAKE_C unset"
+    },
+    "permutation_count_semantics": "keccak_f_calls is the sum of per-call mtl_counts_t.keccak_f returned by C and added by mldsa44.py; library load prefix setup (2 keccak_f) is reported separately in meta cshake_c_prefix_setup_keccak_f and excluded from per-call counts. Actual C library keccak_f calls per process = per-call sum + 2 for prefix mode; generic mode also runs the 2-permutation constructor setup at load.",
+    "platform": "Linux-7.3.6-2-default-x86_64-with-glibc2.44",
+    "python": "3.13.18",
+    "raw_records": [
+      "raw/records-256.jsonl",
+      "raw/records-512.jsonl"
+    ],
+    "timers": "Assay mtl_counters perf_counter timers; verify wall external perf_counter; peak RSS /usr/bin/time -f %M"
+  },
+  "timing": {
+    "256": {
+      "invariants": {
+        "all_ok": true,
+        "verify_ok_and_rc0_all_runs": true
+      },
+      "records": 36,
+      "variants": {
+        "alg19-dedup-256": {
+          "differences": {
+            "c_generic_minus_python": {
+              "cshake128_seconds": {
+                "diff_median": -10.260795473819599,
+                "ratio_median": 0.008564369338410247
+              },
+              "proof_root_seconds": {
+                "diff_median": -10.266840463737026,
+                "ratio_median": 0.01000768922663663
+              },
+              "verify_peak_rss_kib": {
+                "diff_median": -36,
+                "ratio_median": 0.9987208641273451
+              },
+              "verify_wall_seconds": {
+                "diff_median": -10.312282146885991,
+                "ratio_median": 0.04583572223466403
+              }
+            },
+            "c_prefix_minus_c_generic": {
+              "cshake128_seconds": {
+                "diff_median": -0.02473709126934409,
+                "ratio_median": 0.7209148456974022
+              },
+              "proof_root_seconds": {
+                "diff_median": -0.02460159477777779,
+                "ratio_median": 0.7629584610134607
+              },
+              "verify_peak_rss_kib": {
+                "diff_median": 80,
+                "ratio_median": 1.0028461647929414
+              },
+              "verify_wall_seconds": {
+                "diff_median": -0.02275897702202201,
+                "ratio_median": 0.954057246027302
+              }
+            },
+            "c_prefix_minus_python": {
+              "cshake128_seconds": {
+                "diff_median": -10.285532565088943,
+                "ratio_median": 0.006174181000095586
+              },
+              "proof_root_seconds": {
+                "diff_median": -10.291442058514804,
+                "ratio_median": 0.007635451170655674
+              },
+              "verify_peak_rss_kib": {
+                "diff_median": 44,
+                "ratio_median": 1.0015633882888004
+              },
+              "verify_wall_seconds": {
+                "diff_median": -10.335041123908013,
+                "ratio_median": 0.043729902924875934
+              }
+            }
+          },
+          "invariants": {
+            "c_generic_alt_order": true,
+            "c_generic_assay_json_identical": true,
+            "c_generic_counters_identical_repeats": true,
+            "c_generic_expected_counters": true,
+            "c_prefix_alt_order": true,
+            "c_prefix_assay_json_identical": true,
+            "c_prefix_counters_identical_repeats": true,
+            "c_prefix_expected_counters": true,
+            "python_alt_order": true,
+            "python_assay_json_identical": true,
+            "python_counters_identical_repeats": true,
+            "python_expected_counters": true
+          },
+          "invariants_ok": true,
+          "modes": {
+            "c_generic": {
+              "assay_json_identical_all_runs": true,
+              "counters": {
+                "assay_parse_zone_calls": {
+                  "max": 1,
+                  "mean": 1.0,
+                  "median": 1,
+                  "min": 1,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "condensed_candidate_ladders_examined": {
+                  "max": 517,
+                  "mean": 517.0,
+                  "median": 517,
+                  "min": 517,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c": {
+                  "max": 5138,
+                  "mean": 5138.0,
+                  "median": 5138,
+                  "min": 5138,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_generic": {
+                  "max": 5138,
+                  "mean": 5138.0,
+                  "median": 5138,
+                  "min": 5138,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_prefix": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_total": {
+                  "max": 5138,
+                  "mean": 5138.0,
+                  "median": 5138,
+                  "min": 5138,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_c_calls": {
+                  "max": 10294,
+                  "mean": 10294.0,
+                  "median": 10294,
+                  "min": 10294,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_calls": {
+                  "max": 10294,
+                  "mean": 10294.0,
+                  "median": 10294,
+                  "min": 10294,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_condensed_bucket_lookups": {
+                  "max": 517,
+                  "mean": 517.0,
+                  "median": 517,
+                  "min": 517,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_entries_retained": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_hits": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_lookups": {
+                  "max": 6,
+                  "mean": 6.0,
+                  "median": 6,
+                  "min": 6,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_misses": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_store_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkey_convert_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkeyutl_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_preverify_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_verify_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_calls": {
+                  "max": 1040,
+                  "mean": 1040.0,
+                  "median": 1040,
+                  "min": 1040,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_condensed_calls": {
+                  "max": 1034,
+                  "mean": 1034.0,
+                  "median": 1034,
+                  "min": 1034,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_full_calls": {
+                  "max": 6,
+                  "mean": 6.0,
+                  "median": 6,
+                  "min": 6,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signed_ladder_calls": {
+                  "max": 6,
+                  "mean": 6.0,
+                  "median": 6,
+                  "min": 6,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "proof_root_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "rrsig_condensed_verifications": {
+                  "max": 517,
+                  "mean": 517.0,
+                  "median": 517,
+                  "min": 517,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "rrsig_full_verifications": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "signed_message_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                }
+              },
+              "counters_identical_across_repeats": true,
+              "meta": {
+                "cshake_c_instrumentation_enabled": 1,
+                "cshake_c_mode": "generic",
+                "cshake_c_path": "<workdir>/cshake-proof-v2/toolkit/libmtlcshake.so",
+                "cshake_c_prefix_setup_keccak_f": 2
+              },
+              "metrics": {
+                "canonicalise_signed_message_seconds": {
+                  "max": 0.052804521983489394,
+                  "mean": 0.050499423127621415,
+                  "median": 0.0500320706050843,
+                  "min": 0.04889423819258809,
+                  "n": 5,
+                  "stdev": 0.001712335760769152
+                },
+                "cshake128_seconds": {
+                  "max": 0.09027921105735004,
+                  "mean": 0.08743443954735994,
+                  "median": 0.08863635663874447,
+                  "min": 0.08439681841991842,
+                  "n": 5,
+                  "stdev": 0.0027188037766356036
+                },
+                "ladder_parse_seconds": {
+                  "max": 0.00019889511168003082,
+                  "mean": 0.00018084966577589512,
+                  "median": 0.00017935223877429962,
+                  "min": 0.00016915309242904186,
+                  "n": 5,
+                  "stdev": 1.096943325104245e-05
+                },
+                "measured_additive_sum_seconds": {
+                  "max": 0.33426561183296144,
+                  "mean": 0.3246812351513654,
+                  "median": 0.32320159627124667,
+                  "min": 0.31765524484217167,
+                  "n": 5,
+                  "stdev": 0.006950415938944132
+                },
+                "mldsa_verify_seconds": {
+                  "max": 0.03444778406992555,
+                  "mean": 0.03317511379718781,
+                  "median": 0.033632014179602265,
+                  "min": 0.03167040180414915,
+                  "n": 5,
+                  "stdev": 0.0012930391817310262
+                },
+                "proof_root_arithmetic_residual_seconds": {
+                  "max": 0.01588230626657605,
+                  "mean": 0.015295521588996053,
+                  "median": 0.01518752914853394,
+                  "min": 0.01502351462841034,
+                  "n": 5,
+                  "stdev": 0.000337251901994189
+                },
+                "proof_root_seconds": {
+                  "max": 0.10616151732392609,
+                  "mean": 0.10272996113635599,
+                  "median": 0.10378600680269301,
+                  "min": 0.09958434756845236,
+                  "n": 5,
+                  "stdev": 0.0029563597011335986
+                },
+                "residual_seconds": {
+                  "max": 0.1832373272627592,
+                  "mean": 0.17361679025925697,
+                  "median": 0.17323855753056705,
+                  "min": 0.16460225521586835,
+                  "n": 5,
+                  "stdev": 0.006661660091350866
+                },
+                "verify_peak_rss_kib": {
+                  "max": 28376,
+                  "mean": 28169.6,
+                  "median": 28108,
+                  "min": 28000,
+                  "n": 5,
+                  "stdev": 151.38295808974007
+                },
+                "verify_wall_seconds": {
+                  "max": 0.5175029390957206,
+                  "mean": 0.49829802541062235,
+                  "median": 0.49537685606628656,
+                  "min": 0.48225750005804,
+                  "n": 5,
+                  "stdev": 0.013238130057623932
+                },
+                "zone_parse_seconds": {
+                  "max": 0.14410948217846453,
+                  "mean": 0.1380958874244243,
+                  "median": 0.1371783020440489,
+                  "min": 0.13565447996370494,
+                  "n": 5,
+                  "stdev": 0.0034827589292606357
+                }
+              },
+              "recorded_order": [
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 1,
+                  "repeat": 1
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 1,
+                  "repeat": 2
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 1,
+                  "repeat": 3
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 1,
+                  "repeat": 4
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 1,
+                  "repeat": 5
+                }
+              ],
+              "recorded_runs": 5,
+              "warmup_runs": 1
+            },
+            "c_prefix": {
+              "assay_json_identical_all_runs": true,
+              "counters": {
+                "assay_parse_zone_calls": {
+                  "max": 1,
+                  "mean": 1.0,
+                  "median": 1,
+                  "min": 1,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "condensed_candidate_ladders_examined": {
+                  "max": 517,
+                  "mean": 517.0,
+                  "median": 517,
+                  "min": 517,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c": {
+                  "max": 5138,
+                  "mean": 5138.0,
+                  "median": 5138,
+                  "min": 5138,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_generic": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_prefix": {
+                  "max": 5138,
+                  "mean": 5138.0,
+                  "median": 5138,
+                  "min": 5138,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_total": {
+                  "max": 5138,
+                  "mean": 5138.0,
+                  "median": 5138,
+                  "min": 5138,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_c_calls": {
+                  "max": 5156,
+                  "mean": 5156.0,
+                  "median": 5156,
+                  "min": 5156,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_calls": {
+                  "max": 5156,
+                  "mean": 5156.0,
+                  "median": 5156,
+                  "min": 5156,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_condensed_bucket_lookups": {
+                  "max": 517,
+                  "mean": 517.0,
+                  "median": 517,
+                  "min": 517,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_entries_retained": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_hits": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_lookups": {
+                  "max": 6,
+                  "mean": 6.0,
+                  "median": 6,
+                  "min": 6,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_misses": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_store_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkey_convert_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkeyutl_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_preverify_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_verify_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_calls": {
+                  "max": 1040,
+                  "mean": 1040.0,
+                  "median": 1040,
+                  "min": 1040,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_condensed_calls": {
+                  "max": 1034,
+                  "mean": 1034.0,
+                  "median": 1034,
+                  "min": 1034,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_full_calls": {
+                  "max": 6,
+                  "mean": 6.0,
+                  "median": 6,
+                  "min": 6,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signed_ladder_calls": {
+                  "max": 6,
+                  "mean": 6.0,
+                  "median": 6,
+                  "min": 6,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "proof_root_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "rrsig_condensed_verifications": {
+                  "max": 517,
+                  "mean": 517.0,
+                  "median": 517,
+                  "min": 517,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "rrsig_full_verifications": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "signed_message_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                }
+              },
+              "counters_identical_across_repeats": true,
+              "meta": {
+                "cshake_c_instrumentation_enabled": 1,
+                "cshake_c_mode": "prefix",
+                "cshake_c_path": "<workdir>/cshake-proof-v2/toolkit/libmtlcshake.so",
+                "cshake_c_prefix_setup_keccak_f": 2
+              },
+              "metrics": {
+                "canonicalise_signed_message_seconds": {
+                  "max": 0.05037324712611735,
+                  "mean": 0.0497585354372859,
+                  "median": 0.04984242795035243,
+                  "min": 0.04907974158413708,
+                  "n": 5,
+                  "stdev": 0.0005303951881275216
+                },
+                "cshake128_seconds": {
+                  "max": 0.06496122991666198,
+                  "mean": 0.06380145568400622,
+                  "median": 0.06389926536940038,
+                  "min": 0.0627118197735399,
+                  "n": 5,
+                  "stdev": 0.0008544918343908391
+                },
+                "ladder_parse_seconds": {
+                  "max": 0.00019859219901263714,
+                  "mean": 0.00017845514230430126,
+                  "median": 0.00017467723228037357,
+                  "min": 0.00016482919454574585,
+                  "n": 5,
+                  "stdev": 1.269679400830396e-05
+                },
+                "measured_additive_sum_seconds": {
+                  "max": 0.30343499896116555,
+                  "mean": 0.2992289724294096,
+                  "median": 0.29896762990392745,
+                  "min": 0.29508881946094334,
+                  "n": 5,
+                  "stdev": 0.003779993645821239
+                },
+                "mldsa_verify_seconds": {
+                  "max": 0.03314939280971885,
+                  "mean": 0.03214684245176613,
+                  "median": 0.032077387208119035,
+                  "min": 0.03082066192291677,
+                  "n": 5,
+                  "stdev": 0.0009583760581854927
+                },
+                "proof_root_arithmetic_residual_seconds": {
+                  "max": 0.015695212176069617,
+                  "mean": 0.015218050498515368,
+                  "median": 0.015039980411529541,
+                  "min": 0.014949868666008115,
+                  "n": 5,
+                  "stdev": 0.000328195861208805
+                },
+                "proof_root_seconds": {
+                  "max": 0.08038637740537524,
+                  "mean": 0.07901950618252158,
+                  "median": 0.07918441202491522,
+                  "min": 0.0776918635237962,
+                  "n": 5,
+                  "stdev": 0.0010718866281259807
+                },
+                "residual_seconds": {
+                  "max": 0.17779920692555606,
+                  "mean": 0.17221245761029422,
+                  "median": 0.17201879364438355,
+                  "min": 0.16652112756855786,
+                  "n": 5,
+                  "stdev": 0.0043373312006444
+                },
+                "verify_peak_rss_kib": {
+                  "max": 28296,
+                  "mean": 28194.4,
+                  "median": 28188,
+                  "min": 28100,
+                  "n": 5,
+                  "stdev": 77.90250316902532
+                },
+                "verify_wall_seconds": {
+                  "max": 0.478201239136979,
+                  "mean": 0.47144143003970385,
+                  "median": 0.47261787904426455,
+                  "min": 0.4625135820824653,
+                  "n": 5,
+                  "stdev": 0.006594077781176607
+                },
+                "zone_parse_seconds": {
+                  "max": 0.14248903607949615,
+                  "mean": 0.1381256332155317,
+                  "median": 0.13694486999884248,
+                  "min": 0.13387452298775315,
+                  "n": 5,
+                  "stdev": 0.0036150262599037473
+                }
+              },
+              "recorded_order": [
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 2,
+                  "repeat": 1
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 0,
+                  "repeat": 2
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 2,
+                  "repeat": 3
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 0,
+                  "repeat": 4
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 2,
+                  "repeat": 5
+                }
+              ],
+              "recorded_runs": 5,
+              "warmup_runs": 1
+            },
+            "python": {
+              "assay_json_identical_all_runs": true,
+              "counters": {
+                "assay_parse_zone_calls": {
+                  "max": 1,
+                  "mean": 1.0,
+                  "median": 1,
+                  "min": 1,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "condensed_candidate_ladders_examined": {
+                  "max": 517,
+                  "mean": 517.0,
+                  "median": 517,
+                  "min": 517,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_generic": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_prefix": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_keccak_pure": {
+                  "max": 5138,
+                  "mean": 5138.0,
+                  "median": 5138,
+                  "min": 5138,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_total": {
+                  "max": 5138,
+                  "mean": 5138.0,
+                  "median": 5138,
+                  "min": 5138,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_c_calls": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_calls": {
+                  "max": 10294,
+                  "mean": 10294.0,
+                  "median": 10294,
+                  "min": 10294,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_condensed_bucket_lookups": {
+                  "max": 517,
+                  "mean": 517.0,
+                  "median": 517,
+                  "min": 517,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_entries_retained": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_hits": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_lookups": {
+                  "max": 6,
+                  "mean": 6.0,
+                  "median": 6,
+                  "min": 6,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_misses": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_store_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkey_convert_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkeyutl_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_preverify_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_verify_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_calls": {
+                  "max": 1040,
+                  "mean": 1040.0,
+                  "median": 1040,
+                  "min": 1040,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_condensed_calls": {
+                  "max": 1034,
+                  "mean": 1034.0,
+                  "median": 1034,
+                  "min": 1034,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_full_calls": {
+                  "max": 6,
+                  "mean": 6.0,
+                  "median": 6,
+                  "min": 6,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signed_ladder_calls": {
+                  "max": 6,
+                  "mean": 6.0,
+                  "median": 6,
+                  "min": 6,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "proof_root_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "rrsig_condensed_verifications": {
+                  "max": 517,
+                  "mean": 517.0,
+                  "median": 517,
+                  "min": 517,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "rrsig_full_verifications": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "signed_message_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                }
+              },
+              "counters_identical_across_repeats": true,
+              "meta": {},
+              "metrics": {
+                "canonicalise_signed_message_seconds": {
+                  "max": 0.056761523708701134,
+                  "mean": 0.05471655186265707,
+                  "median": 0.05500112473964691,
+                  "min": 0.05255545163527131,
+                  "n": 5,
+                  "stdev": 0.0018066179793464715
+                },
+                "cshake128_seconds": {
+                  "max": 10.643913988722488,
+                  "mean": 10.38895571376197,
+                  "median": 10.349431830458343,
+                  "min": 10.11733591137454,
+                  "n": 5,
+                  "stdev": 0.2264923725640211
+                },
+                "ladder_parse_seconds": {
+                  "max": 0.0003081436734646559,
+                  "mean": 0.00020508342422544956,
+                  "median": 0.00018190382979810238,
+                  "min": 0.00016574678011238575,
+                  "n": 5,
+                  "stdev": 5.828807128585218e-05
+                },
+                "measured_additive_sum_seconds": {
+                  "max": 10.899101097835228,
+                  "mean": 10.63784238388762,
+                  "median": 10.61119843320921,
+                  "min": 10.35717862448655,
+                  "n": 5,
+                  "stdev": 0.2305188190900281
+                },
+                "mldsa_verify_seconds": {
+                  "max": 0.034905406879261136,
+                  "mean": 0.03228690312243998,
+                  "median": 0.03192637721076608,
+                  "min": 0.030696322908625007,
+                  "n": 5,
+                  "stdev": 0.0016248022099287656
+                },
+                "proof_root_arithmetic_residual_seconds": {
+                  "max": 0.022770608076825738,
+                  "mean": 0.021353531908243895,
+                  "median": 0.021194640081375837,
+                  "min": 0.020403638249263167,
+                  "n": 5,
+                  "stdev": 0.0009348929015100723
+                },
+                "proof_root_seconds": {
+                  "max": 10.666684596799314,
+                  "mean": 10.410309245670215,
+                  "median": 10.370626470539719,
+                  "min": 10.138028875226155,
+                  "n": 5,
+                  "stdev": 0.22733363309267474
+                },
+                "residual_seconds": {
+                  "max": 0.19646056974306703,
+                  "mean": 0.18538789665326477,
+                  "median": 0.18717850442044437,
+                  "min": 0.1753114485181868,
+                  "n": 5,
+                  "stdev": 0.009011252982442455
+                },
+                "verify_peak_rss_kib": {
+                  "max": 28392,
+                  "mean": 28172.8,
+                  "median": 28144,
+                  "min": 28004,
+                  "n": 5,
+                  "stdev": 149.8105470252345
+                },
+                "verify_wall_seconds": {
+                  "max": 11.089935984928161,
+                  "mean": 10.823230280540884,
+                  "median": 10.807659002952278,
+                  "min": 10.532490073004737,
+                  "n": 5,
+                  "stdev": 0.23668320011616303
+                },
+                "zone_parse_seconds": {
+                  "max": 0.15160450106486678,
+                  "mean": 0.14032459980808198,
+                  "median": 0.1380452869925648,
+                  "min": 0.13568179216235876,
+                  "n": 5,
+                  "stdev": 0.006616872646687526
+                }
+              },
+              "recorded_order": [
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 0,
+                  "repeat": 1
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 2,
+                  "repeat": 2
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 0,
+                  "repeat": 3
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 2,
+                  "repeat": 4
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 0,
+                  "repeat": 5
+                }
+              ],
+              "recorded_runs": 5,
+              "warmup_runs": 1
+            }
+          },
+          "zone_path": "<workdir>/zones/alg19-dedup-256.signed"
+        },
+        "alg19-full-256": {
+          "differences": {
+            "c_generic_minus_python": {
+              "cshake128_seconds": {
+                "diff_median": -10.332005417440087,
+                "ratio_median": 0.008506490969955519
+              },
+              "proof_root_seconds": {
+                "diff_median": -10.337157597532496,
+                "ratio_median": 0.009937574956239344
+              },
+              "verify_peak_rss_kib": {
+                "diff_median": 28,
+                "ratio_median": 1.0008947973923048
+              },
+              "verify_wall_seconds": {
+                "diff_median": -10.340931753860787,
+                "ratio_median": 0.08977501905811036
+              }
+            },
+            "c_prefix_minus_c_generic": {
+              "cshake128_seconds": {
+                "diff_median": -0.02323742536827922,
+                "ratio_median": 0.7378542550557367
+              },
+              "proof_root_seconds": {
+                "diff_median": -0.02266918122768402,
+                "ratio_median": 0.7815173986976454
+              },
+              "verify_peak_rss_kib": {
+                "diff_median": 68,
+                "ratio_median": 1.0021711366538952
+              },
+              "verify_wall_seconds": {
+                "diff_median": -0.008222457021474838,
+                "ratio_median": 0.9919381412516338
+              }
+            },
+            "c_prefix_minus_python": {
+              "cshake128_seconds": {
+                "diff_median": -10.355242842808366,
+                "ratio_median": 0.00627655055777488
+              },
+              "proof_root_seconds": {
+                "diff_median": -10.35982677876018,
+                "ratio_median": 0.007766387729163039
+              },
+              "verify_peak_rss_kib": {
+                "diff_median": 96,
+                "ratio_median": 1.0030678767736163
+              },
+              "verify_wall_seconds": {
+                "diff_median": -10.349154210882261,
+                "ratio_median": 0.089051265535332
+              }
+            }
+          },
+          "invariants": {
+            "c_generic_alt_order": true,
+            "c_generic_assay_json_identical": true,
+            "c_generic_counters_identical_repeats": true,
+            "c_generic_expected_counters": true,
+            "c_prefix_alt_order": true,
+            "c_prefix_assay_json_identical": true,
+            "c_prefix_counters_identical_repeats": true,
+            "c_prefix_expected_counters": true,
+            "python_alt_order": true,
+            "python_assay_json_identical": true,
+            "python_counters_identical_repeats": true,
+            "python_expected_counters": true
+          },
+          "invariants_ok": true,
+          "modes": {
+            "c_generic": {
+              "assay_json_identical_all_runs": true,
+              "counters": {
+                "assay_parse_zone_calls": {
+                  "max": 1,
+                  "mean": 1.0,
+                  "median": 1,
+                  "min": 1,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c": {
+                  "max": 5138,
+                  "mean": 5138.0,
+                  "median": 5138,
+                  "min": 5138,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_generic": {
+                  "max": 5138,
+                  "mean": 5138.0,
+                  "median": 5138,
+                  "min": 5138,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_prefix": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_total": {
+                  "max": 5138,
+                  "mean": 5138.0,
+                  "median": 5138,
+                  "min": 5138,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_c_calls": {
+                  "max": 10294,
+                  "mean": 10294.0,
+                  "median": 10294,
+                  "min": 10294,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_calls": {
+                  "max": 10294,
+                  "mean": 10294.0,
+                  "median": 10294,
+                  "min": 10294,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_entries_retained": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_hits": {
+                  "max": 1037,
+                  "mean": 1037.0,
+                  "median": 1037,
+                  "min": 1037,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_lookups": {
+                  "max": 1040,
+                  "mean": 1040.0,
+                  "median": 1040,
+                  "min": 1040,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_misses": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_store_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkey_convert_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkeyutl_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_preverify_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_verify_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_calls": {
+                  "max": 1040,
+                  "mean": 1040.0,
+                  "median": 1040,
+                  "min": 1040,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_full_calls": {
+                  "max": 1040,
+                  "mean": 1040.0,
+                  "median": 1040,
+                  "min": 1040,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signed_ladder_calls": {
+                  "max": 1040,
+                  "mean": 1040.0,
+                  "median": 1040,
+                  "min": 1040,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "proof_root_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "rrsig_full_verifications": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "signed_message_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                }
+              },
+              "counters_identical_across_repeats": true,
+              "meta": {
+                "cshake_c_instrumentation_enabled": 1,
+                "cshake_c_mode": "generic",
+                "cshake_c_path": "<workdir>/cshake-proof-v2/toolkit/libmtlcshake.so",
+                "cshake_c_prefix_setup_keccak_f": 2
+              },
+              "metrics": {
+                "canonicalise_signed_message_seconds": {
+                  "max": 0.05186683195643127,
+                  "mean": 0.05026261657476425,
+                  "median": 0.05048595485277474,
+                  "min": 0.048628477612510324,
+                  "n": 5,
+                  "stdev": 0.0012260441830634562
+                },
+                "cshake128_seconds": {
+                  "max": 0.09061121568083763,
+                  "mean": 0.08698623385280371,
+                  "median": 0.08864315296523273,
+                  "min": 0.08249984844587743,
+                  "n": 5,
+                  "stdev": 0.0033583745602405023
+                },
+                "ladder_parse_seconds": {
+                  "max": 0.021920177387073636,
+                  "mean": 0.021700133755803108,
+                  "median": 0.02176682883873582,
+                  "min": 0.021349839633330703,
+                  "n": 5,
+                  "stdev": 0.00022935103077195118
+                },
+                "measured_additive_sum_seconds": {
+                  "max": 0.8473129542544484,
+                  "mean": 0.841594262700528,
+                  "median": 0.8438717711251229,
+                  "min": 0.833921734476462,
+                  "n": 5,
+                  "stdev": 0.005784239003800634
+                },
+                "mldsa_verify_seconds": {
+                  "max": 0.033525221748277545,
+                  "mean": 0.0324821543879807,
+                  "median": 0.032771497033536434,
+                  "min": 0.03134515509009361,
+                  "n": 5,
+                  "stdev": 0.0009402651327290631
+                },
+                "proof_root_arithmetic_residual_seconds": {
+                  "max": 0.016010306542739272,
+                  "mean": 0.015438207145780324,
+                  "median": 0.015607222681865096,
+                  "min": 0.014844349818304181,
+                  "n": 5,
+                  "stdev": 0.0004715121977864786
+                },
+                "proof_root_seconds": {
+                  "max": 0.1066215222235769,
+                  "mean": 0.10242444099858403,
+                  "median": 0.1037573751527816,
+                  "min": 0.09734419826418161,
+                  "n": 5,
+                  "stdev": 0.0036782924327133735
+                },
+                "residual_seconds": {
+                  "max": 0.18398543377406895,
+                  "mean": 0.17847718447446823,
+                  "median": 0.17762493574991822,
+                  "min": 0.17604897893033922,
+                  "n": 5,
+                  "stdev": 0.0031620453039641516
+                },
+                "verify_peak_rss_kib": {
+                  "max": 31328,
+                  "mean": 31274.4,
+                  "median": 31320,
+                  "min": 31140,
+                  "n": 5,
+                  "stdev": 80.97406992364901
+                },
+                "verify_wall_seconds": {
+                  "max": 1.0312983880285174,
+                  "mean": 1.020071447174996,
+                  "median": 1.0199207500554621,
+                  "min": 1.0118090759497136,
+                  "n": 5,
+                  "stdev": 0.007564056529048138
+                },
+                "zone_parse_seconds": {
+                  "max": 0.6427700528874993,
+                  "mean": 0.6347249169833958,
+                  "median": 0.6334323161281645,
+                  "min": 0.627581411972642,
+                  "n": 5,
+                  "stdev": 0.005672179241149723
+                }
+              },
+              "recorded_order": [
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 1,
+                  "repeat": 1
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 1,
+                  "repeat": 2
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 1,
+                  "repeat": 3
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 1,
+                  "repeat": 4
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 1,
+                  "repeat": 5
+                }
+              ],
+              "recorded_runs": 5,
+              "warmup_runs": 1
+            },
+            "c_prefix": {
+              "assay_json_identical_all_runs": true,
+              "counters": {
+                "assay_parse_zone_calls": {
+                  "max": 1,
+                  "mean": 1.0,
+                  "median": 1,
+                  "min": 1,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c": {
+                  "max": 5138,
+                  "mean": 5138.0,
+                  "median": 5138,
+                  "min": 5138,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_generic": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_prefix": {
+                  "max": 5138,
+                  "mean": 5138.0,
+                  "median": 5138,
+                  "min": 5138,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_total": {
+                  "max": 5138,
+                  "mean": 5138.0,
+                  "median": 5138,
+                  "min": 5138,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_c_calls": {
+                  "max": 5156,
+                  "mean": 5156.0,
+                  "median": 5156,
+                  "min": 5156,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_calls": {
+                  "max": 5156,
+                  "mean": 5156.0,
+                  "median": 5156,
+                  "min": 5156,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_entries_retained": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_hits": {
+                  "max": 1037,
+                  "mean": 1037.0,
+                  "median": 1037,
+                  "min": 1037,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_lookups": {
+                  "max": 1040,
+                  "mean": 1040.0,
+                  "median": 1040,
+                  "min": 1040,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_misses": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_store_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkey_convert_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkeyutl_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_preverify_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_verify_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_calls": {
+                  "max": 1040,
+                  "mean": 1040.0,
+                  "median": 1040,
+                  "min": 1040,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_full_calls": {
+                  "max": 1040,
+                  "mean": 1040.0,
+                  "median": 1040,
+                  "min": 1040,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signed_ladder_calls": {
+                  "max": 1040,
+                  "mean": 1040.0,
+                  "median": 1040,
+                  "min": 1040,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "proof_root_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "rrsig_full_verifications": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "signed_message_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                }
+              },
+              "counters_identical_across_repeats": true,
+              "meta": {
+                "cshake_c_instrumentation_enabled": 1,
+                "cshake_c_mode": "prefix",
+                "cshake_c_path": "<workdir>/cshake-proof-v2/toolkit/libmtlcshake.so",
+                "cshake_c_prefix_setup_keccak_f": 2
+              },
+              "metrics": {
+                "canonicalise_signed_message_seconds": {
+                  "max": 0.05134657630696893,
+                  "mean": 0.04971169219352305,
+                  "median": 0.04954390320926905,
+                  "min": 0.048518072348088026,
+                  "n": 5,
+                  "stdev": 0.0010468747692921618
+                },
+                "cshake128_seconds": {
+                  "max": 0.06663057417608798,
+                  "mean": 0.06492445138283073,
+                  "median": 0.06540572759695351,
+                  "min": 0.06249038898386061,
+                  "n": 5,
+                  "stdev": 0.0015818247256334467
+                },
+                "ladder_parse_seconds": {
+                  "max": 0.022416907362639904,
+                  "mean": 0.02199120931327343,
+                  "median": 0.021906246664002538,
+                  "min": 0.021381262224167585,
+                  "n": 5,
+                  "stdev": 0.0004349835460635795
+                },
+                "measured_additive_sum_seconds": {
+                  "max": 0.857928654178977,
+                  "mean": 0.8276741226669401,
+                  "median": 0.8303048009984195,
+                  "min": 0.8043287475593388,
+                  "n": 5,
+                  "stdev": 0.022223396628904664
+                },
+                "mldsa_verify_seconds": {
+                  "max": 0.03539416706189513,
+                  "mean": 0.03278730846941471,
+                  "median": 0.03259998909197748,
+                  "min": 0.031516765942797065,
+                  "n": 5,
+                  "stdev": 0.0015708957329501636
+                },
+                "proof_root_arithmetic_residual_seconds": {
+                  "max": 0.016191232949495316,
+                  "mean": 0.01568243242800236,
+                  "median": 0.015682466328144073,
+                  "min": 0.015228807926177979,
+                  "n": 5,
+                  "stdev": 0.0003858122264901509
+                },
+                "proof_root_seconds": {
+                  "max": 0.08282180712558329,
+                  "mean": 0.0806068838108331,
+                  "median": 0.08108819392509758,
+                  "min": 0.07771919691003859,
+                  "n": 5,
+                  "stdev": 0.0019507188960763973
+                },
+                "residual_seconds": {
+                  "max": 0.18539774045348167,
+                  "mean": 0.1798905918840319,
+                  "median": 0.18028666079044342,
+                  "min": 0.17433115071617067,
+                  "n": 5,
+                  "stdev": 0.004094565448714301
+                },
+                "verify_peak_rss_kib": {
+                  "max": 31544,
+                  "mean": 31400.8,
+                  "median": 31388,
+                  "min": 31256,
+                  "n": 5,
+                  "stdev": 131.0083966774649
+                },
+                "verify_wall_seconds": {
+                  "max": 1.0382153149694204,
+                  "mean": 1.007564714550972,
+                  "median": 1.0116982930339873,
+                  "min": 0.9823726629838347,
+                  "n": 5,
+                  "stdev": 0.02135711797009451
+                },
+                "zone_parse_seconds": {
+                  "max": 0.6691527611110359,
+                  "mean": 0.6425770288798958,
+                  "median": 0.6411195211112499,
+                  "min": 0.620574691100046,
+                  "n": 5,
+                  "stdev": 0.021009530539268795
+                }
+              },
+              "recorded_order": [
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 2,
+                  "repeat": 1
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 0,
+                  "repeat": 2
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 2,
+                  "repeat": 3
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 0,
+                  "repeat": 4
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 2,
+                  "repeat": 5
+                }
+              ],
+              "recorded_runs": 5,
+              "warmup_runs": 1
+            },
+            "python": {
+              "assay_json_identical_all_runs": true,
+              "counters": {
+                "assay_parse_zone_calls": {
+                  "max": 1,
+                  "mean": 1.0,
+                  "median": 1,
+                  "min": 1,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_generic": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_prefix": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_keccak_pure": {
+                  "max": 5138,
+                  "mean": 5138.0,
+                  "median": 5138,
+                  "min": 5138,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_total": {
+                  "max": 5138,
+                  "mean": 5138.0,
+                  "median": 5138,
+                  "min": 5138,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_c_calls": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_calls": {
+                  "max": 10294,
+                  "mean": 10294.0,
+                  "median": 10294,
+                  "min": 10294,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_entries_retained": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_hits": {
+                  "max": 1037,
+                  "mean": 1037.0,
+                  "median": 1037,
+                  "min": 1037,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_lookups": {
+                  "max": 1040,
+                  "mean": 1040.0,
+                  "median": 1040,
+                  "min": 1040,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_misses": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_store_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkey_convert_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkeyutl_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_preverify_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_verify_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_calls": {
+                  "max": 1040,
+                  "mean": 1040.0,
+                  "median": 1040,
+                  "min": 1040,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_full_calls": {
+                  "max": 1040,
+                  "mean": 1040.0,
+                  "median": 1040,
+                  "min": 1040,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signed_ladder_calls": {
+                  "max": 1040,
+                  "mean": 1040.0,
+                  "median": 1040,
+                  "min": 1040,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "proof_root_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "rrsig_full_verifications": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "signed_message_calls": {
+                  "max": 520,
+                  "mean": 520.0,
+                  "median": 520,
+                  "min": 520,
+                  "n": 5,
+                  "stdev": 0.0
+                }
+              },
+              "counters_identical_across_repeats": true,
+              "meta": {},
+              "metrics": {
+                "canonicalise_signed_message_seconds": {
+                  "max": 0.056107831886038184,
+                  "mean": 0.05423854412510991,
+                  "median": 0.05366965592838824,
+                  "min": 0.052642026683315635,
+                  "n": 5,
+                  "stdev": 0.001380162716086305
+                },
+                "cshake128_seconds": {
+                  "max": 10.494243019726127,
+                  "mean": 10.362194151384756,
+                  "median": 10.42064857040532,
+                  "min": 10.168307732092217,
+                  "n": 5,
+                  "stdev": 0.132521643733442
+                },
+                "ladder_parse_seconds": {
+                  "max": 0.02564571937546134,
+                  "mean": 0.024539691023528577,
+                  "median": 0.02441332209855318,
+                  "min": 0.02375123929232359,
+                  "n": 5,
+                  "stdev": 0.0007465853730759949
+                },
+                "measured_additive_sum_seconds": {
+                  "max": 11.252164003206417,
+                  "mean": 11.11964162630029,
+                  "median": 11.177751743933186,
+                  "min": 10.928011525422335,
+                  "n": 5,
+                  "stdev": 0.12974362178833151
+                },
+                "mldsa_verify_seconds": {
+                  "max": 0.033850413048639894,
+                  "mean": 0.03250522268936038,
+                  "median": 0.03198096505366266,
+                  "min": 0.03160722507163882,
+                  "n": 5,
+                  "stdev": 0.000963507979077466
+                },
+                "proof_root_arithmetic_residual_seconds": {
+                  "max": 0.022049088729545474,
+                  "mean": 0.02098458488471806,
+                  "median": 0.02117832051590085,
+                  "min": 0.020066864555701613,
+                  "n": 5,
+                  "stdev": 0.0008172099598395537
+                },
+                "proof_root_seconds": {
+                  "max": 10.516292108455673,
+                  "mean": 10.383178736269475,
+                  "median": 10.440914972685277,
+                  "min": 10.1896699804347,
+                  "n": 5,
+                  "stdev": 0.13273056280551732
+                },
+                "residual_seconds": {
+                  "max": 0.21409861254505813,
+                  "mean": 0.19323727185837924,
+                  "median": 0.1903945228550583,
+                  "min": 0.1823267473373562,
+                  "n": 5,
+                  "stdev": 0.01298303366747762
+                },
+                "verify_peak_rss_kib": {
+                  "max": 31304,
+                  "mean": 31247.2,
+                  "median": 31292,
+                  "min": 31128,
+                  "n": 5,
+                  "stdev": 75.49304603736691
+                },
+                "verify_wall_seconds": {
+                  "max": 11.442558526061475,
+                  "mean": 11.312878898158669,
+                  "median": 11.360852503916249,
+                  "min": 11.142110137967393,
+                  "n": 5,
+                  "stdev": 0.11846358219758199
+                },
+                "zone_parse_seconds": {
+                  "max": 0.6302803710568696,
+                  "mean": 0.6251794321928174,
+                  "median": 0.6259168069809675,
+                  "min": 0.6182024029549211,
+                  "n": 5,
+                  "stdev": 0.004484850595992934
+                }
+              },
+              "recorded_order": [
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 0,
+                  "repeat": 1
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 2,
+                  "repeat": 2
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 0,
+                  "repeat": 3
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 2,
+                  "repeat": 4
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 0,
+                  "repeat": 5
+                }
+              ],
+              "recorded_runs": 5,
+              "warmup_runs": 1
+            }
+          },
+          "zone_path": "<workdir>/zones/alg19-full-256.signed"
+        }
+      }
+    },
+    "512": {
+      "invariants": {
+        "all_ok": true,
+        "verify_ok_and_rc0_all_runs": true
+      },
+      "records": 36,
+      "variants": {
+        "alg19-dedup-512": {
+          "differences": {
+            "c_generic_minus_python": {
+              "cshake128_seconds": {
+                "diff_median": -22.692756825359538,
+                "ratio_median": 0.008085725111533836
+              },
+              "proof_root_seconds": {
+                "diff_median": -22.70372045226395,
+                "ratio_median": 0.009529751667922704
+              },
+              "verify_peak_rss_kib": {
+                "diff_median": 168,
+                "ratio_median": 1.005729095621334
+              },
+              "verify_wall_seconds": {
+                "diff_median": -22.76686020498164,
+                "ratio_median": 0.0368581281244185
+              }
+            },
+            "c_prefix_minus_c_generic": {
+              "cshake128_seconds": {
+                "diff_median": -0.047045145416632295,
+                "ratio_median": 0.745678706538186
+              },
+              "proof_root_seconds": {
+                "diff_median": -0.04653854831121862,
+                "ratio_median": 0.7869528874899732
+              },
+              "verify_peak_rss_kib": {
+                "diff_median": -48,
+                "ratio_median": 0.9983724399837244
+              },
+              "verify_wall_seconds": {
+                "diff_median": -0.05481496499851346,
+                "ratio_median": 0.9370851756005065
+              }
+            },
+            "c_prefix_minus_python": {
+              "cshake128_seconds": {
+                "diff_median": -22.73980197077617,
+                "ratio_median": 0.006029353042591881
+              },
+              "proof_root_seconds": {
+                "diff_median": -22.75025900057517,
+                "ratio_median": 0.007499465592134161
+              },
+              "verify_peak_rss_kib": {
+                "diff_median": 120,
+                "ratio_median": 1.0040922111580957
+              },
+              "verify_wall_seconds": {
+                "diff_median": -22.821675169980153,
+                "ratio_median": 0.03453920546577668
+              }
+            }
+          },
+          "invariants": {
+            "c_generic_alt_order": true,
+            "c_generic_assay_json_identical": true,
+            "c_generic_counters_identical_repeats": true,
+            "c_generic_expected_counters": true,
+            "c_prefix_alt_order": true,
+            "c_prefix_assay_json_identical": true,
+            "c_prefix_counters_identical_repeats": true,
+            "c_prefix_expected_counters": true,
+            "python_alt_order": true,
+            "python_assay_json_identical": true,
+            "python_counters_identical_repeats": true,
+            "python_expected_counters": true
+          },
+          "invariants_ok": true,
+          "modes": {
+            "c_generic": {
+              "assay_json_identical_all_runs": true,
+              "counters": {
+                "assay_parse_zone_calls": {
+                  "max": 1,
+                  "mean": 1.0,
+                  "median": 1,
+                  "min": 1,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "condensed_candidate_ladders_examined": {
+                  "max": 1029,
+                  "mean": 1029.0,
+                  "median": 1029,
+                  "min": 1029,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c": {
+                  "max": 11282,
+                  "mean": 11282.0,
+                  "median": 11282,
+                  "min": 11282,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_generic": {
+                  "max": 11282,
+                  "mean": 11282.0,
+                  "median": 11282,
+                  "min": 11282,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_prefix": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_total": {
+                  "max": 11282,
+                  "mean": 11282.0,
+                  "median": 11282,
+                  "min": 11282,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_c_calls": {
+                  "max": 22582,
+                  "mean": 22582.0,
+                  "median": 22582,
+                  "min": 22582,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_calls": {
+                  "max": 22582,
+                  "mean": 22582.0,
+                  "median": 22582,
+                  "min": 22582,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_condensed_bucket_lookups": {
+                  "max": 1029,
+                  "mean": 1029.0,
+                  "median": 1029,
+                  "min": 1029,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_entries_retained": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_hits": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_lookups": {
+                  "max": 6,
+                  "mean": 6.0,
+                  "median": 6,
+                  "min": 6,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_misses": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_store_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkey_convert_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkeyutl_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_preverify_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_verify_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_calls": {
+                  "max": 2064,
+                  "mean": 2064.0,
+                  "median": 2064,
+                  "min": 2064,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_condensed_calls": {
+                  "max": 2058,
+                  "mean": 2058.0,
+                  "median": 2058,
+                  "min": 2058,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_full_calls": {
+                  "max": 6,
+                  "mean": 6.0,
+                  "median": 6,
+                  "min": 6,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signed_ladder_calls": {
+                  "max": 6,
+                  "mean": 6.0,
+                  "median": 6,
+                  "min": 6,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "proof_root_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "rrsig_condensed_verifications": {
+                  "max": 1029,
+                  "mean": 1029.0,
+                  "median": 1029,
+                  "min": 1029,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "rrsig_full_verifications": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "signed_message_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                }
+              },
+              "counters_identical_across_repeats": true,
+              "meta": {
+                "cshake_c_instrumentation_enabled": 1,
+                "cshake_c_mode": "generic",
+                "cshake_c_path": "<workdir>/cshake-proof-v2/toolkit/libmtlcshake.so",
+                "cshake_c_prefix_setup_keccak_f": 2
+              },
+              "metrics": {
+                "canonicalise_signed_message_seconds": {
+                  "max": 0.11873877560719848,
+                  "mean": 0.10174663909710943,
+                  "median": 0.09784694691188633,
+                  "min": 0.09597266651690006,
+                  "n": 5,
+                  "stdev": 0.009565622706420838
+                },
+                "cshake128_seconds": {
+                  "max": 0.2223255697172135,
+                  "mean": 0.1937711940612644,
+                  "median": 0.1849831163417548,
+                  "min": 0.18244654685258865,
+                  "n": 5,
+                  "stdev": 0.016684612327310118
+                },
+                "ladder_parse_seconds": {
+                  "max": 0.00019811885431408882,
+                  "mean": 0.0001881130039691925,
+                  "median": 0.00018823170103132725,
+                  "min": 0.00018102792091667652,
+                  "n": 5,
+                  "stdev": 6.879327099947439e-06
+                },
+                "measured_additive_sum_seconds": {
+                  "max": 0.6853697705082595,
+                  "mean": 0.6413498110603542,
+                  "median": 0.6333473131526262,
+                  "min": 0.624464993365109,
+                  "n": 5,
+                  "stdev": 0.024987693807892255
+                },
+                "mldsa_verify_seconds": {
+                  "max": 0.034196482971310616,
+                  "mean": 0.03299052189104259,
+                  "median": 0.03241240605711937,
+                  "min": 0.03202289389446378,
+                  "n": 5,
+                  "stdev": 0.0010300418248941595
+                },
+                "proof_root_arithmetic_residual_seconds": {
+                  "max": 0.04112288658507168,
+                  "mean": 0.03483649813570082,
+                  "median": 0.03345940448343754,
+                  "min": 0.03231758740730584,
+                  "n": 5,
+                  "stdev": 0.0035645902486015116
+                },
+                "proof_root_seconds": {
+                  "max": 0.2634484563022852,
+                  "mean": 0.22860769219696522,
+                  "median": 0.21844252082519233,
+                  "min": 0.2157651544548571,
+                  "n": 5,
+                  "stdev": 0.02017508426503035
+                },
+                "residual_seconds": {
+                  "max": 0.2543598935008049,
+                  "mean": 0.24242113139480354,
+                  "median": 0.2407683706842363,
+                  "min": 0.236354777822271,
+                  "n": 5,
+                  "stdev": 0.0072030117773587395
+                },
+                "verify_peak_rss_kib": {
+                  "max": 29540,
+                  "mean": 29459.2,
+                  "median": 29492,
+                  "min": 29316,
+                  "n": 5,
+                  "stdev": 86.4592389510803
+                },
+                "verify_wall_seconds": {
+                  "max": 0.9397296640090644,
+                  "mean": 0.8837709424551576,
+                  "median": 0.8712567430920899,
+                  "min": 0.86081977118738,
+                  "n": 5,
+                  "stdev": 0.03177964230758944
+                },
+                "zone_parse_seconds": {
+                  "max": 0.2864600741304457,
+                  "mean": 0.2778168448712677,
+                  "median": 0.2753497641533613,
+                  "min": 0.27069447305984795,
+                  "n": 5,
+                  "stdev": 0.006504917253500216
+                }
+              },
+              "recorded_order": [
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 1,
+                  "repeat": 1
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 1,
+                  "repeat": 2
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 1,
+                  "repeat": 3
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 1,
+                  "repeat": 4
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 1,
+                  "repeat": 5
+                }
+              ],
+              "recorded_runs": 5,
+              "warmup_runs": 1
+            },
+            "c_prefix": {
+              "assay_json_identical_all_runs": true,
+              "counters": {
+                "assay_parse_zone_calls": {
+                  "max": 1,
+                  "mean": 1.0,
+                  "median": 1,
+                  "min": 1,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "condensed_candidate_ladders_examined": {
+                  "max": 1029,
+                  "mean": 1029.0,
+                  "median": 1029,
+                  "min": 1029,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c": {
+                  "max": 11282,
+                  "mean": 11282.0,
+                  "median": 11282,
+                  "min": 11282,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_generic": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_prefix": {
+                  "max": 11282,
+                  "mean": 11282.0,
+                  "median": 11282,
+                  "min": 11282,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_total": {
+                  "max": 11282,
+                  "mean": 11282.0,
+                  "median": 11282,
+                  "min": 11282,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_c_calls": {
+                  "max": 11300,
+                  "mean": 11300.0,
+                  "median": 11300,
+                  "min": 11300,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_calls": {
+                  "max": 11300,
+                  "mean": 11300.0,
+                  "median": 11300,
+                  "min": 11300,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_condensed_bucket_lookups": {
+                  "max": 1029,
+                  "mean": 1029.0,
+                  "median": 1029,
+                  "min": 1029,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_entries_retained": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_hits": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_lookups": {
+                  "max": 6,
+                  "mean": 6.0,
+                  "median": 6,
+                  "min": 6,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_misses": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_store_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkey_convert_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkeyutl_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_preverify_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_verify_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_calls": {
+                  "max": 2064,
+                  "mean": 2064.0,
+                  "median": 2064,
+                  "min": 2064,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_condensed_calls": {
+                  "max": 2058,
+                  "mean": 2058.0,
+                  "median": 2058,
+                  "min": 2058,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_full_calls": {
+                  "max": 6,
+                  "mean": 6.0,
+                  "median": 6,
+                  "min": 6,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signed_ladder_calls": {
+                  "max": 6,
+                  "mean": 6.0,
+                  "median": 6,
+                  "min": 6,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "proof_root_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "rrsig_condensed_verifications": {
+                  "max": 1029,
+                  "mean": 1029.0,
+                  "median": 1029,
+                  "min": 1029,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "rrsig_full_verifications": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "signed_message_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                }
+              },
+              "counters_identical_across_repeats": true,
+              "meta": {
+                "cshake_c_instrumentation_enabled": 1,
+                "cshake_c_mode": "prefix",
+                "cshake_c_path": "<workdir>/cshake-proof-v2/toolkit/libmtlcshake.so",
+                "cshake_c_prefix_setup_keccak_f": 2
+              },
+              "metrics": {
+                "canonicalise_signed_message_seconds": {
+                  "max": 0.09804150694981217,
+                  "mean": 0.0977390019223094,
+                  "median": 0.09770877775736153,
+                  "min": 0.09741518227383494,
+                  "n": 5,
+                  "stdev": 0.00029489848443340326
+                },
+                "cshake128_seconds": {
+                  "max": 0.14091889560222626,
+                  "mean": 0.1381015337537974,
+                  "median": 0.1379379709251225,
+                  "min": 0.13534642034210265,
+                  "n": 5,
+                  "stdev": 0.0022402595275465885
+                },
+                "ladder_parse_seconds": {
+                  "max": 0.00021231104619801044,
+                  "mean": 0.00019102762453258038,
+                  "median": 0.00018591806292533875,
+                  "min": 0.00017309351824223995,
+                  "n": 5,
+                  "stdev": 1.566687493299864e-05
+                },
+                "measured_additive_sum_seconds": {
+                  "max": 0.6179933992680162,
+                  "mean": 0.5863271255977451,
+                  "median": 0.578008719952777,
+                  "min": 0.575491622556001,
+                  "n": 5,
+                  "stdev": 0.017879969413061244
+                },
+                "mldsa_verify_seconds": {
+                  "max": 0.03584612486883998,
+                  "mean": 0.03321393593214452,
+                  "median": 0.032518297201022506,
+                  "min": 0.03189886105246842,
+                  "n": 5,
+                  "stdev": 0.0015549871945797383
+                },
+                "proof_root_arithmetic_residual_seconds": {
+                  "max": 0.03396600158885121,
+                  "mean": 0.03324156920425594,
+                  "median": 0.033284800592809916,
+                  "min": 0.03222051076591015,
+                  "n": 5,
+                  "stdev": 0.0006649396270192574
+                },
+                "proof_root_seconds": {
+                  "max": 0.17399798845872283,
+                  "mean": 0.17134310295805336,
+                  "median": 0.1719039725139737,
+                  "min": 0.1675669311080128,
+                  "n": 5,
+                  "stdev": 0.002512177258065397
+                },
+                "residual_seconds": {
+                  "max": 0.2387305700685829,
+                  "mean": 0.2374547004699707,
+                  "median": 0.23734467686153948,
+                  "min": 0.2363528604619205,
+                  "n": 5,
+                  "stdev": 0.0010883233722400135
+                },
+                "verify_peak_rss_kib": {
+                  "max": 29544,
+                  "mean": 29420.0,
+                  "median": 29444,
+                  "min": 29252,
+                  "n": 5,
+                  "stdev": 130.93509842666327
+                },
+                "verify_wall_seconds": {
+                  "max": 0.856386082014069,
+                  "mean": 0.8237818260677159,
+                  "median": 0.8164417780935764,
+                  "min": 0.8118444830179214,
+                  "n": 5,
+                  "stdev": 0.01845491480409008
+                },
+                "zone_parse_seconds": {
+                  "max": 0.3159701849799603,
+                  "mean": 0.2838400571607053,
+                  "median": 0.2770098620094359,
+                  "min": 0.27363685914315283,
+                  "n": 5,
+                  "stdev": 0.018035858744813848
+                }
+              },
+              "recorded_order": [
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 2,
+                  "repeat": 1
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 0,
+                  "repeat": 2
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 2,
+                  "repeat": 3
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 0,
+                  "repeat": 4
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 2,
+                  "repeat": 5
+                }
+              ],
+              "recorded_runs": 5,
+              "warmup_runs": 1
+            },
+            "python": {
+              "assay_json_identical_all_runs": true,
+              "counters": {
+                "assay_parse_zone_calls": {
+                  "max": 1,
+                  "mean": 1.0,
+                  "median": 1,
+                  "min": 1,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "condensed_candidate_ladders_examined": {
+                  "max": 1029,
+                  "mean": 1029.0,
+                  "median": 1029,
+                  "min": 1029,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_generic": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_prefix": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_keccak_pure": {
+                  "max": 11282,
+                  "mean": 11282.0,
+                  "median": 11282,
+                  "min": 11282,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_total": {
+                  "max": 11282,
+                  "mean": 11282.0,
+                  "median": 11282,
+                  "min": 11282,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_c_calls": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_calls": {
+                  "max": 22582,
+                  "mean": 22582.0,
+                  "median": 22582,
+                  "min": 22582,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_condensed_bucket_lookups": {
+                  "max": 1029,
+                  "mean": 1029.0,
+                  "median": 1029,
+                  "min": 1029,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_entries_retained": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_hits": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_lookups": {
+                  "max": 6,
+                  "mean": 6.0,
+                  "median": 6,
+                  "min": 6,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_misses": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_store_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkey_convert_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkeyutl_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_preverify_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_verify_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_calls": {
+                  "max": 2064,
+                  "mean": 2064.0,
+                  "median": 2064,
+                  "min": 2064,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_condensed_calls": {
+                  "max": 2058,
+                  "mean": 2058.0,
+                  "median": 2058,
+                  "min": 2058,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_full_calls": {
+                  "max": 6,
+                  "mean": 6.0,
+                  "median": 6,
+                  "min": 6,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signed_ladder_calls": {
+                  "max": 6,
+                  "mean": 6.0,
+                  "median": 6,
+                  "min": 6,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "proof_root_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "rrsig_condensed_verifications": {
+                  "max": 1029,
+                  "mean": 1029.0,
+                  "median": 1029,
+                  "min": 1029,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "rrsig_full_verifications": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "signed_message_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                }
+              },
+              "counters_identical_across_repeats": true,
+              "meta": {},
+              "metrics": {
+                "canonicalise_signed_message_seconds": {
+                  "max": 0.11586595512926579,
+                  "mean": 0.10886549525894225,
+                  "median": 0.10796461231075227,
+                  "min": 0.10525373835116625,
+                  "n": 5,
+                  "stdev": 0.004174528470808233
+                },
+                "cshake128_seconds": {
+                  "max": 23.05743497540243,
+                  "mean": 22.728866062499584,
+                  "median": 22.877739941701293,
+                  "min": 22.227040736703202,
+                  "n": 5,
+                  "stdev": 0.3359203958489977
+                },
+                "ladder_parse_seconds": {
+                  "max": 0.00027591781690716743,
+                  "mean": 0.0002280262764543295,
+                  "median": 0.00022010435350239277,
+                  "min": 0.00019977986812591553,
+                  "n": 5,
+                  "stdev": 3.0084967568030087e-05
+                },
+                "measured_additive_sum_seconds": {
+                  "max": 23.5258619368542,
+                  "mean": 23.263086582999676,
+                  "median": 23.380174997495487,
+                  "min": 22.68408427014947,
+                  "n": 5,
+                  "stdev": 0.3312919859995523
+                },
+                "mldsa_verify_seconds": {
+                  "max": 0.35468079592101276,
+                  "mean": 0.09757675537839532,
+                  "median": 0.03312958125025034,
+                  "min": 0.03237569774501026,
+                  "n": 5,
+                  "stdev": 0.14372850477771876
+                },
+                "proof_root_arithmetic_residual_seconds": {
+                  "max": 0.04624253395013511,
+                  "mean": 0.04523123619146645,
+                  "median": 0.04566159029491246,
+                  "min": 0.04377885698340833,
+                  "n": 5,
+                  "stdev": 0.001077169676189645
+                },
+                "proof_root_seconds": {
+                  "max": 23.103096565697342,
+                  "mean": 22.77409729869105,
+                  "median": 22.922162973089144,
+                  "min": 22.27081959368661,
+                  "n": 5,
+                  "stdev": 0.3365229125733203
+                },
+                "residual_seconds": {
+                  "max": 0.2789858670439571,
+                  "mean": 0.26391821620054545,
+                  "median": 0.2609876375645399,
+                  "min": 0.25794195057824254,
+                  "n": 5,
+                  "stdev": 0.008641024375955948
+                },
+                "verify_peak_rss_kib": {
+                  "max": 29412,
+                  "mean": 29313.6,
+                  "median": 29324,
+                  "min": 29228,
+                  "n": 5,
+                  "stdev": 74.81176378083863
+                },
+                "verify_wall_seconds": {
+                  "max": 23.804847803898156,
+                  "mean": 23.52700479920022,
+                  "median": 23.63811694807373,
+                  "min": 22.942878398112953,
+                  "n": 5,
+                  "stdev": 0.33574058879547025
+                },
+                "zone_parse_seconds": {
+                  "max": 0.3160933000035584,
+                  "mean": 0.28231900739483534,
+                  "median": 0.2744747418910265,
+                  "min": 0.27296991809271276,
+                  "n": 5,
+                  "stdev": 0.018892301361070882
+                }
+              },
+              "recorded_order": [
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 0,
+                  "repeat": 1
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 2,
+                  "repeat": 2
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 0,
+                  "repeat": 3
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 2,
+                  "repeat": 4
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 0,
+                  "repeat": 5
+                }
+              ],
+              "recorded_runs": 5,
+              "warmup_runs": 1
+            }
+          },
+          "zone_path": "<workdir>/bind/zones-extra/alg19-dedup-512.signed"
+        },
+        "alg19-full-512": {
+          "differences": {
+            "c_generic_minus_python": {
+              "cshake128_seconds": {
+                "diff_median": -22.588633992243558,
+                "ratio_median": 0.008279210269574164
+              },
+              "proof_root_seconds": {
+                "diff_median": -22.59982579993084,
+                "ratio_median": 0.009767184072798299
+              },
+              "verify_peak_rss_kib": {
+                "diff_median": 104,
+                "ratio_median": 1.0029262802476084
+              },
+              "verify_wall_seconds": {
+                "diff_median": -22.62667369679548,
+                "ratio_median": 0.07763149056880964
+              }
+            },
+            "c_prefix_minus_c_generic": {
+              "cshake128_seconds": {
+                "diff_median": -0.05001773568801582,
+                "ratio_median": 0.7347627211782084
+              },
+              "proof_root_seconds": {
+                "diff_median": -0.04953374364413321,
+                "ratio_median": 0.7777897936709023
+              },
+              "verify_peak_rss_kib": {
+                "diff_median": -28,
+                "ratio_median": 0.9992144540455616
+              },
+              "verify_wall_seconds": {
+                "diff_median": -0.07394566107541323,
+                "ratio_median": 0.9611707927096723
+              }
+            },
+            "c_prefix_minus_python": {
+              "cshake128_seconds": {
+                "diff_median": -22.638651727931574,
+                "ratio_median": 0.006083255066878881
+              },
+              "proof_root_seconds": {
+                "diff_median": -22.649359543574974,
+                "ratio_median": 0.007596816084727512
+              },
+              "verify_peak_rss_kib": {
+                "diff_median": 76,
+                "ratio_median": 1.00213843556556
+              },
+              "verify_wall_seconds": {
+                "diff_median": -22.70061935787089,
+                "ratio_median": 0.07461712132925621
+              }
+            }
+          },
+          "invariants": {
+            "c_generic_alt_order": true,
+            "c_generic_assay_json_identical": true,
+            "c_generic_counters_identical_repeats": true,
+            "c_generic_expected_counters": true,
+            "c_prefix_alt_order": true,
+            "c_prefix_assay_json_identical": true,
+            "c_prefix_counters_identical_repeats": true,
+            "c_prefix_expected_counters": true,
+            "python_alt_order": true,
+            "python_assay_json_identical": true,
+            "python_counters_identical_repeats": true,
+            "python_expected_counters": true
+          },
+          "invariants_ok": true,
+          "modes": {
+            "c_generic": {
+              "assay_json_identical_all_runs": true,
+              "counters": {
+                "assay_parse_zone_calls": {
+                  "max": 1,
+                  "mean": 1.0,
+                  "median": 1,
+                  "min": 1,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c": {
+                  "max": 11282,
+                  "mean": 11282.0,
+                  "median": 11282,
+                  "min": 11282,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_generic": {
+                  "max": 11282,
+                  "mean": 11282.0,
+                  "median": 11282,
+                  "min": 11282,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_prefix": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_total": {
+                  "max": 11282,
+                  "mean": 11282.0,
+                  "median": 11282,
+                  "min": 11282,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_c_calls": {
+                  "max": 22582,
+                  "mean": 22582.0,
+                  "median": 22582,
+                  "min": 22582,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_calls": {
+                  "max": 22582,
+                  "mean": 22582.0,
+                  "median": 22582,
+                  "min": 22582,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_entries_retained": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_hits": {
+                  "max": 2061,
+                  "mean": 2061.0,
+                  "median": 2061,
+                  "min": 2061,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_lookups": {
+                  "max": 2064,
+                  "mean": 2064.0,
+                  "median": 2064,
+                  "min": 2064,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_misses": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_store_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkey_convert_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkeyutl_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_preverify_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_verify_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_calls": {
+                  "max": 2064,
+                  "mean": 2064.0,
+                  "median": 2064,
+                  "min": 2064,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_full_calls": {
+                  "max": 2064,
+                  "mean": 2064.0,
+                  "median": 2064,
+                  "min": 2064,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signed_ladder_calls": {
+                  "max": 2064,
+                  "mean": 2064.0,
+                  "median": 2064,
+                  "min": 2064,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "proof_root_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "rrsig_full_verifications": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "signed_message_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                }
+              },
+              "counters_identical_across_repeats": true,
+              "meta": {
+                "cshake_c_instrumentation_enabled": 1,
+                "cshake_c_mode": "generic",
+                "cshake_c_path": "<workdir>/cshake-proof-v2/toolkit/libmtlcshake.so",
+                "cshake_c_prefix_setup_keccak_f": 2
+              },
+              "metrics": {
+                "canonicalise_signed_message_seconds": {
+                  "max": 0.10133727360516787,
+                  "mean": 0.09870391539297999,
+                  "median": 0.09867867873981595,
+                  "min": 0.09651447902433574,
+                  "n": 5,
+                  "stdev": 0.0020353594159687833
+                },
+                "cshake128_seconds": {
+                  "max": 0.19333672570064664,
+                  "mean": 0.18790479893796147,
+                  "median": 0.18857732182368636,
+                  "min": 0.18144475831650198,
+                  "n": 5,
+                  "stdev": 0.004419115529595017
+                },
+                "ladder_parse_seconds": {
+                  "max": 0.04347361787222326,
+                  "mean": 0.042796321446076035,
+                  "median": 0.04274504981003702,
+                  "min": 0.04198420699685812,
+                  "n": 5,
+                  "stdev": 0.0005453664297476923
+                },
+                "measured_additive_sum_seconds": {
+                  "max": 1.660138484556228,
+                  "mean": 1.6501195718534292,
+                  "median": 1.6539156723301858,
+                  "min": 1.638678242219612,
+                  "n": 5,
+                  "stdev": 0.008883252218943954
+                },
+                "mldsa_verify_seconds": {
+                  "max": 0.035085489973425865,
+                  "mean": 0.033283316623419525,
+                  "median": 0.033000287134200335,
+                  "min": 0.03214504080824554,
+                  "n": 5,
+                  "stdev": 0.0011567214920129721
+                },
+                "proof_root_arithmetic_residual_seconds": {
+                  "max": 0.03483699099160731,
+                  "mean": 0.03391266670078039,
+                  "median": 0.033840926829725504,
+                  "min": 0.03324216278269887,
+                  "n": 5,
+                  "stdev": 0.0006811798750219672
+                },
+                "proof_root_seconds": {
+                  "max": 0.22664340073242784,
+                  "mean": 0.22181746563874186,
+                  "median": 0.22291389969177544,
+                  "min": 0.21468692109920084,
+                  "n": 5,
+                  "stdev": 0.004649623086244311
+                },
+                "residual_seconds": {
+                  "max": 0.25709049752913415,
+                  "mean": 0.2530772004276514,
+                  "median": 0.2526304207276553,
+                  "min": 0.2496558274142444,
+                  "n": 5,
+                  "stdev": 0.002829730486111583
+                },
+                "verify_peak_rss_kib": {
+                  "max": 35836,
+                  "mean": 35694.4,
+                  "median": 35644,
+                  "min": 35564,
+                  "n": 5,
+                  "stdev": 128.79751550398788
+                },
+                "verify_wall_seconds": {
+                  "max": 1.917228982085362,
+                  "mean": 1.9031967722810805,
+                  "median": 1.9043824542313814,
+                  "min": 1.8913086629472673,
+                  "n": 5,
+                  "stdev": 0.009705006075222287
+                },
+                "zone_parse_seconds": {
+                  "max": 1.2574330049101263,
+                  "mean": 1.2535185527522117,
+                  "median": 1.254508696962148,
+                  "min": 1.2463904528412968,
+                  "n": 5,
+                  "stdev": 0.004484182452710851
+                }
+              },
+              "recorded_order": [
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 1,
+                  "repeat": 1
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 1,
+                  "repeat": 2
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 1,
+                  "repeat": 3
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 1,
+                  "repeat": 4
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 1,
+                  "repeat": 5
+                }
+              ],
+              "recorded_runs": 5,
+              "warmup_runs": 1
+            },
+            "c_prefix": {
+              "assay_json_identical_all_runs": true,
+              "counters": {
+                "assay_parse_zone_calls": {
+                  "max": 1,
+                  "mean": 1.0,
+                  "median": 1,
+                  "min": 1,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c": {
+                  "max": 11282,
+                  "mean": 11282.0,
+                  "median": 11282,
+                  "min": 11282,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_generic": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_prefix": {
+                  "max": 11282,
+                  "mean": 11282.0,
+                  "median": 11282,
+                  "min": 11282,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_total": {
+                  "max": 11282,
+                  "mean": 11282.0,
+                  "median": 11282,
+                  "min": 11282,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_c_calls": {
+                  "max": 11300,
+                  "mean": 11300.0,
+                  "median": 11300,
+                  "min": 11300,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_calls": {
+                  "max": 11300,
+                  "mean": 11300.0,
+                  "median": 11300,
+                  "min": 11300,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_entries_retained": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_hits": {
+                  "max": 2061,
+                  "mean": 2061.0,
+                  "median": 2061,
+                  "min": 2061,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_lookups": {
+                  "max": 2064,
+                  "mean": 2064.0,
+                  "median": 2064,
+                  "min": 2064,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_misses": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_store_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkey_convert_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkeyutl_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_preverify_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_verify_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_calls": {
+                  "max": 2064,
+                  "mean": 2064.0,
+                  "median": 2064,
+                  "min": 2064,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_full_calls": {
+                  "max": 2064,
+                  "mean": 2064.0,
+                  "median": 2064,
+                  "min": 2064,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signed_ladder_calls": {
+                  "max": 2064,
+                  "mean": 2064.0,
+                  "median": 2064,
+                  "min": 2064,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "proof_root_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "rrsig_full_verifications": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "signed_message_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                }
+              },
+              "counters_identical_across_repeats": true,
+              "meta": {
+                "cshake_c_instrumentation_enabled": 1,
+                "cshake_c_mode": "prefix",
+                "cshake_c_path": "<workdir>/cshake-proof-v2/toolkit/libmtlcshake.so",
+                "cshake_c_prefix_setup_keccak_f": 2
+              },
+              "metrics": {
+                "canonicalise_signed_message_seconds": {
+                  "max": 0.09951231651939452,
+                  "mean": 0.09739368478767574,
+                  "median": 0.09684955631382763,
+                  "min": 0.09659255761653185,
+                  "n": 5,
+                  "stdev": 0.0012059293080716191
+                },
+                "cshake128_seconds": {
+                  "max": 0.1434987063985318,
+                  "mean": 0.1389698378741741,
+                  "median": 0.13855958613567054,
+                  "min": 0.13647222542203963,
+                  "n": 5,
+                  "stdev": 0.002750794674879821
+                },
+                "ladder_parse_seconds": {
+                  "max": 0.04310683812946081,
+                  "mean": 0.042441759677603844,
+                  "median": 0.04248088481836021,
+                  "min": 0.04200038523413241,
+                  "n": 5,
+                  "stdev": 0.00044209923223177607
+                },
+                "measured_additive_sum_seconds": {
+                  "max": 1.6240129196085036,
+                  "mean": 1.5914497936610132,
+                  "median": 1.5813828171230853,
+                  "min": 1.5757823295425624,
+                  "n": 5,
+                  "stdev": 0.02056720409459016
+                },
+                "mldsa_verify_seconds": {
+                  "max": 0.03331650234758854,
+                  "mean": 0.03258729837834835,
+                  "median": 0.032405867939814925,
+                  "min": 0.03222760185599327,
+                  "n": 5,
+                  "stdev": 0.0004421963997802581
+                },
+                "proof_root_arithmetic_residual_seconds": {
+                  "max": 0.03515601367689669,
+                  "mean": 0.03419491737149656,
+                  "median": 0.034211703576147556,
+                  "min": 0.03351994673721492,
+                  "n": 5,
+                  "stdev": 0.0006463237588109144
+                },
+                "proof_root_seconds": {
+                  "max": 0.1778925152029842,
+                  "mean": 0.17316475524567068,
+                  "median": 0.17338015604764223,
+                  "min": 0.16999217215925455,
+                  "n": 5,
+                  "stdev": 0.003088520119403401
+                },
+                "residual_seconds": {
+                  "max": 0.25247004884295166,
+                  "mean": 0.24863769761286675,
+                  "median": 0.24905397603288293,
+                  "min": 0.24583179457113147,
+                  "n": 5,
+                  "stdev": 0.002738455673121576
+                },
+                "verify_peak_rss_kib": {
+                  "max": 35816,
+                  "mean": 35632.0,
+                  "median": 35616,
+                  "min": 35444,
+                  "n": 5,
+                  "stdev": 160.822883943797
+                },
+                "verify_wall_seconds": {
+                  "max": 1.869844714179635,
+                  "mean": 1.84008749127388,
+                  "median": 1.8304367931559682,
+                  "min": 1.822752142092213,
+                  "n": 5,
+                  "stdev": 0.02020856075682409
+                },
+                "zone_parse_seconds": {
+                  "max": 1.2827468919567764,
+                  "mean": 1.2458622955717147,
+                  "median": 1.2356598060578108,
+                  "min": 1.2321215278934687,
+                  "n": 5,
+                  "stdev": 0.021303007540692125
+                }
+              },
+              "recorded_order": [
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 2,
+                  "repeat": 1
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 0,
+                  "repeat": 2
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 2,
+                  "repeat": 3
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 0,
+                  "repeat": 4
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 2,
+                  "repeat": 5
+                }
+              ],
+              "recorded_runs": 5,
+              "warmup_runs": 1
+            },
+            "python": {
+              "assay_json_identical_all_runs": true,
+              "counters": {
+                "assay_parse_zone_calls": {
+                  "max": 1,
+                  "mean": 1.0,
+                  "median": 1,
+                  "min": 1,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_generic": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_c_prefix": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_keccak_pure": {
+                  "max": 11282,
+                  "mean": 11282.0,
+                  "median": 11282,
+                  "min": 11282,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "cshake128_calls_total": {
+                  "max": 11282,
+                  "mean": 11282.0,
+                  "median": 11282,
+                  "min": 11282,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_c_calls": {
+                  "max": 0,
+                  "mean": 0.0,
+                  "median": 0,
+                  "min": 0,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "keccak_f_calls": {
+                  "max": 22582,
+                  "mean": 22582.0,
+                  "median": 22582,
+                  "min": 22582,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_entries_retained": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_hits": {
+                  "max": 2061,
+                  "mean": 2061.0,
+                  "median": 2061,
+                  "min": 2061,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_lookups": {
+                  "max": 2064,
+                  "mean": 2064.0,
+                  "median": 2064,
+                  "min": 2064,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_misses": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "ladder_cache_store_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkey_convert_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_pkeyutl_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mldsa_verify_calls": {
+                  "max": 3,
+                  "mean": 3.0,
+                  "median": 3,
+                  "min": 3,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_preverify_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "mtl_verify_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_calls": {
+                  "max": 2064,
+                  "mean": 2064.0,
+                  "median": 2064,
+                  "min": 2064,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signature_full_calls": {
+                  "max": 2064,
+                  "mean": 2064.0,
+                  "median": 2064,
+                  "min": 2064,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "parse_signed_ladder_calls": {
+                  "max": 2064,
+                  "mean": 2064.0,
+                  "median": 2064,
+                  "min": 2064,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "proof_root_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "rrsig_full_verifications": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                },
+                "signed_message_calls": {
+                  "max": 1032,
+                  "mean": 1032.0,
+                  "median": 1032,
+                  "min": 1032,
+                  "n": 5,
+                  "stdev": 0.0
+                }
+              },
+              "counters_identical_across_repeats": true,
+              "meta": {},
+              "metrics": {
+                "canonicalise_signed_message_seconds": {
+                  "max": 0.10965939750894904,
+                  "mean": 0.10667827134020627,
+                  "median": 0.10618625720962882,
+                  "min": 0.10483334260061383,
+                  "n": 5,
+                  "stdev": 0.0017985499354262846
+                },
+                "cshake128_seconds": {
+                  "max": 23.155504810158163,
+                  "mean": 22.756836609728634,
+                  "median": 22.777211314067245,
+                  "min": 22.293139834189788,
+                  "n": 5,
+                  "stdev": 0.3244644423254211
+                },
+                "ladder_parse_seconds": {
+                  "max": 0.048331167083233595,
+                  "mean": 0.04746199776418507,
+                  "median": 0.04705357365310192,
+                  "min": 0.04698649956844747,
+                  "n": 5,
+                  "stdev": 0.0006290292614616957
+                },
+                "measured_additive_sum_seconds": {
+                  "max": 24.651800496969372,
+                  "mean": 24.232398992218076,
+                  "median": 24.258102358551696,
+                  "min": 23.75515750190243,
+                  "n": 5,
+                  "stdev": 0.33608102079877084
+                },
+                "mldsa_verify_seconds": {
+                  "max": 0.038631894858554006,
+                  "mean": 0.034276191145181656,
+                  "median": 0.033370296005159616,
+                  "min": 0.03258653706870973,
+                  "n": 5,
+                  "stdev": 0.002477456402469207
+                },
+                "proof_root_arithmetic_residual_seconds": {
+                  "max": 0.04559357394464314,
+                  "mean": 0.04528464460745454,
+                  "median": 0.04529337538406253,
+                  "min": 0.04472904349677265,
+                  "n": 5,
+                  "stdev": 0.00034045904494902843
+                },
+                "proof_root_seconds": {
+                  "max": 23.200798185542226,
+                  "mean": 22.80212125433609,
+                  "median": 22.822739699622616,
+                  "min": 22.33786887768656,
+                  "n": 5,
+                  "stdev": 0.3246381268841611
+                },
+                "residual_seconds": {
+                  "max": 0.2899621420074254,
+                  "mean": 0.27227551899850366,
+                  "median": 0.2676245078910142,
+                  "min": 0.2642947300337255,
+                  "n": 5,
+                  "stdev": 0.010385927735107901
+                },
+                "verify_peak_rss_kib": {
+                  "max": 35636,
+                  "mean": 35549.6,
+                  "median": 35540,
+                  "min": 35404,
+                  "n": 5,
+                  "stdev": 93.53502017960973
+                },
+                "verify_wall_seconds": {
+                  "max": 24.941762638976797,
+                  "mean": 24.50467451121658,
+                  "median": 24.53105615102686,
+                  "min": 24.019452231936157,
+                  "n": 5,
+                  "stdev": 0.3442585912644418
+                },
+                "zone_parse_seconds": {
+                  "max": 1.259194707032293,
+                  "mean": 1.2418612776324154,
+                  "median": 1.238449958851561,
+                  "min": 1.2328822449781,
+                  "n": 5,
+                  "stdev": 0.010470965827895003
+                }
+              },
+              "recorded_order": [
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 0,
+                  "repeat": 1
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 2,
+                  "repeat": 2
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 0,
+                  "repeat": 3
+                },
+                {
+                  "order": [
+                    "c_prefix",
+                    "c_generic",
+                    "python"
+                  ],
+                  "position": 2,
+                  "repeat": 4
+                },
+                {
+                  "order": [
+                    "python",
+                    "c_generic",
+                    "c_prefix"
+                  ],
+                  "position": 0,
+                  "repeat": 5
+                }
+              ],
+              "recorded_runs": 5,
+              "warmup_runs": 1
+            }
+          },
+          "zone_path": "<workdir>/bind/zones-extra/alg19-full-512.signed"
+        }
+      }
+    }
+  },
+  "title": "cSHAKE128 C diagnostic v2: thread-safe counters and precomputed MTL prefix states"
+}

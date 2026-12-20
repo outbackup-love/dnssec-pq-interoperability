@@ -103,7 +103,7 @@ def b32hex_decode(text):
 
 def rdata_wire(rr, origin=None):
     if rr.get('wire') is not None:
-        return rr['wire']
+        return _rdata.canonical_rdata_wire(rr['type'], rr['wire'])
     return _rdata.rdata_wire(rr['type'], rr['rdata'], origin)
 
 def strip_paren_join(text):
@@ -247,14 +247,35 @@ def _parse_zone_impl(path):
         if not _rdata.is_zone_rr_type(rtype):
             raise ValueError(f'unsupported zone RR type {rtype}: {line}')
         wire = None
+        decoded = None
         if tokens and tokens[0] in ('\\#', '#'):
             try:
                 wire = _rdata.parse_generic_rdata(tokens)
                 if rtype in TYPE_CODES:
                     _rdata.validate_rdata_wire(rtype, wire)
+                    wire = _rdata.canonical_rdata_wire(rtype, wire)
+                if rtype == 'SOA':
+                    mname, off = _rdata.wire_name_text(wire, 0)
+                    rname, off = _rdata.wire_name_text(wire, off)
+                    serial, refresh, retry, expire, minimum = struct.unpack('>IIIII', wire[off:off + 20])
+                    decoded = [mname, rname, str(serial), str(refresh), str(retry),
+                               str(expire), str(minimum)]
+                elif rtype == 'ZONEMD':
+                    serial, scheme, halg = struct.unpack('>IBB', wire[:6])
+                    decoded = [str(serial), str(scheme), str(halg), wire[6:].hex().upper()]
+                elif rtype == 'RRSIG':
+                    covered_code = struct.unpack('>H', wire[0:2])[0]
+                    covered = _rdata.CODE_TYPES.get(covered_code, f'TYPE{covered_code}')
+                    signer, off = _rdata.wire_name_text(wire, 18)
+                    decoded = [covered, str(wire[2]), str(wire[3]),
+                               str(struct.unpack('>I', wire[4:8])[0]),
+                               str(struct.unpack('>I', wire[8:12])[0]),
+                               str(struct.unpack('>I', wire[12:16])[0]),
+                               str(struct.unpack('>H', wire[16:18])[0]),
+                               signer, base64.b64encode(wire[off:]).decode('ascii')]
             except Exception as exc:
                 raise ValueError(f'malformed generic {rtype} RDATA: {line} ({exc})')
-            tokens = []
+            tokens = decoded if decoded is not None else []
         if rtype not in TYPE_CODES and wire is None:
             raise ValueError(f'opaque RR type {rtype} requires RFC 3597 generic RDATA: {line}')
         if rtype == 'RRSIG' and len(tokens) >= 9:

@@ -155,12 +155,40 @@ def parse_zone_lines(path, apex):
             ttl = int(p[1])
         except ValueError:
             ttl = None
+        rtype = canonical_type(p[3])
+        rdata = p[4:]
+        if rdata and rdata[0] in ('\\#', '#'):
+            wire = _zone_codecs.parse_generic_rdata(rdata)
+            if rtype in _zone_codecs.TYPE_CODES:
+                _zone_codecs.validate_rdata_wire(rtype, wire)
+                wire = _zone_codecs.canonical_rdata_wire(rtype, wire)
+            if rtype == 'SOA':
+                mname, off = _zone_codecs.wire_name_text(wire, 0)
+                rname, off = _zone_codecs.wire_name_text(wire, off)
+                serial, refresh, retry, expire, minimum = struct.unpack('>IIIII', wire[off:off + 20])
+                rdata = [mname, rname, str(serial), str(refresh), str(retry), str(expire), str(minimum)]
+            elif rtype == 'NS':
+                rdata = [_zone_codecs.wire_name_text(wire, 0)[0]]
+            elif rtype in ('DNSKEY', 'CDNSKEY'):
+                flags_v, proto_v, alg_v = struct.unpack('>HBB', wire[:4])
+                rdata = [str(flags_v), str(proto_v), str(alg_v),
+                         base64.b64encode(wire[4:]).decode('ascii')]
+            elif rtype == 'RRSIG':
+                covered_code = struct.unpack('>H', wire[0:2])[0]
+                covered = _zone_codecs.CODE_TYPES.get(covered_code, f'TYPE{covered_code}')
+                signer, off = _zone_codecs.wire_name_text(wire, 18)
+                rdata = [covered, str(wire[2]), str(wire[3]),
+                         str(struct.unpack('>I', wire[4:8])[0]),
+                         str(struct.unpack('>I', wire[8:12])[0]),
+                         str(struct.unpack('>I', wire[12:16])[0]),
+                         str(struct.unpack('>H', wire[16:18])[0]),
+                         signer, base64.b64encode(wire[off:]).decode('ascii')]
         records.append({
             'lineno': lineno,
             'owner': fqdn(p[0], apex),
             'ttl': ttl,
-            'type': canonical_type(p[3]),
-            'rdata': p[4:],
+            'type': rtype,
+            'rdata': rdata,
         })
     return records
 
@@ -333,6 +361,7 @@ def canonical_rdata(rtype, tokens, origin=None):
             wire = _zone_codecs.parse_generic_rdata(tokens)
             if rtype in TYPE_CODES:
                 _zone_codecs.validate_rdata_wire(rtype, wire)
+                wire = _zone_codecs.canonical_rdata_wire(rtype, wire)
         except Exception:
             return 'text:' + normalise_rdata(rtype, ' '.join(tokens))
         return 'wire:' + wire.hex().lower()

@@ -1,6 +1,6 @@
 # MTL-ML-DSA draft 07 migration plan
 
-Status: 2026-12-20 at toolkit 0.4.0. Draft 05 remains the tool default and
+Status: 2026-12-20 at toolkit 0.4.1. Draft 05 remains the tool default and
 the frozen vector/evidence baseline. Draft 07 is the live framing for
 `draft07.postquantum.love`, `nineteen.postquantum.love` and
 `9teen-bind.outbackup.love`. Draft 07 migration rows through 0.3.25 increment the version
@@ -83,6 +83,7 @@ Draft 05 remains the default until the cutover row.
 | 0.3.24 | Review follow-through: condensed proof computed once per signature; concurrent-safe per-call ML-DSA OpenSSL workspaces; shared `dsdigest.py` DS digest types 1/2/4/5/6 and exact-key matching; Assay `--ds-file` complete DS authentication; Operator-Report exact key identity and `--expect-resolver` explicit assessments; RFC 3597 opaque `TYPE<code>` records in Zone-Codecs, Mint, Assay, ZonedUp and Operator-Report; algorithm 18/19 local measurements and theoretical payload model; BIND trial-zone wording narrowed. No live zone or server changes. | Done in 0.3.24 |
 | 0.3.25 | Codec correctness review: split `is_type_name`, `is_zone_rr_type` and `is_bitmap_type`; reject query/pseudo-RR and reserved codes (OPT/TKEY/TSIG/IXFR/AXFR/MAILB/MAILA/ANY, 0/65535) as zone records and bitmap members while preserving unknown/private-use zone types; validate known-type RFC 3597 generic wire against native wire structure with explicit `validate=False` mutation-only escape; make `dsdigest.py` use Zone-Codecs canonical escaped-name encoding; broaden tests. No live zone or server changes. | Done in 0.3.25 |
 | 0.4.0 | Measurement and instrumentation release: optional `mtl_counters.py` counters and timers in Mint, Assay, ZonedUp and `mldsa44.py`; `tools/measure-mtl.py` warm-up, repeated shuffled rounds, 512-RRset runs, measured counters and summary statistics; five independent sweeps combined; cSHAKE128 C-helper diagnostic proof; native patched BIND `dnssec-verify` benchmark; live DNS wire observations; documentation and evidence tidy-up. No live zone or server changes. | Done in 0.4.0 |
+| 0.4.1 | Review corrective actions: generic DNSKEY/CDNSKEY/NSEC/NSEC3/NSEC3PARAM/RRSIG decoded from wire in Assay; generic SOA/ZONEMD/RRSIG decoded where needed in Mint and ZonedUp; RFC 4034/6840 canonical name folding for generic RDATA with NSEC/newer types excluded; SSHFP fingerprint length and TLSA/SMIMEA usage/selector/matching/length checks in native and generic paths; thread-safe prefix-cached C cSHAKE128 diagnostic v2; 111-check generic-record regression suite. No live zone or server changes. | Done in 0.4.1 |
 
 ## Zone and server rules for the steps
 

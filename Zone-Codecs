@@ -984,6 +984,133 @@ def _wire_name_end(data, off, label='name'):
     return off
 
 
+CANONICAL_NAME_FOLD_TYPES = frozenset({
+    'NS', 'CNAME', 'PTR', 'DNAME', 'SOA', 'MX', 'RP', 'NAPTR', 'SRV', 'RRSIG',
+})
+
+
+def _fold_wire_name_at(wire, off, label='name'):
+    out = bytearray()
+    while True:
+        if off >= len(wire):
+            raise RdataError(f'{label} is truncated')
+        length = wire[off]
+        out.append(length)
+        off += 1
+        if length & 0xC0:
+            raise RdataError(f'{label} uses compression or invalid label type')
+        if length == 0:
+            return bytes(out), off
+        if length > 63:
+            raise RdataError(f'{label} label length {length} exceeds 63')
+        if off + length > len(wire):
+            raise RdataError(f'{label} label is truncated')
+        out.extend(_lower_label(wire[off:off + length]))
+        off += length
+
+
+def canonical_rdata_wire(t, wire):
+    """Apply RFC 4034 section 6.2 / RFC 6840 section 5.1 canonical name folding.
+
+    Only RR types whose specifications require embedded DNS name lowercasing
+    are changed.  RFC 6840 keeps NSEC next names unchanged and excludes newer
+    types whose specifications do not require folding.
+    """
+    if t not in CANONICAL_NAME_FOLD_TYPES:
+        return wire
+    out = bytearray()
+    if t in ('NS', 'CNAME', 'PTR', 'DNAME'):
+        folded, off = _fold_wire_name_at(wire, 0, t)
+        if off != len(wire):
+            raise RdataError(f'{t} RDATA has trailing bytes')
+        return folded
+    if t == 'SOA':
+        out.extend(wire[:0])
+        folded, off = _fold_wire_name_at(wire, 0, 'SOA MNAME')
+        out.extend(folded)
+        folded, off = _fold_wire_name_at(wire, off, 'SOA RNAME')
+        out.extend(folded)
+        if len(wire) - off != 20:
+            raise RdataError('SOA RDATA requires five 32-bit fields after the names')
+        out.extend(wire[off:])
+        return bytes(out)
+    if t == 'MX':
+        if len(wire) < 3:
+            raise RdataError('MX RDATA is truncated')
+        out.extend(wire[:2])
+        folded, off = _fold_wire_name_at(wire, 2, 'MX exchange')
+        if off != len(wire):
+            raise RdataError('MX RDATA has trailing bytes')
+        out.extend(folded)
+        return bytes(out)
+    if t == 'RP':
+        folded, off = _fold_wire_name_at(wire, 0, 'RP MBOX')
+        out.extend(folded)
+        folded, off = _fold_wire_name_at(wire, off, 'RP TXT')
+        if off != len(wire):
+            raise RdataError('RP RDATA has trailing bytes')
+        out.extend(folded)
+        return bytes(out)
+    if t == 'NAPTR':
+        if len(wire) < 4:
+            raise RdataError('NAPTR RDATA is truncated')
+        off = 4
+        for _ in range(3):
+            if off >= len(wire):
+                raise RdataError('NAPTR RDATA is truncated')
+            length = wire[off]
+            off += 1 + length
+            if off > len(wire):
+                raise RdataError('NAPTR RDATA is truncated')
+        out.extend(wire[:off])
+        folded, off = _fold_wire_name_at(wire, off, 'NAPTR replacement')
+        if off != len(wire):
+            raise RdataError('NAPTR RDATA has trailing bytes')
+        out.extend(folded)
+        return bytes(out)
+    if t == 'SRV':
+        if len(wire) < 7:
+            raise RdataError('SRV RDATA is truncated')
+        out.extend(wire[:6])
+        folded, off = _fold_wire_name_at(wire, 6, 'SRV target')
+        if off != len(wire):
+            raise RdataError('SRV RDATA has trailing bytes')
+        out.extend(folded)
+        return bytes(out)
+    if t == 'RRSIG':
+        if len(wire) < 19:
+            raise RdataError('RRSIG RDATA is truncated')
+        out.extend(wire[:18])
+        folded, off = _fold_wire_name_at(wire, 18, 'RRSIG signer')
+        if off >= len(wire):
+            raise RdataError('RRSIG signature is empty')
+        out.extend(folded)
+        out.extend(wire[off:])
+        return bytes(out)
+    return wire
+
+
+def wire_name_text(wire, off=0):
+    """Decode one uncompressed wire DNS name to presentation text preserving case."""
+    end = _wire_name_end(wire, off, 'name')
+    labels = []
+    pos = off
+    while wire[pos] != 0:
+        length = wire[pos]
+        pos += 1
+        labels.append(wire[pos:pos + length])
+        pos += length
+    return labels_to_text(labels), end
+
+
+def type_names_from_bitmap(data, off, allow_meta=True, forbid_rrsig=False,
+                           require_nonempty=False):
+    codes = _validate_bitmap_wire(data, off, allow_meta=allow_meta,
+                                  forbid_rrsig=forbid_rrsig,
+                                  require_nonempty=require_nonempty)
+    return [CODE_TYPES.get(c, f'TYPE{c}') for c in codes]
+
+
 def _read_char_string(data, off, label='character-string'):
     if off >= len(data):
         raise RdataError(f'{label} is truncated')
@@ -1140,6 +1267,12 @@ def validate_rdata_wire(t, wire):
     if t == 'SSHFP':
         if len(wire) < 3:
             raise RdataError('SSHFP RDATA is truncated')
+        fptype = wire[1]
+        fp = wire[2:]
+        if fptype == 1 and len(fp) != 20:
+            raise RdataError(f'SSHFP fingerprint type 1 requires 20 octets, got {len(fp)}')
+        if fptype == 2 and len(fp) != 32:
+            raise RdataError(f'SSHFP fingerprint type 2 requires 32 octets, got {len(fp)}')
         return
     if t == 'IPSECKEY':
         if len(wire) < 3:
@@ -1221,6 +1354,20 @@ def validate_rdata_wire(t, wire):
     if t in ('TLSA', 'SMIMEA'):
         if len(wire) < 4:
             raise RdataError(f'{t} RDATA is truncated')
+        usage, selector, matching = wire[0], wire[1], wire[2]
+        cert = wire[3:]
+        if usage > 3:
+            raise RdataError(f'{t} usage {usage} is invalid')
+        if selector > 1:
+            raise RdataError(f'{t} selector {selector} is invalid')
+        if matching > 2:
+            raise RdataError(f'{t} matching type {matching} is invalid')
+        if matching == 0 and not cert:
+            raise RdataError(f'{t} exact matching requires certificate data')
+        if matching == 1 and len(cert) != 32:
+            raise RdataError(f'{t} matching type 1 requires 32 octets, got {len(cert)}')
+        if matching == 2 and len(cert) != 64:
+            raise RdataError(f'{t} matching type 2 requires 64 octets, got {len(cert)}')
         return
     if t == 'HIP':
         if len(wire) < 4:
@@ -1429,7 +1576,29 @@ def validate_rdata_wire(t, wire):
 
 
 def rdata_wire(t, r, origin=None, validate=True):
-    """Encode presentation tokens for RR type t into canonical RDATA."""
+    """Encode presentation tokens for RR type t into canonical RDATA.
+
+    Known-type generic (RFC 3597) input is structurally validated and then
+    canonical name folding is applied for the RR types that require it.
+    native presentation and generic presentation produce the same canonical
+    signing input for those types.  validate=False is the explicit
+    mutation-testing escape.
+    """
+    if r and r[0] in ('\\#', '#'):
+        wire = parse_generic_rdata(r)
+        if validate:
+            validate_rdata_wire(t, wire)
+            wire = canonical_rdata_wire(t, wire)
+        return wire
+    wire = _rdata_wire_native(t, r, origin)
+    if validate:
+        validate_rdata_wire(t, wire)
+        wire = canonical_rdata_wire(t, wire)
+    return wire
+
+
+def _rdata_wire_native(t, r, origin=None):
+    """Encode native presentation tokens for RR type t into RDATA wire."""
     if r and r[0] in ('\\#', '#'):
         wire = parse_generic_rdata(r)
         if validate:

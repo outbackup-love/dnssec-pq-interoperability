@@ -1,0 +1,26 @@
+{
+  "aggregate_cshake128_calls_c": 5280,
+  "aggregate_keccak_f_c": 10080,
+  "all_ok": true,
+  "c_aggregate_exact": true,
+  "calls": 5280,
+  "description": "concurrent mldsa44.cshake128 wrapper threads",
+  "expected_keccak_f_sum": 10080,
+  "instrumentation_enabled_c": 1,
+  "mtl_counters_enabled_python": true,
+  "output_errors": 0,
+  "passes": 20,
+  "python_counter_deltas": {
+    "cshake128_calls_c": 5280,
+    "cshake128_calls_c_generic": 1440,
+    "cshake128_calls_c_prefix": 3840,
+    "cshake128_calls_total": 5280,
+    "keccak_f_c_calls": 10080,
+    "keccak_f_calls": 10080
+  },
+  "python_counters_exact": true,
+  "tasks": 22,
+  "threads": 12,
+  "wall_seconds": 0.12984245899133384,
+  "wrapper_mode": "prefix"
+}

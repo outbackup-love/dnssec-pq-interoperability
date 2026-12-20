@@ -274,7 +274,7 @@ def _parse_zone_impl(path):
         elif not generic_rdata:
             fail(lineno, f'opaque RR type {rtype} requires RFC 3597 generic RDATA')
         try:
-            if rtype == 'RRSIG':
+            if rtype == 'RRSIG' and not generic_rdata:
                 if len(p) != 13:
                     fail(lineno, 'RRSIG requires exactly 13 fields')
                 try:
@@ -305,10 +305,57 @@ def _parse_zone_impl(path):
                     wire = _rdata.parse_generic_rdata(r)
                     if rtype in TYPE_CODES:
                         _rdata.validate_rdata_wire(rtype, wire)
+                    canonical_wire = _rdata.canonical_rdata_wire(rtype, wire)
+                    if rtype == 'RRSIG':
+                        covered_code = struct.unpack('>H', canonical_wire[0:2])[0]
+                        covered = _rdata.CODE_TYPES.get(covered_code, f'TYPE{covered_code}')
+                        alg = canonical_wire[2]
+                        labels = canonical_wire[3]
+                        ottl, exp, inc, tag = struct.unpack('>IIIH', canonical_wire[4:18])
+                        signer, off = _rdata.wire_name_text(canonical_wire, 18)
+                        sig = canonical_wire[off:]
+                        rrs.append({'owner': owner, 'ttl': ttl, 'type': 'RRSIG',
+                                    'covered': covered, 'alg': alg, 'labels': labels,
+                                    'ottl': ottl, 'exp': exp, 'inc': inc, 'tag': tag,
+                                    'signer': signer, 'sig': sig})
+                        continue
+                    decoded = []
+                    if rtype in ('DNSKEY', 'CDNSKEY'):
+                        flags_v, proto_v, alg_v = struct.unpack('>HBB', canonical_wire[:4])
+                        decoded = [str(flags_v), str(proto_v), str(alg_v),
+                                   base64.b64encode(canonical_wire[4:]).decode('ascii')]
+                    elif rtype == 'NSEC':
+                        nxt, off = _rdata.wire_name_text(canonical_wire, 0)
+                        decoded = [nxt] + _rdata.type_names_from_bitmap(
+                            canonical_wire, off, allow_meta=True, require_nonempty=True)
+                    elif rtype == 'NSEC3':
+                        e_alg, e_flags = canonical_wire[0], canonical_wire[1]
+                        e_iter = struct.unpack('>H', canonical_wire[2:4])[0]
+                        off = 4
+                        salt_len = canonical_wire[off]
+                        off += 1
+                        salt = canonical_wire[off:off + salt_len]
+                        off += salt_len
+                        hash_len = canonical_wire[off]
+                        off += 1
+                        next_hash = canonical_wire[off:off + hash_len]
+                        off += hash_len
+                        decoded = [str(e_alg), str(e_flags), str(e_iter),
+                                   salt.hex().upper() if salt else '-',
+                                   _rdata.b32hex_encode(next_hash)] + _rdata.type_names_from_bitmap(
+                                       canonical_wire, off, allow_meta=True,
+                                       require_nonempty=False)
+                    elif rtype == 'NSEC3PARAM':
+                        p_alg, p_flags = canonical_wire[0], canonical_wire[1]
+                        p_iter = struct.unpack('>H', canonical_wire[2:4])[0]
+                        salt_len = canonical_wire[4]
+                        salt = canonical_wire[5:5 + salt_len]
+                        decoded = [str(p_alg), str(p_flags), str(p_iter),
+                                   salt.hex().upper() if salt else '-']
                 except Exception as exc:
                     fail(lineno, f'malformed generic {rtype} RDATA: {exc}')
                 rrs.append({'owner': owner, 'ttl': ttl, 'type': rtype,
-                            'rdata': [], 'wire': wire})
+                            'rdata': decoded, 'wire': canonical_wire})
                 continue
             if rtype == 'A':
                 if len(r) != 1:
@@ -491,7 +538,7 @@ def b32hex_decode(text):
 
 def rdata_wire(rr):
     if rr.get('wire') is not None:
-        return rr['wire']
+        return _rdata.canonical_rdata_wire(rr['type'], rr['wire'])
     return _rdata.rdata_wire(rr['type'], rr['rdata'])
 
 def rrsig_rdata_wo_sig(rr, sig_override=None):

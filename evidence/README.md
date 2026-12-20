@@ -7,6 +7,7 @@ Archived public capture bundles. Lab host paths and credentials in historical ca
 | `evidence/alg17-rfc9563-20261216/` | Algorithm 17 (RFC 9563) evidence — 2026-12-16 |
 | `evidence/alg18-19-bind-verify-20261220/` | Native BIND `dnssec-verify` algorithm 18/19 draft 07 timing — 2026-12-20 |
 | `evidence/alg18-19-cshake-c-20261220/` | cSHAKE128 C helper local diagnostic for algorithm 19 — 2026-12-20 |
+| `evidence/alg18-19-cshake-c-v2-20261220/` | Thread-safe prefix-cached cSHAKE128 C diagnostic v2, concurrency proof and timings — 2026-12-20 |
 | `evidence/alg18-19-live-wire-20261220/` | Live DNS wire and RRSIG observations, algorithms 18/19 — 2026-12-20 |
 | `evidence/alg18-19-mtl-instrumentation-20261220/` | Instrumented algorithm 18/19 MTL toolkit counters and timers — 2026-12-20 |
 | `evidence/alg18-19-mtl-measurements-20261220/` | First-run local algorithm 18/19 MTL toolkit measurements — 2026-12-20 |
@@ -23,6 +24,7 @@ Archived public capture bundles. Lab host paths and credentials in historical ca
 | `evidence/alg19-draft07-server-20261217/` | Algorithm 19 draft 07 isolated server check — 2026-12-17 |
 | `evidence/alg19-draft07-server-strict-20261217/` | Algorithm 19 draft 07 strict server check — 2026-12-17 |
 | `evidence/alg19-draft07-zone-20261217/` | draft07.postquantum.love public lab zone — 2026-12-17 |
+| `evidence/alg19-generic-fixes-20261220/` | Generic DNSKEY/NSEC/NSEC3/NSEC3PARAM/RRSIG decoding, canonical folding, SSHFP/TLSA/SMIMEA length checks and regression output — 2026-12-20 |
 | `evidence/alg19-independent-signer-20261215/` | Independent algorithm-19 signer evidence — 2026-12-15 |
 | `evidence/alg19-independent-wire-20261215/` | Independent signer on the wire with stock NSD — 2026-12-15 |
 | `evidence/alg19-polkadot-rollover-20261215/` | Live `.polkadot` algorithm-19 KSK rollover — 2026-12-15 |
