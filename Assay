@@ -251,8 +251,8 @@ def parse_zone(path):
         except Exception as exc:
             fail(lineno, f'unsupported RR type {p[3]}: {exc}')
         generic_rdata = bool(len(p) > 4 and p[4] in ('\\#', '#'))
-        if rtype in _rdata.META_TYPES:
-            fail(lineno, f'unsupported RR type {rtype}')
+        if not _rdata.is_zone_rr_type(rtype):
+            fail(lineno, f'unsupported zone RR type {rtype}')
         if rtype in TYPE_CODES:
             if rtype not in RDATA_TYPES:
                 fail(lineno, f'unsupported RDATA type {rtype}')
@@ -266,7 +266,7 @@ def parse_zone(path):
                     covered = _rdata.type_name_from_token(p[4])
                 except Exception:
                     covered = p[4].upper()
-                if covered == 'RRSIG' or not _rdata.is_type_name(covered):
+                if covered == 'RRSIG' or not _rdata.is_zone_rr_type(covered):
                     fail(lineno, f'unsupported RRSIG covered type {covered}')
                 alg, labels, ottl = int(p[5]), int(p[6]), int(p[7])
                 exp = int(datetime.datetime.strptime(p[8], '%Y%m%d%H%M%S')
@@ -288,6 +288,8 @@ def parse_zone(path):
             if r and r[0] in ('\\#', '#'):
                 try:
                     wire = _rdata.parse_generic_rdata(r)
+                    if rtype in TYPE_CODES:
+                        _rdata.validate_rdata_wire(rtype, wire)
                 except Exception as exc:
                     fail(lineno, f'malformed generic {rtype} RDATA: {exc}')
                 rrs.append({'owner': owner, 'ttl': ttl, 'type': rtype,
@@ -341,6 +343,10 @@ def parse_zone(path):
                 for idx, token in enumerate(r[1:], 1):
                     try:
                         r[idx] = _rdata.type_name_from_token(token)
+                        if not _rdata.is_bitmap_type(r[idx]):
+                            fail(lineno, f'unsupported NSEC type {token}')
+                    except ZoneFormatError:
+                        raise
                     except Exception:
                         fail(lineno, f'unsupported NSEC type {token}')
             elif rtype == 'NSEC3':
@@ -355,6 +361,10 @@ def parse_zone(path):
                 for idx, token in enumerate(r[5:], 5):
                     try:
                         r[idx] = _rdata.type_name_from_token(token)
+                        if not _rdata.is_bitmap_type(r[idx]):
+                            fail(lineno, f'unsupported NSEC3 type {token}')
+                    except ZoneFormatError:
+                        raise
                     except Exception:
                         fail(lineno, f'unsupported NSEC3 type {token}')
             elif rtype == 'NSEC3PARAM':
@@ -439,6 +449,9 @@ def parse_zone(path):
 
 
 def type_bitmap(type_names):
+    for x in type_names:
+        if not _rdata.is_bitmap_type(x):
+            raise ZoneFormatError(f'type {x} is not permitted in a type bitmap')
     types = sorted(_rdata.type_code_from_name(x) for x in type_names)
     windows = {}
     for c in types:
@@ -779,7 +792,7 @@ for rsig in rrsigs:
               f'covers non-authoritative delegation or glue data')
         crypto_ok = False
         continue
-    if rsig['covered'] == 'RRSIG' or not _rdata.is_type_name(rsig['covered']):
+    if rsig['covered'] == 'RRSIG' or not _rdata.is_zone_rr_type(rsig['covered']):
         print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: invalid covered type')
         crypto_ok = False
         continue
@@ -1167,7 +1180,7 @@ def verify_denial(by_type, valid_rrsets_by_alg, apex):
             if ('NSEC', owner) not in signed_rrsets:
                 errors.append(f'NSEC at {owner}: no valid RRSIG')
             types = {x.upper() for x in r[1:]}
-            unknown = sorted(t for t in types if not _rdata.is_type_name(t))
+            unknown = sorted(t for t in types if not _rdata.is_bitmap_type(t))
             if unknown:
                 errors.append(f'NSEC at {owner}: unknown bitmap types {unknown}')
             if owner in occluded_owners:
@@ -1240,7 +1253,7 @@ def verify_denial(by_type, valid_rrsets_by_alg, apex):
         if len(next_hash) != 20:
             errors.append(f'NSEC3 at {owner}: next hash length {len(next_hash)} != 20')
         types = {x.upper() for x in r[5:]}
-        unknown = sorted(t for t in types if not _rdata.is_type_name(t))
+        unknown = sorted(t for t in types if not _rdata.is_bitmap_type(t))
         if unknown:
             errors.append(f'NSEC3 at {owner}: unknown bitmap types {unknown}')
         entries[owner_hash] = {'owner': owner, 'next': next_hash, 'types': types}

@@ -159,6 +159,9 @@ def rdata_wire(rr):
     return _rdata.rdata_wire(rr['type'], rr['rdata'])
 
 def type_bitmap(type_names):
+    for x in type_names:
+        if not _rdata.is_bitmap_type(x):
+            raise ValueError(f'type {x} is not permitted in a type bitmap')
     types = sorted(_rdata.type_code_from_name(x) for x in type_names)
     windows = {}
     for c in types:
@@ -279,8 +282,8 @@ def parse_zone(path):
                 raise ValueError(f'{path}:{lineno}: {exc}')
             if rtype in ('DNSKEY', 'RRSIG', 'NSEC'):
                 continue
-            if rtype in _rdata.META_TYPES:
-                raise ValueError(f'{path}:{lineno}: unsupported type {rtype}')
+            if not _rdata.is_zone_rr_type(rtype):
+                raise ValueError(f'{path}:{lineno}: unsupported zone RR type {rtype}')
             if tokens and tokens[0] in ('\\#', '#'):
                 try:
                     rdata_wire({'type': rtype, 'rdata': tokens})

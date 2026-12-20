@@ -331,6 +331,8 @@ def canonical_rdata(rtype, tokens, origin=None):
     if tokens and tokens[0].lstrip('\\') == '#':
         try:
             wire = _zone_codecs.parse_generic_rdata(tokens)
+            if rtype in TYPE_CODES:
+                _zone_codecs.validate_rdata_wire(rtype, wire)
         except Exception:
             return 'text:' + normalise_rdata(rtype, ' '.join(tokens))
         return 'wire:' + wire.hex().lower()

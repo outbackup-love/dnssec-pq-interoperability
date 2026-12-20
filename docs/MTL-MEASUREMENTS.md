@@ -1,6 +1,6 @@
 # Algorithm 18 and 19 MTL measurements
 
-Status: 2026-12-20, toolkit 0.3.24. Measured with `tools/measure-mtl.py` on
+Status: 2026-12-20, toolkit 0.3.25 (measurements recorded on 0.3.24 with the same script and fixtures). Measured with `tools/measure-mtl.py` on
 the local lab host using OpenSSL 3.5.3. These are local toolkit measurements,
 not DNS traffic measurements and not a BIND implementation benchmark.
 

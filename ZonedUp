@@ -58,6 +58,9 @@ def abs_name(name, origin):
 
 
 def type_bitmap(type_names):
+    for x in type_names:
+        if not _rdata.is_bitmap_type(x):
+            raise ValueError(f'type {x} is not permitted in a type bitmap')
     codes = sorted(_rdata.type_code_from_name(x) for x in type_names)
     windows = {}
     for c in codes:
@@ -225,23 +228,34 @@ def parse_zone(path):
             rtype = _rdata.type_name_from_token(tokens.pop(0))
         except Exception as exc:
             raise ValueError(f'unsupported RR type: {line} ({exc})')
-        if rtype in _rdata.META_TYPES:
-            raise ValueError(f'unsupported RR type {rtype}: {line}')
+        if not _rdata.is_zone_rr_type(rtype):
+            raise ValueError(f'unsupported zone RR type {rtype}: {line}')
         wire = None
         if tokens and tokens[0] in ('\\#', '#'):
-            wire = _rdata.parse_generic_rdata(tokens)
+            try:
+                wire = _rdata.parse_generic_rdata(tokens)
+                if rtype in TYPE_CODES:
+                    _rdata.validate_rdata_wire(rtype, wire)
+            except Exception as exc:
+                raise ValueError(f'malformed generic {rtype} RDATA: {line} ({exc})')
             tokens = []
         if rtype not in TYPE_CODES and wire is None:
             raise ValueError(f'opaque RR type {rtype} requires RFC 3597 generic RDATA: {line}')
         if rtype == 'RRSIG' and len(tokens) >= 9:
             tokens[0] = _rdata.type_name_from_token(tokens[0])
+            if tokens[0] == 'RRSIG' or not _rdata.is_zone_rr_type(tokens[0]):
+                raise ValueError(f'unsupported RRSIG covered type {tokens[0]}: {line}')
             tokens[7] = abs_name(tokens[7], origin)
         if rtype == 'NSEC':
             for i in range(1, len(tokens)):
                 tokens[i] = _rdata.type_name_from_token(tokens[i])
+                if not _rdata.is_bitmap_type(tokens[i]):
+                    raise ValueError(f'unsupported NSEC type {tokens[i]}: {line}')
         if rtype == 'NSEC3':
             for i in range(5, len(tokens)):
                 tokens[i] = _rdata.type_name_from_token(tokens[i])
+                if not _rdata.is_bitmap_type(tokens[i]):
+                    raise ValueError(f'unsupported NSEC3 type {tokens[i]}: {line}')
         if rtype == 'SOA' and apex is None:
             apex = owner
         rec = {'owner': owner, 'ttl': ttl, 'type': rtype,

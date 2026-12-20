@@ -124,6 +124,9 @@ def main():
             'deleg-bad.zone': 'vector.test. 300 IN DELEG mandatory=server-ipv4 server-ipv6=2001:db8::1\n',
             'opaque-no-generic.zone': 'vector.test. 300 IN TYPE65280 00\n',
             'opaque-bad-len.zone': 'vector.test. 300 IN TYPE65280 \\# 2 00\n',
+            'opaque-query.zone': 'vector.test. 300 IN TYPE41 \\# 0\n',
+            'opaque-reserved.zone': 'vector.test. 300 IN TYPE65535 \\# 0\n',
+            'opaque-known-bad.zone': 'vector.test. 300 IN TYPE1 \\# 1 FF\n',
         }
         for name, add in malformed.items():
             path = os.path.join(td, name)

@@ -21,6 +21,7 @@ def _load(name, filename):
     return mod
 
 
+_zc = _load('dsdigest_zone_codecs', 'Zone-Codecs')
 _gost = _load('dsdigest_gost12', 'gost12.py')
 _sm2 = _load('dsdigest_sm2', 'sm2.py')
 
@@ -35,14 +36,8 @@ SUPPORTED_DS_DIGEST_TYPES = tuple(sorted(DS_DIGEST_NAMES))
 
 
 def wire_name(name):
-    name = str(name).rstrip('.').lower()
-    if not name:
-        return b'\x00'
-    out = b''
-    for label in name.split('.'):
-        b = label.encode('ascii')
-        out += bytes([len(b)]) + b
-    return out + b'\x00'
+    """Use Zone-Codecs canonical name encoding, including decimal escapes."""
+    return _zc.wire_name(name)
 
 
 def ds_digest(apex, dnskey_rdata, digest_type):

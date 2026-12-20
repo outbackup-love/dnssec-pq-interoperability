@@ -80,6 +80,7 @@ def expected_wires():
         'OPAQUE0': b'',
         'OPAQUE1': bytes.fromhex('deadbeef'),
         'OPAQUEKNOWN': bytes.fromhex('03616263'),
+        'OPAQUEA': bytes.fromhex('c0000201'),
     }, dhcid, hip_key
 
 
@@ -116,6 +117,7 @@ eui64 IN EUI64 00-00-5e-ef-10-00-00-2a
 opaque0 IN TYPE65280 \\# 0
 opaque1 IN TYPE65281 \\# 4 DE AD BE EF
 opaqueknown IN TYPE16 \\# 4 03616263
+opaqueknown-a IN TYPE1 \\# 4 C0000201
 '''
 
 
@@ -126,6 +128,39 @@ def main():
     os.makedirs(args.work_dir, exist_ok=True)
     checks = 0
     with tempfile.TemporaryDirectory(prefix='new-records-', dir=args.work_dir) as td:
+        # Three separate type predicates: syntactic type, ordinary zone RR,
+        # and type-bitmap member.  Query/pseudo/reserved codes are syntactic
+        # type names but are neither zone RRs nor bitmap members.
+        predicate_cases = [
+            ('TYPE1', True, True, True),
+            ('TYPE41', True, False, False),
+            ('TYPE249', True, False, False),
+            ('TYPE250', True, False, False),
+            ('TYPE251', True, False, False),
+            ('TYPE252', True, False, False),
+            ('TYPE255', True, False, False),
+            ('TYPE65535', True, False, False),
+            ('TYPE65280', True, True, True),
+            ('TYPE128', True, False, True),
+            ('TYPE0', False, False, False),
+        ]
+        for token, is_type, is_zone, is_bitmap in predicate_cases:
+            got = (zone_codecs.is_type_name(token), zone_codecs.is_zone_rr_type(token),
+                   zone_codecs.is_bitmap_type(token))
+            if got != (is_type, is_zone, is_bitmap):
+                raise AssertionError(f'predicate result for {token}: {got}')
+            checks += 1
+        try:
+            zone_codecs.rdata_wire('A', ['\\#', '1', 'FF'])
+            raise AssertionError('malformed generic A wire accepted')
+        except zone_codecs.RdataError:
+            checks += 1
+        if zone_codecs.rdata_wire('A', ['\\#', '1', 'FF'], validate=False) != b'\xff':
+            raise AssertionError('explicit mutation-testing mode failed')
+        checks += 1
+        if zone_codecs.rdata_wire('A', ['\\#', '4', 'C0000201']) != bytes([192, 0, 2, 1]):
+            raise AssertionError('valid generic A wire rejected')
+        checks += 1
         exp, dhcid, hip_key = expected_wires()
         zone = build_zone(dhcid, hip_key)
         zone_path = os.path.join(td, 'new.test.zone')
@@ -181,6 +216,7 @@ def main():
             ('opaque0.new.test.', 'TYPE65280'): exp['OPAQUE0'],
             ('opaque1.new.test.', 'TYPE65281'): exp['OPAQUE1'],
             ('opaqueknown.new.test.', 'TXT'): exp['OPAQUEKNOWN'],
+            ('opaqueknown-a.new.test.', 'A'): exp['OPAQUEA'],
         }
         seen = set()
         for line in open(signed):
@@ -196,6 +232,14 @@ def main():
         if seen != set(owner_type_to_expected):
             raise AssertionError(f'missing expected signed records: {sorted(set(owner_type_to_expected) - seen)}')
         checks += len(seen)
+        # Every generated wire representation must also pass the known-type
+        # generic wire validator used for RFC 3597 input.
+        for (owner, rtype), wire in owner_type_to_expected.items():
+            try:
+                zone_codecs.validate_rdata_wire(rtype, wire)
+            except Exception as exc:
+                raise AssertionError(f'{rtype} generated wire rejected by validator: {exc}')
+        checks += 1
 
         # Malformed presentations must be rejected at Mint parse/validation time.
         bad_records = [
@@ -223,6 +267,19 @@ def main():
             'bad IN TYPE65280 \\# 1 0',
             'bad IN TYPE65280 00',
             'bad IN TYPE0 \\# 0',
+            'bad IN TYPE41 \\# 0',
+            'bad IN TYPE249 \\# 0',
+            'bad IN TYPE250 \\# 0',
+            'bad IN TYPE251 \\# 0',
+            'bad IN TYPE252 \\# 0',
+            'bad IN TYPE255 \\# 0',
+            'bad IN TYPE65535 \\# 0',
+            'bad IN OPT \\# 0',
+            'bad IN TYPE1 \\# 1 FF',
+            'bad IN TYPE16 \\# 2 0361',
+            'bad IN TYPE6 \\# 2 0000',
+            'bad IN TYPE43 \\# 2 0000',
+            'bad IN TYPE50 \\# 2 0000',
         ]
         for idx, rec in enumerate(bad_records):
             bad_zone = os.path.join(td, f'bad{idx}.zone')

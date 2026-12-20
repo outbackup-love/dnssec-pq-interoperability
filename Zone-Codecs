@@ -224,10 +224,22 @@ def tokenize_zone_line(line):
     return tokens
 
 
+# Query/pseudo-RR and reserved codes are syntactically type names but are not
+# ordinary zone RRs.  Type bitmaps may carry zone RR types and NXNAME meta
+# types, but not query or reserved codes.
+QUERY_TYPE_NAMES = {
+    'OPT': 41, 'TKEY': 249, 'TSIG': 250, 'IXFR': 251, 'AXFR': 252,
+    'MAILB': 253, 'MAILA': 254, 'ANY': 255,
+}
+QUERY_TYPES = set(QUERY_TYPE_NAMES.values())
+RESERVED_TYPES = {0, 65535}
+NON_ZONE_RR_TYPES = QUERY_TYPES | RESERVED_TYPES
+
+
 def type_name_from_token(token):
     """Return the canonical mnemonic or TYPE<code> for a type token."""
     up = str(token).upper()
-    if up in TYPE_CODES:
+    if up in TYPE_CODES or up in QUERY_TYPE_NAMES:
         return up
     m = re.fullmatch(r'TYPE([0-9]+)', up)
     if m:
@@ -242,6 +254,8 @@ def type_code_from_name(token):
     up = str(token).upper()
     if up in TYPE_CODES:
         return TYPE_CODES[up]
+    if up in QUERY_TYPE_NAMES:
+        return QUERY_TYPE_NAMES[up]
     m = re.fullmatch(r'TYPE([0-9]+)', up)
     if m:
         code = int(m.group(1))
@@ -251,11 +265,33 @@ def type_code_from_name(token):
 
 
 def is_type_name(token):
+    """True for any syntactically valid mnemonic or TYPE<code> token."""
     try:
         type_code_from_name(token)
         return True
     except RdataError:
         return False
+
+
+def is_zone_rr_type(token):
+    """True when the token may appear as an ordinary zone resource record."""
+    try:
+        code = type_code_from_name(token)
+        name = type_name_from_token(token)
+    except RdataError:
+        return False
+    if code in NON_ZONE_RR_TYPES:
+        return False
+    return name not in META_TYPES and CODE_TYPES.get(code) not in META_TYPES
+
+
+def is_bitmap_type(token):
+    """True when the token may appear in an NSEC/NSEC3/CSYNC type bitmap."""
+    try:
+        code = type_code_from_name(token)
+    except RdataError:
+        return False
+    return code not in NON_ZONE_RR_TYPES
 
 
 def parse_generic_rdata(tokens):
@@ -290,6 +326,8 @@ def generic_rdata_text(wire):
 def type_bitmap(type_names):
     types = []
     for name in type_names:
+        if not is_bitmap_type(name):
+            raise RdataError(f'type {name} is not permitted in a type bitmap')
         types.append(type_code_from_name(name))
     types = sorted(types)
     windows = {}
@@ -921,10 +959,482 @@ def eui_wire(r, length):
     return bytes(int(x, 16) for x in parts)
 
 
-def rdata_wire(t, r, origin=None):
+def _wire_name_end(data, off, label='name'):
+    start = off
+    total = 1
+    while True:
+        if off >= len(data):
+            raise RdataError(f'{label} is truncated')
+        length = data[off]
+        off += 1
+        if length & 0xC0:
+            raise RdataError(f'{label} uses compression or invalid label type')
+        if length == 0:
+            break
+        if length > 63:
+            raise RdataError(f'{label} label length {length} exceeds 63')
+        if off + length > len(data):
+            raise RdataError(f'{label} label is truncated')
+        off += length
+        total += 1 + length
+        if total > 255:
+            raise RdataError(f'{label} exceeds 255 octets')
+    if off - start != total:
+        raise RdataError(f'{label} length mismatch')
+    return off
+
+
+def _read_char_string(data, off, label='character-string'):
+    if off >= len(data):
+        raise RdataError(f'{label} is truncated')
+    length = data[off]
+    off += 1
+    if off + length > len(data):
+        raise RdataError(f'{label} is truncated')
+    return data[off:off + length], off + length
+
+
+def _validate_char_strings(data, off=0, min_count=0, max_count=None, nonempty=False):
+    count = 0
+    while off < len(data):
+        value, off = _read_char_string(data, off)
+        if nonempty and not value:
+            raise RdataError('character-string is empty')
+        count += 1
+    if count < min_count:
+        raise RdataError(f'expected at least {min_count} character-string(s)')
+    if max_count is not None and count > max_count:
+        raise RdataError(f'expected at most {max_count} character-string(s)')
+    return count
+
+
+def _validate_bitmap_wire(data, off, allow_meta=True, forbid_rrsig=False,
+                          require_nonempty=False):
+    seen_window = -1
+    codes = []
+    while off < len(data):
+        if off + 2 > len(data):
+            raise RdataError('type bitmap window header is truncated')
+        win = data[off]
+        blen = data[off + 1]
+        off += 2
+        if win <= seen_window:
+            raise RdataError('type bitmap windows are not strictly increasing')
+        if not 1 <= blen <= 32:
+            raise RdataError(f'type bitmap window length {blen} is not 1..32')
+        if off + blen > len(data):
+            raise RdataError('type bitmap window is truncated')
+        bits = data[off:off + blen]
+        off += blen
+        if bits[-1] == 0:
+            raise RdataError('type bitmap has trailing zero octet')
+        for idx, byte in enumerate(bits):
+            for bit in range(8):
+                if not (byte & (0x80 >> bit)):
+                    continue
+                code = (win << 8) | (idx * 8 + bit)
+                if not is_bitmap_type(f'TYPE{code}'):
+                    raise RdataError(f'type bitmap code {code} is not permitted')
+                if forbid_rrsig and code == 46:
+                    raise RdataError('type bitmap cannot include RRSIG')
+                if not allow_meta and CODE_TYPES.get(code) in META_TYPES:
+                    raise RdataError(f'type bitmap cannot include meta type {code}')
+                codes.append(code)
+        seen_window = win
+    if require_nonempty and not codes:
+        raise RdataError('type bitmap is empty')
+    return codes
+
+
+def validate_rdata_wire(t, wire):
+    """Validate known RR wire structure; unknown opaque types are preserved."""
+    if t in META_TYPES:
+        raise RdataError(f'{t} is not a zone RDATA type')
+    if t not in TYPE_CODES:
+        return
+    if t == 'A':
+        if len(wire) != 4:
+            raise RdataError(f'A RDATA length {len(wire)} != 4')
+        return
+    if t == 'AAAA':
+        if len(wire) != 16:
+            raise RdataError(f'AAAA RDATA length {len(wire)} != 16')
+        return
+    if t in ('NS', 'CNAME', 'PTR', 'DNAME'):
+        if _wire_name_end(wire, 0, t) != len(wire):
+            raise RdataError(f'{t} RDATA has trailing bytes')
+        return
+    if t == 'SOA':
+        off = _wire_name_end(wire, 0, 'SOA MNAME')
+        off = _wire_name_end(wire, off, 'SOA RNAME')
+        if len(wire) - off != 20:
+            raise RdataError('SOA RDATA requires five 32-bit fields after the names')
+        return
+    if t == 'MX':
+        if len(wire) < 3:
+            raise RdataError('MX RDATA is truncated')
+        if _wire_name_end(wire, 2, 'MX exchange') != len(wire):
+            raise RdataError('MX RDATA has trailing bytes')
+        return
+    if t == 'TXT':
+        _validate_char_strings(wire, min_count=1)
+        return
+    if t == 'HINFO':
+        _validate_char_strings(wire, min_count=2, max_count=2)
+        return
+    if t == 'RP':
+        off = _wire_name_end(wire, 0, 'RP MBOX')
+        if _wire_name_end(wire, off, 'RP TXT') != len(wire):
+            raise RdataError('RP RDATA has trailing bytes')
+        return
+    if t == 'SRV':
+        if len(wire) < 7:
+            raise RdataError('SRV RDATA is truncated')
+        if _wire_name_end(wire, 6, 'SRV target') != len(wire):
+            raise RdataError('SRV RDATA has trailing bytes')
+        return
+    if t == 'NAPTR':
+        if len(wire) < 4:
+            raise RdataError('NAPTR RDATA is truncated')
+        off = 4
+        for _ in range(3):
+            _value, off = _read_char_string(wire, off, 'NAPTR character-string')
+        if _wire_name_end(wire, off, 'NAPTR replacement') != len(wire):
+            raise RdataError('NAPTR RDATA has trailing bytes')
+        return
+    if t == 'CERT':
+        if len(wire) < 5:
+            raise RdataError('CERT RDATA is truncated')
+        return
+    if t == 'APL':
+        off = 0
+        while off < len(wire):
+            if off + 4 > len(wire):
+                raise RdataError('APL item header is truncated')
+            afi, prefix = struct.unpack('>HB', wire[off:off + 3])
+            neg_len = wire[off + 3]
+            off += 4
+            length = neg_len & 0x7F
+            max_prefix = {1: 32, 2: 128}.get(afi)
+            if max_prefix is None:
+                raise RdataError(f'unsupported APL AFI {afi}')
+            if prefix > max_prefix:
+                raise RdataError(f'APL prefix {prefix} exceeds {max_prefix}')
+            if length > (4 if afi == 1 else 16):
+                raise RdataError(f'APL address part length {length} is invalid')
+            if off + length > len(wire):
+                raise RdataError('APL address part is truncated')
+            part = wire[off:off + length]
+            if part and part[-1] == 0:
+                raise RdataError('APL address part has trailing zero octet')
+            off += length
+        return
+    if t in ('DS', 'CDS'):
+        if len(wire) < 5:
+            raise RdataError(f'{t} RDATA is truncated')
+        dtype = wire[3]
+        digest_len = {1: 20, 2: 32, 4: 48, 5: 32, 6: 32}.get(dtype)
+        if digest_len is not None and len(wire) - 4 != digest_len:
+            raise RdataError(f'{t} digest type {dtype} requires {digest_len} octets')
+        return
+    if t == 'SSHFP':
+        if len(wire) < 3:
+            raise RdataError('SSHFP RDATA is truncated')
+        return
+    if t == 'IPSECKEY':
+        if len(wire) < 3:
+            raise RdataError('IPSECKEY RDATA is truncated')
+        gwtype = wire[1]
+        alg = wire[2]
+        if alg > 2:
+            raise RdataError(f'IPSECKEY algorithm {alg} is invalid')
+        off = 3
+        if gwtype == 0:
+            pass
+        elif gwtype == 1:
+            off += 4
+        elif gwtype == 2:
+            off += 16
+        elif gwtype == 3:
+            off = _wire_name_end(wire, off, 'IPSECKEY gateway')
+        else:
+            raise RdataError(f'IPSECKEY gateway type {gwtype} is invalid')
+        if off > len(wire):
+            raise RdataError('IPSECKEY gateway is truncated')
+        key = wire[off:]
+        if alg == 0:
+            if key:
+                raise RdataError('IPSECKEY algorithm 0 requires no public key')
+        else:
+            _validate_pubkey(alg, key, 'IPSECKEY')
+        return
+    if t == 'RRSIG':
+        if len(wire) < 18:
+            raise RdataError('RRSIG RDATA is truncated')
+        covered = struct.unpack('>H', wire[0:2])[0]
+        if covered == 46 or not is_zone_rr_type(f'TYPE{covered}'):
+            raise RdataError(f'RRSIG covered type {covered} is not a zone RR type')
+        off = _wire_name_end(wire, 18, 'RRSIG signer')
+        if off >= len(wire):
+            raise RdataError('RRSIG signature is empty')
+        return
+    if t == 'NSEC':
+        off = _wire_name_end(wire, 0, 'NSEC next name')
+        _validate_bitmap_wire(wire, off, allow_meta=True, require_nonempty=True)
+        return
+    if t in ('DNSKEY', 'CDNSKEY'):
+        if len(wire) < 5:
+            raise RdataError(f'{t} RDATA is truncated')
+        if wire[2] != 3:
+            raise RdataError(f'{t} protocol {wire[2]} != 3')
+        return
+    if t == 'DHCID':
+        if len(wire) != 35:
+            raise RdataError(f'DHCID RDATA length {len(wire)} != 35')
+        if int.from_bytes(wire[0:2], 'big') not in (0, 1, 2):
+            raise RdataError('DHCID identifier type is unsupported')
+        if wire[2] != 1:
+            raise RdataError('DHCID digest type is unsupported')
+        return
+    if t == 'NSEC3PARAM':
+        if len(wire) < 5:
+            raise RdataError('NSEC3PARAM RDATA is truncated')
+        if len(wire) != 5 + wire[4]:
+            raise RdataError('NSEC3PARAM salt length mismatch')
+        return
+    if t == 'NSEC3':
+        if len(wire) < 6:
+            raise RdataError('NSEC3 RDATA is truncated')
+        off = 4
+        salt_len = wire[off]
+        off += 1
+        if off + salt_len >= len(wire):
+            raise RdataError('NSEC3 salt or next hash is truncated')
+        off += salt_len
+        hash_len = wire[off]
+        off += 1
+        if hash_len == 0 or off + hash_len > len(wire):
+            raise RdataError('NSEC3 next hash length is invalid')
+        off += hash_len
+        _validate_bitmap_wire(wire, off, allow_meta=True, require_nonempty=False)
+        return
+    if t in ('TLSA', 'SMIMEA'):
+        if len(wire) < 4:
+            raise RdataError(f'{t} RDATA is truncated')
+        return
+    if t == 'HIP':
+        if len(wire) < 4:
+            raise RdataError('HIP RDATA is truncated')
+        hit_len = wire[0]
+        alg = wire[1]
+        pk_len = struct.unpack('>H', wire[2:4])[0]
+        if hit_len != 16:
+            raise RdataError(f'HIP HIT length {hit_len} != 16')
+        if alg not in (1, 2, 3):
+            raise RdataError(f'HIP algorithm {alg} is invalid')
+        off = 4
+        if off + hit_len + pk_len > len(wire):
+            raise RdataError('HIP HIT/public key is truncated')
+        pk = wire[off + hit_len:off + hit_len + pk_len]
+        _validate_pubkey(alg, pk, 'HIP')
+        off += hit_len + pk_len
+        while off < len(wire):
+            off = _wire_name_end(wire, off, 'HIP rendezvous name')
+        return
+    if t == 'OPENPGPKEY':
+        if not wire:
+            raise RdataError('OPENPGPKEY RDATA is empty')
+        return
+    if t == 'CSYNC':
+        if len(wire) < 6:
+            raise RdataError('CSYNC RDATA is truncated')
+        flags = struct.unpack('>H', wire[4:6])[0]
+        if flags & ~3:
+            raise RdataError(f'CSYNC flags {flags} has reserved bits')
+        _validate_bitmap_wire(wire, 6, allow_meta=False, forbid_rrsig=True,
+                              require_nonempty=True)
+        return
+    if t == 'ZONEMD':
+        if len(wire) < 7:
+            raise RdataError('ZONEMD RDATA is truncated')
+        scheme, halg = wire[4], wire[5]
+        if scheme == 1 and halg == 1 and len(wire) - 6 != 48:
+            raise RdataError('ZONEMD SIMPLE SHA-384 digest length is not 48')
+        if scheme == 1 and halg == 2 and len(wire) - 6 != 64:
+            raise RdataError('ZONEMD SIMPLE SHA-512 digest length is not 64')
+        return
+    if t in ('SVCB', 'HTTPS'):
+        if len(wire) < 3:
+            raise RdataError(f'{t} RDATA is truncated')
+        off = _wire_name_end(wire, 2, f'{t} target')
+        last_key = -1
+        while off < len(wire):
+            if off + 4 > len(wire):
+                raise RdataError(f'{t} SvcParam header is truncated')
+            key, length = struct.unpack('>HH', wire[off:off + 4])
+            off += 4
+            if key <= last_key:
+                raise RdataError(f'{t} SvcParams are not strictly ordered')
+            if off + length > len(wire):
+                raise RdataError(f'{t} SvcParam value is truncated')
+            val = wire[off:off + length]
+            off += length
+            last_key = key
+            if key == 0:
+                if length == 0 or length % 2:
+                    raise RdataError(f'{t} mandatory SvcParam length is invalid')
+                keys = list(struct.unpack(f'>{length // 2}H', val))
+                if keys != sorted(set(keys)):
+                    raise RdataError(f'{t} mandatory SvcParam keys are invalid')
+            elif key == 1:
+                if not val:
+                    raise RdataError(f'{t} alpn SvcParam is empty')
+                p = 0
+                while p < len(val):
+                    if val[p] == 0 or p + 1 + val[p] > len(val):
+                        raise RdataError(f'{t} alpn list is malformed')
+                    p += 1 + val[p]
+            elif key in (2, 8):
+                if val:
+                    raise RdataError(f'{t} SvcParam {key} takes no value')
+            elif key == 3:
+                if length != 2:
+                    raise RdataError(f'{t} port SvcParam length != 2')
+            elif key == 4:
+                if length == 0 or length % 4:
+                    raise RdataError(f'{t} ipv4hint SvcParam length is invalid')
+            elif key == 5:
+                if not val:
+                    raise RdataError(f'{t} ech SvcParam is empty')
+            elif key == 6:
+                if length == 0 or length % 16:
+                    raise RdataError(f'{t} ipv6hint SvcParam length is invalid')
+            elif key == 7:
+                if not val:
+                    raise RdataError(f'{t} dohpath SvcParam is empty')
+        return
+    if t == 'DSYNC':
+        if len(wire) < 6:
+            raise RdataError('DSYNC RDATA is truncated')
+        rrtype = struct.unpack('>H', wire[0:2])[0]
+        if rrtype not in (59, 62):
+            raise RdataError(f'DSYNC RRtype {rrtype} is not CDS or CSYNC')
+        if _wire_name_end(wire, 5, 'DSYNC target') != len(wire):
+            raise RdataError('DSYNC RDATA has trailing bytes')
+        return
+    if t in ('DELEG', 'DELEGPARAM'):
+        off = 0
+        last_key = -1
+        params = {}
+        while off < len(wire):
+            if off + 4 > len(wire):
+                raise RdataError(f'{t} parameter header is truncated')
+            key, length = struct.unpack('>HH', wire[off:off + 4])
+            off += 4
+            if key <= last_key:
+                raise RdataError(f'{t} parameters are not strictly ordered')
+            if off + length > len(wire):
+                raise RdataError(f'{t} parameter value is truncated')
+            params[key] = wire[off:off + length]
+            off += length
+            last_key = key
+        if 0 in params:
+            val = params[0]
+            if not val or len(val) % 2:
+                raise RdataError(f'{t} mandatory parameter is malformed')
+            refs = list(struct.unpack(f'>{len(val) // 2}H', val))
+            if refs != sorted(set(refs)):
+                raise RdataError(f'{t} mandatory references are invalid')
+            if any(ref not in params for ref in refs):
+                raise RdataError(f'{t} mandatory references an absent key')
+        if params:
+            server_keys = set(params) & {1, 2, 3, 4}
+            if server_keys not in ({1}, {2}, {1, 2}, {3}, {4}):
+                raise RdataError(f'{t} has an invalid server information key set')
+        if 1 in params and (not params[1] or len(params[1]) % 4):
+            raise RdataError(f'{t} server-ipv4 length is invalid')
+        if 2 in params and (not params[2] or len(params[2]) % 16):
+            raise RdataError(f'{t} server-ipv6 length is invalid')
+        for key in (3, 4):
+            if key in params:
+                if not params[key]:
+                    raise RdataError(f'{t} name list is empty')
+                p = 0
+                while p < len(params[key]):
+                    p = _wire_name_end(params[key], p, f'{t} name list')
+        return
+    if t == 'RESINFO':
+        count = 0
+        off = 0
+        while off < len(wire):
+            value, off = _read_char_string(wire, off, 'RESINFO string')
+            if not value:
+                raise RdataError('RESINFO string is empty')
+            try:
+                text = value.decode('ascii')
+            except UnicodeDecodeError as exc:
+                raise RdataError(f'RESINFO string is not ASCII: {exc}')
+            key = text.split('=', 1)[0]
+            if not re.fullmatch(r'[A-Za-z0-9-]+', key):
+                raise RdataError(f'RESINFO key {key!r} is malformed')
+            count += 1
+        if count == 0:
+            raise RdataError('RESINFO requires at least one string')
+        return
+    if t == 'AMTRELAY':
+        if len(wire) < 2:
+            raise RdataError('AMTRELAY RDATA is truncated')
+        relay_type = wire[1] & 0x7F
+        if relay_type > 3:
+            raise RdataError(f'AMTRELAY relay type {relay_type} is invalid')
+        if relay_type == 0:
+            if len(wire) != 2:
+                raise RdataError('AMTRELAY type 0 has extra octets')
+        elif relay_type == 1:
+            if len(wire) != 6:
+                raise RdataError('AMTRELAY type 1 requires IPv4')
+        elif relay_type == 2:
+            if len(wire) != 18:
+                raise RdataError('AMTRELAY type 2 requires IPv6')
+        elif relay_type == 3:
+            if _wire_name_end(wire, 2, 'AMTRELAY relay') != len(wire):
+                raise RdataError('AMTRELAY type 3 has trailing octets')
+        else:
+            raise RdataError(f'AMTRELAY relay type {relay_type} is invalid')
+        return
+    if t == 'EUI48':
+        if len(wire) != 6:
+            raise RdataError(f'EUI48 RDATA length {len(wire)} != 6')
+        return
+    if t == 'EUI64':
+        if len(wire) != 8:
+            raise RdataError(f'EUI64 RDATA length {len(wire)} != 8')
+        return
+    if t == 'LOC':
+        if len(wire) != 16 or wire[0] != 0:
+            raise RdataError('LOC RDATA must be 16 octets with version 0')
+        return
+    if t == 'URI':
+        if len(wire) < 4:
+            raise RdataError('URI RDATA is truncated')
+        return
+    if t == 'CAA':
+        if len(wire) < 2:
+            raise RdataError('CAA RDATA is truncated')
+        tag_len = wire[1]
+        if tag_len == 0 or 2 + tag_len > len(wire):
+            raise RdataError('CAA tag length is invalid')
+        return
+    raise RdataError(f'unsupported RDATA type {t}')
+
+
+def rdata_wire(t, r, origin=None, validate=True):
     """Encode presentation tokens for RR type t into canonical RDATA."""
     if r and r[0] in ('\\#', '#'):
-        return parse_generic_rdata(r)
+        wire = parse_generic_rdata(r)
+        if validate:
+            validate_rdata_wire(t, wire)
+        return wire
     if t == 'A':
         return ipaddress.IPv4Address(r[0]).packed
     if t == 'AAAA':
