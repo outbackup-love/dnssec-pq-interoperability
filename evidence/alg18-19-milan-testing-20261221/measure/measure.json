@@ -1,0 +1,6147 @@
+{
+  "at_time": "20261220000000",
+  "counts": [
+    16,
+    64,
+    256
+  ],
+  "generated_utc": "2026-12-20T14:56:22Z",
+  "measurements": [
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": 0.01983728597406298,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": null,
+      "condensed_rrsig_count": 0,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "cshake128_calls_keccak_pure": 210,
+            "cshake128_calls_total": 210,
+            "keccak_f_calls": 438,
+            "ladder_cache_entries_retained": 3,
+            "ladder_cache_hits": 77,
+            "ladder_cache_lookups": 80,
+            "ladder_cache_misses": 3,
+            "ladder_cache_store_calls": 3,
+            "mldsa_pkey_convert_calls": 3,
+            "mldsa_pkeyutl_verify_calls": 3,
+            "mldsa_verify_calls": 3,
+            "mtl_preverify_calls": 40,
+            "mtl_verify_calls": 40,
+            "parse_signature_calls": 80,
+            "parse_signature_full_calls": 80,
+            "parse_signed_ladder_calls": 80,
+            "proof_root_calls": 40,
+            "rrsig_full_verifications": 40,
+            "signed_message_calls": 40
+          },
+          "meta": {},
+          "pid": 1310290,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.01983728597406298,
+            "cshake128_seconds": 0.16748957592062652,
+            "mldsa_pkey_convert_seconds": 0.013423142954707146,
+            "mldsa_pkeyutl_verify_seconds": 0.012466811924241483,
+            "mldsa_verify_seconds": 0.026987101999111474,
+            "mtl_verify_seconds": 0.1683072908781469,
+            "parse_signed_ladder_seconds": 0.0004106283886358142,
+            "proof_root_seconds": 0.16776306531392038,
+            "signed_message_seconds": 0.0020174701930955052
+          }
+        },
+        "Mint": {
+          "counters": {
+            "cshake128_calls_keccak_pure": 75,
+            "cshake128_calls_total": 75,
+            "keccak_f_calls": 168,
+            "ml_dsa_sign_calls_alg19_ladder_inner": 3,
+            "ml_dsa_sign_calls_alg19_ladder_main": 2,
+            "ml_dsa_sign_calls_alg19_ladder_zonemd": 1,
+            "ml_dsa_sign_calls_total": 3,
+            "openssl_sign_subprocess_launches": 3
+          },
+          "meta": {},
+          "pid": 1310283,
+          "process": "Mint",
+          "timers_seconds": {
+            "cshake128_seconds": 0.06517615856137127
+          }
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1310297,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.07171425397973508
+          }
+        }
+      },
+      "cshake128_calls_actual": 210,
+      "cshake128_seconds": 0.16748957592062652,
+      "full_rrsig_count": 40,
+      "input_rrsets": 16,
+      "keccak_f_calls_actual": 438,
+      "ladder_cache_entries_retained_actual": 3,
+      "ladder_cache_hits_actual": 77,
+      "ladder_cache_lookups_actual": 80,
+      "ladder_cache_misses_actual": 3,
+      "max_rrsig_bytes": 2712,
+      "min_rrsig_bytes": 2568,
+      "mint_cshake128_calls_actual": 75,
+      "mint_cshake128_seconds": 0.06517615856137127,
+      "ml_dsa_sign_calls_actual": 3,
+      "ml_dsa_sign_ops_model": 3,
+      "ml_dsa_verify_calls_actual": 3,
+      "mldsa_verify_seconds": 0.026987101999111474,
+      "mtl_preverify_calls_actual": 40,
+      "mtl_verify_calls_actual": 40,
+      "mtl_verify_seconds": 0.1683072908781469,
+      "openssl_sign_subprocess_launches_actual": 3,
+      "order": [
+        "alg19-full",
+        "alg19-dedup",
+        "alg18"
+      ],
+      "parse_signature_calls_actual": 80,
+      "parse_signed_ladder_calls_actual": 80,
+      "parse_signed_ladder_seconds": 0.0004106283886358142,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 3,
+      "pkeyutl_verify_calls_actual": 3,
+      "position_in_order": 1,
+      "proof_root_calls_actual": 40,
+      "proof_root_seconds": 0.16776306531392038,
+      "repeat": 1,
+      "rrsig_count": 40,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.1502,
+      "signed_message_seconds": 0.0020174701930955052,
+      "signed_zone_bytes": 153933,
+      "total_rrsig_payload_bytes": 107872,
+      "unique_signed_ladders": 3,
+      "unsigned_zone_bytes": 542,
+      "variant": "alg19-full",
+      "verify_ml_dsa_ops_model": 3,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 23168,
+      "verify_wall_seconds": 0.2747,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.1094
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": 0.004906820016913116,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": 37,
+      "condensed_rrsig_count": 37,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "condensed_candidate_ladders_examined": 37,
+            "cshake128_calls_keccak_pure": 210,
+            "cshake128_calls_total": 210,
+            "keccak_f_calls": 438,
+            "ladder_cache_condensed_bucket_lookups": 37,
+            "ladder_cache_entries_retained": 3,
+            "ladder_cache_hits": 3,
+            "ladder_cache_lookups": 6,
+            "ladder_cache_misses": 3,
+            "ladder_cache_store_calls": 3,
+            "mldsa_pkey_convert_calls": 3,
+            "mldsa_pkeyutl_verify_calls": 3,
+            "mldsa_verify_calls": 3,
+            "mtl_preverify_calls": 40,
+            "mtl_verify_calls": 40,
+            "parse_signature_calls": 80,
+            "parse_signature_condensed_calls": 74,
+            "parse_signature_full_calls": 6,
+            "parse_signed_ladder_calls": 6,
+            "proof_root_calls": 40,
+            "rrsig_condensed_verifications": 37,
+            "rrsig_full_verifications": 3,
+            "signed_message_calls": 40
+          },
+          "meta": {},
+          "pid": 1310305,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.004906820016913116,
+            "cshake128_seconds": 0.16591272549703717,
+            "mldsa_pkey_convert_seconds": 0.013280413928441703,
+            "mldsa_pkeyutl_verify_seconds": 0.012432722956873477,
+            "mldsa_verify_seconds": 0.026799145038239658,
+            "mtl_verify_seconds": 0.1665041004307568,
+            "parse_signed_ladder_seconds": 6.264995317906141e-05,
+            "proof_root_seconds": 0.16618893411941826,
+            "signed_message_seconds": 0.0020236759446561337
+          }
+        },
+        "Mint": {
+          "counters": {
+            "cshake128_calls_keccak_pure": 75,
+            "cshake128_calls_total": 75,
+            "keccak_f_calls": 168,
+            "ml_dsa_sign_calls_alg19_ladder_inner": 3,
+            "ml_dsa_sign_calls_alg19_ladder_main": 2,
+            "ml_dsa_sign_calls_alg19_ladder_zonemd": 1,
+            "ml_dsa_sign_calls_total": 3,
+            "openssl_sign_subprocess_launches": 3
+          },
+          "meta": {},
+          "pid": 1310298,
+          "process": "Mint",
+          "timers_seconds": {
+            "cshake128_seconds": 0.06442335864994675
+          }
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1310312,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.012915348983369768
+          }
+        }
+      },
+      "cshake128_calls_actual": 210,
+      "cshake128_seconds": 0.16591272549703717,
+      "full_rrsig_count": 3,
+      "input_rrsets": 16,
+      "keccak_f_calls_actual": 438,
+      "ladder_cache_entries_retained_actual": 3,
+      "ladder_cache_hits_actual": 3,
+      "ladder_cache_lookups_actual": 6,
+      "ladder_cache_misses_actual": 3,
+      "max_rrsig_bytes": 2712,
+      "min_rrsig_bytes": 92,
+      "mint_cshake128_calls_actual": 75,
+      "mint_cshake128_seconds": 0.06442335864994675,
+      "ml_dsa_sign_calls_actual": 3,
+      "ml_dsa_sign_ops_model": 3,
+      "ml_dsa_verify_calls_actual": 3,
+      "mldsa_verify_seconds": 0.026799145038239658,
+      "mtl_preverify_calls_actual": 40,
+      "mtl_verify_calls_actual": 40,
+      "mtl_verify_seconds": 0.1665041004307568,
+      "openssl_sign_subprocess_launches_actual": 3,
+      "order": [
+        "alg19-full",
+        "alg19-dedup",
+        "alg18"
+      ],
+      "parse_signature_calls_actual": 80,
+      "parse_signed_ladder_calls_actual": 6,
+      "parse_signed_ladder_seconds": 6.264995317906141e-05,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 3,
+      "pkeyutl_verify_calls_actual": 3,
+      "position_in_order": 2,
+      "proof_root_calls_actual": 40,
+      "proof_root_seconds": 0.16618893411941826,
+      "repeat": 1,
+      "rrsig_count": 40,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.1484,
+      "signed_message_seconds": 0.0020236759446561337,
+      "signed_zone_bytes": 27837,
+      "total_rrsig_payload_bytes": 13300,
+      "unique_signed_ladders": 3,
+      "unsigned_zone_bytes": 542,
+      "variant": "alg19-dedup",
+      "verify_ml_dsa_ops_model": 3,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 22912,
+      "verify_wall_seconds": 0.2572,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.0495
+    },
+    {
+      "algorithm": 18,
+      "assay_parse_zone_seconds": 0.018243363010697067,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": null,
+      "condensed_rrsig_count": 0,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "mldsa_pkey_convert_calls": 40,
+            "mldsa_pkeyutl_verify_calls": 40,
+            "mldsa_verify_calls": 40,
+            "signed_message_calls": 40
+          },
+          "meta": {},
+          "pid": 1310357,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.018243363010697067,
+            "mldsa_pkey_convert_seconds": 0.17304241773672402,
+            "mldsa_pkeyutl_verify_seconds": 0.1696847267448902,
+            "mldsa_verify_seconds": 0.3558741067536175,
+            "signed_message_seconds": 0.002607232774607837
+          }
+        },
+        "Mint": {
+          "counters": {
+            "ml_dsa_sign_calls_alg18_main": 39,
+            "ml_dsa_sign_calls_alg18_rrsig": 40,
+            "ml_dsa_sign_calls_alg18_zonemd": 1,
+            "ml_dsa_sign_calls_total": 40,
+            "openssl_sign_subprocess_launches": 40
+          },
+          "meta": {},
+          "pid": 1310313,
+          "process": "Mint",
+          "timers_seconds": {}
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1310438,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.06378176505677402
+          }
+        }
+      },
+      "cshake128_calls_actual": null,
+      "cshake128_seconds": null,
+      "full_rrsig_count": 40,
+      "input_rrsets": 16,
+      "keccak_f_calls_actual": null,
+      "ladder_cache_entries_retained_actual": null,
+      "ladder_cache_hits_actual": null,
+      "ladder_cache_lookups_actual": null,
+      "ladder_cache_misses_actual": null,
+      "max_rrsig_bytes": 2420,
+      "min_rrsig_bytes": 2420,
+      "mint_cshake128_calls_actual": null,
+      "mint_cshake128_seconds": null,
+      "ml_dsa_sign_calls_actual": 40,
+      "ml_dsa_sign_ops_model": 40,
+      "ml_dsa_verify_calls_actual": 40,
+      "mldsa_verify_seconds": 0.3558741067536175,
+      "mtl_preverify_calls_actual": null,
+      "mtl_verify_calls_actual": null,
+      "mtl_verify_seconds": null,
+      "openssl_sign_subprocess_launches_actual": 40,
+      "order": [
+        "alg19-full",
+        "alg19-dedup",
+        "alg18"
+      ],
+      "parse_signature_calls_actual": null,
+      "parse_signed_ladder_calls_actual": null,
+      "parse_signed_ladder_seconds": null,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 40,
+      "pkeyutl_verify_calls_actual": 40,
+      "position_in_order": 3,
+      "proof_root_calls_actual": null,
+      "proof_root_seconds": null,
+      "repeat": 1,
+      "rrsig_count": 40,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.2785,
+      "signed_message_seconds": 0.002607232774607837,
+      "signed_zone_bytes": 139221,
+      "total_rrsig_payload_bytes": 96800,
+      "unique_signed_ladders": 0,
+      "unsigned_zone_bytes": 542,
+      "variant": "alg18",
+      "verify_ml_dsa_ops_model": 40,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 23296,
+      "verify_wall_seconds": 0.4366,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.1017
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": 0.004993758979253471,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": 37,
+      "condensed_rrsig_count": 37,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "condensed_candidate_ladders_examined": 37,
+            "cshake128_calls_keccak_pure": 210,
+            "cshake128_calls_total": 210,
+            "keccak_f_calls": 438,
+            "ladder_cache_condensed_bucket_lookups": 37,
+            "ladder_cache_entries_retained": 3,
+            "ladder_cache_hits": 3,
+            "ladder_cache_lookups": 6,
+            "ladder_cache_misses": 3,
+            "ladder_cache_store_calls": 3,
+            "mldsa_pkey_convert_calls": 3,
+            "mldsa_pkeyutl_verify_calls": 3,
+            "mldsa_verify_calls": 3,
+            "mtl_preverify_calls": 40,
+            "mtl_verify_calls": 40,
+            "parse_signature_calls": 80,
+            "parse_signature_condensed_calls": 74,
+            "parse_signature_full_calls": 6,
+            "parse_signed_ladder_calls": 6,
+            "proof_root_calls": 40,
+            "rrsig_condensed_verifications": 37,
+            "rrsig_full_verifications": 3,
+            "signed_message_calls": 40
+          },
+          "meta": {},
+          "pid": 1310446,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.004993758979253471,
+            "cshake128_seconds": 0.16766820929478854,
+            "mldsa_pkey_convert_seconds": 0.014083066023886204,
+            "mldsa_pkeyutl_verify_seconds": 0.01318991498555988,
+            "mldsa_verify_seconds": 0.028358638985082507,
+            "mtl_verify_seconds": 0.16822929307818413,
+            "parse_signed_ladder_seconds": 7.578881923109293e-05,
+            "proof_root_seconds": 0.16793287824839354,
+            "signed_message_seconds": 0.001923257252201438
+          }
+        },
+        "Mint": {
+          "counters": {
+            "cshake128_calls_keccak_pure": 75,
+            "cshake128_calls_total": 75,
+            "keccak_f_calls": 168,
+            "ml_dsa_sign_calls_alg19_ladder_inner": 3,
+            "ml_dsa_sign_calls_alg19_ladder_main": 2,
+            "ml_dsa_sign_calls_alg19_ladder_zonemd": 1,
+            "ml_dsa_sign_calls_total": 3,
+            "openssl_sign_subprocess_launches": 3
+          },
+          "meta": {},
+          "pid": 1310439,
+          "process": "Mint",
+          "timers_seconds": {
+            "cshake128_seconds": 0.06457258039154112
+          }
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1310453,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.012951315962709486
+          }
+        }
+      },
+      "cshake128_calls_actual": 210,
+      "cshake128_seconds": 0.16766820929478854,
+      "full_rrsig_count": 3,
+      "input_rrsets": 16,
+      "keccak_f_calls_actual": 438,
+      "ladder_cache_entries_retained_actual": 3,
+      "ladder_cache_hits_actual": 3,
+      "ladder_cache_lookups_actual": 6,
+      "ladder_cache_misses_actual": 3,
+      "max_rrsig_bytes": 2712,
+      "min_rrsig_bytes": 92,
+      "mint_cshake128_calls_actual": 75,
+      "mint_cshake128_seconds": 0.06457258039154112,
+      "ml_dsa_sign_calls_actual": 3,
+      "ml_dsa_sign_ops_model": 3,
+      "ml_dsa_verify_calls_actual": 3,
+      "mldsa_verify_seconds": 0.028358638985082507,
+      "mtl_preverify_calls_actual": 40,
+      "mtl_verify_calls_actual": 40,
+      "mtl_verify_seconds": 0.16822929307818413,
+      "openssl_sign_subprocess_launches_actual": 3,
+      "order": [
+        "alg19-dedup",
+        "alg18",
+        "alg19-full"
+      ],
+      "parse_signature_calls_actual": 80,
+      "parse_signed_ladder_calls_actual": 6,
+      "parse_signed_ladder_seconds": 7.578881923109293e-05,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 3,
+      "pkeyutl_verify_calls_actual": 3,
+      "position_in_order": 1,
+      "proof_root_calls_actual": 40,
+      "proof_root_seconds": 0.16793287824839354,
+      "repeat": 2,
+      "rrsig_count": 40,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.1497,
+      "signed_message_seconds": 0.001923257252201438,
+      "signed_zone_bytes": 27837,
+      "total_rrsig_payload_bytes": 13300,
+      "unique_signed_ladders": 3,
+      "unsigned_zone_bytes": 542,
+      "variant": "alg19-dedup",
+      "verify_ml_dsa_ops_model": 3,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 23040,
+      "verify_wall_seconds": 0.2605,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.0497
+    },
+    {
+      "algorithm": 18,
+      "assay_parse_zone_seconds": 0.018389130011200905,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": null,
+      "condensed_rrsig_count": 0,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "mldsa_pkey_convert_calls": 40,
+            "mldsa_pkeyutl_verify_calls": 40,
+            "mldsa_verify_calls": 40,
+            "signed_message_calls": 40
+          },
+          "meta": {},
+          "pid": 1310498,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.018389130011200905,
+            "mldsa_pkey_convert_seconds": 0.17201948596630245,
+            "mldsa_pkeyutl_verify_seconds": 0.1692936602048576,
+            "mldsa_verify_seconds": 0.3543636332033202,
+            "signed_message_seconds": 0.0026299828896299005
+          }
+        },
+        "Mint": {
+          "counters": {
+            "ml_dsa_sign_calls_alg18_main": 39,
+            "ml_dsa_sign_calls_alg18_rrsig": 40,
+            "ml_dsa_sign_calls_alg18_zonemd": 1,
+            "ml_dsa_sign_calls_total": 40,
+            "openssl_sign_subprocess_launches": 40
+          },
+          "meta": {},
+          "pid": 1310454,
+          "process": "Mint",
+          "timers_seconds": {}
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1310579,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.06588217394892126
+          }
+        }
+      },
+      "cshake128_calls_actual": null,
+      "cshake128_seconds": null,
+      "full_rrsig_count": 40,
+      "input_rrsets": 16,
+      "keccak_f_calls_actual": null,
+      "ladder_cache_entries_retained_actual": null,
+      "ladder_cache_hits_actual": null,
+      "ladder_cache_lookups_actual": null,
+      "ladder_cache_misses_actual": null,
+      "max_rrsig_bytes": 2420,
+      "min_rrsig_bytes": 2420,
+      "mint_cshake128_calls_actual": null,
+      "mint_cshake128_seconds": null,
+      "ml_dsa_sign_calls_actual": 40,
+      "ml_dsa_sign_ops_model": 40,
+      "ml_dsa_verify_calls_actual": 40,
+      "mldsa_verify_seconds": 0.3543636332033202,
+      "mtl_preverify_calls_actual": null,
+      "mtl_verify_calls_actual": null,
+      "mtl_verify_seconds": null,
+      "openssl_sign_subprocess_launches_actual": 40,
+      "order": [
+        "alg19-dedup",
+        "alg18",
+        "alg19-full"
+      ],
+      "parse_signature_calls_actual": null,
+      "parse_signed_ladder_calls_actual": null,
+      "parse_signed_ladder_seconds": null,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 40,
+      "pkeyutl_verify_calls_actual": 40,
+      "position_in_order": 2,
+      "proof_root_calls_actual": null,
+      "proof_root_seconds": null,
+      "repeat": 2,
+      "rrsig_count": 40,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.2855,
+      "signed_message_seconds": 0.0026299828896299005,
+      "signed_zone_bytes": 139221,
+      "total_rrsig_payload_bytes": 96800,
+      "unique_signed_ladders": 0,
+      "unsigned_zone_bytes": 542,
+      "variant": "alg18",
+      "verify_ml_dsa_ops_model": 40,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 23168,
+      "verify_wall_seconds": 0.4332,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.1034
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": 0.019886277033947408,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": null,
+      "condensed_rrsig_count": 0,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "cshake128_calls_keccak_pure": 210,
+            "cshake128_calls_total": 210,
+            "keccak_f_calls": 438,
+            "ladder_cache_entries_retained": 3,
+            "ladder_cache_hits": 77,
+            "ladder_cache_lookups": 80,
+            "ladder_cache_misses": 3,
+            "ladder_cache_store_calls": 3,
+            "mldsa_pkey_convert_calls": 3,
+            "mldsa_pkeyutl_verify_calls": 3,
+            "mldsa_verify_calls": 3,
+            "mtl_preverify_calls": 40,
+            "mtl_verify_calls": 40,
+            "parse_signature_calls": 80,
+            "parse_signature_full_calls": 80,
+            "parse_signed_ladder_calls": 80,
+            "proof_root_calls": 40,
+            "rrsig_full_verifications": 40,
+            "signed_message_calls": 40
+          },
+          "meta": {},
+          "pid": 1310587,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.019886277033947408,
+            "cshake128_seconds": 0.16720742965117097,
+            "mldsa_pkey_convert_seconds": 0.013976017013192177,
+            "mldsa_pkeyutl_verify_seconds": 0.013294924050569534,
+            "mldsa_verify_seconds": 0.028373928857035935,
+            "mtl_verify_seconds": 0.16803587472531945,
+            "parse_signed_ladder_seconds": 0.00042797334026545286,
+            "proof_root_seconds": 0.16748171392828226,
+            "signed_message_seconds": 0.0019876499427482486
+          }
+        },
+        "Mint": {
+          "counters": {
+            "cshake128_calls_keccak_pure": 75,
+            "cshake128_calls_total": 75,
+            "keccak_f_calls": 168,
+            "ml_dsa_sign_calls_alg19_ladder_inner": 3,
+            "ml_dsa_sign_calls_alg19_ladder_main": 2,
+            "ml_dsa_sign_calls_alg19_ladder_zonemd": 1,
+            "ml_dsa_sign_calls_total": 3,
+            "openssl_sign_subprocess_launches": 3
+          },
+          "meta": {},
+          "pid": 1310580,
+          "process": "Mint",
+          "timers_seconds": {
+            "cshake128_seconds": 0.06807714200112969
+          }
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1310594,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.07162194501142949
+          }
+        }
+      },
+      "cshake128_calls_actual": 210,
+      "cshake128_seconds": 0.16720742965117097,
+      "full_rrsig_count": 40,
+      "input_rrsets": 16,
+      "keccak_f_calls_actual": 438,
+      "ladder_cache_entries_retained_actual": 3,
+      "ladder_cache_hits_actual": 77,
+      "ladder_cache_lookups_actual": 80,
+      "ladder_cache_misses_actual": 3,
+      "max_rrsig_bytes": 2712,
+      "min_rrsig_bytes": 2568,
+      "mint_cshake128_calls_actual": 75,
+      "mint_cshake128_seconds": 0.06807714200112969,
+      "ml_dsa_sign_calls_actual": 3,
+      "ml_dsa_sign_ops_model": 3,
+      "ml_dsa_verify_calls_actual": 3,
+      "mldsa_verify_seconds": 0.028373928857035935,
+      "mtl_preverify_calls_actual": 40,
+      "mtl_verify_calls_actual": 40,
+      "mtl_verify_seconds": 0.16803587472531945,
+      "openssl_sign_subprocess_launches_actual": 3,
+      "order": [
+        "alg19-dedup",
+        "alg18",
+        "alg19-full"
+      ],
+      "parse_signature_calls_actual": 80,
+      "parse_signed_ladder_calls_actual": 80,
+      "parse_signed_ladder_seconds": 0.00042797334026545286,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 3,
+      "pkeyutl_verify_calls_actual": 3,
+      "position_in_order": 3,
+      "proof_root_calls_actual": 40,
+      "proof_root_seconds": 0.16748171392828226,
+      "repeat": 2,
+      "rrsig_count": 40,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.1527,
+      "signed_message_seconds": 0.0019876499427482486,
+      "signed_zone_bytes": 153933,
+      "total_rrsig_payload_bytes": 107872,
+      "unique_signed_ladders": 3,
+      "unsigned_zone_bytes": 542,
+      "variant": "alg19-full",
+      "verify_ml_dsa_ops_model": 3,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 23168,
+      "verify_wall_seconds": 0.2762,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.1099
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": 0.019975024973973632,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": null,
+      "condensed_rrsig_count": 0,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "cshake128_calls_keccak_pure": 210,
+            "cshake128_calls_total": 210,
+            "keccak_f_calls": 438,
+            "ladder_cache_entries_retained": 3,
+            "ladder_cache_hits": 77,
+            "ladder_cache_lookups": 80,
+            "ladder_cache_misses": 3,
+            "ladder_cache_store_calls": 3,
+            "mldsa_pkey_convert_calls": 3,
+            "mldsa_pkeyutl_verify_calls": 3,
+            "mldsa_verify_calls": 3,
+            "mtl_preverify_calls": 40,
+            "mtl_verify_calls": 40,
+            "parse_signature_calls": 80,
+            "parse_signature_full_calls": 80,
+            "parse_signed_ladder_calls": 80,
+            "proof_root_calls": 40,
+            "rrsig_full_verifications": 40,
+            "signed_message_calls": 40
+          },
+          "meta": {},
+          "pid": 1310602,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.019975024973973632,
+            "cshake128_seconds": 0.16770816140342504,
+            "mldsa_pkey_convert_seconds": 0.013992816093377769,
+            "mldsa_pkeyutl_verify_seconds": 0.013668768107891083,
+            "mldsa_verify_seconds": 0.02878664492163807,
+            "mtl_verify_seconds": 0.16853172541595995,
+            "parse_signed_ladder_seconds": 0.00040912756230682135,
+            "proof_root_seconds": 0.16799261944834143,
+            "signed_message_seconds": 0.0020084939897060394
+          }
+        },
+        "Mint": {
+          "counters": {
+            "cshake128_calls_keccak_pure": 75,
+            "cshake128_calls_total": 75,
+            "keccak_f_calls": 168,
+            "ml_dsa_sign_calls_alg19_ladder_inner": 3,
+            "ml_dsa_sign_calls_alg19_ladder_main": 2,
+            "ml_dsa_sign_calls_alg19_ladder_zonemd": 1,
+            "ml_dsa_sign_calls_total": 3,
+            "openssl_sign_subprocess_launches": 3
+          },
+          "meta": {},
+          "pid": 1310595,
+          "process": "Mint",
+          "timers_seconds": {
+            "cshake128_seconds": 0.06404932215809822
+          }
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1310609,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.07285764196421951
+          }
+        }
+      },
+      "cshake128_calls_actual": 210,
+      "cshake128_seconds": 0.16770816140342504,
+      "full_rrsig_count": 40,
+      "input_rrsets": 16,
+      "keccak_f_calls_actual": 438,
+      "ladder_cache_entries_retained_actual": 3,
+      "ladder_cache_hits_actual": 77,
+      "ladder_cache_lookups_actual": 80,
+      "ladder_cache_misses_actual": 3,
+      "max_rrsig_bytes": 2712,
+      "min_rrsig_bytes": 2568,
+      "mint_cshake128_calls_actual": 75,
+      "mint_cshake128_seconds": 0.06404932215809822,
+      "ml_dsa_sign_calls_actual": 3,
+      "ml_dsa_sign_ops_model": 3,
+      "ml_dsa_verify_calls_actual": 3,
+      "mldsa_verify_seconds": 0.02878664492163807,
+      "mtl_preverify_calls_actual": 40,
+      "mtl_verify_calls_actual": 40,
+      "mtl_verify_seconds": 0.16853172541595995,
+      "openssl_sign_subprocess_launches_actual": 3,
+      "order": [
+        "alg19-full",
+        "alg18",
+        "alg19-dedup"
+      ],
+      "parse_signature_calls_actual": 80,
+      "parse_signed_ladder_calls_actual": 80,
+      "parse_signed_ladder_seconds": 0.00040912756230682135,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 3,
+      "pkeyutl_verify_calls_actual": 3,
+      "position_in_order": 1,
+      "proof_root_calls_actual": 40,
+      "proof_root_seconds": 0.16799261944834143,
+      "repeat": 3,
+      "rrsig_count": 40,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.1512,
+      "signed_message_seconds": 0.0020084939897060394,
+      "signed_zone_bytes": 153933,
+      "total_rrsig_payload_bytes": 107872,
+      "unique_signed_ladders": 3,
+      "unsigned_zone_bytes": 542,
+      "variant": "alg19-full",
+      "verify_ml_dsa_ops_model": 3,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 23168,
+      "verify_wall_seconds": 0.2769,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.1102
+    },
+    {
+      "algorithm": 18,
+      "assay_parse_zone_seconds": 0.018120854976586998,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": null,
+      "condensed_rrsig_count": 0,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "mldsa_pkey_convert_calls": 40,
+            "mldsa_pkeyutl_verify_calls": 40,
+            "mldsa_verify_calls": 40,
+            "signed_message_calls": 40
+          },
+          "meta": {},
+          "pid": 1310654,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.018120854976586998,
+            "mldsa_pkey_convert_seconds": 0.17412531562149525,
+            "mldsa_pkeyutl_verify_seconds": 0.1703970303060487,
+            "mldsa_verify_seconds": 0.3576218058587983,
+            "signed_message_seconds": 0.0027044155867770314
+          }
+        },
+        "Mint": {
+          "counters": {
+            "ml_dsa_sign_calls_alg18_main": 39,
+            "ml_dsa_sign_calls_alg18_rrsig": 40,
+            "ml_dsa_sign_calls_alg18_zonemd": 1,
+            "ml_dsa_sign_calls_total": 40,
+            "openssl_sign_subprocess_launches": 40
+          },
+          "meta": {},
+          "pid": 1310610,
+          "process": "Mint",
+          "timers_seconds": {}
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1310735,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.06531932903453708
+          }
+        }
+      },
+      "cshake128_calls_actual": null,
+      "cshake128_seconds": null,
+      "full_rrsig_count": 40,
+      "input_rrsets": 16,
+      "keccak_f_calls_actual": null,
+      "ladder_cache_entries_retained_actual": null,
+      "ladder_cache_hits_actual": null,
+      "ladder_cache_lookups_actual": null,
+      "ladder_cache_misses_actual": null,
+      "max_rrsig_bytes": 2420,
+      "min_rrsig_bytes": 2420,
+      "mint_cshake128_calls_actual": null,
+      "mint_cshake128_seconds": null,
+      "ml_dsa_sign_calls_actual": 40,
+      "ml_dsa_sign_ops_model": 40,
+      "ml_dsa_verify_calls_actual": 40,
+      "mldsa_verify_seconds": 0.3576218058587983,
+      "mtl_preverify_calls_actual": null,
+      "mtl_verify_calls_actual": null,
+      "mtl_verify_seconds": null,
+      "openssl_sign_subprocess_launches_actual": 40,
+      "order": [
+        "alg19-full",
+        "alg18",
+        "alg19-dedup"
+      ],
+      "parse_signature_calls_actual": null,
+      "parse_signed_ladder_calls_actual": null,
+      "parse_signed_ladder_seconds": null,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 40,
+      "pkeyutl_verify_calls_actual": 40,
+      "position_in_order": 2,
+      "proof_root_calls_actual": null,
+      "proof_root_seconds": null,
+      "repeat": 3,
+      "rrsig_count": 40,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.2899,
+      "signed_message_seconds": 0.0027044155867770314,
+      "signed_zone_bytes": 139221,
+      "total_rrsig_payload_bytes": 96800,
+      "unique_signed_ladders": 0,
+      "unsigned_zone_bytes": 542,
+      "variant": "alg18",
+      "verify_ml_dsa_ops_model": 40,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 23296,
+      "verify_wall_seconds": 0.4362,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.1028
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": 0.004908479982987046,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": 37,
+      "condensed_rrsig_count": 37,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "condensed_candidate_ladders_examined": 37,
+            "cshake128_calls_keccak_pure": 210,
+            "cshake128_calls_total": 210,
+            "keccak_f_calls": 438,
+            "ladder_cache_condensed_bucket_lookups": 37,
+            "ladder_cache_entries_retained": 3,
+            "ladder_cache_hits": 3,
+            "ladder_cache_lookups": 6,
+            "ladder_cache_misses": 3,
+            "ladder_cache_store_calls": 3,
+            "mldsa_pkey_convert_calls": 3,
+            "mldsa_pkeyutl_verify_calls": 3,
+            "mldsa_verify_calls": 3,
+            "mtl_preverify_calls": 40,
+            "mtl_verify_calls": 40,
+            "parse_signature_calls": 80,
+            "parse_signature_condensed_calls": 74,
+            "parse_signature_full_calls": 6,
+            "parse_signed_ladder_calls": 6,
+            "proof_root_calls": 40,
+            "rrsig_condensed_verifications": 37,
+            "rrsig_full_verifications": 3,
+            "signed_message_calls": 40
+          },
+          "meta": {},
+          "pid": 1310743,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.004908479982987046,
+            "cshake128_seconds": 0.167031385935843,
+            "mldsa_pkey_convert_seconds": 0.013200185028836131,
+            "mldsa_pkeyutl_verify_seconds": 0.012902227928861976,
+            "mldsa_verify_seconds": 0.027173442067578435,
+            "mtl_verify_seconds": 0.16761392436455935,
+            "parse_signed_ladder_seconds": 6.582995411008596e-05,
+            "proof_root_seconds": 0.16729901602957398,
+            "signed_message_seconds": 0.002031225594691932
+          }
+        },
+        "Mint": {
+          "counters": {
+            "cshake128_calls_keccak_pure": 75,
+            "cshake128_calls_total": 75,
+            "keccak_f_calls": 168,
+            "ml_dsa_sign_calls_alg19_ladder_inner": 3,
+            "ml_dsa_sign_calls_alg19_ladder_main": 2,
+            "ml_dsa_sign_calls_alg19_ladder_zonemd": 1,
+            "ml_dsa_sign_calls_total": 3,
+            "openssl_sign_subprocess_launches": 3
+          },
+          "meta": {},
+          "pid": 1310736,
+          "process": "Mint",
+          "timers_seconds": {
+            "cshake128_seconds": 0.06644089962355793
+          }
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1310750,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.012892099097371101
+          }
+        }
+      },
+      "cshake128_calls_actual": 210,
+      "cshake128_seconds": 0.167031385935843,
+      "full_rrsig_count": 3,
+      "input_rrsets": 16,
+      "keccak_f_calls_actual": 438,
+      "ladder_cache_entries_retained_actual": 3,
+      "ladder_cache_hits_actual": 3,
+      "ladder_cache_lookups_actual": 6,
+      "ladder_cache_misses_actual": 3,
+      "max_rrsig_bytes": 2712,
+      "min_rrsig_bytes": 92,
+      "mint_cshake128_calls_actual": 75,
+      "mint_cshake128_seconds": 0.06644089962355793,
+      "ml_dsa_sign_calls_actual": 3,
+      "ml_dsa_sign_ops_model": 3,
+      "ml_dsa_verify_calls_actual": 3,
+      "mldsa_verify_seconds": 0.027173442067578435,
+      "mtl_preverify_calls_actual": 40,
+      "mtl_verify_calls_actual": 40,
+      "mtl_verify_seconds": 0.16761392436455935,
+      "openssl_sign_subprocess_launches_actual": 3,
+      "order": [
+        "alg19-full",
+        "alg18",
+        "alg19-dedup"
+      ],
+      "parse_signature_calls_actual": 80,
+      "parse_signed_ladder_calls_actual": 6,
+      "parse_signed_ladder_seconds": 6.582995411008596e-05,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 3,
+      "pkeyutl_verify_calls_actual": 3,
+      "position_in_order": 3,
+      "proof_root_calls_actual": 40,
+      "proof_root_seconds": 0.16729901602957398,
+      "repeat": 3,
+      "rrsig_count": 40,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.1514,
+      "signed_message_seconds": 0.002031225594691932,
+      "signed_zone_bytes": 27837,
+      "total_rrsig_payload_bytes": 13300,
+      "unique_signed_ladders": 3,
+      "unsigned_zone_bytes": 542,
+      "variant": "alg19-dedup",
+      "verify_ml_dsa_ops_model": 3,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 22912,
+      "verify_wall_seconds": 0.2588,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.0496
+    },
+    {
+      "algorithm": 18,
+      "assay_parse_zone_seconds": 0.0599320949986577,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": null,
+      "condensed_rrsig_count": 0,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "mldsa_pkey_convert_calls": 136,
+            "mldsa_pkeyutl_verify_calls": 136,
+            "mldsa_verify_calls": 136,
+            "signed_message_calls": 136
+          },
+          "meta": {},
+          "pid": 1311335,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.0599320949986577,
+            "mldsa_pkey_convert_seconds": 0.5660058176144958,
+            "mldsa_pkeyutl_verify_seconds": 0.5529120599385351,
+            "mldsa_verify_seconds": 1.1621286135632545,
+            "signed_message_seconds": 0.008388990187086165
+          }
+        },
+        "Mint": {
+          "counters": {
+            "ml_dsa_sign_calls_alg18_main": 135,
+            "ml_dsa_sign_calls_alg18_rrsig": 136,
+            "ml_dsa_sign_calls_alg18_zonemd": 1,
+            "ml_dsa_sign_calls_total": 136,
+            "openssl_sign_subprocess_launches": 136
+          },
+          "meta": {},
+          "pid": 1311195,
+          "process": "Mint",
+          "timers_seconds": {}
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1311608,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.21777726395521313
+          }
+        }
+      },
+      "cshake128_calls_actual": null,
+      "cshake128_seconds": null,
+      "full_rrsig_count": 136,
+      "input_rrsets": 64,
+      "keccak_f_calls_actual": null,
+      "ladder_cache_entries_retained_actual": null,
+      "ladder_cache_hits_actual": null,
+      "ladder_cache_lookups_actual": null,
+      "ladder_cache_misses_actual": null,
+      "max_rrsig_bytes": 2420,
+      "min_rrsig_bytes": 2420,
+      "mint_cshake128_calls_actual": null,
+      "mint_cshake128_seconds": null,
+      "ml_dsa_sign_calls_actual": 136,
+      "ml_dsa_sign_ops_model": 136,
+      "ml_dsa_verify_calls_actual": 136,
+      "mldsa_verify_seconds": 1.1621286135632545,
+      "mtl_preverify_calls_actual": null,
+      "mtl_verify_calls_actual": null,
+      "mtl_verify_seconds": null,
+      "openssl_sign_subprocess_launches_actual": 136,
+      "order": [
+        "alg18",
+        "alg19-dedup",
+        "alg19-full"
+      ],
+      "parse_signature_calls_actual": null,
+      "parse_signed_ladder_calls_actual": null,
+      "parse_signed_ladder_seconds": null,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 136,
+      "pkeyutl_verify_calls_actual": 136,
+      "position_in_order": 1,
+      "proof_root_calls_actual": null,
+      "proof_root_seconds": null,
+      "repeat": 1,
+      "rrsig_count": 136,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.8154,
+      "signed_message_seconds": 0.008388990187086165,
+      "signed_zone_bytes": 464325,
+      "total_rrsig_payload_bytes": 329120,
+      "unique_signed_ladders": 0,
+      "unsigned_zone_bytes": 1646,
+      "variant": "alg18",
+      "verify_ml_dsa_ops_model": 136,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 23924,
+      "verify_wall_seconds": 1.2914,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.2628
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": 0.013062046025879681,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": 133,
+      "condensed_rrsig_count": 133,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "condensed_candidate_ladders_examined": 133,
+            "cshake128_calls_keccak_pure": 1042,
+            "cshake128_calls_total": 1042,
+            "keccak_f_calls": 2102,
+            "ladder_cache_condensed_bucket_lookups": 133,
+            "ladder_cache_entries_retained": 3,
+            "ladder_cache_hits": 3,
+            "ladder_cache_lookups": 6,
+            "ladder_cache_misses": 3,
+            "ladder_cache_store_calls": 3,
+            "mldsa_pkey_convert_calls": 3,
+            "mldsa_pkeyutl_verify_calls": 3,
+            "mldsa_verify_calls": 3,
+            "mtl_preverify_calls": 136,
+            "mtl_verify_calls": 136,
+            "parse_signature_calls": 272,
+            "parse_signature_condensed_calls": 266,
+            "parse_signature_full_calls": 6,
+            "parse_signed_ladder_calls": 6,
+            "proof_root_calls": 136,
+            "rrsig_condensed_verifications": 133,
+            "rrsig_full_verifications": 3,
+            "signed_message_calls": 136
+          },
+          "meta": {},
+          "pid": 1311616,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.013062046025879681,
+            "cshake128_seconds": 0.7936623401474208,
+            "mldsa_pkey_convert_seconds": 0.014229914057068527,
+            "mldsa_pkeyutl_verify_seconds": 0.012787987012416124,
+            "mldsa_verify_seconds": 0.02808239299338311,
+            "mtl_verify_seconds": 0.7957328874617815,
+            "parse_signed_ladder_seconds": 6.739003583788872e-05,
+            "proof_root_seconds": 0.7948018281022087,
+            "signed_message_seconds": 0.006102699786424637
+          }
+        },
+        "Mint": {
+          "counters": {
+            "cshake128_calls_keccak_pure": 267,
+            "cshake128_calls_total": 267,
+            "keccak_f_calls": 552,
+            "ml_dsa_sign_calls_alg19_ladder_inner": 3,
+            "ml_dsa_sign_calls_alg19_ladder_main": 2,
+            "ml_dsa_sign_calls_alg19_ladder_zonemd": 1,
+            "ml_dsa_sign_calls_total": 3,
+            "openssl_sign_subprocess_launches": 3
+          },
+          "meta": {},
+          "pid": 1311609,
+          "process": "Mint",
+          "timers_seconds": {
+            "cshake128_seconds": 0.2112772932741791
+          }
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1311623,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.03142249793745577
+          }
+        }
+      },
+      "cshake128_calls_actual": 1042,
+      "cshake128_seconds": 0.7936623401474208,
+      "full_rrsig_count": 3,
+      "input_rrsets": 64,
+      "keccak_f_calls_actual": 2102,
+      "ladder_cache_entries_retained_actual": 3,
+      "ladder_cache_hits_actual": 3,
+      "ladder_cache_lookups_actual": 6,
+      "ladder_cache_misses_actual": 3,
+      "max_rrsig_bytes": 2744,
+      "min_rrsig_bytes": 92,
+      "mint_cshake128_calls_actual": 267,
+      "mint_cshake128_seconds": 0.2112772932741791,
+      "ml_dsa_sign_calls_actual": 3,
+      "ml_dsa_sign_ops_model": 3,
+      "ml_dsa_verify_calls_actual": 3,
+      "mldsa_verify_seconds": 0.02808239299338311,
+      "mtl_preverify_calls_actual": 136,
+      "mtl_verify_calls_actual": 136,
+      "mtl_verify_seconds": 0.7957328874617815,
+      "openssl_sign_subprocess_launches_actual": 3,
+      "order": [
+        "alg18",
+        "alg19-dedup",
+        "alg19-full"
+      ],
+      "parse_signature_calls_actual": 272,
+      "parse_signed_ladder_calls_actual": 6,
+      "parse_signed_ladder_seconds": 6.739003583788872e-05,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 3,
+      "pkeyutl_verify_calls_actual": 3,
+      "position_in_order": 2,
+      "proof_root_calls_actual": 136,
+      "proof_root_seconds": 0.7948018281022087,
+      "repeat": 1,
+      "rrsig_count": 136,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.313,
+      "signed_message_seconds": 0.006102699786424637,
+      "signed_zone_bytes": 68653,
+      "total_rrsig_payload_bytes": 32372,
+      "unique_signed_ladders": 3,
+      "unsigned_zone_bytes": 1646,
+      "variant": "alg19-dedup",
+      "verify_ml_dsa_ops_model": 3,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 23296,
+      "verify_wall_seconds": 0.9028,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.0741
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": 0.06668652594089508,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": null,
+      "condensed_rrsig_count": 0,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "cshake128_calls_keccak_pure": 1042,
+            "cshake128_calls_total": 1042,
+            "keccak_f_calls": 2102,
+            "ladder_cache_entries_retained": 3,
+            "ladder_cache_hits": 269,
+            "ladder_cache_lookups": 272,
+            "ladder_cache_misses": 3,
+            "ladder_cache_store_calls": 3,
+            "mldsa_pkey_convert_calls": 3,
+            "mldsa_pkeyutl_verify_calls": 3,
+            "mldsa_verify_calls": 3,
+            "mtl_preverify_calls": 136,
+            "mtl_verify_calls": 136,
+            "parse_signature_calls": 272,
+            "parse_signature_full_calls": 272,
+            "parse_signed_ladder_calls": 272,
+            "proof_root_calls": 136,
+            "rrsig_full_verifications": 136,
+            "signed_message_calls": 136
+          },
+          "meta": {},
+          "pid": 1311631,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.06668652594089508,
+            "cshake128_seconds": 0.8436002979287878,
+            "mldsa_pkey_convert_seconds": 0.013738508918322623,
+            "mldsa_pkeyutl_verify_seconds": 0.012587312026880682,
+            "mldsa_verify_seconds": 0.02747165795881301,
+            "mtl_verify_seconds": 0.8466404585633427,
+            "parse_signed_ladder_seconds": 0.0013470848789438605,
+            "proof_root_seconds": 0.8447811969090253,
+            "signed_message_seconds": 0.00637702620588243
+          }
+        },
+        "Mint": {
+          "counters": {
+            "cshake128_calls_keccak_pure": 267,
+            "cshake128_calls_total": 267,
+            "keccak_f_calls": 552,
+            "ml_dsa_sign_calls_alg19_ladder_inner": 3,
+            "ml_dsa_sign_calls_alg19_ladder_main": 2,
+            "ml_dsa_sign_calls_alg19_ladder_zonemd": 1,
+            "ml_dsa_sign_calls_total": 3,
+            "openssl_sign_subprocess_launches": 3
+          },
+          "meta": {},
+          "pid": 1311624,
+          "process": "Mint",
+          "timers_seconds": {
+            "cshake128_seconds": 0.21094446466304362
+          }
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1311638,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.2389769289875403
+          }
+        }
+      },
+      "cshake128_calls_actual": 1042,
+      "cshake128_seconds": 0.8436002979287878,
+      "full_rrsig_count": 136,
+      "input_rrsets": 64,
+      "keccak_f_calls_actual": 2102,
+      "ladder_cache_entries_retained_actual": 3,
+      "ladder_cache_hits_actual": 269,
+      "ladder_cache_lookups_actual": 272,
+      "ladder_cache_misses_actual": 3,
+      "max_rrsig_bytes": 2744,
+      "min_rrsig_bytes": 2568,
+      "mint_cshake128_calls_actual": 267,
+      "mint_cshake128_seconds": 0.21094446466304362,
+      "ml_dsa_sign_calls_actual": 3,
+      "ml_dsa_sign_ops_model": 3,
+      "ml_dsa_verify_calls_actual": 3,
+      "mldsa_verify_seconds": 0.02747165795881301,
+      "mtl_preverify_calls_actual": 136,
+      "mtl_verify_calls_actual": 136,
+      "mtl_verify_seconds": 0.8466404585633427,
+      "openssl_sign_subprocess_launches_actual": 3,
+      "order": [
+        "alg18",
+        "alg19-dedup",
+        "alg19-full"
+      ],
+      "parse_signature_calls_actual": 272,
+      "parse_signed_ladder_calls_actual": 272,
+      "parse_signed_ladder_seconds": 0.0013470848789438605,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 3,
+      "pkeyutl_verify_calls_actual": 3,
+      "position_in_order": 3,
+      "proof_root_calls_actual": 136,
+      "proof_root_seconds": 0.8447811969090253,
+      "repeat": 1,
+      "rrsig_count": 136,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.3171,
+      "signed_message_seconds": 0.00637702620588243,
+      "signed_zone_bytes": 521917,
+      "total_rrsig_payload_bytes": 372320,
+      "unique_signed_ladders": 3,
+      "unsigned_zone_bytes": 1646,
+      "variant": "alg19-full",
+      "verify_ml_dsa_ops_model": 3,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 24108,
+      "verify_wall_seconds": 1.0083,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.2841
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": 0.013333113049156964,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": 133,
+      "condensed_rrsig_count": 133,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "condensed_candidate_ladders_examined": 133,
+            "cshake128_calls_keccak_pure": 1042,
+            "cshake128_calls_total": 1042,
+            "keccak_f_calls": 2102,
+            "ladder_cache_condensed_bucket_lookups": 133,
+            "ladder_cache_entries_retained": 3,
+            "ladder_cache_hits": 3,
+            "ladder_cache_lookups": 6,
+            "ladder_cache_misses": 3,
+            "ladder_cache_store_calls": 3,
+            "mldsa_pkey_convert_calls": 3,
+            "mldsa_pkeyutl_verify_calls": 3,
+            "mldsa_verify_calls": 3,
+            "mtl_preverify_calls": 136,
+            "mtl_verify_calls": 136,
+            "parse_signature_calls": 272,
+            "parse_signature_condensed_calls": 266,
+            "parse_signature_full_calls": 6,
+            "parse_signed_ladder_calls": 6,
+            "proof_root_calls": 136,
+            "rrsig_condensed_verifications": 133,
+            "rrsig_full_verifications": 3,
+            "signed_message_calls": 136
+          },
+          "meta": {},
+          "pid": 1311646,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.013333113049156964,
+            "cshake128_seconds": 0.7916748210554942,
+            "mldsa_pkey_convert_seconds": 0.01426034199539572,
+            "mldsa_pkeyutl_verify_seconds": 0.013596271979622543,
+            "mldsa_verify_seconds": 0.02891620306763798,
+            "mtl_verify_seconds": 0.793872062349692,
+            "parse_signed_ladder_seconds": 7.937813643366098e-05,
+            "proof_root_seconds": 0.7928696930175647,
+            "signed_message_seconds": 0.006288450909778476
+          }
+        },
+        "Mint": {
+          "counters": {
+            "cshake128_calls_keccak_pure": 267,
+            "cshake128_calls_total": 267,
+            "keccak_f_calls": 552,
+            "ml_dsa_sign_calls_alg19_ladder_inner": 3,
+            "ml_dsa_sign_calls_alg19_ladder_main": 2,
+            "ml_dsa_sign_calls_alg19_ladder_zonemd": 1,
+            "ml_dsa_sign_calls_total": 3,
+            "openssl_sign_subprocess_launches": 3
+          },
+          "meta": {},
+          "pid": 1311639,
+          "process": "Mint",
+          "timers_seconds": {
+            "cshake128_seconds": 0.2124299822608009
+          }
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1311653,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.030886252992786467
+          }
+        }
+      },
+      "cshake128_calls_actual": 1042,
+      "cshake128_seconds": 0.7916748210554942,
+      "full_rrsig_count": 3,
+      "input_rrsets": 64,
+      "keccak_f_calls_actual": 2102,
+      "ladder_cache_entries_retained_actual": 3,
+      "ladder_cache_hits_actual": 3,
+      "ladder_cache_lookups_actual": 6,
+      "ladder_cache_misses_actual": 3,
+      "max_rrsig_bytes": 2744,
+      "min_rrsig_bytes": 92,
+      "mint_cshake128_calls_actual": 267,
+      "mint_cshake128_seconds": 0.2124299822608009,
+      "ml_dsa_sign_calls_actual": 3,
+      "ml_dsa_sign_ops_model": 3,
+      "ml_dsa_verify_calls_actual": 3,
+      "mldsa_verify_seconds": 0.02891620306763798,
+      "mtl_preverify_calls_actual": 136,
+      "mtl_verify_calls_actual": 136,
+      "mtl_verify_seconds": 0.793872062349692,
+      "openssl_sign_subprocess_launches_actual": 3,
+      "order": [
+        "alg19-dedup",
+        "alg18",
+        "alg19-full"
+      ],
+      "parse_signature_calls_actual": 272,
+      "parse_signed_ladder_calls_actual": 6,
+      "parse_signed_ladder_seconds": 7.937813643366098e-05,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 3,
+      "pkeyutl_verify_calls_actual": 3,
+      "position_in_order": 1,
+      "proof_root_calls_actual": 136,
+      "proof_root_seconds": 0.7928696930175647,
+      "repeat": 2,
+      "rrsig_count": 136,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.3115,
+      "signed_message_seconds": 0.006288450909778476,
+      "signed_zone_bytes": 68653,
+      "total_rrsig_payload_bytes": 32372,
+      "unique_signed_ladders": 3,
+      "unsigned_zone_bytes": 1646,
+      "variant": "alg19-dedup",
+      "verify_ml_dsa_ops_model": 3,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 23168,
+      "verify_wall_seconds": 0.9028,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.0733
+    },
+    {
+      "algorithm": 18,
+      "assay_parse_zone_seconds": 0.0617160169640556,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": null,
+      "condensed_rrsig_count": 0,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "mldsa_pkey_convert_calls": 136,
+            "mldsa_pkeyutl_verify_calls": 136,
+            "mldsa_verify_calls": 136,
+            "signed_message_calls": 136
+          },
+          "meta": {},
+          "pid": 1311794,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.0617160169640556,
+            "mldsa_pkey_convert_seconds": 0.5848928386112675,
+            "mldsa_pkeyutl_verify_seconds": 0.5707462598802522,
+            "mldsa_verify_seconds": 1.1997458547120914,
+            "signed_message_seconds": 0.008638622239232063
+          }
+        },
+        "Mint": {
+          "counters": {
+            "ml_dsa_sign_calls_alg18_main": 135,
+            "ml_dsa_sign_calls_alg18_rrsig": 136,
+            "ml_dsa_sign_calls_alg18_zonemd": 1,
+            "ml_dsa_sign_calls_total": 136,
+            "openssl_sign_subprocess_launches": 136
+          },
+          "meta": {},
+          "pid": 1311654,
+          "process": "Mint",
+          "timers_seconds": {}
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1312067,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.21495113498531282
+          }
+        }
+      },
+      "cshake128_calls_actual": null,
+      "cshake128_seconds": null,
+      "full_rrsig_count": 136,
+      "input_rrsets": 64,
+      "keccak_f_calls_actual": null,
+      "ladder_cache_entries_retained_actual": null,
+      "ladder_cache_hits_actual": null,
+      "ladder_cache_lookups_actual": null,
+      "ladder_cache_misses_actual": null,
+      "max_rrsig_bytes": 2420,
+      "min_rrsig_bytes": 2420,
+      "mint_cshake128_calls_actual": null,
+      "mint_cshake128_seconds": null,
+      "ml_dsa_sign_calls_actual": 136,
+      "ml_dsa_sign_ops_model": 136,
+      "ml_dsa_verify_calls_actual": 136,
+      "mldsa_verify_seconds": 1.1997458547120914,
+      "mtl_preverify_calls_actual": null,
+      "mtl_verify_calls_actual": null,
+      "mtl_verify_seconds": null,
+      "openssl_sign_subprocess_launches_actual": 136,
+      "order": [
+        "alg19-dedup",
+        "alg18",
+        "alg19-full"
+      ],
+      "parse_signature_calls_actual": null,
+      "parse_signed_ladder_calls_actual": null,
+      "parse_signed_ladder_seconds": null,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 136,
+      "pkeyutl_verify_calls_actual": 136,
+      "position_in_order": 2,
+      "proof_root_calls_actual": null,
+      "proof_root_seconds": null,
+      "repeat": 2,
+      "rrsig_count": 136,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.8148,
+      "signed_message_seconds": 0.008638622239232063,
+      "signed_zone_bytes": 464325,
+      "total_rrsig_payload_bytes": 329120,
+      "unique_signed_ladders": 0,
+      "unsigned_zone_bytes": 1646,
+      "variant": "alg18",
+      "verify_ml_dsa_ops_model": 136,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 23928,
+      "verify_wall_seconds": 1.3309,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.26
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": 0.06650464795529842,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": null,
+      "condensed_rrsig_count": 0,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "cshake128_calls_keccak_pure": 1042,
+            "cshake128_calls_total": 1042,
+            "keccak_f_calls": 2102,
+            "ladder_cache_entries_retained": 3,
+            "ladder_cache_hits": 269,
+            "ladder_cache_lookups": 272,
+            "ladder_cache_misses": 3,
+            "ladder_cache_store_calls": 3,
+            "mldsa_pkey_convert_calls": 3,
+            "mldsa_pkeyutl_verify_calls": 3,
+            "mldsa_verify_calls": 3,
+            "mtl_preverify_calls": 136,
+            "mtl_verify_calls": 136,
+            "parse_signature_calls": 272,
+            "parse_signature_full_calls": 272,
+            "parse_signed_ladder_calls": 272,
+            "proof_root_calls": 136,
+            "rrsig_full_verifications": 136,
+            "signed_message_calls": 136
+          },
+          "meta": {},
+          "pid": 1312075,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.06650464795529842,
+            "cshake128_seconds": 0.823978416621685,
+            "mldsa_pkey_convert_seconds": 0.014665199909359217,
+            "mldsa_pkeyutl_verify_seconds": 0.013804308022372425,
+            "mldsa_verify_seconds": 0.02966554614249617,
+            "mtl_verify_seconds": 0.8271864373236895,
+            "parse_signed_ladder_seconds": 0.001390044461004436,
+            "proof_root_seconds": 0.82521968241781,
+            "signed_message_seconds": 0.006519370479509234
+          }
+        },
+        "Mint": {
+          "counters": {
+            "cshake128_calls_keccak_pure": 267,
+            "cshake128_calls_total": 267,
+            "keccak_f_calls": 552,
+            "ml_dsa_sign_calls_alg19_ladder_inner": 3,
+            "ml_dsa_sign_calls_alg19_ladder_main": 2,
+            "ml_dsa_sign_calls_alg19_ladder_zonemd": 1,
+            "ml_dsa_sign_calls_total": 3,
+            "openssl_sign_subprocess_launches": 3
+          },
+          "meta": {},
+          "pid": 1312068,
+          "process": "Mint",
+          "timers_seconds": {
+            "cshake128_seconds": 0.2124608278973028
+          }
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1312082,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.24450913001783192
+          }
+        }
+      },
+      "cshake128_calls_actual": 1042,
+      "cshake128_seconds": 0.823978416621685,
+      "full_rrsig_count": 136,
+      "input_rrsets": 64,
+      "keccak_f_calls_actual": 2102,
+      "ladder_cache_entries_retained_actual": 3,
+      "ladder_cache_hits_actual": 269,
+      "ladder_cache_lookups_actual": 272,
+      "ladder_cache_misses_actual": 3,
+      "max_rrsig_bytes": 2744,
+      "min_rrsig_bytes": 2568,
+      "mint_cshake128_calls_actual": 267,
+      "mint_cshake128_seconds": 0.2124608278973028,
+      "ml_dsa_sign_calls_actual": 3,
+      "ml_dsa_sign_ops_model": 3,
+      "ml_dsa_verify_calls_actual": 3,
+      "mldsa_verify_seconds": 0.02966554614249617,
+      "mtl_preverify_calls_actual": 136,
+      "mtl_verify_calls_actual": 136,
+      "mtl_verify_seconds": 0.8271864373236895,
+      "openssl_sign_subprocess_launches_actual": 3,
+      "order": [
+        "alg19-dedup",
+        "alg18",
+        "alg19-full"
+      ],
+      "parse_signature_calls_actual": 272,
+      "parse_signed_ladder_calls_actual": 272,
+      "parse_signed_ladder_seconds": 0.001390044461004436,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 3,
+      "pkeyutl_verify_calls_actual": 3,
+      "position_in_order": 3,
+      "proof_root_calls_actual": 136,
+      "proof_root_seconds": 0.82521968241781,
+      "repeat": 2,
+      "rrsig_count": 136,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.3169,
+      "signed_message_seconds": 0.006519370479509234,
+      "signed_zone_bytes": 521917,
+      "total_rrsig_payload_bytes": 372320,
+      "unique_signed_ladders": 3,
+      "unsigned_zone_bytes": 1646,
+      "variant": "alg19-full",
+      "verify_ml_dsa_ops_model": 3,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 23980,
+      "verify_wall_seconds": 0.9916,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.2894
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": 0.066966193029657,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": null,
+      "condensed_rrsig_count": 0,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "cshake128_calls_keccak_pure": 1042,
+            "cshake128_calls_total": 1042,
+            "keccak_f_calls": 2102,
+            "ladder_cache_entries_retained": 3,
+            "ladder_cache_hits": 269,
+            "ladder_cache_lookups": 272,
+            "ladder_cache_misses": 3,
+            "ladder_cache_store_calls": 3,
+            "mldsa_pkey_convert_calls": 3,
+            "mldsa_pkeyutl_verify_calls": 3,
+            "mldsa_verify_calls": 3,
+            "mtl_preverify_calls": 136,
+            "mtl_verify_calls": 136,
+            "parse_signature_calls": 272,
+            "parse_signature_full_calls": 272,
+            "parse_signed_ladder_calls": 272,
+            "proof_root_calls": 136,
+            "rrsig_full_verifications": 136,
+            "signed_message_calls": 136
+          },
+          "meta": {},
+          "pid": 1312090,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.066966193029657,
+            "cshake128_seconds": 0.8053547784220427,
+            "mldsa_pkey_convert_seconds": 0.013792679063044488,
+            "mldsa_pkeyutl_verify_seconds": 0.012637201813049614,
+            "mldsa_verify_seconds": 0.027633587014861405,
+            "mtl_verify_seconds": 0.8085227005649358,
+            "parse_signed_ladder_seconds": 0.0013760540168732405,
+            "proof_root_seconds": 0.8065903999377042,
+            "signed_message_seconds": 0.006456008180975914
+          }
+        },
+        "Mint": {
+          "counters": {
+            "cshake128_calls_keccak_pure": 267,
+            "cshake128_calls_total": 267,
+            "keccak_f_calls": 552,
+            "ml_dsa_sign_calls_alg19_ladder_inner": 3,
+            "ml_dsa_sign_calls_alg19_ladder_main": 2,
+            "ml_dsa_sign_calls_alg19_ladder_zonemd": 1,
+            "ml_dsa_sign_calls_total": 3,
+            "openssl_sign_subprocess_launches": 3
+          },
+          "meta": {},
+          "pid": 1312083,
+          "process": "Mint",
+          "timers_seconds": {
+            "cshake128_seconds": 0.20986625424120575
+          }
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1312097,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.24649938102811575
+          }
+        }
+      },
+      "cshake128_calls_actual": 1042,
+      "cshake128_seconds": 0.8053547784220427,
+      "full_rrsig_count": 136,
+      "input_rrsets": 64,
+      "keccak_f_calls_actual": 2102,
+      "ladder_cache_entries_retained_actual": 3,
+      "ladder_cache_hits_actual": 269,
+      "ladder_cache_lookups_actual": 272,
+      "ladder_cache_misses_actual": 3,
+      "max_rrsig_bytes": 2744,
+      "min_rrsig_bytes": 2568,
+      "mint_cshake128_calls_actual": 267,
+      "mint_cshake128_seconds": 0.20986625424120575,
+      "ml_dsa_sign_calls_actual": 3,
+      "ml_dsa_sign_ops_model": 3,
+      "ml_dsa_verify_calls_actual": 3,
+      "mldsa_verify_seconds": 0.027633587014861405,
+      "mtl_preverify_calls_actual": 136,
+      "mtl_verify_calls_actual": 136,
+      "mtl_verify_seconds": 0.8085227005649358,
+      "openssl_sign_subprocess_launches_actual": 3,
+      "order": [
+        "alg19-full",
+        "alg18",
+        "alg19-dedup"
+      ],
+      "parse_signature_calls_actual": 272,
+      "parse_signed_ladder_calls_actual": 272,
+      "parse_signed_ladder_seconds": 0.0013760540168732405,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 3,
+      "pkeyutl_verify_calls_actual": 3,
+      "position_in_order": 1,
+      "proof_root_calls_actual": 136,
+      "proof_root_seconds": 0.8065903999377042,
+      "repeat": 3,
+      "rrsig_count": 136,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.3143,
+      "signed_message_seconds": 0.006456008180975914,
+      "signed_zone_bytes": 521917,
+      "total_rrsig_payload_bytes": 372320,
+      "unique_signed_ladders": 3,
+      "unsigned_zone_bytes": 1646,
+      "variant": "alg19-full",
+      "verify_ml_dsa_ops_model": 3,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 24108,
+      "verify_wall_seconds": 0.9708,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.2914
+    },
+    {
+      "algorithm": 18,
+      "assay_parse_zone_seconds": 0.05954055907204747,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": null,
+      "condensed_rrsig_count": 0,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "mldsa_pkey_convert_calls": 136,
+            "mldsa_pkeyutl_verify_calls": 136,
+            "mldsa_verify_calls": 136,
+            "signed_message_calls": 136
+          },
+          "meta": {},
+          "pid": 1312238,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.05954055907204747,
+            "mldsa_pkey_convert_seconds": 0.5803500408073887,
+            "mldsa_pkeyutl_verify_seconds": 0.5717669021105394,
+            "mldsa_verify_seconds": 1.1963836712529883,
+            "signed_message_seconds": 0.008752935682423413
+          }
+        },
+        "Mint": {
+          "counters": {
+            "ml_dsa_sign_calls_alg18_main": 135,
+            "ml_dsa_sign_calls_alg18_rrsig": 136,
+            "ml_dsa_sign_calls_alg18_zonemd": 1,
+            "ml_dsa_sign_calls_total": 136,
+            "openssl_sign_subprocess_launches": 136
+          },
+          "meta": {},
+          "pid": 1312098,
+          "process": "Mint",
+          "timers_seconds": {}
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1312511,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.2158340560272336
+          }
+        }
+      },
+      "cshake128_calls_actual": null,
+      "cshake128_seconds": null,
+      "full_rrsig_count": 136,
+      "input_rrsets": 64,
+      "keccak_f_calls_actual": null,
+      "ladder_cache_entries_retained_actual": null,
+      "ladder_cache_hits_actual": null,
+      "ladder_cache_lookups_actual": null,
+      "ladder_cache_misses_actual": null,
+      "max_rrsig_bytes": 2420,
+      "min_rrsig_bytes": 2420,
+      "mint_cshake128_calls_actual": null,
+      "mint_cshake128_seconds": null,
+      "ml_dsa_sign_calls_actual": 136,
+      "ml_dsa_sign_ops_model": 136,
+      "ml_dsa_verify_calls_actual": 136,
+      "mldsa_verify_seconds": 1.1963836712529883,
+      "mtl_preverify_calls_actual": null,
+      "mtl_verify_calls_actual": null,
+      "mtl_verify_seconds": null,
+      "openssl_sign_subprocess_launches_actual": 136,
+      "order": [
+        "alg19-full",
+        "alg18",
+        "alg19-dedup"
+      ],
+      "parse_signature_calls_actual": null,
+      "parse_signed_ladder_calls_actual": null,
+      "parse_signed_ladder_seconds": null,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 136,
+      "pkeyutl_verify_calls_actual": 136,
+      "position_in_order": 2,
+      "proof_root_calls_actual": null,
+      "proof_root_seconds": null,
+      "repeat": 3,
+      "rrsig_count": 136,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.8203,
+      "signed_message_seconds": 0.008752935682423413,
+      "signed_zone_bytes": 464325,
+      "total_rrsig_payload_bytes": 329120,
+      "unique_signed_ladders": 0,
+      "unsigned_zone_bytes": 1646,
+      "variant": "alg18",
+      "verify_ml_dsa_ops_model": 136,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 24052,
+      "verify_wall_seconds": 1.3265,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.2604
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": 0.013335342984646559,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": 133,
+      "condensed_rrsig_count": 133,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "condensed_candidate_ladders_examined": 133,
+            "cshake128_calls_keccak_pure": 1042,
+            "cshake128_calls_total": 1042,
+            "keccak_f_calls": 2102,
+            "ladder_cache_condensed_bucket_lookups": 133,
+            "ladder_cache_entries_retained": 3,
+            "ladder_cache_hits": 3,
+            "ladder_cache_lookups": 6,
+            "ladder_cache_misses": 3,
+            "ladder_cache_store_calls": 3,
+            "mldsa_pkey_convert_calls": 3,
+            "mldsa_pkeyutl_verify_calls": 3,
+            "mldsa_verify_calls": 3,
+            "mtl_preverify_calls": 136,
+            "mtl_verify_calls": 136,
+            "parse_signature_calls": 272,
+            "parse_signature_condensed_calls": 266,
+            "parse_signature_full_calls": 6,
+            "parse_signed_ladder_calls": 6,
+            "proof_root_calls": 136,
+            "rrsig_condensed_verifications": 133,
+            "rrsig_full_verifications": 3,
+            "signed_message_calls": 136
+          },
+          "meta": {},
+          "pid": 1312519,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.013335342984646559,
+            "cshake128_seconds": 0.8064632868627086,
+            "mldsa_pkey_convert_seconds": 0.013350132969208062,
+            "mldsa_pkeyutl_verify_seconds": 0.012924478156492114,
+            "mldsa_verify_seconds": 0.027360098902136087,
+            "mtl_verify_seconds": 0.8086477654287592,
+            "parse_signed_ladder_seconds": 6.629887502640486e-05,
+            "proof_root_seconds": 0.8076564844232053,
+            "signed_message_seconds": 0.006362430285662413
+          }
+        },
+        "Mint": {
+          "counters": {
+            "cshake128_calls_keccak_pure": 267,
+            "cshake128_calls_total": 267,
+            "keccak_f_calls": 552,
+            "ml_dsa_sign_calls_alg19_ladder_inner": 3,
+            "ml_dsa_sign_calls_alg19_ladder_main": 2,
+            "ml_dsa_sign_calls_alg19_ladder_zonemd": 1,
+            "ml_dsa_sign_calls_total": 3,
+            "openssl_sign_subprocess_launches": 3
+          },
+          "meta": {},
+          "pid": 1312512,
+          "process": "Mint",
+          "timers_seconds": {
+            "cshake128_seconds": 0.21112712321337312
+          }
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1312529,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.031384418020024896
+          }
+        }
+      },
+      "cshake128_calls_actual": 1042,
+      "cshake128_seconds": 0.8064632868627086,
+      "full_rrsig_count": 3,
+      "input_rrsets": 64,
+      "keccak_f_calls_actual": 2102,
+      "ladder_cache_entries_retained_actual": 3,
+      "ladder_cache_hits_actual": 3,
+      "ladder_cache_lookups_actual": 6,
+      "ladder_cache_misses_actual": 3,
+      "max_rrsig_bytes": 2744,
+      "min_rrsig_bytes": 92,
+      "mint_cshake128_calls_actual": 267,
+      "mint_cshake128_seconds": 0.21112712321337312,
+      "ml_dsa_sign_calls_actual": 3,
+      "ml_dsa_sign_ops_model": 3,
+      "ml_dsa_verify_calls_actual": 3,
+      "mldsa_verify_seconds": 0.027360098902136087,
+      "mtl_preverify_calls_actual": 136,
+      "mtl_verify_calls_actual": 136,
+      "mtl_verify_seconds": 0.8086477654287592,
+      "openssl_sign_subprocess_launches_actual": 3,
+      "order": [
+        "alg19-full",
+        "alg18",
+        "alg19-dedup"
+      ],
+      "parse_signature_calls_actual": 272,
+      "parse_signed_ladder_calls_actual": 6,
+      "parse_signed_ladder_seconds": 6.629887502640486e-05,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 3,
+      "pkeyutl_verify_calls_actual": 3,
+      "position_in_order": 3,
+      "proof_root_calls_actual": 136,
+      "proof_root_seconds": 0.8076564844232053,
+      "repeat": 3,
+      "rrsig_count": 136,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.3094,
+      "signed_message_seconds": 0.006362430285662413,
+      "signed_zone_bytes": 68653,
+      "total_rrsig_payload_bytes": 32372,
+      "unique_signed_ladders": 3,
+      "unsigned_zone_bytes": 1646,
+      "variant": "alg19-dedup",
+      "verify_ml_dsa_ops_model": 3,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 23168,
+      "verify_wall_seconds": 0.9161,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.0739
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": 0.047966027981601655,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": 517,
+      "condensed_rrsig_count": 517,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "condensed_candidate_ladders_examined": 517,
+            "cshake128_calls_keccak_pure": 5138,
+            "cshake128_calls_total": 5138,
+            "keccak_f_calls": 10294,
+            "ladder_cache_condensed_bucket_lookups": 517,
+            "ladder_cache_entries_retained": 3,
+            "ladder_cache_hits": 3,
+            "ladder_cache_lookups": 6,
+            "ladder_cache_misses": 3,
+            "ladder_cache_store_calls": 3,
+            "mldsa_pkey_convert_calls": 3,
+            "mldsa_pkeyutl_verify_calls": 3,
+            "mldsa_verify_calls": 3,
+            "mtl_preverify_calls": 520,
+            "mtl_verify_calls": 520,
+            "parse_signature_calls": 1040,
+            "parse_signature_condensed_calls": 1034,
+            "parse_signature_full_calls": 6,
+            "parse_signed_ladder_calls": 6,
+            "proof_root_calls": 520,
+            "rrsig_condensed_verifications": 517,
+            "rrsig_full_verifications": 3,
+            "signed_message_calls": 520
+          },
+          "meta": {},
+          "pid": 1314246,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.047966027981601655,
+            "cshake128_seconds": 3.906019050278701,
+            "mldsa_pkey_convert_seconds": 0.01345690293237567,
+            "mldsa_pkeyutl_verify_seconds": 0.01252082095015794,
+            "mldsa_verify_seconds": 0.02713435306213796,
+            "mtl_verify_seconds": 3.915573708130978,
+            "parse_signed_ladder_seconds": 6.883905734866858e-05,
+            "proof_root_seconds": 3.9118445840431377,
+            "signed_message_seconds": 0.02317606029100716
+          }
+        },
+        "Mint": {
+          "counters": {
+            "cshake128_calls_keccak_pure": 1035,
+            "cshake128_calls_total": 1035,
+            "keccak_f_calls": 2088,
+            "ml_dsa_sign_calls_alg19_ladder_inner": 3,
+            "ml_dsa_sign_calls_alg19_ladder_main": 2,
+            "ml_dsa_sign_calls_alg19_ladder_zonemd": 1,
+            "ml_dsa_sign_calls_total": 3,
+            "openssl_sign_subprocess_launches": 3
+          },
+          "meta": {},
+          "pid": 1314239,
+          "process": "Mint",
+          "timers_seconds": {
+            "cshake128_seconds": 0.7942945709219202
+          }
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1314253,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.11225858994293958
+          }
+        }
+      },
+      "cshake128_calls_actual": 5138,
+      "cshake128_seconds": 3.906019050278701,
+      "full_rrsig_count": 3,
+      "input_rrsets": 256,
+      "keccak_f_calls_actual": 10294,
+      "ladder_cache_entries_retained_actual": 3,
+      "ladder_cache_hits_actual": 3,
+      "ladder_cache_lookups_actual": 6,
+      "ladder_cache_misses_actual": 3,
+      "max_rrsig_bytes": 2776,
+      "min_rrsig_bytes": 92,
+      "mint_cshake128_calls_actual": 1035,
+      "mint_cshake128_seconds": 0.7942945709219202,
+      "ml_dsa_sign_calls_actual": 3,
+      "ml_dsa_sign_ops_model": 3,
+      "ml_dsa_verify_calls_actual": 3,
+      "mldsa_verify_seconds": 0.02713435306213796,
+      "mtl_preverify_calls_actual": 520,
+      "mtl_verify_calls_actual": 520,
+      "mtl_verify_seconds": 3.915573708130978,
+      "openssl_sign_subprocess_launches_actual": 3,
+      "order": [
+        "alg19-dedup",
+        "alg19-full",
+        "alg18"
+      ],
+      "parse_signature_calls_actual": 1040,
+      "parse_signed_ladder_calls_actual": 6,
+      "parse_signed_ladder_seconds": 6.883905734866858e-05,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 3,
+      "pkeyutl_verify_calls_actual": 3,
+      "position_in_order": 1,
+      "proof_root_calls_actual": 520,
+      "proof_root_seconds": 3.9118445840431377,
+      "repeat": 1,
+      "rrsig_count": 520,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.9505,
+      "signed_message_seconds": 0.02317606029100716,
+      "signed_zone_bytes": 248966,
+      "total_rrsig_payload_bytes": 120948,
+      "unique_signed_ladders": 3,
+      "unsigned_zone_bytes": 6215,
+      "variant": "alg19-dedup",
+      "verify_ml_dsa_ops_model": 3,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 24168,
+      "verify_wall_seconds": 4.087,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.1756
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": 0.2548352889716625,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": null,
+      "condensed_rrsig_count": 0,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "cshake128_calls_keccak_pure": 5138,
+            "cshake128_calls_total": 5138,
+            "keccak_f_calls": 10294,
+            "ladder_cache_entries_retained": 3,
+            "ladder_cache_hits": 1037,
+            "ladder_cache_lookups": 1040,
+            "ladder_cache_misses": 3,
+            "ladder_cache_store_calls": 3,
+            "mldsa_pkey_convert_calls": 3,
+            "mldsa_pkeyutl_verify_calls": 3,
+            "mldsa_verify_calls": 3,
+            "mtl_preverify_calls": 520,
+            "mtl_verify_calls": 520,
+            "parse_signature_calls": 1040,
+            "parse_signature_full_calls": 1040,
+            "parse_signed_ladder_calls": 1040,
+            "proof_root_calls": 520,
+            "rrsig_full_verifications": 520,
+            "signed_message_calls": 520
+          },
+          "meta": {},
+          "pid": 1314261,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.2548352889716625,
+            "cshake128_seconds": 3.903376129223034,
+            "mldsa_pkey_convert_seconds": 0.014576950925402343,
+            "mldsa_pkeyutl_verify_seconds": 0.013163695926778018,
+            "mldsa_verify_seconds": 0.028972263797186315,
+            "mtl_verify_seconds": 3.917557813692838,
+            "parse_signed_ladder_seconds": 0.005430713761597872,
+            "proof_root_seconds": 3.9094772306270897,
+            "signed_message_seconds": 0.023993709939531982
+          }
+        },
+        "Mint": {
+          "counters": {
+            "cshake128_calls_keccak_pure": 1035,
+            "cshake128_calls_total": 1035,
+            "keccak_f_calls": 2088,
+            "ml_dsa_sign_calls_alg19_ladder_inner": 3,
+            "ml_dsa_sign_calls_alg19_ladder_main": 2,
+            "ml_dsa_sign_calls_alg19_ladder_zonemd": 1,
+            "ml_dsa_sign_calls_total": 3,
+            "openssl_sign_subprocess_launches": 3
+          },
+          "meta": {},
+          "pid": 1314254,
+          "process": "Mint",
+          "timers_seconds": {
+            "cshake128_seconds": 0.7858603997156024
+          }
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1314268,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.9276023840066046
+          }
+        }
+      },
+      "cshake128_calls_actual": 5138,
+      "cshake128_seconds": 3.903376129223034,
+      "full_rrsig_count": 520,
+      "input_rrsets": 256,
+      "keccak_f_calls_actual": 10294,
+      "ladder_cache_entries_retained_actual": 3,
+      "ladder_cache_hits_actual": 1037,
+      "ladder_cache_lookups_actual": 1040,
+      "ladder_cache_misses_actual": 3,
+      "max_rrsig_bytes": 2776,
+      "min_rrsig_bytes": 2568,
+      "mint_cshake128_calls_actual": 1035,
+      "mint_cshake128_seconds": 0.7858603997156024,
+      "ml_dsa_sign_calls_actual": 3,
+      "ml_dsa_sign_ops_model": 3,
+      "ml_dsa_verify_calls_actual": 3,
+      "mldsa_verify_seconds": 0.028972263797186315,
+      "mtl_preverify_calls_actual": 520,
+      "mtl_verify_calls_actual": 520,
+      "mtl_verify_seconds": 3.917557813692838,
+      "openssl_sign_subprocess_launches_actual": 3,
+      "order": [
+        "alg19-dedup",
+        "alg19-full",
+        "alg18"
+      ],
+      "parse_signature_calls_actual": 1040,
+      "parse_signed_ladder_calls_actual": 1040,
+      "parse_signed_ladder_seconds": 0.005430713761597872,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 3,
+      "pkeyutl_verify_calls_actual": 3,
+      "position_in_order": 2,
+      "proof_root_calls_actual": 520,
+      "proof_root_seconds": 3.9094772306270897,
+      "repeat": 1,
+      "rrsig_count": 520,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.9591,
+      "signed_message_seconds": 0.023993709939531982,
+      "signed_zone_bytes": 2010902,
+      "total_rrsig_payload_bytes": 1442400,
+      "unique_signed_ladders": 3,
+      "unsigned_zone_bytes": 6215,
+      "variant": "alg19-full",
+      "verify_ml_dsa_ops_model": 3,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 27232,
+      "verify_wall_seconds": 4.3024,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.9997
+    },
+    {
+      "algorithm": 18,
+      "assay_parse_zone_seconds": 0.22989478497765958,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": null,
+      "condensed_rrsig_count": 0,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "mldsa_pkey_convert_calls": 520,
+            "mldsa_pkeyutl_verify_calls": 520,
+            "mldsa_verify_calls": 520,
+            "signed_message_calls": 520
+          },
+          "meta": {},
+          "pid": 1314793,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.22989478497765958,
+            "mldsa_pkey_convert_seconds": 2.2138786900322884,
+            "mldsa_pkeyutl_verify_seconds": 2.1661615152843297,
+            "mldsa_verify_seconds": 4.547162857139483,
+            "signed_message_seconds": 0.032403247780166566
+          }
+        },
+        "Mint": {
+          "counters": {
+            "ml_dsa_sign_calls_alg18_main": 519,
+            "ml_dsa_sign_calls_alg18_rrsig": 520,
+            "ml_dsa_sign_calls_alg18_zonemd": 1,
+            "ml_dsa_sign_calls_total": 520,
+            "openssl_sign_subprocess_launches": 520
+          },
+          "meta": {},
+          "pid": 1314269,
+          "process": "Mint",
+          "timers_seconds": {}
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1315834,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.833248254028149
+          }
+        }
+      },
+      "cshake128_calls_actual": null,
+      "cshake128_seconds": null,
+      "full_rrsig_count": 520,
+      "input_rrsets": 256,
+      "keccak_f_calls_actual": null,
+      "ladder_cache_entries_retained_actual": null,
+      "ladder_cache_hits_actual": null,
+      "ladder_cache_lookups_actual": null,
+      "ladder_cache_misses_actual": null,
+      "max_rrsig_bytes": 2420,
+      "min_rrsig_bytes": 2420,
+      "mint_cshake128_calls_actual": null,
+      "mint_cshake128_seconds": null,
+      "ml_dsa_sign_calls_actual": 520,
+      "ml_dsa_sign_ops_model": 520,
+      "ml_dsa_verify_calls_actual": 520,
+      "mldsa_verify_seconds": 4.547162857139483,
+      "mtl_preverify_calls_actual": null,
+      "mtl_verify_calls_actual": null,
+      "mtl_verify_seconds": null,
+      "openssl_sign_subprocess_launches_actual": 520,
+      "order": [
+        "alg19-dedup",
+        "alg19-full",
+        "alg18"
+      ],
+      "parse_signature_calls_actual": null,
+      "parse_signed_ladder_calls_actual": null,
+      "parse_signed_ladder_seconds": null,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 520,
+      "pkeyutl_verify_calls_actual": 520,
+      "position_in_order": 3,
+      "proof_root_calls_actual": null,
+      "proof_root_seconds": null,
+      "repeat": 1,
+      "rrsig_count": 520,
+      "sign_ok": true,
+      "sign_wall_seconds": 2.9334,
+      "signed_message_seconds": 0.032403247780166566,
+      "signed_zone_bytes": 1764894,
+      "total_rrsig_payload_bytes": 1258400,
+      "unique_signed_ladders": 0,
+      "unsigned_zone_bytes": 6215,
+      "variant": "alg18",
+      "verify_ml_dsa_ops_model": 520,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 27040,
+      "verify_wall_seconds": 4.8874,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.9045
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": 0.25791119795758277,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": null,
+      "condensed_rrsig_count": 0,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "cshake128_calls_keccak_pure": 5138,
+            "cshake128_calls_total": 5138,
+            "keccak_f_calls": 10294,
+            "ladder_cache_entries_retained": 3,
+            "ladder_cache_hits": 1037,
+            "ladder_cache_lookups": 1040,
+            "ladder_cache_misses": 3,
+            "ladder_cache_store_calls": 3,
+            "mldsa_pkey_convert_calls": 3,
+            "mldsa_pkeyutl_verify_calls": 3,
+            "mldsa_verify_calls": 3,
+            "mtl_preverify_calls": 520,
+            "mtl_verify_calls": 520,
+            "parse_signature_calls": 1040,
+            "parse_signature_full_calls": 1040,
+            "parse_signed_ladder_calls": 1040,
+            "proof_root_calls": 520,
+            "rrsig_full_verifications": 520,
+            "signed_message_calls": 520
+          },
+          "meta": {},
+          "pid": 1315842,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.25791119795758277,
+            "cshake128_seconds": 3.8976564022013918,
+            "mldsa_pkey_convert_seconds": 0.01389677810948342,
+            "mldsa_pkeyutl_verify_seconds": 0.012879556976258755,
+            "mldsa_verify_seconds": 0.027977304998785257,
+            "mtl_verify_seconds": 3.9115578598575667,
+            "parse_signed_ladder_seconds": 0.005388332763686776,
+            "proof_root_seconds": 3.90364237036556,
+            "signed_message_seconds": 0.023907510680146515
+          }
+        },
+        "Mint": {
+          "counters": {
+            "cshake128_calls_keccak_pure": 1035,
+            "cshake128_calls_total": 1035,
+            "keccak_f_calls": 2088,
+            "ml_dsa_sign_calls_alg19_ladder_inner": 3,
+            "ml_dsa_sign_calls_alg19_ladder_main": 2,
+            "ml_dsa_sign_calls_alg19_ladder_zonemd": 1,
+            "ml_dsa_sign_calls_total": 3,
+            "openssl_sign_subprocess_launches": 3
+          },
+          "meta": {},
+          "pid": 1315835,
+          "process": "Mint",
+          "timers_seconds": {
+            "cshake128_seconds": 0.7856514124432579
+          }
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1315849,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.9437479439657182
+          }
+        }
+      },
+      "cshake128_calls_actual": 5138,
+      "cshake128_seconds": 3.8976564022013918,
+      "full_rrsig_count": 520,
+      "input_rrsets": 256,
+      "keccak_f_calls_actual": 10294,
+      "ladder_cache_entries_retained_actual": 3,
+      "ladder_cache_hits_actual": 1037,
+      "ladder_cache_lookups_actual": 1040,
+      "ladder_cache_misses_actual": 3,
+      "max_rrsig_bytes": 2776,
+      "min_rrsig_bytes": 2568,
+      "mint_cshake128_calls_actual": 1035,
+      "mint_cshake128_seconds": 0.7856514124432579,
+      "ml_dsa_sign_calls_actual": 3,
+      "ml_dsa_sign_ops_model": 3,
+      "ml_dsa_verify_calls_actual": 3,
+      "mldsa_verify_seconds": 0.027977304998785257,
+      "mtl_preverify_calls_actual": 520,
+      "mtl_verify_calls_actual": 520,
+      "mtl_verify_seconds": 3.9115578598575667,
+      "openssl_sign_subprocess_launches_actual": 3,
+      "order": [
+        "alg19-full",
+        "alg19-dedup",
+        "alg18"
+      ],
+      "parse_signature_calls_actual": 1040,
+      "parse_signed_ladder_calls_actual": 1040,
+      "parse_signed_ladder_seconds": 0.005388332763686776,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 3,
+      "pkeyutl_verify_calls_actual": 3,
+      "position_in_order": 1,
+      "proof_root_calls_actual": 520,
+      "proof_root_seconds": 3.90364237036556,
+      "repeat": 2,
+      "rrsig_count": 520,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.9563,
+      "signed_message_seconds": 0.023907510680146515,
+      "signed_zone_bytes": 2010902,
+      "total_rrsig_payload_bytes": 1442400,
+      "unique_signed_ladders": 3,
+      "unsigned_zone_bytes": 6215,
+      "variant": "alg19-full",
+      "verify_ml_dsa_ops_model": 3,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 27356,
+      "verify_wall_seconds": 4.2979,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 1.016
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": 0.04840245400555432,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": 517,
+      "condensed_rrsig_count": 517,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "condensed_candidate_ladders_examined": 517,
+            "cshake128_calls_keccak_pure": 5138,
+            "cshake128_calls_total": 5138,
+            "keccak_f_calls": 10294,
+            "ladder_cache_condensed_bucket_lookups": 517,
+            "ladder_cache_entries_retained": 3,
+            "ladder_cache_hits": 3,
+            "ladder_cache_lookups": 6,
+            "ladder_cache_misses": 3,
+            "ladder_cache_store_calls": 3,
+            "mldsa_pkey_convert_calls": 3,
+            "mldsa_pkeyutl_verify_calls": 3,
+            "mldsa_verify_calls": 3,
+            "mtl_preverify_calls": 520,
+            "mtl_verify_calls": 520,
+            "parse_signature_calls": 1040,
+            "parse_signature_condensed_calls": 1034,
+            "parse_signature_full_calls": 6,
+            "parse_signed_ladder_calls": 6,
+            "proof_root_calls": 520,
+            "rrsig_condensed_verifications": 517,
+            "rrsig_full_verifications": 3,
+            "signed_message_calls": 520
+          },
+          "meta": {},
+          "pid": 1315857,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.04840245400555432,
+            "cshake128_seconds": 3.933525429223664,
+            "mldsa_pkey_convert_seconds": 0.013026067055761814,
+            "mldsa_pkeyutl_verify_seconds": 0.012222623103298247,
+            "mldsa_verify_seconds": 0.026335258968174458,
+            "mtl_verify_seconds": 3.9431054667802528,
+            "parse_signed_ladder_seconds": 6.680900696665049e-05,
+            "proof_root_seconds": 3.9393540191231295,
+            "signed_message_seconds": 0.023196108173578978
+          }
+        },
+        "Mint": {
+          "counters": {
+            "cshake128_calls_keccak_pure": 1035,
+            "cshake128_calls_total": 1035,
+            "keccak_f_calls": 2088,
+            "ml_dsa_sign_calls_alg19_ladder_inner": 3,
+            "ml_dsa_sign_calls_alg19_ladder_main": 2,
+            "ml_dsa_sign_calls_alg19_ladder_zonemd": 1,
+            "ml_dsa_sign_calls_total": 3,
+            "openssl_sign_subprocess_launches": 3
+          },
+          "meta": {},
+          "pid": 1315850,
+          "process": "Mint",
+          "timers_seconds": {
+            "cshake128_seconds": 0.8049285468878224
+          }
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1315864,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.11194728396367282
+          }
+        }
+      },
+      "cshake128_calls_actual": 5138,
+      "cshake128_seconds": 3.933525429223664,
+      "full_rrsig_count": 3,
+      "input_rrsets": 256,
+      "keccak_f_calls_actual": 10294,
+      "ladder_cache_entries_retained_actual": 3,
+      "ladder_cache_hits_actual": 3,
+      "ladder_cache_lookups_actual": 6,
+      "ladder_cache_misses_actual": 3,
+      "max_rrsig_bytes": 2776,
+      "min_rrsig_bytes": 92,
+      "mint_cshake128_calls_actual": 1035,
+      "mint_cshake128_seconds": 0.8049285468878224,
+      "ml_dsa_sign_calls_actual": 3,
+      "ml_dsa_sign_ops_model": 3,
+      "ml_dsa_verify_calls_actual": 3,
+      "mldsa_verify_seconds": 0.026335258968174458,
+      "mtl_preverify_calls_actual": 520,
+      "mtl_verify_calls_actual": 520,
+      "mtl_verify_seconds": 3.9431054667802528,
+      "openssl_sign_subprocess_launches_actual": 3,
+      "order": [
+        "alg19-full",
+        "alg19-dedup",
+        "alg18"
+      ],
+      "parse_signature_calls_actual": 1040,
+      "parse_signed_ladder_calls_actual": 6,
+      "parse_signed_ladder_seconds": 6.680900696665049e-05,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 3,
+      "pkeyutl_verify_calls_actual": 3,
+      "position_in_order": 2,
+      "proof_root_calls_actual": 520,
+      "proof_root_seconds": 3.9393540191231295,
+      "repeat": 2,
+      "rrsig_count": 520,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.9609,
+      "signed_message_seconds": 0.023196108173578978,
+      "signed_zone_bytes": 248966,
+      "total_rrsig_payload_bytes": 120948,
+      "unique_signed_ladders": 3,
+      "unsigned_zone_bytes": 6215,
+      "variant": "alg19-dedup",
+      "verify_ml_dsa_ops_model": 3,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 24168,
+      "verify_wall_seconds": 4.1147,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.1754
+    },
+    {
+      "algorithm": 18,
+      "assay_parse_zone_seconds": 0.23493658495135605,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": null,
+      "condensed_rrsig_count": 0,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "mldsa_pkey_convert_calls": 520,
+            "mldsa_pkeyutl_verify_calls": 520,
+            "mldsa_verify_calls": 520,
+            "signed_message_calls": 520
+          },
+          "meta": {},
+          "pid": 1316389,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.23493658495135605,
+            "mldsa_pkey_convert_seconds": 2.2307237461209297,
+            "mldsa_pkeyutl_verify_seconds": 2.177376764593646,
+            "mldsa_verify_seconds": 4.577217088779435,
+            "signed_message_seconds": 0.03254487656522542
+          }
+        },
+        "Mint": {
+          "counters": {
+            "ml_dsa_sign_calls_alg18_main": 519,
+            "ml_dsa_sign_calls_alg18_rrsig": 520,
+            "ml_dsa_sign_calls_alg18_zonemd": 1,
+            "ml_dsa_sign_calls_total": 520,
+            "openssl_sign_subprocess_launches": 520
+          },
+          "meta": {},
+          "pid": 1315865,
+          "process": "Mint",
+          "timers_seconds": {}
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1317430,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.817814187030308
+          }
+        }
+      },
+      "cshake128_calls_actual": null,
+      "cshake128_seconds": null,
+      "full_rrsig_count": 520,
+      "input_rrsets": 256,
+      "keccak_f_calls_actual": null,
+      "ladder_cache_entries_retained_actual": null,
+      "ladder_cache_hits_actual": null,
+      "ladder_cache_lookups_actual": null,
+      "ladder_cache_misses_actual": null,
+      "max_rrsig_bytes": 2420,
+      "min_rrsig_bytes": 2420,
+      "mint_cshake128_calls_actual": null,
+      "mint_cshake128_seconds": null,
+      "ml_dsa_sign_calls_actual": 520,
+      "ml_dsa_sign_ops_model": 520,
+      "ml_dsa_verify_calls_actual": 520,
+      "mldsa_verify_seconds": 4.577217088779435,
+      "mtl_preverify_calls_actual": null,
+      "mtl_verify_calls_actual": null,
+      "mtl_verify_seconds": null,
+      "openssl_sign_subprocess_launches_actual": 520,
+      "order": [
+        "alg19-full",
+        "alg19-dedup",
+        "alg18"
+      ],
+      "parse_signature_calls_actual": null,
+      "parse_signed_ladder_calls_actual": null,
+      "parse_signed_ladder_seconds": null,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 520,
+      "pkeyutl_verify_calls_actual": 520,
+      "position_in_order": 3,
+      "proof_root_calls_actual": null,
+      "proof_root_seconds": null,
+      "repeat": 2,
+      "rrsig_count": 520,
+      "sign_ok": true,
+      "sign_wall_seconds": 2.9328,
+      "signed_message_seconds": 0.03254487656522542,
+      "signed_zone_bytes": 1764894,
+      "total_rrsig_payload_bytes": 1258400,
+      "unique_signed_ladders": 0,
+      "unsigned_zone_bytes": 6215,
+      "variant": "alg18",
+      "verify_ml_dsa_ops_model": 520,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 27036,
+      "verify_wall_seconds": 4.9237,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.8907
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": 0.04771063197404146,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": 517,
+      "condensed_rrsig_count": 517,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "condensed_candidate_ladders_examined": 517,
+            "cshake128_calls_keccak_pure": 5138,
+            "cshake128_calls_total": 5138,
+            "keccak_f_calls": 10294,
+            "ladder_cache_condensed_bucket_lookups": 517,
+            "ladder_cache_entries_retained": 3,
+            "ladder_cache_hits": 3,
+            "ladder_cache_lookups": 6,
+            "ladder_cache_misses": 3,
+            "ladder_cache_store_calls": 3,
+            "mldsa_pkey_convert_calls": 3,
+            "mldsa_pkeyutl_verify_calls": 3,
+            "mldsa_verify_calls": 3,
+            "mtl_preverify_calls": 520,
+            "mtl_verify_calls": 520,
+            "parse_signature_calls": 1040,
+            "parse_signature_condensed_calls": 1034,
+            "parse_signature_full_calls": 6,
+            "parse_signed_ladder_calls": 6,
+            "proof_root_calls": 520,
+            "rrsig_condensed_verifications": 517,
+            "rrsig_full_verifications": 3,
+            "signed_message_calls": 520
+          },
+          "meta": {},
+          "pid": 1317438,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.04771063197404146,
+            "cshake128_seconds": 3.888546552276239,
+            "mldsa_pkey_convert_seconds": 0.014646090101450682,
+            "mldsa_pkeyutl_verify_seconds": 0.013810649863444269,
+            "mldsa_verify_seconds": 0.029604457085952163,
+            "mtl_verify_seconds": 3.8983489321544766,
+            "parse_signed_ladder_seconds": 7.387902587652206e-05,
+            "proof_root_seconds": 3.894513981183991,
+            "signed_message_seconds": 0.023852590704336762
+          }
+        },
+        "Mint": {
+          "counters": {
+            "cshake128_calls_keccak_pure": 1035,
+            "cshake128_calls_total": 1035,
+            "keccak_f_calls": 2088,
+            "ml_dsa_sign_calls_alg19_ladder_inner": 3,
+            "ml_dsa_sign_calls_alg19_ladder_main": 2,
+            "ml_dsa_sign_calls_alg19_ladder_zonemd": 1,
+            "ml_dsa_sign_calls_total": 3,
+            "openssl_sign_subprocess_launches": 3
+          },
+          "meta": {},
+          "pid": 1317431,
+          "process": "Mint",
+          "timers_seconds": {
+            "cshake128_seconds": 0.792192698456347
+          }
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1317543,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.11161114706192166
+          }
+        }
+      },
+      "cshake128_calls_actual": 5138,
+      "cshake128_seconds": 3.888546552276239,
+      "full_rrsig_count": 3,
+      "input_rrsets": 256,
+      "keccak_f_calls_actual": 10294,
+      "ladder_cache_entries_retained_actual": 3,
+      "ladder_cache_hits_actual": 3,
+      "ladder_cache_lookups_actual": 6,
+      "ladder_cache_misses_actual": 3,
+      "max_rrsig_bytes": 2776,
+      "min_rrsig_bytes": 92,
+      "mint_cshake128_calls_actual": 1035,
+      "mint_cshake128_seconds": 0.792192698456347,
+      "ml_dsa_sign_calls_actual": 3,
+      "ml_dsa_sign_ops_model": 3,
+      "ml_dsa_verify_calls_actual": 3,
+      "mldsa_verify_seconds": 0.029604457085952163,
+      "mtl_preverify_calls_actual": 520,
+      "mtl_verify_calls_actual": 520,
+      "mtl_verify_seconds": 3.8983489321544766,
+      "openssl_sign_subprocess_launches_actual": 3,
+      "order": [
+        "alg19-dedup",
+        "alg19-full",
+        "alg18"
+      ],
+      "parse_signature_calls_actual": 1040,
+      "parse_signed_ladder_calls_actual": 6,
+      "parse_signed_ladder_seconds": 7.387902587652206e-05,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 3,
+      "pkeyutl_verify_calls_actual": 3,
+      "position_in_order": 1,
+      "proof_root_calls_actual": 520,
+      "proof_root_seconds": 3.894513981183991,
+      "repeat": 3,
+      "rrsig_count": 520,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.9498,
+      "signed_message_seconds": 0.023852590704336762,
+      "signed_zone_bytes": 248966,
+      "total_rrsig_payload_bytes": 120948,
+      "unique_signed_ladders": 3,
+      "unsigned_zone_bytes": 6215,
+      "variant": "alg19-dedup",
+      "verify_ml_dsa_ops_model": 3,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 24164,
+      "verify_wall_seconds": 4.0742,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.1752
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": 0.2572946959408,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": null,
+      "condensed_rrsig_count": 0,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "cshake128_calls_keccak_pure": 5138,
+            "cshake128_calls_total": 5138,
+            "keccak_f_calls": 10294,
+            "ladder_cache_entries_retained": 3,
+            "ladder_cache_hits": 1037,
+            "ladder_cache_lookups": 1040,
+            "ladder_cache_misses": 3,
+            "ladder_cache_store_calls": 3,
+            "mldsa_pkey_convert_calls": 3,
+            "mldsa_pkeyutl_verify_calls": 3,
+            "mldsa_verify_calls": 3,
+            "mtl_preverify_calls": 520,
+            "mtl_verify_calls": 520,
+            "parse_signature_calls": 1040,
+            "parse_signature_full_calls": 1040,
+            "parse_signed_ladder_calls": 1040,
+            "proof_root_calls": 520,
+            "rrsig_full_verifications": 520,
+            "signed_message_calls": 520
+          },
+          "meta": {},
+          "pid": 1317551,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.2572946959408,
+            "cshake128_seconds": 3.9351755609968677,
+            "mldsa_pkey_convert_seconds": 0.013681418960914016,
+            "mldsa_pkeyutl_verify_seconds": 0.012240066076628864,
+            "mldsa_verify_seconds": 0.02713132300414145,
+            "mtl_verify_seconds": 3.948980549001135,
+            "parse_signed_ladder_seconds": 0.005326532060280442,
+            "proof_root_seconds": 3.9412066478980705,
+            "signed_message_seconds": 0.023674594587646425
+          }
+        },
+        "Mint": {
+          "counters": {
+            "cshake128_calls_keccak_pure": 1035,
+            "cshake128_calls_total": 1035,
+            "keccak_f_calls": 2088,
+            "ml_dsa_sign_calls_alg19_ladder_inner": 3,
+            "ml_dsa_sign_calls_alg19_ladder_main": 2,
+            "ml_dsa_sign_calls_alg19_ladder_zonemd": 1,
+            "ml_dsa_sign_calls_total": 3,
+            "openssl_sign_subprocess_launches": 3
+          },
+          "meta": {},
+          "pid": 1317544,
+          "process": "Mint",
+          "timers_seconds": {
+            "cshake128_seconds": 0.7821444341680035
+          }
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1317558,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.9364649360068142
+          }
+        }
+      },
+      "cshake128_calls_actual": 5138,
+      "cshake128_seconds": 3.9351755609968677,
+      "full_rrsig_count": 520,
+      "input_rrsets": 256,
+      "keccak_f_calls_actual": 10294,
+      "ladder_cache_entries_retained_actual": 3,
+      "ladder_cache_hits_actual": 1037,
+      "ladder_cache_lookups_actual": 1040,
+      "ladder_cache_misses_actual": 3,
+      "max_rrsig_bytes": 2776,
+      "min_rrsig_bytes": 2568,
+      "mint_cshake128_calls_actual": 1035,
+      "mint_cshake128_seconds": 0.7821444341680035,
+      "ml_dsa_sign_calls_actual": 3,
+      "ml_dsa_sign_ops_model": 3,
+      "ml_dsa_verify_calls_actual": 3,
+      "mldsa_verify_seconds": 0.02713132300414145,
+      "mtl_preverify_calls_actual": 520,
+      "mtl_verify_calls_actual": 520,
+      "mtl_verify_seconds": 3.948980549001135,
+      "openssl_sign_subprocess_launches_actual": 3,
+      "order": [
+        "alg19-dedup",
+        "alg19-full",
+        "alg18"
+      ],
+      "parse_signature_calls_actual": 1040,
+      "parse_signed_ladder_calls_actual": 1040,
+      "parse_signed_ladder_seconds": 0.005326532060280442,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 3,
+      "pkeyutl_verify_calls_actual": 3,
+      "position_in_order": 2,
+      "proof_root_calls_actual": 520,
+      "proof_root_seconds": 3.9412066478980705,
+      "repeat": 3,
+      "rrsig_count": 520,
+      "sign_ok": true,
+      "sign_wall_seconds": 0.9521,
+      "signed_message_seconds": 0.023674594587646425,
+      "signed_zone_bytes": 2010902,
+      "total_rrsig_payload_bytes": 1442400,
+      "unique_signed_ladders": 3,
+      "unsigned_zone_bytes": 6215,
+      "variant": "alg19-full",
+      "verify_ml_dsa_ops_model": 3,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 27360,
+      "verify_wall_seconds": 4.3342,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 1.0091
+    },
+    {
+      "algorithm": 18,
+      "assay_parse_zone_seconds": 0.22662389103788882,
+      "assay_result": {
+        "auth_ok": false,
+        "coverage_ok": true,
+        "crypto_ok": true,
+        "denial_ok": true,
+        "dnskey_signers_all_ok": true,
+        "dnskey_signers_any_ok": true,
+        "dnskey_signers_ok": true,
+        "ds_ok": true,
+        "ok": true,
+        "profile": "complete"
+      },
+      "condensed_candidate_ladders_examined_actual": null,
+      "condensed_rrsig_count": 0,
+      "counters": {
+        "Assay": {
+          "counters": {
+            "assay_parse_zone_calls": 1,
+            "mldsa_pkey_convert_calls": 520,
+            "mldsa_pkeyutl_verify_calls": 520,
+            "mldsa_verify_calls": 520,
+            "signed_message_calls": 520
+          },
+          "meta": {},
+          "pid": 1318083,
+          "process": "Assay",
+          "timers_seconds": {
+            "assay_parse_zone_seconds": 0.22662389103788882,
+            "mldsa_pkey_convert_seconds": 2.2065471209352836,
+            "mldsa_pkeyutl_verify_seconds": 2.1597242658026516,
+            "mldsa_verify_seconds": 4.533550449064933,
+            "signed_message_seconds": 0.031851430307142437
+          }
+        },
+        "Mint": {
+          "counters": {
+            "ml_dsa_sign_calls_alg18_main": 519,
+            "ml_dsa_sign_calls_alg18_rrsig": 520,
+            "ml_dsa_sign_calls_alg18_zonemd": 1,
+            "ml_dsa_sign_calls_total": 520,
+            "openssl_sign_subprocess_launches": 520
+          },
+          "meta": {},
+          "pid": 1317559,
+          "process": "Mint",
+          "timers_seconds": {}
+        },
+        "ZonedUp": {
+          "counters": {
+            "zonedup_parse_zone_calls": 1
+          },
+          "meta": {},
+          "pid": 1319124,
+          "process": "ZonedUp",
+          "timers_seconds": {
+            "zonedup_parse_zone_seconds": 0.8317719389451668
+          }
+        }
+      },
+      "cshake128_calls_actual": null,
+      "cshake128_seconds": null,
+      "full_rrsig_count": 520,
+      "input_rrsets": 256,
+      "keccak_f_calls_actual": null,
+      "ladder_cache_entries_retained_actual": null,
+      "ladder_cache_hits_actual": null,
+      "ladder_cache_lookups_actual": null,
+      "ladder_cache_misses_actual": null,
+      "max_rrsig_bytes": 2420,
+      "min_rrsig_bytes": 2420,
+      "mint_cshake128_calls_actual": null,
+      "mint_cshake128_seconds": null,
+      "ml_dsa_sign_calls_actual": 520,
+      "ml_dsa_sign_ops_model": 520,
+      "ml_dsa_verify_calls_actual": 520,
+      "mldsa_verify_seconds": 4.533550449064933,
+      "mtl_preverify_calls_actual": null,
+      "mtl_verify_calls_actual": null,
+      "mtl_verify_seconds": null,
+      "openssl_sign_subprocess_launches_actual": 520,
+      "order": [
+        "alg19-dedup",
+        "alg19-full",
+        "alg18"
+      ],
+      "parse_signature_calls_actual": null,
+      "parse_signed_ladder_calls_actual": null,
+      "parse_signed_ladder_seconds": null,
+      "phase": "recorded",
+      "pkey_convert_calls_actual": 520,
+      "pkeyutl_verify_calls_actual": 520,
+      "position_in_order": 3,
+      "proof_root_calls_actual": null,
+      "proof_root_seconds": null,
+      "repeat": 3,
+      "rrsig_count": 520,
+      "sign_ok": true,
+      "sign_wall_seconds": 2.9164,
+      "signed_message_seconds": 0.031851430307142437,
+      "signed_zone_bytes": 1764894,
+      "total_rrsig_payload_bytes": 1258400,
+      "unique_signed_ladders": 0,
+      "unsigned_zone_bytes": 6215,
+      "variant": "alg18",
+      "verify_ml_dsa_ops_model": 520,
+      "verify_ok": true,
+      "verify_peak_rss_kib": 27036,
+      "verify_wall_seconds": 4.8698,
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": 0.903
+    }
+  ],
+  "notes": [
+    "Local toolkit measurements, not DNS traffic measurements.",
+    "Signing and verification wall times include Python/OpenSSL process startup.",
+    "Operation models count one sign/verify per algorithm-18 RRSIG and one per unique algorithm-19 signed ladder; actual counters are measured when MTL_COUNTERS_OUT is set.",
+    "BIND implementation and C-cSHAKE diagnostic measurements are separate evidence captures."
+  ],
+  "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+  "order": [
+    {
+      "count": 16,
+      "order": [
+        "alg19-dedup",
+        "alg19-full",
+        "alg18"
+      ],
+      "phase": "warmup",
+      "round": 1
+    },
+    {
+      "count": 16,
+      "order": [
+        "alg19-full",
+        "alg19-dedup",
+        "alg18"
+      ],
+      "phase": "recorded",
+      "round": 1
+    },
+    {
+      "count": 16,
+      "order": [
+        "alg19-dedup",
+        "alg18",
+        "alg19-full"
+      ],
+      "phase": "recorded",
+      "round": 2
+    },
+    {
+      "count": 16,
+      "order": [
+        "alg19-full",
+        "alg18",
+        "alg19-dedup"
+      ],
+      "phase": "recorded",
+      "round": 3
+    },
+    {
+      "count": 64,
+      "order": [
+        "alg19-dedup",
+        "alg18",
+        "alg19-full"
+      ],
+      "phase": "warmup",
+      "round": 1
+    },
+    {
+      "count": 64,
+      "order": [
+        "alg18",
+        "alg19-dedup",
+        "alg19-full"
+      ],
+      "phase": "recorded",
+      "round": 1
+    },
+    {
+      "count": 64,
+      "order": [
+        "alg19-dedup",
+        "alg18",
+        "alg19-full"
+      ],
+      "phase": "recorded",
+      "round": 2
+    },
+    {
+      "count": 64,
+      "order": [
+        "alg19-full",
+        "alg18",
+        "alg19-dedup"
+      ],
+      "phase": "recorded",
+      "round": 3
+    },
+    {
+      "count": 256,
+      "order": [
+        "alg18",
+        "alg19-full",
+        "alg19-dedup"
+      ],
+      "phase": "warmup",
+      "round": 1
+    },
+    {
+      "count": 256,
+      "order": [
+        "alg19-dedup",
+        "alg19-full",
+        "alg18"
+      ],
+      "phase": "recorded",
+      "round": 1
+    },
+    {
+      "count": 256,
+      "order": [
+        "alg19-full",
+        "alg19-dedup",
+        "alg18"
+      ],
+      "phase": "recorded",
+      "round": 2
+    },
+    {
+      "count": 256,
+      "order": [
+        "alg19-dedup",
+        "alg19-full",
+        "alg18"
+      ],
+      "phase": "recorded",
+      "round": 3
+    }
+  ],
+  "repeats": 3,
+  "repeats_512": null,
+  "seed": 20261220,
+  "summary": [
+    {
+      "algorithm": 18,
+      "assay_parse_zone_seconds": {
+        "max": 0.018389130011200905,
+        "mean": 0.01825111599949499,
+        "median": 0.018243363010697067,
+        "min": 0.018120854976586998,
+        "n": 3,
+        "stdev": 0.0001343054547505381
+      },
+      "condensed_rrsig_count": {
+        "max": 0,
+        "mean": 0.0,
+        "median": 0,
+        "min": 0,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "full_rrsig_count": {
+        "max": 40,
+        "mean": 40.0,
+        "median": 40,
+        "min": 40,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "input_rrsets": 16,
+      "ml_dsa_sign_calls_actual": {
+        "max": 40,
+        "mean": 40.0,
+        "median": 40,
+        "min": 40,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ml_dsa_sign_ops_model": {
+        "max": 40,
+        "mean": 40.0,
+        "median": 40,
+        "min": 40,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ml_dsa_verify_calls_actual": {
+        "max": 40,
+        "mean": 40.0,
+        "median": 40,
+        "min": 40,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mldsa_verify_seconds": {
+        "max": 0.3576218058587983,
+        "mean": 0.35595318193857867,
+        "median": 0.3558741067536175,
+        "min": 0.3543636332033202,
+        "n": 3,
+        "stdev": 0.00163052504638347
+      },
+      "openssl_sign_subprocess_launches_actual": {
+        "max": 40,
+        "mean": 40.0,
+        "median": 40,
+        "min": 40,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "pkey_convert_calls_actual": {
+        "max": 40,
+        "mean": 40.0,
+        "median": 40,
+        "min": 40,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "pkeyutl_verify_calls_actual": {
+        "max": 40,
+        "mean": 40.0,
+        "median": 40,
+        "min": 40,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "rrsig_count": {
+        "max": 40,
+        "mean": 40.0,
+        "median": 40,
+        "min": 40,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "runs": 3,
+      "sign_ok": true,
+      "sign_wall_seconds": {
+        "max": 0.2899,
+        "mean": 0.28463333333333335,
+        "median": 0.2855,
+        "min": 0.2785,
+        "n": 3,
+        "stdev": 0.005749202843293417
+      },
+      "signed_message_seconds": {
+        "max": 0.0027044155867770314,
+        "mean": 0.002647210417004923,
+        "median": 0.0026299828896299005,
+        "min": 0.002607232774607837,
+        "n": 3,
+        "stdev": 5.083026185129371e-05
+      },
+      "signed_zone_bytes": {
+        "max": 139221,
+        "mean": 139221.0,
+        "median": 139221,
+        "min": 139221,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "total_rrsig_payload_bytes": {
+        "max": 96800,
+        "mean": 96800.0,
+        "median": 96800,
+        "min": 96800,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "unique_signed_ladders": {
+        "max": 0,
+        "mean": 0.0,
+        "median": 0,
+        "min": 0,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "unsigned_zone_bytes": {
+        "max": 542,
+        "mean": 542.0,
+        "median": 542,
+        "min": 542,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "variant": "alg18",
+      "verify_ml_dsa_ops_model": {
+        "max": 40,
+        "mean": 40.0,
+        "median": 40,
+        "min": 40,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "verify_ok": true,
+      "verify_peak_rss_kib": {
+        "max": 23296,
+        "mean": 23253.333333333332,
+        "median": 23296,
+        "min": 23168,
+        "n": 3,
+        "stdev": 73.9008344562721
+      },
+      "verify_wall_seconds": {
+        "max": 0.4366,
+        "mean": 0.43533333333333335,
+        "median": 0.4362,
+        "min": 0.4332,
+        "n": 3,
+        "stdev": 0.0018583146486355192
+      },
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": {
+        "max": 0.1034,
+        "mean": 0.10263333333333334,
+        "median": 0.1028,
+        "min": 0.1017,
+        "n": 3,
+        "stdev": 0.0008621678104251744
+      }
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": {
+        "max": 0.019975024973973632,
+        "mean": 0.019899529327328008,
+        "median": 0.019886277033947408,
+        "min": 0.01983728597406298,
+        "n": 3,
+        "stdev": 6.981923434112392e-05
+      },
+      "condensed_rrsig_count": {
+        "max": 0,
+        "mean": 0.0,
+        "median": 0,
+        "min": 0,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "cshake128_calls_actual": {
+        "max": 210,
+        "mean": 210.0,
+        "median": 210,
+        "min": 210,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "cshake128_seconds": {
+        "max": 0.16770816140342504,
+        "mean": 0.16746838899174085,
+        "median": 0.16748957592062652,
+        "min": 0.16720742965117097,
+        "n": 3,
+        "stdev": 0.00025103732072256235
+      },
+      "full_rrsig_count": {
+        "max": 40,
+        "mean": 40.0,
+        "median": 40,
+        "min": 40,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "input_rrsets": 16,
+      "keccak_f_calls_actual": {
+        "max": 438,
+        "mean": 438.0,
+        "median": 438,
+        "min": 438,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_entries_retained_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_hits_actual": {
+        "max": 77,
+        "mean": 77.0,
+        "median": 77,
+        "min": 77,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_lookups_actual": {
+        "max": 80,
+        "mean": 80.0,
+        "median": 80,
+        "min": 80,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_misses_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mint_cshake128_calls_actual": {
+        "max": 75,
+        "mean": 75.0,
+        "median": 75,
+        "min": 75,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mint_cshake128_seconds": {
+        "max": 0.06807714200112969,
+        "mean": 0.06576754090686639,
+        "median": 0.06517615856137127,
+        "min": 0.06404932215809822,
+        "n": 3,
+        "stdev": 0.002078011785554161
+      },
+      "ml_dsa_sign_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ml_dsa_sign_ops_model": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ml_dsa_verify_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mldsa_verify_seconds": {
+        "max": 0.02878664492163807,
+        "mean": 0.028049225259261828,
+        "median": 0.028373928857035935,
+        "min": 0.026987101999111474,
+        "n": 3,
+        "stdev": 0.0009426892395214234
+      },
+      "mtl_preverify_calls_actual": {
+        "max": 40,
+        "mean": 40.0,
+        "median": 40,
+        "min": 40,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mtl_verify_calls_actual": {
+        "max": 40,
+        "mean": 40.0,
+        "median": 40,
+        "min": 40,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mtl_verify_seconds": {
+        "max": 0.16853172541595995,
+        "mean": 0.16829163033980876,
+        "median": 0.1683072908781469,
+        "min": 0.16803587472531945,
+        "n": 3,
+        "stdev": 0.00024829602533658765
+      },
+      "openssl_sign_subprocess_launches_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "parse_signature_calls_actual": {
+        "max": 80,
+        "mean": 80.0,
+        "median": 80,
+        "min": 80,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "parse_signed_ladder_calls_actual": {
+        "max": 80,
+        "mean": 80.0,
+        "median": 80,
+        "min": 80,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "parse_signed_ladder_seconds": {
+        "max": 0.00042797334026545286,
+        "mean": 0.00041590976373602945,
+        "median": 0.0004106283886358142,
+        "min": 0.00040912756230682135,
+        "n": 3,
+        "stdev": 1.047427939900358e-05
+      },
+      "pkey_convert_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "pkeyutl_verify_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "proof_root_calls_actual": {
+        "max": 40,
+        "mean": 40.0,
+        "median": 40,
+        "min": 40,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "proof_root_seconds": {
+        "max": 0.16799261944834143,
+        "mean": 0.16774579956351468,
+        "median": 0.16776306531392038,
+        "min": 0.16748171392828226,
+        "n": 3,
+        "stdev": 0.0002558900002140294
+      },
+      "rrsig_count": {
+        "max": 40,
+        "mean": 40.0,
+        "median": 40,
+        "min": 40,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "runs": 3,
+      "sign_ok": true,
+      "sign_wall_seconds": {
+        "max": 0.1527,
+        "mean": 0.15136666666666668,
+        "median": 0.1512,
+        "min": 0.1502,
+        "n": 3,
+        "stdev": 0.0012583057392117928
+      },
+      "signed_message_seconds": {
+        "max": 0.0020174701930955052,
+        "mean": 0.0020045380418499312,
+        "median": 0.0020084939897060394,
+        "min": 0.0019876499427482486,
+        "n": 3,
+        "stdev": 1.5298659263917588e-05
+      },
+      "signed_zone_bytes": {
+        "max": 153933,
+        "mean": 153933.0,
+        "median": 153933,
+        "min": 153933,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "total_rrsig_payload_bytes": {
+        "max": 107872,
+        "mean": 107872.0,
+        "median": 107872,
+        "min": 107872,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "unique_signed_ladders": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "unsigned_zone_bytes": {
+        "max": 542,
+        "mean": 542.0,
+        "median": 542,
+        "min": 542,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "variant": "alg19-full",
+      "verify_ml_dsa_ops_model": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "verify_ok": true,
+      "verify_peak_rss_kib": {
+        "max": 23168,
+        "mean": 23168.0,
+        "median": 23168,
+        "min": 23168,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "verify_wall_seconds": {
+        "max": 0.2769,
+        "mean": 0.2759333333333333,
+        "median": 0.2762,
+        "min": 0.2747,
+        "n": 3,
+        "stdev": 0.0011239810200058158
+      },
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": {
+        "max": 0.1102,
+        "mean": 0.10983333333333334,
+        "median": 0.1099,
+        "min": 0.1094,
+        "n": 3,
+        "stdev": 0.0004041451884327422
+      }
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": {
+        "max": 0.004993758979253471,
+        "mean": 0.004936352993051211,
+        "median": 0.004908479982987046,
+        "min": 0.004906820016913116,
+        "n": 3,
+        "stdev": 4.9721970101074904e-05
+      },
+      "condensed_candidate_ladders_examined_actual": {
+        "max": 37,
+        "mean": 37.0,
+        "median": 37,
+        "min": 37,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "condensed_rrsig_count": {
+        "max": 37,
+        "mean": 37.0,
+        "median": 37,
+        "min": 37,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "cshake128_calls_actual": {
+        "max": 210,
+        "mean": 210.0,
+        "median": 210,
+        "min": 210,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "cshake128_seconds": {
+        "max": 0.16766820929478854,
+        "mean": 0.16687077357588956,
+        "median": 0.167031385935843,
+        "min": 0.16591272549703717,
+        "n": 3,
+        "stdev": 0.0008886945980871307
+      },
+      "full_rrsig_count": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "input_rrsets": 16,
+      "keccak_f_calls_actual": {
+        "max": 438,
+        "mean": 438.0,
+        "median": 438,
+        "min": 438,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_entries_retained_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_hits_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_lookups_actual": {
+        "max": 6,
+        "mean": 6.0,
+        "median": 6,
+        "min": 6,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_misses_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mint_cshake128_calls_actual": {
+        "max": 75,
+        "mean": 75.0,
+        "median": 75,
+        "min": 75,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mint_cshake128_seconds": {
+        "max": 0.06644089962355793,
+        "mean": 0.0651456128883486,
+        "median": 0.06457258039154112,
+        "min": 0.06442335864994675,
+        "n": 3,
+        "stdev": 0.001124229770486461
+      },
+      "ml_dsa_sign_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ml_dsa_sign_ops_model": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ml_dsa_verify_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mldsa_verify_seconds": {
+        "max": 0.028358638985082507,
+        "mean": 0.0274437420303002,
+        "median": 0.027173442067578435,
+        "min": 0.026799145038239658,
+        "n": 3,
+        "stdev": 0.0008141264612733163
+      },
+      "mtl_preverify_calls_actual": {
+        "max": 40,
+        "mean": 40.0,
+        "median": 40,
+        "min": 40,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mtl_verify_calls_actual": {
+        "max": 40,
+        "mean": 40.0,
+        "median": 40,
+        "min": 40,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mtl_verify_seconds": {
+        "max": 0.16822929307818413,
+        "mean": 0.16744910595783344,
+        "median": 0.16761392436455935,
+        "min": 0.1665041004307568,
+        "n": 3,
+        "stdev": 0.0008743261680180204
+      },
+      "openssl_sign_subprocess_launches_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "parse_signature_calls_actual": {
+        "max": 80,
+        "mean": 80.0,
+        "median": 80,
+        "min": 80,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "parse_signed_ladder_calls_actual": {
+        "max": 6,
+        "mean": 6.0,
+        "median": 6,
+        "min": 6,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "parse_signed_ladder_seconds": {
+        "max": 7.578881923109293e-05,
+        "mean": 6.808957550674677e-05,
+        "median": 6.582995411008596e-05,
+        "min": 6.264995317906141e-05,
+        "n": 3,
+        "stdev": 6.854696705580201e-06
+      },
+      "pkey_convert_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "pkeyutl_verify_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "proof_root_calls_actual": {
+        "max": 40,
+        "mean": 40.0,
+        "median": 40,
+        "min": 40,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "proof_root_seconds": {
+        "max": 0.16793287824839354,
+        "mean": 0.16714027613246193,
+        "median": 0.16729901602957398,
+        "min": 0.16618893411941826,
+        "n": 3,
+        "stdev": 0.0008827423448822361
+      },
+      "rrsig_count": {
+        "max": 40,
+        "mean": 40.0,
+        "median": 40,
+        "min": 40,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "runs": 3,
+      "sign_ok": true,
+      "sign_wall_seconds": {
+        "max": 0.1514,
+        "mean": 0.14983333333333335,
+        "median": 0.1497,
+        "min": 0.1484,
+        "n": 3,
+        "stdev": 0.0015044378795195693
+      },
+      "signed_message_seconds": {
+        "max": 0.002031225594691932,
+        "mean": 0.001992719597183168,
+        "median": 0.0020236759446561337,
+        "min": 0.001923257252201438,
+        "n": 3,
+        "stdev": 6.0274474959856844e-05
+      },
+      "signed_zone_bytes": {
+        "max": 27837,
+        "mean": 27837.0,
+        "median": 27837,
+        "min": 27837,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "total_rrsig_payload_bytes": {
+        "max": 13300,
+        "mean": 13300.0,
+        "median": 13300,
+        "min": 13300,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "unique_signed_ladders": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "unsigned_zone_bytes": {
+        "max": 542,
+        "mean": 542.0,
+        "median": 542,
+        "min": 542,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "variant": "alg19-dedup",
+      "verify_ml_dsa_ops_model": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "verify_ok": true,
+      "verify_peak_rss_kib": {
+        "max": 23040,
+        "mean": 22954.666666666668,
+        "median": 22912,
+        "min": 22912,
+        "n": 3,
+        "stdev": 73.9008344562721
+      },
+      "verify_wall_seconds": {
+        "max": 0.2605,
+        "mean": 0.2588333333333333,
+        "median": 0.2588,
+        "min": 0.2572,
+        "n": 3,
+        "stdev": 0.0016502525059315545
+      },
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": {
+        "max": 0.0497,
+        "mean": 0.0496,
+        "median": 0.0496,
+        "min": 0.0495,
+        "n": 3,
+        "stdev": 9.99999999999994e-05
+      }
+    },
+    {
+      "algorithm": 18,
+      "assay_parse_zone_seconds": {
+        "max": 0.0617160169640556,
+        "mean": 0.06039622367825359,
+        "median": 0.0599320949986577,
+        "min": 0.05954055907204747,
+        "n": 3,
+        "stdev": 0.001159618831078849
+      },
+      "condensed_rrsig_count": {
+        "max": 0,
+        "mean": 0.0,
+        "median": 0,
+        "min": 0,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "full_rrsig_count": {
+        "max": 136,
+        "mean": 136.0,
+        "median": 136,
+        "min": 136,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "input_rrsets": 64,
+      "ml_dsa_sign_calls_actual": {
+        "max": 136,
+        "mean": 136.0,
+        "median": 136,
+        "min": 136,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ml_dsa_sign_ops_model": {
+        "max": 136,
+        "mean": 136.0,
+        "median": 136,
+        "min": 136,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ml_dsa_verify_calls_actual": {
+        "max": 136,
+        "mean": 136.0,
+        "median": 136,
+        "min": 136,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mldsa_verify_seconds": {
+        "max": 1.1997458547120914,
+        "mean": 1.1860860465094447,
+        "median": 1.1963836712529883,
+        "min": 1.1621286135632545,
+        "n": 3,
+        "stdev": 0.02081573958406397
+      },
+      "openssl_sign_subprocess_launches_actual": {
+        "max": 136,
+        "mean": 136.0,
+        "median": 136,
+        "min": 136,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "pkey_convert_calls_actual": {
+        "max": 136,
+        "mean": 136.0,
+        "median": 136,
+        "min": 136,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "pkeyutl_verify_calls_actual": {
+        "max": 136,
+        "mean": 136.0,
+        "median": 136,
+        "min": 136,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "rrsig_count": {
+        "max": 136,
+        "mean": 136.0,
+        "median": 136,
+        "min": 136,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "runs": 3,
+      "sign_ok": true,
+      "sign_wall_seconds": {
+        "max": 0.8203,
+        "mean": 0.8168333333333333,
+        "median": 0.8154,
+        "min": 0.8148,
+        "n": 3,
+        "stdev": 0.003017173069834324
+      },
+      "signed_message_seconds": {
+        "max": 0.008752935682423413,
+        "mean": 0.008593516036247214,
+        "median": 0.008638622239232063,
+        "min": 0.008388990187086165,
+        "n": 3,
+        "stdev": 0.0001861182636251787
+      },
+      "signed_zone_bytes": {
+        "max": 464325,
+        "mean": 464325.0,
+        "median": 464325,
+        "min": 464325,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "total_rrsig_payload_bytes": {
+        "max": 329120,
+        "mean": 329120.0,
+        "median": 329120,
+        "min": 329120,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "unique_signed_ladders": {
+        "max": 0,
+        "mean": 0.0,
+        "median": 0,
+        "min": 0,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "unsigned_zone_bytes": {
+        "max": 1646,
+        "mean": 1646.0,
+        "median": 1646,
+        "min": 1646,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "variant": "alg18",
+      "verify_ml_dsa_ops_model": {
+        "max": 136,
+        "mean": 136.0,
+        "median": 136,
+        "min": 136,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "verify_ok": true,
+      "verify_peak_rss_kib": {
+        "max": 24052,
+        "mean": 23968.0,
+        "median": 23928,
+        "min": 23924,
+        "n": 3,
+        "stdev": 72.77362159464101
+      },
+      "verify_wall_seconds": {
+        "max": 1.3309,
+        "mean": 1.3162666666666667,
+        "median": 1.3265,
+        "min": 1.2914,
+        "n": 3,
+        "stdev": 0.02164724770804202
+      },
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": {
+        "max": 0.2628,
+        "mean": 0.26106666666666667,
+        "median": 0.2604,
+        "min": 0.26,
+        "n": 3,
+        "stdev": 0.0015143755588800528
+      }
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": {
+        "max": 0.066966193029657,
+        "mean": 0.06671912230861683,
+        "median": 0.06668652594089508,
+        "min": 0.06650464795529842,
+        "n": 3,
+        "stdev": 0.00023249270162234412
+      },
+      "condensed_rrsig_count": {
+        "max": 0,
+        "mean": 0.0,
+        "median": 0,
+        "min": 0,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "cshake128_calls_actual": {
+        "max": 1042,
+        "mean": 1042.0,
+        "median": 1042,
+        "min": 1042,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "cshake128_seconds": {
+        "max": 0.8436002979287878,
+        "mean": 0.8243111643241718,
+        "median": 0.823978416621685,
+        "min": 0.8053547784220427,
+        "n": 3,
+        "stdev": 0.019124930885112672
+      },
+      "full_rrsig_count": {
+        "max": 136,
+        "mean": 136.0,
+        "median": 136,
+        "min": 136,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "input_rrsets": 64,
+      "keccak_f_calls_actual": {
+        "max": 2102,
+        "mean": 2102.0,
+        "median": 2102,
+        "min": 2102,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_entries_retained_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_hits_actual": {
+        "max": 269,
+        "mean": 269.0,
+        "median": 269,
+        "min": 269,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_lookups_actual": {
+        "max": 272,
+        "mean": 272.0,
+        "median": 272,
+        "min": 272,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_misses_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mint_cshake128_calls_actual": {
+        "max": 267,
+        "mean": 267.0,
+        "median": 267,
+        "min": 267,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mint_cshake128_seconds": {
+        "max": 0.2124608278973028,
+        "mean": 0.2110905156005174,
+        "median": 0.21094446466304362,
+        "min": 0.20986625424120575,
+        "n": 3,
+        "stdev": 0.0013034382499684959
+      },
+      "ml_dsa_sign_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ml_dsa_sign_ops_model": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ml_dsa_verify_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mldsa_verify_seconds": {
+        "max": 0.02966554614249617,
+        "mean": 0.02825693037205686,
+        "median": 0.027633587014861405,
+        "min": 0.02747165795881301,
+        "n": 3,
+        "stdev": 0.0012225808956244665
+      },
+      "mtl_preverify_calls_actual": {
+        "max": 136,
+        "mean": 136.0,
+        "median": 136,
+        "min": 136,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mtl_verify_calls_actual": {
+        "max": 136,
+        "mean": 136.0,
+        "median": 136,
+        "min": 136,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mtl_verify_seconds": {
+        "max": 0.8466404585633427,
+        "mean": 0.8274498654839894,
+        "median": 0.8271864373236895,
+        "min": 0.8085227005649358,
+        "n": 3,
+        "stdev": 0.01906024434531224
+      },
+      "openssl_sign_subprocess_launches_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "parse_signature_calls_actual": {
+        "max": 272,
+        "mean": 272.0,
+        "median": 272,
+        "min": 272,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "parse_signed_ladder_calls_actual": {
+        "max": 272,
+        "mean": 272.0,
+        "median": 272,
+        "min": 272,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "parse_signed_ladder_seconds": {
+        "max": 0.001390044461004436,
+        "mean": 0.0013710611189405124,
+        "median": 0.0013760540168732405,
+        "min": 0.0013470848789438605,
+        "n": 3,
+        "stdev": 2.1910686776771976e-05
+      },
+      "pkey_convert_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "pkeyutl_verify_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "proof_root_calls_actual": {
+        "max": 136,
+        "mean": 136.0,
+        "median": 136,
+        "min": 136,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "proof_root_seconds": {
+        "max": 0.8447811969090253,
+        "mean": 0.8255304264215132,
+        "median": 0.82521968241781,
+        "min": 0.8065903999377042,
+        "n": 3,
+        "stdev": 0.019097294695926057
+      },
+      "rrsig_count": {
+        "max": 136,
+        "mean": 136.0,
+        "median": 136,
+        "min": 136,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "runs": 3,
+      "sign_ok": true,
+      "sign_wall_seconds": {
+        "max": 0.3171,
+        "mean": 0.3161,
+        "median": 0.3169,
+        "min": 0.3143,
+        "n": 3,
+        "stdev": 0.0015620499351813187
+      },
+      "signed_message_seconds": {
+        "max": 0.006519370479509234,
+        "mean": 0.006450801622122526,
+        "median": 0.006456008180975914,
+        "min": 0.00637702620588243,
+        "n": 3,
+        "stdev": 7.131482489571142e-05
+      },
+      "signed_zone_bytes": {
+        "max": 521917,
+        "mean": 521917.0,
+        "median": 521917,
+        "min": 521917,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "total_rrsig_payload_bytes": {
+        "max": 372320,
+        "mean": 372320.0,
+        "median": 372320,
+        "min": 372320,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "unique_signed_ladders": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "unsigned_zone_bytes": {
+        "max": 1646,
+        "mean": 1646.0,
+        "median": 1646,
+        "min": 1646,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "variant": "alg19-full",
+      "verify_ml_dsa_ops_model": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "verify_ok": true,
+      "verify_peak_rss_kib": {
+        "max": 24108,
+        "mean": 24065.333333333332,
+        "median": 24108,
+        "min": 23980,
+        "n": 3,
+        "stdev": 73.9008344562721
+      },
+      "verify_wall_seconds": {
+        "max": 1.0083,
+        "mean": 0.9902333333333333,
+        "median": 0.9916,
+        "min": 0.9708,
+        "n": 3,
+        "stdev": 0.01878731841784061
+      },
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": {
+        "max": 0.2914,
+        "mean": 0.2883,
+        "median": 0.2894,
+        "min": 0.2841,
+        "n": 3,
+        "stdev": 0.0037722672227719876
+      }
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": {
+        "max": 0.013335342984646559,
+        "mean": 0.013243500686561068,
+        "median": 0.013333113049156964,
+        "min": 0.013062046025879681,
+        "n": 3,
+        "stdev": 0.00015714830118496303
+      },
+      "condensed_candidate_ladders_examined_actual": {
+        "max": 133,
+        "mean": 133.0,
+        "median": 133,
+        "min": 133,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "condensed_rrsig_count": {
+        "max": 133,
+        "mean": 133.0,
+        "median": 133,
+        "min": 133,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "cshake128_calls_actual": {
+        "max": 1042,
+        "mean": 1042.0,
+        "median": 1042,
+        "min": 1042,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "cshake128_seconds": {
+        "max": 0.8064632868627086,
+        "mean": 0.7972668160218745,
+        "median": 0.7936623401474208,
+        "min": 0.7916748210554942,
+        "n": 3,
+        "stdev": 0.00802613636689078
+      },
+      "full_rrsig_count": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "input_rrsets": 64,
+      "keccak_f_calls_actual": {
+        "max": 2102,
+        "mean": 2102.0,
+        "median": 2102,
+        "min": 2102,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_entries_retained_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_hits_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_lookups_actual": {
+        "max": 6,
+        "mean": 6.0,
+        "median": 6,
+        "min": 6,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_misses_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mint_cshake128_calls_actual": {
+        "max": 267,
+        "mean": 267.0,
+        "median": 267,
+        "min": 267,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mint_cshake128_seconds": {
+        "max": 0.2124299822608009,
+        "mean": 0.21161146624945104,
+        "median": 0.2112772932741791,
+        "min": 0.21112712321337312,
+        "n": 3,
+        "stdev": 0.0007128212310374018
+      },
+      "ml_dsa_sign_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ml_dsa_sign_ops_model": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ml_dsa_verify_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mldsa_verify_seconds": {
+        "max": 0.02891620306763798,
+        "mean": 0.02811956498771906,
+        "median": 0.02808239299338311,
+        "min": 0.027360098902136087,
+        "n": 3,
+        "stdev": 0.0007787177674518986
+      },
+      "mtl_preverify_calls_actual": {
+        "max": 136,
+        "mean": 136.0,
+        "median": 136,
+        "min": 136,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mtl_verify_calls_actual": {
+        "max": 136,
+        "mean": 136.0,
+        "median": 136,
+        "min": 136,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mtl_verify_seconds": {
+        "max": 0.8086477654287592,
+        "mean": 0.7994175717467442,
+        "median": 0.7957328874617815,
+        "min": 0.793872062349692,
+        "n": 3,
+        "stdev": 0.008047547705983305
+      },
+      "openssl_sign_subprocess_launches_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "parse_signature_calls_actual": {
+        "max": 272,
+        "mean": 272.0,
+        "median": 272,
+        "min": 272,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "parse_signed_ladder_calls_actual": {
+        "max": 6,
+        "mean": 6.0,
+        "median": 6,
+        "min": 6,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "parse_signed_ladder_seconds": {
+        "max": 7.937813643366098e-05,
+        "mean": 7.102234909931819e-05,
+        "median": 6.739003583788872e-05,
+        "min": 6.629887502640486e-05,
+        "n": 3,
+        "stdev": 7.256861888013452e-06
+      },
+      "pkey_convert_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "pkeyutl_verify_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "proof_root_calls_actual": {
+        "max": 136,
+        "mean": 136.0,
+        "median": 136,
+        "min": 136,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "proof_root_seconds": {
+        "max": 0.8076564844232053,
+        "mean": 0.7984426685143262,
+        "median": 0.7948018281022087,
+        "min": 0.7928696930175647,
+        "n": 3,
+        "stdev": 0.008037666900187045
+      },
+      "rrsig_count": {
+        "max": 136,
+        "mean": 136.0,
+        "median": 136,
+        "min": 136,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "runs": 3,
+      "sign_ok": true,
+      "sign_wall_seconds": {
+        "max": 0.313,
+        "mean": 0.31129999999999997,
+        "median": 0.3115,
+        "min": 0.3094,
+        "n": 3,
+        "stdev": 0.0018083141320025082
+      },
+      "signed_message_seconds": {
+        "max": 0.006362430285662413,
+        "mean": 0.0062511936606218415,
+        "median": 0.006288450909778476,
+        "min": 0.006102699786424637,
+        "n": 3,
+        "stdev": 0.00013381352704273098
+      },
+      "signed_zone_bytes": {
+        "max": 68653,
+        "mean": 68653.0,
+        "median": 68653,
+        "min": 68653,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "total_rrsig_payload_bytes": {
+        "max": 32372,
+        "mean": 32372.0,
+        "median": 32372,
+        "min": 32372,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "unique_signed_ladders": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "unsigned_zone_bytes": {
+        "max": 1646,
+        "mean": 1646.0,
+        "median": 1646,
+        "min": 1646,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "variant": "alg19-dedup",
+      "verify_ml_dsa_ops_model": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "verify_ok": true,
+      "verify_peak_rss_kib": {
+        "max": 23296,
+        "mean": 23210.666666666668,
+        "median": 23168,
+        "min": 23168,
+        "n": 3,
+        "stdev": 73.9008344562721
+      },
+      "verify_wall_seconds": {
+        "max": 0.9161,
+        "mean": 0.9072333333333334,
+        "median": 0.9028,
+        "min": 0.9028,
+        "n": 3,
+        "stdev": 0.00767875858022201
+      },
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": {
+        "max": 0.0741,
+        "mean": 0.07376666666666666,
+        "median": 0.0739,
+        "min": 0.0733,
+        "n": 3,
+        "stdev": 0.0004163331998932229
+      }
+    },
+    {
+      "algorithm": 18,
+      "assay_parse_zone_seconds": {
+        "max": 0.23493658495135605,
+        "mean": 0.23048508698896816,
+        "median": 0.22989478497765958,
+        "min": 0.22662389103788882,
+        "n": 3,
+        "stdev": 0.004187667891937586
+      },
+      "condensed_rrsig_count": {
+        "max": 0,
+        "mean": 0.0,
+        "median": 0,
+        "min": 0,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "full_rrsig_count": {
+        "max": 520,
+        "mean": 520.0,
+        "median": 520,
+        "min": 520,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "input_rrsets": 256,
+      "ml_dsa_sign_calls_actual": {
+        "max": 520,
+        "mean": 520.0,
+        "median": 520,
+        "min": 520,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ml_dsa_sign_ops_model": {
+        "max": 520,
+        "mean": 520.0,
+        "median": 520,
+        "min": 520,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ml_dsa_verify_calls_actual": {
+        "max": 520,
+        "mean": 520.0,
+        "median": 520,
+        "min": 520,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mldsa_verify_seconds": {
+        "max": 4.577217088779435,
+        "mean": 4.552643464994617,
+        "median": 4.547162857139483,
+        "min": 4.533550449064933,
+        "n": 3,
+        "stdev": 0.022343268624696374
+      },
+      "openssl_sign_subprocess_launches_actual": {
+        "max": 520,
+        "mean": 520.0,
+        "median": 520,
+        "min": 520,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "pkey_convert_calls_actual": {
+        "max": 520,
+        "mean": 520.0,
+        "median": 520,
+        "min": 520,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "pkeyutl_verify_calls_actual": {
+        "max": 520,
+        "mean": 520.0,
+        "median": 520,
+        "min": 520,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "rrsig_count": {
+        "max": 520,
+        "mean": 520.0,
+        "median": 520,
+        "min": 520,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "runs": 3,
+      "sign_ok": true,
+      "sign_wall_seconds": {
+        "max": 2.9334,
+        "mean": 2.927533333333333,
+        "median": 2.9328,
+        "min": 2.9164,
+        "n": 3,
+        "stdev": 0.009646415569180741
+      },
+      "signed_message_seconds": {
+        "max": 0.03254487656522542,
+        "mean": 0.032266518217511475,
+        "median": 0.032403247780166566,
+        "min": 0.031851430307142437,
+        "n": 3,
+        "stdev": 0.00036638525924252626
+      },
+      "signed_zone_bytes": {
+        "max": 1764894,
+        "mean": 1764894.0,
+        "median": 1764894,
+        "min": 1764894,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "total_rrsig_payload_bytes": {
+        "max": 1258400,
+        "mean": 1258400.0,
+        "median": 1258400,
+        "min": 1258400,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "unique_signed_ladders": {
+        "max": 0,
+        "mean": 0.0,
+        "median": 0,
+        "min": 0,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "unsigned_zone_bytes": {
+        "max": 6215,
+        "mean": 6215.0,
+        "median": 6215,
+        "min": 6215,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "variant": "alg18",
+      "verify_ml_dsa_ops_model": {
+        "max": 520,
+        "mean": 520.0,
+        "median": 520,
+        "min": 520,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "verify_ok": true,
+      "verify_peak_rss_kib": {
+        "max": 27040,
+        "mean": 27037.333333333332,
+        "median": 27036,
+        "min": 27036,
+        "n": 3,
+        "stdev": 2.309401076758503
+      },
+      "verify_wall_seconds": {
+        "max": 4.9237,
+        "mean": 4.893633333333334,
+        "median": 4.8874,
+        "min": 4.8698,
+        "n": 3,
+        "stdev": 0.027485329420135096
+      },
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": {
+        "max": 0.9045,
+        "mean": 0.8994,
+        "median": 0.903,
+        "min": 0.8907,
+        "n": 3,
+        "stdev": 0.007571657678474346
+      }
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": {
+        "max": 0.25791119795758277,
+        "mean": 0.2566803942900151,
+        "median": 0.2572946959408,
+        "min": 0.2548352889716625,
+        "n": 3,
+        "stdev": 0.001627368707771547
+      },
+      "condensed_rrsig_count": {
+        "max": 0,
+        "mean": 0.0,
+        "median": 0,
+        "min": 0,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "cshake128_calls_actual": {
+        "max": 5138,
+        "mean": 5138.0,
+        "median": 5138,
+        "min": 5138,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "cshake128_seconds": {
+        "max": 3.9351755609968677,
+        "mean": 3.912069364140431,
+        "median": 3.903376129223034,
+        "min": 3.8976564022013918,
+        "n": 3,
+        "stdev": 0.020213883080121616
+      },
+      "full_rrsig_count": {
+        "max": 520,
+        "mean": 520.0,
+        "median": 520,
+        "min": 520,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "input_rrsets": 256,
+      "keccak_f_calls_actual": {
+        "max": 10294,
+        "mean": 10294.0,
+        "median": 10294,
+        "min": 10294,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_entries_retained_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_hits_actual": {
+        "max": 1037,
+        "mean": 1037.0,
+        "median": 1037,
+        "min": 1037,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_lookups_actual": {
+        "max": 1040,
+        "mean": 1040.0,
+        "median": 1040,
+        "min": 1040,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_misses_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mint_cshake128_calls_actual": {
+        "max": 1035,
+        "mean": 1035.0,
+        "median": 1035,
+        "min": 1035,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mint_cshake128_seconds": {
+        "max": 0.7858603997156024,
+        "mean": 0.7845520821089546,
+        "median": 0.7856514124432579,
+        "min": 0.7821444341680035,
+        "n": 3,
+        "stdev": 0.0020877009785108154
+      },
+      "ml_dsa_sign_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ml_dsa_sign_ops_model": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ml_dsa_verify_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mldsa_verify_seconds": {
+        "max": 0.028972263797186315,
+        "mean": 0.028026963933371007,
+        "median": 0.027977304998785257,
+        "min": 0.02713132300414145,
+        "n": 3,
+        "stdev": 0.0009214745022041077
+      },
+      "mtl_preverify_calls_actual": {
+        "max": 520,
+        "mean": 520.0,
+        "median": 520,
+        "min": 520,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mtl_verify_calls_actual": {
+        "max": 520,
+        "mean": 520.0,
+        "median": 520,
+        "min": 520,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mtl_verify_seconds": {
+        "max": 3.948980549001135,
+        "mean": 3.9260320741838464,
+        "median": 3.917557813692838,
+        "min": 3.9115578598575667,
+        "n": 3,
+        "stdev": 0.020099110274739457
+      },
+      "openssl_sign_subprocess_launches_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "parse_signature_calls_actual": {
+        "max": 1040,
+        "mean": 1040.0,
+        "median": 1040,
+        "min": 1040,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "parse_signed_ladder_calls_actual": {
+        "max": 1040,
+        "mean": 1040.0,
+        "median": 1040,
+        "min": 1040,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "parse_signed_ladder_seconds": {
+        "max": 0.005430713761597872,
+        "mean": 0.005381859528521697,
+        "median": 0.005388332763686776,
+        "min": 0.005326532060280442,
+        "n": 3,
+        "stdev": 5.239163866949898e-05
+      },
+      "pkey_convert_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "pkeyutl_verify_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "proof_root_calls_actual": {
+        "max": 520,
+        "mean": 520.0,
+        "median": 520,
+        "min": 520,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "proof_root_seconds": {
+        "max": 3.9412066478980705,
+        "mean": 3.9181087496302403,
+        "median": 3.9094772306270897,
+        "min": 3.90364237036556,
+        "n": 3,
+        "stdev": 0.02021499633591797
+      },
+      "rrsig_count": {
+        "max": 520,
+        "mean": 520.0,
+        "median": 520,
+        "min": 520,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "runs": 3,
+      "sign_ok": true,
+      "sign_wall_seconds": {
+        "max": 0.9591,
+        "mean": 0.9558333333333332,
+        "median": 0.9563,
+        "min": 0.9521,
+        "n": 3,
+        "stdev": 0.0035232560697930257
+      },
+      "signed_message_seconds": {
+        "max": 0.023993709939531982,
+        "mean": 0.023858605069108307,
+        "median": 0.023907510680146515,
+        "min": 0.023674594587646425,
+        "n": 3,
+        "stdev": 0.0001650832246036105
+      },
+      "signed_zone_bytes": {
+        "max": 2010902,
+        "mean": 2010902.0,
+        "median": 2010902,
+        "min": 2010902,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "total_rrsig_payload_bytes": {
+        "max": 1442400,
+        "mean": 1442400.0,
+        "median": 1442400,
+        "min": 1442400,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "unique_signed_ladders": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "unsigned_zone_bytes": {
+        "max": 6215,
+        "mean": 6215.0,
+        "median": 6215,
+        "min": 6215,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "variant": "alg19-full",
+      "verify_ml_dsa_ops_model": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "verify_ok": true,
+      "verify_peak_rss_kib": {
+        "max": 27360,
+        "mean": 27316.0,
+        "median": 27356,
+        "min": 27232,
+        "n": 3,
+        "stdev": 72.77362159464101
+      },
+      "verify_wall_seconds": {
+        "max": 4.3342,
+        "mean": 4.3115,
+        "median": 4.3024,
+        "min": 4.2979,
+        "n": 3,
+        "stdev": 0.0197871170209306
+      },
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": {
+        "max": 1.016,
+        "mean": 1.0082666666666666,
+        "median": 1.0091,
+        "min": 0.9997,
+        "n": 3,
+        "stdev": 0.008181890572070324
+      }
+    },
+    {
+      "algorithm": 19,
+      "assay_parse_zone_seconds": {
+        "max": 0.04840245400555432,
+        "mean": 0.04802637132039914,
+        "median": 0.047966027981601655,
+        "min": 0.04771063197404146,
+        "n": 3,
+        "stdev": 0.0003498362755984082
+      },
+      "condensed_candidate_ladders_examined_actual": {
+        "max": 517,
+        "mean": 517.0,
+        "median": 517,
+        "min": 517,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "condensed_rrsig_count": {
+        "max": 517,
+        "mean": 517.0,
+        "median": 517,
+        "min": 517,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "cshake128_calls_actual": {
+        "max": 5138,
+        "mean": 5138.0,
+        "median": 5138,
+        "min": 5138,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "cshake128_seconds": {
+        "max": 3.933525429223664,
+        "mean": 3.9093636772595346,
+        "median": 3.906019050278701,
+        "min": 3.888546552276239,
+        "n": 3,
+        "stdev": 0.022675200993455328
+      },
+      "full_rrsig_count": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "input_rrsets": 256,
+      "keccak_f_calls_actual": {
+        "max": 10294,
+        "mean": 10294.0,
+        "median": 10294,
+        "min": 10294,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_entries_retained_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_hits_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_lookups_actual": {
+        "max": 6,
+        "mean": 6.0,
+        "median": 6,
+        "min": 6,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ladder_cache_misses_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mint_cshake128_calls_actual": {
+        "max": 1035,
+        "mean": 1035.0,
+        "median": 1035,
+        "min": 1035,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mint_cshake128_seconds": {
+        "max": 0.8049285468878224,
+        "mean": 0.7971386054220299,
+        "median": 0.7942945709219202,
+        "min": 0.792192698456347,
+        "n": 3,
+        "stdev": 0.0068276539159318455
+      },
+      "ml_dsa_sign_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ml_dsa_sign_ops_model": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "ml_dsa_verify_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mldsa_verify_seconds": {
+        "max": 0.029604457085952163,
+        "mean": 0.027691356372088194,
+        "median": 0.02713435306213796,
+        "min": 0.026335258968174458,
+        "n": 3,
+        "stdev": 0.0017042897637408842
+      },
+      "mtl_preverify_calls_actual": {
+        "max": 520,
+        "mean": 520.0,
+        "median": 520,
+        "min": 520,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mtl_verify_calls_actual": {
+        "max": 520,
+        "mean": 520.0,
+        "median": 520,
+        "min": 520,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "mtl_verify_seconds": {
+        "max": 3.9431054667802528,
+        "mean": 3.9190093690219023,
+        "median": 3.915573708130978,
+        "min": 3.8983489321544766,
+        "n": 3,
+        "stdev": 0.02257520038106295
+      },
+      "openssl_sign_subprocess_launches_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "parse_signature_calls_actual": {
+        "max": 1040,
+        "mean": 1040.0,
+        "median": 1040,
+        "min": 1040,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "parse_signed_ladder_calls_actual": {
+        "max": 6,
+        "mean": 6.0,
+        "median": 6,
+        "min": 6,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "parse_signed_ladder_seconds": {
+        "max": 7.387902587652206e-05,
+        "mean": 6.984236339728038e-05,
+        "median": 6.883905734866858e-05,
+        "min": 6.680900696665049e-05,
+        "n": 3,
+        "stdev": 3.6402278935351276e-06
+      },
+      "pkey_convert_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "pkeyutl_verify_calls_actual": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "proof_root_calls_actual": {
+        "max": 520,
+        "mean": 520.0,
+        "median": 520,
+        "min": 520,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "proof_root_seconds": {
+        "max": 3.9393540191231295,
+        "mean": 3.915237528116753,
+        "median": 3.9118445840431377,
+        "min": 3.894513981183991,
+        "n": 3,
+        "stdev": 0.022611751429530154
+      },
+      "rrsig_count": {
+        "max": 520,
+        "mean": 520.0,
+        "median": 520,
+        "min": 520,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "runs": 3,
+      "sign_ok": true,
+      "sign_wall_seconds": {
+        "max": 0.9609,
+        "mean": 0.9537333333333334,
+        "median": 0.9505,
+        "min": 0.9498,
+        "n": 3,
+        "stdev": 0.0062163762219908485
+      },
+      "signed_message_seconds": {
+        "max": 0.023852590704336762,
+        "mean": 0.023408253056307633,
+        "median": 0.023196108173578978,
+        "min": 0.02317606029100716,
+        "n": 3,
+        "stdev": 0.0003849382268506815
+      },
+      "signed_zone_bytes": {
+        "max": 248966,
+        "mean": 248966.0,
+        "median": 248966,
+        "min": 248966,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "total_rrsig_payload_bytes": {
+        "max": 120948,
+        "mean": 120948.0,
+        "median": 120948,
+        "min": 120948,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "unique_signed_ladders": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "unsigned_zone_bytes": {
+        "max": 6215,
+        "mean": 6215.0,
+        "median": 6215,
+        "min": 6215,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "variant": "alg19-dedup",
+      "verify_ml_dsa_ops_model": {
+        "max": 3,
+        "mean": 3.0,
+        "median": 3,
+        "min": 3,
+        "n": 3,
+        "stdev": 0.0
+      },
+      "verify_ok": true,
+      "verify_peak_rss_kib": {
+        "max": 24168,
+        "mean": 24166.666666666668,
+        "median": 24168,
+        "min": 24164,
+        "n": 3,
+        "stdev": 2.309401076758503
+      },
+      "verify_wall_seconds": {
+        "max": 4.1147,
+        "mean": 4.091966666666667,
+        "median": 4.087,
+        "min": 4.0742,
+        "n": 3,
+        "stdev": 0.02070177126077212
+      },
+      "zonemd_ok": true,
+      "zonemd_wall_seconds": {
+        "max": 0.1756,
+        "mean": 0.1754,
+        "median": 0.1754,
+        "min": 0.1752,
+        "n": 3,
+        "stdev": 0.00020000000000000573
+      }
+    }
+  ],
+  "theoretical": [
+    {
+      "alg18_ml_dsa_bytes": 154880,
+      "alg19_condensed_bytes": 172,
+      "alg19_dedup_total_bytes": 13500,
+      "alg19_full_bytes": 2664,
+      "alg19_full_total_bytes": 170496,
+      "note": "one node set, one ladder, one perfect binary rung; excludes DNSKEY/RRSIG/header/transport overhead",
+      "rrset_count": 64
+    },
+    {
+      "alg18_ml_dsa_bytes": 9912320,
+      "alg19_condensed_bytes": 268,
+      "alg19_dedup_total_bytes": 1100220,
+      "alg19_full_bytes": 2760,
+      "alg19_full_total_bytes": 11304960,
+      "note": "one node set, one ladder, one perfect binary rung; excludes DNSKEY/RRSIG/header/transport overhead",
+      "rrset_count": 4096
+    }
+  ],
+  "tool": "measure-mtl",
+  "warmup": 1,
+  "zone_template": "bench.mtl.test. with N distinct A RRsets and dual ZONEMD"
+}

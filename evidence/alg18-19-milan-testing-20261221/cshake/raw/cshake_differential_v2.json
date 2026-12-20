@@ -1,0 +1,76 @@
+{
+  "categories": {
+    "long_customization": {
+      "cases": 162,
+      "mismatches": 0
+    },
+    "random_1000": {
+      "cases": 1000,
+      "mismatches": 0
+    },
+    "rate_boundaries": {
+      "cases": 96,
+      "mismatches": 0
+    },
+    "standard_vectors": {
+      "cases": 28,
+      "mismatches": 0
+    }
+  },
+  "description": "C cSHAKE128 (generic and precomputed prefix) vs toolkit Python cSHAKE128 differential",
+  "fixture_vectors": 3,
+  "label": "local diagnostic only; not an upstream toolkit change",
+  "libraries": {
+    "instrumented": "<remote-scratch>/cshake-proof-v2/toolkit/libmtlcshake.so",
+    "nocount": "<remote-scratch>/cshake-proof-v2/toolkit/libmtlcshake_nocount.so"
+  },
+  "mismatch_examples": [],
+  "prefix_direct_cases": 263,
+  "prefix_matrix": {
+    "cases": 140,
+    "mismatches": 0
+  },
+  "total_cases": 0,
+  "total_cshake_calls_compared": 32840,
+  "total_mismatches": 0,
+  "total_primitive_cases": 1286,
+  "zero_mismatches": true,
+  "zones": {
+    "alg19-dedup-256.signed": {
+      "alg19_rrsigs": 520,
+      "internal_hash_calls": 4618,
+      "leaf_hash_calls": 520,
+      "mismatches": 0,
+      "path": "<remote-scratch>/zones/alg19-dedup-256.signed",
+      "proof_roots_compared": 520,
+      "total_cshake_calls": 5138
+    },
+    "alg19-dedup-512.signed": {
+      "alg19_rrsigs": 1032,
+      "internal_hash_calls": 10250,
+      "leaf_hash_calls": 1032,
+      "mismatches": 0,
+      "path": "<remote-scratch>/zones-extra/alg19-dedup-512.signed",
+      "proof_roots_compared": 1032,
+      "total_cshake_calls": 11282
+    },
+    "alg19-full-256.signed": {
+      "alg19_rrsigs": 520,
+      "internal_hash_calls": 4618,
+      "leaf_hash_calls": 520,
+      "mismatches": 0,
+      "path": "<remote-scratch>/zones/alg19-full-256.signed",
+      "proof_roots_compared": 520,
+      "total_cshake_calls": 5138
+    },
+    "alg19-full-512.signed": {
+      "alg19_rrsigs": 1032,
+      "internal_hash_calls": 10250,
+      "leaf_hash_calls": 1032,
+      "mismatches": 0,
+      "path": "<remote-scratch>/zones-extra/alg19-full-512.signed",
+      "proof_roots_compared": 1032,
+      "total_cshake_calls": 11282
+    }
+  }
+}

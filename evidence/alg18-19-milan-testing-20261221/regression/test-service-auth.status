@@ -1,0 +1,1 @@
+rc=0 wall_s=2.224 cmd=python3 tests/test-service-auth.py --work-dir <remote-scratch>/work/service-auth

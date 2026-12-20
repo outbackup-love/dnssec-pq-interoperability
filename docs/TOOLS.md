@@ -79,8 +79,11 @@ python3 Assay zone.signed [expected-ds-digest] \
   [--require-dnskey-signers-any 19:65115:<sha256-of-dnskey-rdata>] \
   [--compact-denial QNAME] \
   [--mtl-draft 05|07] \
+  [--hash-backend python|native|auto] \
   [--at-time YYYYMMDDHHMMSS] [--json]
 ```
+
+`--hash-backend` selects the algorithm 18/19 cSHAKE128 backend: `python` (default reference), `native` (loads `libmtlcshake.so` built from `csrc/mtlcshake.c`, from `MTL_CSHAKE_LIB` or next to the toolkit) or `auto` (native when loadable, else Python). `native` fails clearly when the library is missing; `auto` falls back to Python. The native helper keeps per-call stack state, C11 atomic aggregate counters with `-DMTL_DISABLE_COUNTERS`, and precomputed `MTLLEAF`/`MTLINT` prefix states; native counters are `cshake128_calls_native`, `cshake128_calls_native_prefix`, `cshake128_calls_native_generic` and `keccak_f_native_calls`.
 
 `--mtl-draft` selects the algorithm 19 signature framing: `05` (default) expects the leading `0x01` MTL-Type octet; `07` expects the condensed signature first with Flags `0x0000` and no type octet. For draft 07, Assay pre-authenticates every full signed ladder before verifying RRSIGs in file order, keys its cache by SID and public key, retains every authenticated exact tail, reuses exact tails, re-verifies altered tails, and accepts condensed signatures that resolve against any compatible retained ladder (including before their carrier in file order). Rung proofs use offsets relative to `rung_left`, accepting unaligned perfect-binary rungs; ladder rungs must be strictly ascending, non-overlapping and unique. Assay rejects nonzero Flags, wrong SID, reversed/overlapping/duplicate rungs, rung-size/leaf mismatches, inner signature lengths other than 2420, malformed trailing octets or a condensed signature with no matching ladder. Duplicate RRs are excluded from the canonical RRset. Full and condensed-signature steps are recorded in `docs/MTL-DRAFT-07.md`.
 
@@ -100,7 +103,7 @@ Exit status is 0 for pass, 1 for fail and 2 for usage errors such as an incompat
 
 ## Chain-ganger
 
-`Chain-ganger` walks DNS from `root-anchors.txt` or an optional root-anchor path to a local signed child zone. It discovers each delegation from the DS records present at the parent, so multi-label cuts are followed without assuming every DNS suffix is a zone. Parent and intermediate DNSKEY/DS signatures are verified for algorithms 7/8/10/13/14/15/16/17/18/19/23, including ML-DSA-44 and MTL. `--mtl-draft` selects algorithm 19 framing for both intermediate and child verification: `05` (default, leading `0x01` MTL-Type octet) or `07` (no type octet; condensed signature starts with Flags `0x0000`). It uses the shared `dsdigest.py` helper to bind each matching DS record to exact child DNSKEY identity, requires the Zone Key flag on the matched key (SEP is not required), skips non-matching or unsupported DS records when another DS in the parent-signed RRset matches, passes `--mtl-draft`, `--require-algorithms`, `--require-dnskey-signers-any` for DS-matched keys and `--json` to Assay, and consumes the child JSON result. A per-traversal ladder cache and per-response ladder pre-scan make draft 07 condensed signatures order-independent. `--strict-chain` requires a DS-matched key to sign the child DNSKEY RRset (ANY across matched keys).
+`Chain-ganger` walks DNS from `root-anchors.txt` or an optional root-anchor path to a local signed child zone. It discovers each delegation from the DS records present at the parent, so multi-label cuts are followed without assuming every DNS suffix is a zone. Parent and intermediate DNSKEY/DS signatures are verified for algorithms 7/8/10/13/14/15/16/17/18/19/23, including ML-DSA-44 and MTL. `--mtl-draft` selects algorithm 19 framing for both intermediate and child verification: `05` (default, leading `0x01` MTL-Type octet) or `07` (no type octet; condensed signature starts with Flags `0x0000`). `--hash-backend python|native|auto` selects the same cSHAKE128 backend for intermediate verification and is passed through to the child Assay call. It uses the shared `dsdigest.py` helper to bind each matching DS record to exact child DNSKEY identity, requires the Zone Key flag on the matched key (SEP is not required), skips non-matching or unsupported DS records when another DS in the parent-signed RRset matches, passes `--mtl-draft`, `--require-algorithms`, `--require-dnskey-signers-any` for DS-matched keys and `--json` to Assay, and consumes the child JSON result. A per-traversal ladder cache and per-response ladder pre-scan make draft 07 condensed signatures order-independent. `--strict-chain` requires a DS-matched key to sign the child DNSKEY RRset (ANY across matched keys).
 
 ```sh
 python3 Chain-ganger child.signed --json
@@ -124,7 +127,7 @@ Output reports each record as `VALID` or `INVALID` with reasons, then record and
 
 ## Zone-Codecs
 
-`Zone-Codecs` is the canonical wire codec shared by Mint, Assay, ZonedUp, Chain-ganger, tools and tests. It supports 45 native types plus RFC 3597 opaque `TYPE<code>` records with generic `\# <len> <hex>` RDATA, including zero-length RDATA. Three predicates separate syntactically valid type names (`is_type_name`), ordinary zone RR types (`is_zone_rr_type`) and type-bitmap members (`is_bitmap_type`); query/pseudo-RR and reserved codes are excluded from zone records and bitmaps. Generic wire for known types is structurally validated by default via `validate_rdata_wire`; `rdata_wire(..., validate=False)` is the explicit mutation-testing path. `canonical_rdata_wire` applies RFC 4034 section 6.2 / RFC 6840 section 5.1 name folding for NS, CNAME, PTR, DNAME, SOA, MX, RP, NAPTR, SRV and RRSIG (NSEC next names and newer types are left unchanged); SSHFP fingerprint types 1/2 enforce 20/32 octets and TLSA/SMIMEA usage, selector, matching type and SHA-256/SHA-512 lengths are enforced. `type_name_from_token`, `type_code_from_name`, `parse_generic_rdata`, `generic_rdata_text`, `wire_name`, `wire_name_text` and `type_names_from_bitmap` are exported. Run `python3 Zone-Codecs` for the native type count. Load it from Python when the file name contains a hyphen:
+`Zone-Codecs` is the canonical wire codec shared by Mint, Assay, ZonedUp, Chain-ganger, tools and tests. It supports 45 native types plus RFC 3597 opaque `TYPE<code>` records with generic `\# <len> <hex>` RDATA, including zero-length RDATA. Three predicates separate syntactically valid type names (`is_type_name`), ordinary zone RR types (`is_zone_rr_type`) and type-bitmap members (`is_bitmap_type`); query/pseudo-RR and reserved codes are excluded from zone records and bitmaps. Generic wire for known types is structurally validated by default via `validate_rdata_wire`; `rdata_wire(..., validate=False)` is the explicit mutation-testing path. `canonical_rdata_wire` applies RFC 4034 section 6.2 / RFC 6840 section 5.1 name folding for NS, CNAME, PTR, DNAME, SOA, MX, RP, NAPTR, SRV and RRSIG (NSEC next names and newer types are left unchanged). `abs_name_preserve` and `wire_name_preserve` resolve and encode names without changing label case for SVCB, HTTPS, IPSECKEY, HIP, DSYNC, AMTRELAY, DELEG/DELEGPARAM and NSEC; SSHFP fingerprint types 1/2 enforce 20/32 octets and TLSA/SMIMEA usage, selector, matching type and SHA-256/SHA-512 lengths are enforced. `type_name_from_token`, `type_code_from_name`, `parse_generic_rdata`, `generic_rdata_text`, `wire_name`, `wire_name_text` and `type_names_from_bitmap` are exported. Run `python3 Zone-Codecs` for the native type count. Load it from Python when the file name contains a hyphen:
 
 ```python
 import importlib.machinery
@@ -184,8 +187,9 @@ inert unless `MTL_COUNTERS_OUT` names a JSON output path. When enabled, each
 process writes counters and `time.perf_counter()` timers at exit; `MTL_PROCESS_TAG`
 sets the process label. Counter names cover ML-DSA sign and verify calls,
 OpenSSL `pkey`/`pkeyutl` conversion and verification subprocess launches,
-cSHAKE128 calls split by hashlib fast path and pure-Python Keccak path,
-`keccak_f` calls, signature and signed-ladder parses, ladder-cache lookups,
+cSHAKE128 calls split by hashlib fast path, pure-Python Keccak path and
+native prefix/generic calls, `keccak_f` calls, signature and signed-ladder
+parses, ladder-cache lookups,
 hits, misses and retained entries, condensed candidate ladders examined,
 `mtl_preverify` and `mtl_verify` calls, and proof roots. Timers cover zone
 parse, canonicalisation, ladder parse, ML-DSA verify (including `pkey`
@@ -228,6 +232,6 @@ python3 tools/measure-mtl.py --work-dir ./work/measure \
 | `tools/rollover-lab/`, `tools/rollover/` | Rollover fixture generator/validator and lab/live controllers. |
 | `tools/ldns-ladder-cache-test.py` | Reproduce the mtl-mode-ldns ladder-cache ordering behaviour. |
 | `tools/test_ec_keys.py`, `tools/test_rsa_keys.py`, `tools/test_sm2_keys.py`, `tools/test_gost_keys.py` | Public test-only key material for vectors and fixtures. |
-| `mldsa44.py` | Shared ML-DSA-44 and MTL draft 05/07 verification, per-key exact-tail ladder cache, concurrent-safe OpenSSL workspaces and key-bound condensed expansion (`mtl_verify`, `mtl_preverify`, `mtl_expand`). |
+| `mldsa44.py`, `csrc/mtlcshake.c` | Shared ML-DSA-44 and MTL draft 05/07 verification, per-key exact-tail ladder cache, concurrent-safe OpenSSL workspaces, key-bound condensed expansion and optional native cSHAKE128 backend (`mtl_verify`, `mtl_preverify`, `mtl_expand`, `configure_hash_backend`). |
 | `dsdigest.py` | Shared DS digest types 1/2/4/5/6, DS file parser and exact DNSKEY matching helper used by Assay, Chain-ganger and Operator-Report. |
 | `mtl_counters.py` | Optional `MTL_COUNTERS_OUT` counter and timer collector used by Mint, Assay, ZonedUp and mldsa44.py; inert when unset. |

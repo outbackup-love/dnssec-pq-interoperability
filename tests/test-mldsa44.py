@@ -13,6 +13,7 @@ import hashlib
 import importlib.machinery
 import importlib.util
 import os
+import shutil
 import struct
 import subprocess
 import sys
@@ -495,6 +496,88 @@ def main():
         if errors or len(results) != 8 or not all(results):
             raise AssertionError(f'concurrent verification failed: errors={errors} results={results}')
         checks += 1
+
+        # Optional native cSHAKE128 backend: build the C helper in the work
+        # directory, compare primitives and end-to-end verification with the
+        # Python reference, and check CLI selection/fallback behaviour.
+        cc = shutil.which('cc') or shutil.which('gcc')
+        if cc:
+            native_lib = os.path.join(td, 'libmtlcshake.so')
+            p = subprocess.run([cc, '-O2', '-shared', '-fPIC', '-Wall', '-Wextra',
+                                '-o', native_lib,
+                                os.path.join(REPO, 'csrc', 'mtlcshake.c')],
+                               capture_output=True, text=True)
+            if p.returncode != 0:
+                raise AssertionError(f'native cSHAKE build failed: {p.stderr}')
+            checks += 1
+            native_cases = []
+            for length in (0, 1, 135, 136, 167, 168, 169, 271, 272, 512):
+                data = fill_pattern(length, 7, 3)
+                for custom in (b'', b'MTLLEAF', b'MTLINT', b'Email Signature',
+                               fill_pattern(200, 37, 11)):
+                    for outlen in (16, 32):
+                        native_cases.append((data, outlen, b'', custom))
+            for nlen in (0, 1, 32, 168):
+                for slen in (0, 1, 168):
+                    native_cases.append((fill_pattern(200, 1, 0), 16,
+                                         fill_pattern(nlen, 13, 5),
+                                         fill_pattern(slen, 37, 11)))
+            expected = [pq.cshake128(data, outlen, n=n, s=custom)
+                        for data, outlen, n, custom in native_cases]
+            if pq.configure_hash_backend('native', lib_path=native_lib) != 'native':
+                raise AssertionError('native backend was not selected')
+            for idx, ((data, outlen, n, custom), want) in enumerate(
+                    zip(native_cases, expected)):
+                got = pq.cshake128(data, outlen, n=n, s=custom)
+                if got != want:
+                    raise AssertionError(f'native cSHAKE case {idx} mismatch: '
+                                         f'{got.hex()} != {want.hex()}')
+            checks += 1
+            # Direct MTL verification under the native backend.
+            native_cache = {}
+            path_ok, sig_ok, out = pq.mtl_verify(
+                emsg, ef, key1.pub, td, draft='07', ladder_cache=native_cache)
+            if not (path_ok and sig_ok):
+                raise AssertionError(f'native MTL verification failed: {out}')
+            path_ok, sig_ok, out = pq.mtl_verify(
+                emsg, ec, key1.pub, td, draft='07', ladder_cache=native_cache)
+            if not (path_ok and sig_ok):
+                raise AssertionError(f'native condensed MTL verification failed: {out}')
+            checks += 1
+            pq.configure_hash_backend('python')
+            missing = os.path.join(td, 'missing-libmtlcshake.so')
+            if pq.configure_hash_backend('auto', lib_path=missing) != 'python':
+                raise AssertionError('auto backend did not fall back to python')
+            checks += 1
+            try:
+                pq.configure_hash_backend('native', lib_path=missing)
+            except RuntimeError:
+                pass
+            else:
+                raise AssertionError('native backend accepted a missing library')
+            checks += 1
+            # CLI --hash-backend native matches the Python reference output.
+            fixture = os.path.join(REPO, 'fixtures', 'vectors',
+                                   'vector.test.alg19-draft07.signed')
+            base_cmd = [sys.executable, os.path.join(REPO, 'Assay'), fixture,
+                        '--profile', 'complete', '--require-algorithms', '19',
+                        '--at-time', '20261220000000', '--json', '--mtl-draft', '07']
+            env_py = dict(os.environ)
+            env_py['ASSAY_WORK'] = os.path.join(td, 'assay-native-py')
+            py_out = subprocess.run(base_cmd + ['--hash-backend', 'python'],
+                                    capture_output=True, text=True, env=env_py)
+            env_nat = dict(os.environ)
+            env_nat['ASSAY_WORK'] = os.path.join(td, 'assay-native-c')
+            env_nat['MTL_CSHAKE_LIB'] = native_lib
+            nat_out = subprocess.run(base_cmd + ['--hash-backend', 'native'],
+                                     capture_output=True, text=True, env=env_nat)
+            if (py_out.returncode != 0 or nat_out.returncode != 0
+                    or py_out.stdout != nat_out.stdout
+                    or '"ok": true' not in nat_out.stdout):
+                raise AssertionError(f'native Assay CLI mismatch\n'
+                                     f'py={py_out.stdout[-500:]}\nnative={nat_out.stdout[-500:]}\n'
+                                     f'err={nat_out.stderr}')
+            checks += 1
 
     print(f'PASS {checks} checks')
     return 0

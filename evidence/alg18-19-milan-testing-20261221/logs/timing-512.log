@@ -1,0 +1,26 @@
+2026-12-20T14:53:04Z [suite=512] start suite=512 repeats=3 modes=['python', 'c_generic', 'c_prefix'] zones=['alg19-full-512', 'alg19-dedup-512']
+2026-12-20T14:53:13Z [suite=512] alg19-full-512__python__warmup order_pos=0 wall=9.2831s rss=31920KiB ok=True cshake=8.579241699771956 proof=8.592169219511561 kf=22582
+2026-12-20T14:53:14Z [suite=512] alg19-full-512__c_generic__warmup order_pos=1 wall=0.7484s rss=31920KiB ok=True cshake=0.06834123481530696 proof=0.07644414401147515 kf=22582
+2026-12-20T14:53:14Z [suite=512] alg19-full-512__c_prefix__warmup order_pos=2 wall=0.7199s rss=31920KiB ok=True cshake=0.04398832854349166 proof=0.05183935002423823 kf=11300
+2026-12-20T14:53:23Z [suite=512] alg19-dedup-512__python__warmup order_pos=0 wall=8.8509s rss=25804KiB ok=True cshake=8.57598050183151 proof=8.588927565258928 kf=22582
+2026-12-20T14:53:24Z [suite=512] alg19-dedup-512__c_generic__warmup order_pos=1 wall=0.3183s rss=26052KiB ok=True cshake=0.06761525478214025 proof=0.07530204765498638 kf=22582
+2026-12-20T14:53:24Z [suite=512] alg19-dedup-512__c_prefix__warmup order_pos=2 wall=0.2946s rss=26052KiB ok=True cshake=0.043540102895349264 proof=0.051096726674586535 kf=11300
+2026-12-20T14:53:33Z [suite=512] alg19-full-512__python__r1 order_pos=0 wall=9.3956s rss=31916KiB ok=True cshake=8.688309780671261 proof=8.701593086123466 kf=22582
+2026-12-20T14:53:34Z [suite=512] alg19-full-512__c_generic__r1 order_pos=1 wall=0.7432s rss=31796KiB ok=True cshake=0.06726478284690529 proof=0.07510694570373744 kf=22582
+2026-12-20T14:53:35Z [suite=512] alg19-full-512__c_prefix__r1 order_pos=2 wall=0.7220s rss=31920KiB ok=True cshake=0.04407214536331594 proof=0.0518335432279855 kf=11300
+2026-12-20T14:53:44Z [suite=512] alg19-dedup-512__python__r1 order_pos=0 wall=9.0811s rss=25928KiB ok=True cshake=8.803857728489675 proof=8.817053543170914 kf=22582
+2026-12-20T14:53:44Z [suite=512] alg19-dedup-512__c_generic__r1 order_pos=1 wall=0.3177s rss=25924KiB ok=True cshake=0.06753640982788056 proof=0.07573813840281218 kf=22582
+2026-12-20T14:53:44Z [suite=512] alg19-dedup-512__c_prefix__r1 order_pos=2 wall=0.2939s rss=25924KiB ok=True cshake=0.0438413480296731 proof=0.051488721976056695 kf=11300
+2026-12-20T14:53:45Z [suite=512] alg19-dedup-512__c_prefix__r2 order_pos=0 wall=0.2954s rss=25924KiB ok=True cshake=0.04368619655724615 proof=0.051322384271770716 kf=11300
+2026-12-20T14:53:45Z [suite=512] alg19-dedup-512__c_generic__r2 order_pos=1 wall=0.3183s rss=25924KiB ok=True cshake=0.06713364704046398 proof=0.07480409904383123 kf=22582
+2026-12-20T14:53:54Z [suite=512] alg19-dedup-512__python__r2 order_pos=2 wall=8.8777s rss=25920KiB ok=True cshake=8.605221155332401 proof=8.618051230092533 kf=22582
+2026-12-20T14:53:55Z [suite=512] alg19-full-512__c_prefix__r2 order_pos=0 wall=0.7185s rss=31920KiB ok=True cshake=0.04381251090671867 proof=0.051417755777947605 kf=11300
+2026-12-20T14:53:55Z [suite=512] alg19-full-512__c_generic__r2 order_pos=1 wall=0.7321s rss=32048KiB ok=True cshake=0.0678725364850834 proof=0.07589303224813193 kf=22582
+2026-12-20T14:54:05Z [suite=512] alg19-full-512__python__r2 order_pos=2 wall=9.4236s rss=31916KiB ok=True cshake=8.715540886158124 proof=8.72903730487451 kf=22582
+2026-12-20T14:54:14Z [suite=512] alg19-full-512__python__r3 order_pos=0 wall=9.2546s rss=32052KiB ok=True cshake=8.547579442267306 proof=8.560741102555767 kf=22582
+2026-12-20T14:54:15Z [suite=512] alg19-full-512__c_generic__r3 order_pos=1 wall=0.7320s rss=31788KiB ok=True cshake=0.06710378790739924 proof=0.07480667252093554 kf=22582
+2026-12-20T14:54:15Z [suite=512] alg19-full-512__c_prefix__r3 order_pos=2 wall=0.7386s rss=32048KiB ok=True cshake=0.04431948473211378 proof=0.0520652795676142 kf=11300
+2026-12-20T14:54:24Z [suite=512] alg19-dedup-512__python__r3 order_pos=0 wall=8.8501s rss=25924KiB ok=True cshake=8.571569158695638 proof=8.58471027307678 kf=22582
+2026-12-20T14:54:25Z [suite=512] alg19-dedup-512__c_generic__r3 order_pos=1 wall=0.3191s rss=25924KiB ok=True cshake=0.06735724420286715 proof=0.07515679812058806 kf=22582
+2026-12-20T14:54:25Z [suite=512] alg19-dedup-512__c_prefix__r3 order_pos=2 wall=0.2933s rss=25924KiB ok=True cshake=0.0439511111471802 proof=0.051563598797656596 kf=11300
+2026-12-20T14:54:25Z [suite=512] done suite=512 records=<remote-scratch>/cshake-proof-v2/raw/records-512.jsonl

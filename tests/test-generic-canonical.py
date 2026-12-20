@@ -88,6 +88,46 @@ def main():
         raise AssertionError('SVCB generic target name was folded')
     checks += 1
 
+    # Preserve-case name-bearing types: native and generic must keep the same
+    # mixed-case label octets (RFC 3597 / RFC 6840 newer-type rule).
+    preserve_cases = [
+        ('SVCB', ['1', 'MiXeD.Example.'],
+         struct.pack('>H', 1) + ZC.wire_name_preserve('MiXeD.Example.')),
+        ('HTTPS', ['1', 'MiXeD.Example.'],
+         struct.pack('>H', 1) + ZC.wire_name_preserve('MiXeD.Example.')),
+        ('IPSECKEY', ['10', '3', '0', 'GaTeWaY.Example.'],
+         bytes([10, 3, 0]) + ZC.wire_name_preserve('GaTeWaY.Example.')),
+        ('HIP', ['3', '200100107B1A74DF365639CC39F1D578',
+                 base64.b64encode(bytes(range(64))).decode('ascii'), 'RvS.Example.'],
+         struct.pack('>BBH', 16, 3, 64) + bytes.fromhex('200100107B1A74DF365639CC39F1D578') +
+         bytes(range(64)) + ZC.wire_name_preserve('RvS.Example.')),
+        ('DSYNC', ['CDS', 'NOTIFY', '5359', 'TaRgEt.Example.'],
+         struct.pack('>HBH', 59, 1, 5359) + ZC.wire_name_preserve('TaRgEt.Example.')),
+        ('AMTRELAY', ['10', '1', '3', 'ReLaY.Example.'],
+         bytes([10, 0x83]) + ZC.wire_name_preserve('ReLaY.Example.')),
+        ('DELEG', ['server-name=Ns1.Example.'],
+         struct.pack('>HH', 3, len(ZC.wire_name_preserve('Ns1.Example.'))) + ZC.wire_name_preserve('Ns1.Example.')),
+        ('DELEGPARAM', ['include-delegparam=PaRaM.Example.'],
+         struct.pack('>HH', 4, len(ZC.wire_name_preserve('PaRaM.Example.'))) + ZC.wire_name_preserve('PaRaM.Example.')),
+        ('NSEC', ['NeXt.Example.', 'A'],
+         ZC.wire_name_preserve('NeXt.Example.') + bytes.fromhex('000140')),
+    ]
+    for rtype, tokens, mixed_wire in preserve_cases:
+        native = ZC.rdata_wire(rtype, tokens)
+        gen = ZC.rdata_wire(rtype, generic(mixed_wire))
+        if native != mixed_wire or gen != mixed_wire:
+            raise AssertionError(f'{rtype} mixed-case preservation mismatch: '
+                                 f'native={native.hex()} generic={gen.hex()} want={mixed_wire.hex()}')
+        if ZC.canonical_rdata_wire(rtype, mixed_wire) != mixed_wire:
+            raise AssertionError(f'{rtype} canonicalizer folded newer-type name')
+        checks += 1
+    # Relative embedded names resolve without folding first-label case.
+    rel_native = ZC.rdata_wire('SVCB', ['1', 'MiXeD'], origin='example.')
+    rel_expect = struct.pack('>H', 1) + ZC.wire_name_preserve('MiXeD.example.')
+    if rel_native != rel_expect:
+        raise AssertionError(f'SVCB relative preserve mismatch: {rel_native.hex()} != {rel_expect.hex()}')
+    checks += 1
+
     # SSHFP fingerprint type lengths, native and generic.
     for alg in (1, 2, 3, 4):
         for fptype, length in ((1, 20), (2, 32)):
@@ -148,6 +188,22 @@ def main():
     if ZC.rdata_wire('TLSA', ['\\#', '4', '030101FF'], validate=False) != bytes.fromhex('030101FF'):
         raise AssertionError('TLSA validate=False mutation path failed')
     checks += 1
+    # Unknown TLSA/SMIMEA parameter assignments are distinguished from
+    # structural wire errors by UnsupportedRdataError.
+    try:
+        ZC.rdata_wire('TLSA', ['4', '0', '1', 'AA' * 32])
+        raise AssertionError('TLSA usage 4 accepted')
+    except ZC.UnsupportedRdataError:
+        checks += 1
+    except Exception as exc:
+        raise AssertionError(f'TLSA usage 4 raised {type(exc).__name__}: {exc}')
+    try:
+        ZC.rdata_wire('TLSA', ['3', '0', '1', 'AA' * 31])
+        raise AssertionError('TLSA SHA-256 length 31 accepted')
+    except ZC.UnsupportedRdataError:
+        raise AssertionError('TLSA SHA-256 length 31 classified as unsupported')
+    except ZC.RdataError:
+        checks += 1
 
     with tempfile.TemporaryDirectory(prefix='generic-', dir=args.work_dir) as td:
         # Generic DNSKEY, NSEC and RRSIG in a signed algorithm-19 vector zone.
@@ -245,6 +301,72 @@ ns1 IN A 192.0.2.53
                  '--work-dir', os.path.join(td, 'sign-g'), '--quiet'])
         if p.returncode != 0:
             raise AssertionError(f'Mint generic SOA failed\n{p.stderr}')
+        checks += 1
+
+        # Mixed-case SVCB: generic-signed zone verifies when the record is
+        # rewritten in native presentation with identical signatures.
+        svcb_zone = os.path.join(td, 'svcb.test.zone')
+        svcb_wire = struct.pack('>H', 1) + ZC.wire_name_preserve('MiXeD.example.')
+        open(svcb_zone, 'w').write('''$ORIGIN svcb.test.
+$TTL 300
+@ IN SOA ns1.svcb.test. hostmaster.svcb.test. 2026122001 300 60 86400 300
+@ IN NS ns1.svcb.test.
+@ IN A 192.0.2.10
+ns1 IN A 192.0.2.53
+svc IN SVCB \\# %d %s
+''' % (len(svcb_wire), svcb_wire.hex().upper()))
+        svcb_signed = os.path.join(td, 'svcb.signed')
+        p = run([sys.executable, os.path.join(REPO, 'Mint'), svcb_zone, '--algorithm', '15',
+                 '--ksk', ksk, '--zsk', zsk, '--inception', '20261215000000',
+                 '--expiration', '20270114000000', '--out', svcb_signed,
+                 '--work-dir', os.path.join(td, 'sign-svcb'), '--quiet'])
+        if p.returncode != 0:
+            raise AssertionError(f'Mint generic SVCB failed\n{p.stderr}')
+        svcb_native = os.path.join(td, 'svcb-native.signed')
+        out_lines = []
+        for line in open(svcb_signed):
+            if '\tSVCB\t' in line:
+                parts = line.rstrip('\n').split('\t')
+                line = '\t'.join(parts[:4] + ['1', 'MiXeD.example.']) + '\n'
+            out_lines.append(line)
+        open(svcb_native, 'w').writelines(out_lines)
+        env = dict(os.environ)
+        env['ASSAY_WORK'] = os.path.join(td, 'assay-svcb')
+        for zone_path in (svcb_signed, svcb_native):
+            p = run([sys.executable, os.path.join(REPO, 'Assay'), zone_path,
+                     '--profile', 'complete', '--require-algorithms', '15',
+                     '--at-time', '20261220000000', '--json'], env=env)
+            if p.returncode != 0 or '"ok": true' not in p.stdout:
+                raise AssertionError(f'SVCB Assay failed for {zone_path}\n{p.stdout[-1000:]}\n{p.stderr}')
+            checks += 1
+
+        # Escaped owner name: Mint, Assay and ZonedUp agree on canonical wire.
+        escaped_zone = os.path.join(td, 'edge.test.zone')
+        open(escaped_zone, 'w').write('''$ORIGIN edge.test.
+$TTL 300
+@ IN SOA ns.edge.test. hostmaster.edge.test. 2026122101 300 60 86400 300
+@ IN NS ns.edge.test.
+ns IN A 192.0.2.53
+a\\046b IN A 192.0.2.5
+''')
+        escaped_signed = os.path.join(td, 'edge.signed')
+        p = run([sys.executable, os.path.join(REPO, 'Mint'), escaped_zone, '--algorithm', '15',
+                 '--ksk', ksk, '--zsk', zsk, '--zonemd', 'sha384',
+                 '--inception', '20261215000000', '--expiration', '20270114000000',
+                 '--out', escaped_signed, '--work-dir', os.path.join(td, 'sign-edge'), '--quiet'])
+        if p.returncode != 0:
+            raise AssertionError(f'Mint escaped-name zone failed\n{p.stderr}')
+        env = dict(os.environ)
+        env['ASSAY_WORK'] = os.path.join(td, 'assay-edge')
+        p = run([sys.executable, os.path.join(REPO, 'Assay'), escaped_signed,
+                 '--profile', 'complete', '--require-algorithms', '15',
+                 '--at-time', '20261220000000', '--json'], env=env)
+        if p.returncode != 0 or '"ok": true' not in p.stdout:
+            raise AssertionError(f'Assay escaped-name zone failed\n{p.stdout[-1000:]}\n{p.stderr}')
+        checks += 1
+        p = run([sys.executable, os.path.join(REPO, 'ZonedUp'), '--require-all', escaped_signed])
+        if p.returncode != 0 or 'valid=1' not in p.stdout:
+            raise AssertionError(f'ZonedUp escaped-name zone failed\n{p.stdout[-800:]}\n{p.stderr}')
         checks += 1
 
     print(f'PASS {checks} checks')

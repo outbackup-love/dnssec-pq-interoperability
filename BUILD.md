@@ -7,6 +7,17 @@
 - Algorithm 23 needs Python only. The optional Unbound algorithm-23 patch needs the OpenSSL `gostprov` provider module; it loads `default` and `gostprov` programmatically and does not require `OPENSSL_CONF`.
 - Patched NSD 4.10.1 and patched Unbound 1.21.0 for fixture validation and live lab-zone checks.
 - Optional differential tools: Python cryptography, liboqs shared library, BIND 9.21 `dnssec-verify` and patched `ldns-verify-zone`.
+- Optional native cSHAKE128 helper: a C11 compiler (`cc`/`gcc`) for `csrc/mtlcshake.c`. Python cSHAKE128 remains the default reference path; `Assay --hash-backend native` and `Chain-ganger --hash-backend native` require the built shared library, and `auto` falls back to Python when it is absent.
+
+## Optional native cSHAKE128 backend
+
+```sh
+cc -O2 -shared -fPIC -Wall -Wextra -o libmtlcshake.so csrc/mtlcshake.c
+python3 Assay zone.signed --hash-backend native --json
+python3 Assay zone.signed --hash-backend auto --json
+```
+
+`MTL_CSHAKE_LIB=/path/to/libmtlcshake.so` overrides the default lookup beside `mldsa44.py`. Add `-DMTL_DISABLE_COUNTERS` to compile out aggregate C counters; per-call counts remain exact. The helper keeps all sponge state per call and precomputes only the immutable `MTLLEAF`/`MTLINT` prefix states at library load (2 setup permutations). `tests/test-mldsa44.py` builds the helper into its work directory when a compiler is available and differential-tests it against the Python reference.
 
 Mint, Assay, Chain-ganger, ZonedUp and Zone-Codecs require Python; RSA, ECDSA, EdDSA and ML-DSA-44 operations use OpenSSL. Test commands and result counts are in `docs/TESTING.md`.
 

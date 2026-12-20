@@ -1,0 +1,23 @@
+{
+  "counters": {
+    "cshake128_calls_c": 5280,
+    "cshake128_calls_c_generic": 1440,
+    "cshake128_calls_c_prefix": 3840,
+    "cshake128_calls_hashlib_fast": 3,
+    "cshake128_calls_keccak_pure": 19,
+    "cshake128_calls_total": 5302,
+    "keccak_f_c_calls": 10080,
+    "keccak_f_calls": 10132
+  },
+  "meta": {
+    "cshake_c_instrumentation_enabled": 1,
+    "cshake_c_mode": "prefix",
+    "cshake_c_path": "<remote-scratch>/cshake-proof-v2/toolkit/libmtlcshake.so",
+    "cshake_c_prefix_setup_keccak_f": 2
+  },
+  "pid": 1309021,
+  "process": "unknown",
+  "timers_seconds": {
+    "cshake128_seconds": 0.9776579746976495
+  }
+}

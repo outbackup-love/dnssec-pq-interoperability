@@ -1,0 +1,212 @@
+--- a/Assay	2026-12-21 00:54:58.053883597 +1000
++++ b/Assay	2026-12-21 01:00:49.626378656 +1000
+@@ -197,26 +197,115 @@
+ _TYPE_CODE_CACHE = {}
+ _LABEL_COUNT_CACHE = {}
+ _OWNER_KEY_CACHE = {}
++_TYPE_NAME_CACHE = {}
++_IS_ZONE_RR_CACHE = {}
++_BITMAP_TYPE_CACHE = {}
++_SAFE_LABEL_RE = re.compile(r'[A-Za-z0-9_*-]+')
++
++
++def _split_safe_name(name):
++    """Return lowercase ASCII labels for simple names, else None.
++
++    Mirrors split_labels validation for escape-free ASCII names whose labels
++    need no presentation escaping; everything else falls back to the library.
++    """
++    if not name or '\\' in name or not name.isascii():
++        return None
++    if name == '.':
++        return []
++    body = name[:-1] if name.endswith('.') else name
++    if not body:
++        return None
++    labels = body.split('.')
++    total = 1
++    out = []
++    for label in labels:
++        if not label or len(label) > 63 or not _SAFE_LABEL_RE.fullmatch(label):
++            return None
++        total += len(label) + 1
++        if total > 255:
++            return None
++        out.append(label.lower())
++    return out
++
++
++def _fast_wire_name(name):
++    labels = _split_safe_name(name)
++    if labels is None:
++        return None
++    if not labels:
++        return b'\x00'
++    return b''.join(bytes([len(x)]) + x.encode('ascii') for x in labels) + b'\x00'
+ 
+ 
+ def wire_name(name):
+     cached = _WIRE_NAME_CACHE.get(name)
+     if cached is not None:
+         return cached
+-    value = _rdata.wire_name(name)
++    value = _fast_wire_name(name)
++    if value is None:
++        value = _rdata.wire_name(name)
+     _WIRE_NAME_CACHE[name] = value
+     return value
+ 
+ 
++def _fast_canonical_name(name):
++    labels = _split_safe_name(name)
++    if labels is None:
++        return None
++    return '.'.join(labels) + '.' if labels else '.'
++
++
+ def _canonical_name(name):
+     cached = _CANONICAL_NAME_CACHE.get(name)
+     if cached is not None:
+         return cached
+-    value = _rdata.canonical_name(name)
++    value = _fast_canonical_name(name)
++    if value is None:
++        value = _rdata.canonical_name(name)
+     _CANONICAL_NAME_CACHE[name] = value
+     return value
+ 
+ 
++def _type_name_from_token(token):
++    cached = _TYPE_NAME_CACHE.get(token)
++    if cached is not None:
++        return cached
++    value = _rdata.type_name_from_token(token)
++    _TYPE_NAME_CACHE[token] = value
++    return value
++
++
++def _is_zone_rr_type(token):
++    cached = _IS_ZONE_RR_CACHE.get(token)
++    if cached is not None:
++        return cached
++    value = _rdata.is_zone_rr_type(token)
++    _IS_ZONE_RR_CACHE[token] = value
++    return value
++
++
++def _is_bitmap_type(token):
++    cached = _BITMAP_TYPE_CACHE.get(token)
++    if cached is not None:
++        return cached
++    value = _rdata.is_bitmap_type(token)
++    _BITMAP_TYPE_CACHE[token] = value
++    return value
++
++
++def _parse_zone_timestamp(s):
++    if len(s) == 14 and s.isdigit():
++        try:
++            return int(datetime.datetime(int(s[0:4]), int(s[4:6]), int(s[6:8]),
++                                         int(s[8:10]), int(s[10:12]), int(s[12:14]),
++                                         tzinfo=datetime.timezone.utc).timestamp())
++        except Exception:
++            pass
++    return int(datetime.datetime.strptime(s, '%Y%m%d%H%M%S')
++               .replace(tzinfo=datetime.timezone.utc).timestamp())
++
++
+ TYPE_CODES = dict(_rdata.TYPE_CODES)
+ 
+ def type_code(t):
+@@ -262,7 +351,8 @@
+         raise ZoneFormatError(f'{path}:{lineno}: {message}')
+ 
+     for lineno, raw in enumerate(lines, 1):
+-        if not raw.strip() or raw.strip().startswith(';'):
++        stripped = raw.strip()
++        if not stripped or stripped.startswith(';'):
+             continue
+         if raw[0].isspace():
+             fail(lineno, 'omitted owner/leading whitespace is not supported')
+@@ -274,7 +364,7 @@
+             continue
+         if p[0].startswith('$'):
+             fail(lineno, f'directive {p[0]} is not supported')
+-        if any(tok in ('(', ')') for tok in p):
++        if '(' in p or ')' in p:
+             fail(lineno, 'multiline or parenthesized record is not supported')
+         if len(p) < 4:
+             fail(lineno, 'record requires owner TTL IN type RDATA')
+@@ -288,11 +378,11 @@
+         if p[2] != 'IN':
+             fail(lineno, f'class {p[2]!r} is not IN')
+         try:
+-            rtype = _rdata.type_name_from_token(p[3])
++            rtype = _type_name_from_token(p[3])
+         except Exception as exc:
+             fail(lineno, f'unsupported RR type {p[3]}: {exc}')
+         generic_rdata = bool(len(p) > 4 and p[4] in ('\\#', '#'))
+-        if not _rdata.is_zone_rr_type(rtype):
++        if not _is_zone_rr_type(rtype):
+             fail(lineno, f'unsupported zone RR type {rtype}')
+         if rtype in TYPE_CODES:
+             if rtype not in RDATA_TYPES:
+@@ -304,16 +394,14 @@
+                 if len(p) != 13:
+                     fail(lineno, 'RRSIG requires exactly 13 fields')
+                 try:
+-                    covered = _rdata.type_name_from_token(p[4])
++                    covered = _type_name_from_token(p[4])
+                 except Exception:
+                     covered = p[4].upper()
+-                if covered == 'RRSIG' or not _rdata.is_zone_rr_type(covered):
++                if covered == 'RRSIG' or not _is_zone_rr_type(covered):
+                     fail(lineno, f'unsupported RRSIG covered type {covered}')
+                 alg, labels, ottl = int(p[5]), int(p[6]), int(p[7])
+-                exp = int(datetime.datetime.strptime(p[8], '%Y%m%d%H%M%S')
+-                          .replace(tzinfo=datetime.timezone.utc).timestamp())
+-                inc = int(datetime.datetime.strptime(p[9], '%Y%m%d%H%M%S')
+-                          .replace(tzinfo=datetime.timezone.utc).timestamp())
++                exp = _parse_zone_timestamp(p[8])
++                inc = _parse_zone_timestamp(p[9])
+                 tag = int(p[10])
+                 signer = p[11]
+                 if not signer.endswith('.'):
+@@ -430,8 +518,8 @@
+                     fail(lineno, 'NSEC requires absolute next name and type list')
+                 for idx, token in enumerate(r[1:], 1):
+                     try:
+-                        r[idx] = _rdata.type_name_from_token(token)
+-                        if not _rdata.is_bitmap_type(r[idx]):
++                        r[idx] = _type_name_from_token(token)
++                        if not _is_bitmap_type(r[idx]):
+                             fail(lineno, f'unsupported NSEC type {token}')
+                     except ZoneFormatError:
+                         raise
+@@ -448,8 +536,8 @@
+                     fail(lineno, 'NSEC3 next hash is not base32hex')
+                 for idx, token in enumerate(r[5:], 5):
+                     try:
+-                        r[idx] = _rdata.type_name_from_token(token)
+-                        if not _rdata.is_bitmap_type(r[idx]):
++                        r[idx] = _type_name_from_token(token)
++                        if not _is_bitmap_type(r[idx]):
+                             fail(lineno, f'unsupported NSEC3 type {token}')
+                     except ZoneFormatError:
+                         raise
+--- a/Zone-Codecs	2026-12-21 00:44:47.754107874 +1000
++++ b/Zone-Codecs	2026-12-21 00:55:23.644339881 +1000
+@@ -193,8 +193,13 @@
+     return len(labels)
+ 
+ 
++_ZONE_FAST_TOKEN_RE = re.compile(r'[^ \t\r\n]+')
++
++
+ def tokenize_zone_line(line):
+     """Tokenize one master-file record, preserving DNS backslash escapes."""
++    if '"' not in line and '\\' not in line and ';' not in line:
++        return _ZONE_FAST_TOKEN_RE.findall(line)
+     tokens = []
+     cur = []
+     active = False

@@ -16,7 +16,6 @@ import importlib.machinery
 import importlib.util
 import ipaddress
 import os
-import shlex
 import struct
 import sys
 import time
@@ -37,29 +36,9 @@ HASH_NAMES = {1: 'sha384', 2: 'sha512'}
 HASH_PARAMS = {1: (hashlib.sha384, 48), 2: (hashlib.sha512, 64)}
 
 
-def wire_name(name):
-    name = name.rstrip('.').lower()
-    if not name:
-        return b'\x00'
-    out = b''
-    for label in name.split('.'):
-        b = label.encode('ascii')
-        out += bytes([len(b)]) + b
-    return out + b'\x00'
-
-
-def canonical_owner_key(name):
-    return tuple(label.encode('ascii')
-                 for label in name.rstrip('.').lower().split('.'))[::-1]
-
-
-def abs_name(name, origin):
-    name = name.strip()
-    if name == '@':
-        return origin
-    if name.endswith('.'):
-        return name.lower()
-    return (name + '.' + origin).lower()
+wire_name = _rdata.wire_name
+canonical_owner_key = _rdata.canonical_owner_key
+abs_name = _rdata.abs_name
 
 
 def type_bitmap(type_names):
@@ -154,10 +133,10 @@ def strip_paren_join(text):
 
 
 def lex_record(line):
-    lex = shlex.shlex(line, posix=True)
-    lex.whitespace_split = True
-    lex.commenters = ''
-    return list(lex)
+    try:
+        return _rdata.tokenize_zone_line(line)
+    except Exception as exc:
+        raise ValueError(f'malformed zone line: {exc}')
 
 
 def parse_zone(path):
@@ -306,7 +285,9 @@ def _parse_zone_impl(path):
 
 
 def is_in_zone(owner, apex):
-    return owner == apex or owner.endswith('.' + apex)
+    owner_key = canonical_owner_key(owner)
+    apex_key = canonical_owner_key(apex)
+    return len(owner_key) >= len(apex_key) and owner_key[:len(apex_key)] == apex_key
 
 
 def canonical_wire(rr, apex_origin):

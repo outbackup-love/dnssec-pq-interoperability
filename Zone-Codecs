@@ -44,6 +44,10 @@ class RdataError(ValueError):
     pass
 
 
+class UnsupportedRdataError(RdataError):
+    """Structurally valid code point or parameter not supported by this policy."""
+
+
 def split_labels(name):
     """Parse a presentation DNS name into wire labels, decoding escapes."""
     name = name.strip()
@@ -139,7 +143,14 @@ def is_absolute_name(name):
 
 
 def wire_name(name):
+    """Encode a DNS name as canonical lowercase wire labels."""
     labels = [_lower_label(x) for x in split_labels(name)]
+    return b''.join(bytes([len(x)]) + x for x in labels) + b'\x00'
+
+
+def wire_name_preserve(name):
+    """Encode a DNS name as wire labels preserving original label octets."""
+    labels = split_labels(name)
     return b''.join(bytes([len(x)]) + x for x in labels) + b'\x00'
 
 
@@ -153,7 +164,29 @@ def abs_name(name, origin):
         return canonical_name(name)
     if not origin:
         raise RdataError(f'relative name {name!r} without origin')
+    if origin.strip() == '.':
+        return canonical_name(name + '.')
     return canonical_name(name + '.' + origin)
+
+
+def abs_name_preserve(name, origin):
+    """Resolve a DNS name to absolute form without changing label case."""
+    name = name.strip()
+    if name == '@':
+        if not origin:
+            raise RdataError('@ used without origin')
+        base = origin.strip()
+        return base if is_absolute_name(base) else base + '.'
+    if is_absolute_name(name):
+        return name
+    if not origin:
+        raise RdataError(f'relative name {name!r} without origin')
+    base = origin.strip()
+    if base == '.':
+        return name + '.'
+    if not is_absolute_name(base):
+        base += '.'
+    return name + '.' + base
 
 
 def canonical_owner_key(name):
@@ -168,8 +201,13 @@ def name_labels_count(name):
     return len(labels)
 
 
+_ZONE_FAST_TOKEN_RE = re.compile(r'[^ \t\r\n]+')
+
+
 def tokenize_zone_line(line):
     """Tokenize one master-file record, preserving DNS backslash escapes."""
+    if '"' not in line and '\\' not in line and ';' not in line:
+        return _ZONE_FAST_TOKEN_RE.findall(line)
     tokens = []
     cur = []
     active = False
@@ -466,8 +504,8 @@ def svcb_wire(r, origin=None):
     priority = int(r[0])
     if not 0 <= priority <= 65535:
         raise RdataError(f'SVCB priority out of range: {r[0]}')
-    target = abs_name(r[1], origin) if origin else r[1].lower()
-    if not target.endswith('.'):
+    target = abs_name_preserve(r[1], origin) if origin else r[1]
+    if not is_absolute_name(target):
         raise RdataError(f'SVCB target {target!r} is not absolute')
     params = {}
     for token in r[2:]:
@@ -486,7 +524,7 @@ def svcb_wire(r, origin=None):
         elif not has_value:
             raise RdataError(f'SvcParam {kname} requires a value')
         params[key] = _svcparam_wire(key, value)
-    out = struct.pack('>H', priority) + wire_name(target)
+    out = struct.pack('>H', priority) + wire_name_preserve(target)
     for key in sorted(params):
         val = params[key]
         out += struct.pack('>HH', key, len(val)) + val
@@ -733,10 +771,10 @@ def ipseckey_wire(r, origin=None):
     elif gwtype == 2:
         gateway = ipaddress.IPv6Address(gw_token).packed
     else:
-        name = abs_name(gw_token, origin)
+        name = abs_name_preserve(gw_token, origin)
         if not is_absolute_name(name):
             raise RdataError('IPSECKEY gateway name is not absolute')
-        gateway = wire_name(name)
+        gateway = wire_name_preserve(name)
     key_tokens = r[4:]
     if key_tokens:
         try:
@@ -769,10 +807,10 @@ def hip_wire(r, origin=None):
     _validate_pubkey(alg, pk, 'HIP')
     out = struct.pack('>BBH', len(hit), alg, len(pk)) + hit + pk
     for rvs in r[3:]:
-        name = abs_name(rvs, origin)
+        name = abs_name_preserve(rvs, origin)
         if not is_absolute_name(name):
             raise RdataError('HIP rendezvous server is not absolute')
-        out += wire_name(name)
+        out += wire_name_preserve(name)
     return out
 
 
@@ -821,10 +859,10 @@ def dsync_wire(r, origin=None):
     else:
         scheme = _parse_int(scheme_s, 0, 255, 'DSYNC scheme')
     port = _parse_int(r[2], 0, 65535, 'DSYNC port')
-    target = abs_name(r[3], origin)
+    target = abs_name_preserve(r[3], origin)
     if not is_absolute_name(target):
         raise RdataError('DSYNC target is not absolute')
-    return struct.pack('>HBH', TYPE_CODES[rrtype], scheme, port) + wire_name(target)
+    return struct.pack('>HBH', TYPE_CODES[rrtype], scheme, port) + wire_name_preserve(target)
 
 
 DELEG_KEYS = {
@@ -889,10 +927,10 @@ def deleg_wire(r, origin=None):
                 raise RdataError(f'{_deleg_key_name(key)} requires names')
             val = b''
             for item in _split_commas(value):
-                name = abs_name(item, origin)
+                name = abs_name_preserve(item, origin)
                 if not is_absolute_name(name):
                     raise RdataError(f'{_deleg_key_name(key)} name is not absolute')
-                val += wire_name(name)
+                val += wire_name_preserve(name)
         else:
             val = _decode_octets(value) if has_value else b''
         params[key] = val
@@ -943,10 +981,10 @@ def amtrelay_wire(r, origin=None):
     elif relay_type == 2:
         relay = ipaddress.IPv6Address(relay_token).packed
     else:
-        name = abs_name(relay_token, origin)
+        name = abs_name_preserve(relay_token, origin)
         if not is_absolute_name(name):
             raise RdataError('AMTRELAY relay name is not absolute')
-        relay = wire_name(name)
+        relay = wire_name_preserve(name)
     return bytes([prec, (dbit << 7) | relay_type]) + relay
 
 
@@ -1357,11 +1395,11 @@ def validate_rdata_wire(t, wire):
         usage, selector, matching = wire[0], wire[1], wire[2]
         cert = wire[3:]
         if usage > 3:
-            raise RdataError(f'{t} usage {usage} is invalid')
+            raise UnsupportedRdataError(f'{t} usage {usage} is unsupported (known 0..3)')
         if selector > 1:
-            raise RdataError(f'{t} selector {selector} is invalid')
+            raise UnsupportedRdataError(f'{t} selector {selector} is unsupported (known 0..1)')
         if matching > 2:
-            raise RdataError(f'{t} matching type {matching} is invalid')
+            raise UnsupportedRdataError(f'{t} matching type {matching} is unsupported (known 0..2)')
         if matching == 0 and not cert:
             raise RdataError(f'{t} exact matching requires certificate data')
         if matching == 1 and len(cert) != 32:
@@ -1599,11 +1637,6 @@ def rdata_wire(t, r, origin=None, validate=True):
 
 def _rdata_wire_native(t, r, origin=None):
     """Encode native presentation tokens for RR type t into RDATA wire."""
-    if r and r[0] in ('\\#', '#'):
-        wire = parse_generic_rdata(r)
-        if validate:
-            validate_rdata_wire(t, wire)
-        return wire
     if t == 'A':
         return ipaddress.IPv4Address(r[0]).packed
     if t == 'AAAA':
@@ -1633,8 +1666,8 @@ def _rdata_wire_native(t, r, origin=None):
         return (struct.pack('>HBB', int(r[0]), int(r[1]), int(r[2])) +
                 base64.b64decode(''.join(r[3:]), validate=True))
     if t == 'NSEC':
-        n = abs_name(r[0], origin) if origin else r[0]
-        return wire_name(n) + type_bitmap(r[1:])
+        n = abs_name_preserve(r[0], origin) if origin else r[0]
+        return wire_name_preserve(n) + type_bitmap(r[1:])
     if t == 'NSEC3PARAM':
         salt = b'' if r[3] == '-' else bytes.fromhex(r[3])
         return struct.pack('>BBH', int(r[0]), int(r[1]), int(r[2])) + bytes([len(salt)]) + salt

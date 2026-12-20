@@ -1,0 +1,242 @@
+256-dedup__native__warmup wall=0.3367s ok=True parse=0.023857260821387172 signed_msg=0.03157898411154747 proof=0.0774325248785317 ladder_parse=0.00010356097482144833 mldsa=0.033378327963873744
+256-full__native__warmup wall=0.3935s ok=True parse=0.04649932403117418 signed_msg=0.031078943284228444 proof=0.07561773573979735 ladder_parse=7.387576624751091e-05 mldsa=0.04899431183002889
+512-dedup__native__warmup wall=0.5473s ok=True parse=0.04674379783682525 signed_msg=0.06193174375221133 proof=0.16743049537763 ladder_parse=9.688897989690304e-05 mldsa=0.03494186815805733
+512-full__native__warmup wall=0.6325s ok=True parse=0.09578278288245201 signed_msg=0.062169632175937295 proof=0.16997993970289826 ladder_parse=7.464899681508541e-05 mldsa=0.03289113496430218
+256-dedup__native__r1 wall=0.3335s ok=True parse=0.023476354079321027 signed_msg=0.03122894838452339 proof=0.07545506861060858 ladder_parse=9.199115447700024e-05 mldsa=0.033563714008778334
+256-full__native__r1 wall=0.3874s ok=True parse=0.04760843189433217 signed_msg=0.031616427237167954 proof=0.07766097597777843 ladder_parse=7.83128198236227e-05 mldsa=0.03355412697419524
+512-dedup__native__r1 wall=0.5391s ok=True parse=0.047185549046844244 signed_msg=0.06090125208720565 proof=0.16352460905909538 ladder_parse=9.109289385378361e-05 mldsa=0.034824940841645
+512-full__native__r1 wall=0.6208s ok=True parse=0.09211760805919766 signed_msg=0.0612219232134521 proof=0.16815846948884428 ladder_parse=7.587810978293419e-05 mldsa=0.033596505876630545
+512-full__native__r2 wall=0.6156s ok=True parse=0.09160858299583197 signed_msg=0.061626482754945755 proof=0.1657615015283227 ladder_parse=7.389136590063572e-05 mldsa=0.0326652720104903
+512-dedup__native__r2 wall=0.5471s ok=True parse=0.048610078170895576 signed_msg=0.06092462013475597 proof=0.17050201701931655 ladder_parse=9.602680802345276e-05 mldsa=0.03204321675002575
+256-full__native__r2 wall=0.3771s ok=True parse=0.04568668408319354 signed_msg=0.03135249437764287 proof=0.07738144439645112 ladder_parse=7.375678978860378e-05 mldsa=0.03319116774946451
+256-dedup__native__r2 wall=0.3530s ok=True parse=0.03626246517524123 signed_msg=0.03144038934260607 proof=0.07948849303647876 ladder_parse=8.93899705260992e-05 mldsa=0.03354477509856224
+256-dedup__native__r3 wall=0.3778s ok=True parse=0.024668616941198707 signed_msg=0.039378439309075475 proof=0.10025477362796664 ladder_parse=9.376625530421734e-05 mldsa=0.03320698207244277
+256-full__native__r3 wall=0.3953s ok=True parse=0.045602594036608934 signed_msg=0.03518522554077208 proof=0.09133400418795645 ladder_parse=7.05718994140625e-05 mldsa=0.030907315900549293
+512-dedup__native__r3 wall=0.5457s ok=True parse=0.0487858890555799 signed_msg=0.0609674328006804 proof=0.1656516664661467 ladder_parse=0.0001050247810781002 mldsa=0.033982924884185195
+512-full__native__r3 wall=0.6156s ok=True parse=0.09142675716429949 signed_msg=0.06055288785137236 proof=0.16995322657749057 ladder_parse=7.310276851058006e-05 mldsa=0.03109826589934528
+512-full__native__r4 wall=0.6728s ok=True parse=0.09041090682148933 signed_msg=0.06960629322566092 proof=0.19651912013068795 ladder_parse=8.42211302369833e-05 mldsa=0.03309355885721743
+512-dedup__native__r4 wall=0.5367s ok=True parse=0.04754220903851092 signed_msg=0.06038402603007853 proof=0.16559963836334646 ladder_parse=9.050080552697182e-05 mldsa=0.03190985904075205
+256-full__native__r4 wall=0.3661s ok=True parse=0.04689046600833535 signed_msg=0.030006019165739417 proof=0.07443339074961841 ladder_parse=7.30329193174839e-05 mldsa=0.030934537760913372
+256-dedup__native__r4 wall=0.3326s ok=True parse=0.023740512086078525 signed_msg=0.030939514050260186 proof=0.07630484318360686 ladder_parse=8.793291635811329e-05 mldsa=0.03385556605644524
+256-dedup__native__r5 wall=0.3385s ok=True parse=0.024110388942062855 signed_msg=0.03151810867711902 proof=0.07804335746914148 ladder_parse=9.040790610015392e-05 mldsa=0.03263930627144873
+256-full__native__r5 wall=0.3797s ok=True parse=0.04744046716950834 signed_msg=0.031409539515152574 proof=0.07877088245004416 ladder_parse=7.599638774991035e-05 mldsa=0.033827656181529164
+512-dedup__native__r5 wall=0.5379s ok=True parse=0.048153555020689964 signed_msg=0.060690807877108455 proof=0.1665926172863692 ladder_parse=8.3504943177104e-05 mldsa=0.032442161813378334
+512-full__native__r5 wall=0.6290s ok=True parse=0.09113170579075813 signed_msg=0.06238223775289953 proof=0.1667588036507368 ladder_parse=7.540290243923664e-05 mldsa=0.033447640016674995
+{
+  "256-dedup": {
+    "all_ok": true,
+    "counter_medians": {
+      "assay_parse_zone_calls": 1,
+      "condensed_candidate_ladders_examined": 517,
+      "cshake128_calls_native": 5138,
+      "cshake128_calls_native_prefix": 5138,
+      "cshake128_calls_total": 5138,
+      "keccak_f_calls": 5156,
+      "keccak_f_native_calls": 5156,
+      "ladder_cache_condensed_bucket_lookups": 517,
+      "ladder_cache_entries_retained": 3,
+      "ladder_cache_hits": 3,
+      "ladder_cache_lookups": 6,
+      "ladder_cache_misses": 3,
+      "ladder_cache_store_calls": 3,
+      "ladder_decode_skipped_cached": 3,
+      "mldsa_pkey_convert_calls": 3,
+      "mldsa_pkeyutl_verify_calls": 3,
+      "mldsa_verify_calls": 3,
+      "mtl_preverify_calls": 520,
+      "mtl_verify_calls": 520,
+      "parse_signature_calls": 1040,
+      "parse_signature_condensed_calls": 1034,
+      "parse_signature_full_calls": 6,
+      "parse_signed_ladder_calls": 3,
+      "proof_root_calls": 520,
+      "rrsig_condensed_verifications": 517,
+      "rrsig_full_verifications": 3,
+      "signed_message_calls": 520
+    },
+    "n": 5,
+    "timer_medians": {
+      "assay_parse_zone_seconds": 0.024110388942062855,
+      "cshake128_seconds": 0.06332546891644597,
+      "mldsa_pkey_convert_seconds": 0.01672854693606496,
+      "mldsa_pkeyutl_verify_seconds": 0.014711236115545034,
+      "mldsa_verify_seconds": 0.03354477509856224,
+      "mtl_verify_seconds": 0.08741200203076005,
+      "parse_signed_ladder_seconds": 9.040790610015392e-05,
+      "proof_root_seconds": 0.07804335746914148,
+      "signed_message_seconds": 0.03144038934260607
+    },
+    "wall_all": [
+      0.3334786891937256,
+      0.352955010952428,
+      0.37775862286798656,
+      0.3326257411390543,
+      0.33854793291538954
+    ],
+    "wall_max": 0.37775862286798656,
+    "wall_median": 0.33854793291538954,
+    "wall_min": 0.3326257411390543,
+    "wall_stdev": 0.018989542168861163,
+    "warmup_wall": null
+  },
+  "256-full": {
+    "all_ok": true,
+    "counter_medians": {
+      "assay_parse_zone_calls": 1,
+      "cshake128_calls_native": 5138,
+      "cshake128_calls_native_prefix": 5138,
+      "cshake128_calls_total": 5138,
+      "keccak_f_calls": 5156,
+      "keccak_f_native_calls": 5156,
+      "ladder_cache_entries_retained": 3,
+      "ladder_cache_hits": 1037,
+      "ladder_cache_lookups": 1040,
+      "ladder_cache_misses": 3,
+      "ladder_cache_store_calls": 3,
+      "ladder_decode_skipped_cached": 1037,
+      "mldsa_pkey_convert_calls": 3,
+      "mldsa_pkeyutl_verify_calls": 3,
+      "mldsa_verify_calls": 3,
+      "mtl_preverify_calls": 520,
+      "mtl_verify_calls": 520,
+      "parse_signature_calls": 1040,
+      "parse_signature_full_calls": 1040,
+      "parse_signed_ladder_calls": 3,
+      "proof_root_calls": 520,
+      "rrsig_full_verifications": 520,
+      "signed_message_calls": 520
+    },
+    "n": 5,
+    "timer_medians": {
+      "assay_parse_zone_seconds": 0.04689046600833535,
+      "cshake128_seconds": 0.06268004607409239,
+      "mldsa_pkey_convert_seconds": 0.016094416147097945,
+      "mldsa_pkeyutl_verify_seconds": 0.014742455212399364,
+      "mldsa_verify_seconds": 0.03319116774946451,
+      "mtl_verify_seconds": 0.09514660178683698,
+      "parse_signed_ladder_seconds": 7.375678978860378e-05,
+      "proof_root_seconds": 0.07766097597777843,
+      "signed_message_seconds": 0.031409539515152574
+    },
+    "wall_all": [
+      0.3874040590599179,
+      0.377130531007424,
+      0.3952885400503874,
+      0.3660927889868617,
+      0.37968598306179047
+    ],
+    "wall_max": 0.3952885400503874,
+    "wall_median": 0.37968598306179047,
+    "wall_min": 0.3660927889868617,
+    "wall_stdev": 0.011000298438673181,
+    "warmup_wall": null
+  },
+  "512-dedup": {
+    "all_ok": true,
+    "counter_medians": {
+      "assay_parse_zone_calls": 1,
+      "condensed_candidate_ladders_examined": 1029,
+      "cshake128_calls_native": 11282,
+      "cshake128_calls_native_prefix": 11282,
+      "cshake128_calls_total": 11282,
+      "keccak_f_calls": 11300,
+      "keccak_f_native_calls": 11300,
+      "ladder_cache_condensed_bucket_lookups": 1029,
+      "ladder_cache_entries_retained": 3,
+      "ladder_cache_hits": 3,
+      "ladder_cache_lookups": 6,
+      "ladder_cache_misses": 3,
+      "ladder_cache_store_calls": 3,
+      "ladder_decode_skipped_cached": 3,
+      "mldsa_pkey_convert_calls": 3,
+      "mldsa_pkeyutl_verify_calls": 3,
+      "mldsa_verify_calls": 3,
+      "mtl_preverify_calls": 1032,
+      "mtl_verify_calls": 1032,
+      "parse_signature_calls": 2064,
+      "parse_signature_condensed_calls": 2058,
+      "parse_signature_full_calls": 6,
+      "parse_signed_ladder_calls": 3,
+      "proof_root_calls": 1032,
+      "rrsig_condensed_verifications": 1029,
+      "rrsig_full_verifications": 3,
+      "signed_message_calls": 1032
+    },
+    "n": 5,
+    "timer_medians": {
+      "assay_parse_zone_seconds": 0.048153555020689964,
+      "cshake128_seconds": 0.13331095967441797,
+      "mldsa_pkey_convert_seconds": 0.016004566103219986,
+      "mldsa_pkeyutl_verify_seconds": 0.014793827896937728,
+      "mldsa_verify_seconds": 0.032442161813378334,
+      "mtl_verify_seconds": 0.1838805212173611,
+      "parse_signed_ladder_seconds": 9.109289385378361e-05,
+      "proof_root_seconds": 0.1656516664661467,
+      "signed_message_seconds": 0.06090125208720565
+    },
+    "wall_all": [
+      0.5391064567957073,
+      0.547060556942597,
+      0.5457239630632102,
+      0.5366759989410639,
+      0.5379127350170165
+    ],
+    "wall_max": 0.547060556942597,
+    "wall_median": 0.5391064567957073,
+    "wall_min": 0.5366759989410639,
+    "wall_stdev": 0.004754523235561666,
+    "warmup_wall": null
+  },
+  "512-full": {
+    "all_ok": true,
+    "counter_medians": {
+      "assay_parse_zone_calls": 1,
+      "cshake128_calls_native": 11282,
+      "cshake128_calls_native_prefix": 11282,
+      "cshake128_calls_total": 11282,
+      "keccak_f_calls": 11300,
+      "keccak_f_native_calls": 11300,
+      "ladder_cache_entries_retained": 3,
+      "ladder_cache_hits": 2061,
+      "ladder_cache_lookups": 2064,
+      "ladder_cache_misses": 3,
+      "ladder_cache_store_calls": 3,
+      "ladder_decode_skipped_cached": 2061,
+      "mldsa_pkey_convert_calls": 3,
+      "mldsa_pkeyutl_verify_calls": 3,
+      "mldsa_verify_calls": 3,
+      "mtl_preverify_calls": 1032,
+      "mtl_verify_calls": 1032,
+      "parse_signature_calls": 2064,
+      "parse_signature_full_calls": 2064,
+      "parse_signed_ladder_calls": 3,
+      "proof_root_calls": 1032,
+      "rrsig_full_verifications": 1032,
+      "signed_message_calls": 1032
+    },
+    "n": 5,
+    "timer_medians": {
+      "assay_parse_zone_seconds": 0.09142675716429949,
+      "cshake128_seconds": 0.13480090629309416,
+      "mldsa_pkey_convert_seconds": 0.01686729583889246,
+      "mldsa_pkeyutl_verify_seconds": 0.014303408097475767,
+      "mldsa_verify_seconds": 0.03309355885721743,
+      "mtl_verify_seconds": 0.2024831746239215,
+      "parse_signed_ladder_seconds": 7.540290243923664e-05,
+      "proof_root_seconds": 0.16815846948884428,
+      "signed_message_seconds": 0.061626482754945755
+    },
+    "wall_all": [
+      0.6207746190484613,
+      0.6155510738026351,
+      0.6156420090701431,
+      0.672804021043703,
+      0.6289513790979981
+    ],
+    "wall_max": 0.672804021043703,
+    "wall_median": 0.6207746190484613,
+    "wall_min": 0.6155510738026351,
+    "wall_stdev": 0.024137846584831417,
+    "warmup_wall": null
+  }
+}

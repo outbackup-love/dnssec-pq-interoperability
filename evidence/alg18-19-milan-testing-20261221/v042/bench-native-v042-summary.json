@@ -1,0 +1,94 @@
+{
+  "256-dedup": {
+    "all_ok": true,
+    "cshake128_calls": 5138,
+    "cshake128_s": 0.019554348778910935,
+    "keccak_f_calls": 5156,
+    "ladder_decode_skipped_cached": 3,
+    "ladder_parse_s": 2.9749935492873192e-05,
+    "meta": {
+      "cshake_native_instrumentation_enabled": 1,
+      "cshake_native_path": "<remote-scratch>/v042-toolkit/libmtlcshake.so",
+      "cshake_native_prefix_setup_keccak_f": 2,
+      "hash_backend": "native"
+    },
+    "mldsa_verify_s": 0.02771709195803851,
+    "n": 3,
+    "parse_s": 0.007449480006471276,
+    "parse_signed_ladder_calls": 3,
+    "proof_root_s": 0.023059909464791417,
+    "signed_message_s": 0.007256250944919884,
+    "wall_max": 0.13741659908555448,
+    "wall_median": 0.1368970840703696,
+    "wall_min": 0.13592063600663096
+  },
+  "256-full": {
+    "all_ok": true,
+    "cshake128_calls": 5138,
+    "cshake128_s": 0.019583155284635723,
+    "keccak_f_calls": 5156,
+    "ladder_decode_skipped_cached": 1037,
+    "ladder_parse_s": 2.238992601633072e-05,
+    "meta": {
+      "cshake_native_instrumentation_enabled": 1,
+      "cshake_native_path": "<remote-scratch>/v042-toolkit/libmtlcshake.so",
+      "cshake_native_prefix_setup_keccak_f": 2,
+      "hash_backend": "native"
+    },
+    "mldsa_verify_s": 0.026812289957888424,
+    "n": 3,
+    "parse_s": 0.01809553406201303,
+    "parse_signed_ladder_calls": 3,
+    "proof_root_s": 0.02325111406389624,
+    "signed_message_s": 0.007269912399351597,
+    "wall_max": 0.15290189196821302,
+    "wall_median": 0.15005688299424946,
+    "wall_min": 0.14955616800580174
+  },
+  "512-dedup": {
+    "all_ok": true,
+    "cshake128_calls": 11282,
+    "cshake128_s": 0.04234199214261025,
+    "keccak_f_calls": 11300,
+    "ladder_decode_skipped_cached": 3,
+    "ladder_parse_s": 3.108999226242304e-05,
+    "meta": {
+      "cshake_native_instrumentation_enabled": 1,
+      "cshake_native_path": "<remote-scratch>/v042-toolkit/libmtlcshake.so",
+      "cshake_native_prefix_setup_keccak_f": 2,
+      "hash_backend": "native"
+    },
+    "mldsa_verify_s": 0.027017450076527894,
+    "n": 3,
+    "parse_s": 0.014790229965001345,
+    "parse_signed_ladder_calls": 3,
+    "proof_root_s": 0.050159657956101,
+    "signed_message_s": 0.013999863644130528,
+    "wall_max": 0.1970324560534209,
+    "wall_median": 0.19646438292693347,
+    "wall_min": 0.19615317694842815
+  },
+  "512-full": {
+    "all_ok": true,
+    "cshake128_calls": 11282,
+    "cshake128_s": 0.042608072282746434,
+    "keccak_f_calls": 11300,
+    "ladder_decode_skipped_cached": 2061,
+    "ladder_parse_s": 2.575910184532404e-05,
+    "meta": {
+      "cshake_native_instrumentation_enabled": 1,
+      "cshake_native_path": "<remote-scratch>/v042-toolkit/libmtlcshake.so",
+      "cshake_native_prefix_setup_keccak_f": 2,
+      "hash_backend": "native"
+    },
+    "mldsa_verify_s": 0.02753682399634272,
+    "n": 3,
+    "parse_s": 0.035672685015015304,
+    "parse_signed_ladder_calls": 3,
+    "proof_root_s": 0.050461217761039734,
+    "signed_message_s": 0.014024495612829924,
+    "wall_max": 0.22592739504761994,
+    "wall_median": 0.22374457900878042,
+    "wall_min": 0.22338097298052162
+  }
+}

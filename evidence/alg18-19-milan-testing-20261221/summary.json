@@ -1,0 +1,1374 @@
+{
+  "artifacts": {
+    "cshake_compile_enabled": "gcc -O2 -shared -fPIC -Wall -Wextra -Werror -o toolkit/libmtlcshake.so csrc/mtlcshake.c",
+    "cshake_compile_nocount": "gcc -O2 -shared -fPIC -Wall -Wextra -Werror -DMTL_DISABLE_COUNTERS -o toolkit/libmtlcshake_nocount.so csrc/mtlcshake.c",
+    "cshake_lib_enabled_sha256": "dc8e5a844e7049feb2e305617274e5ca00d8c690e536422eec52316da5e2de53",
+    "cshake_lib_nocount_sha256": "cadfe4d3a0e489af63596b84a8117735cb54934fd7fcbe0b5150614f4ba0857d",
+    "cshake_scripts_patched_paths": "zones, zones-extra, alg19-vectors.json paths rewritten from <home>/... to <remote-scratch>/...",
+    "release_tar": "<home>/agents/outbox/dnssec-pq-interoperability-0.4.1.tar.gz",
+    "release_tar_sha256": "ccf2daf4298553ca7ee5cc6c91474186cbe04d94591e7eb8446f3c152ae2d8c4"
+  },
+  "commands": {
+    "cshake_quick": "bash ~/dedup-test-20261221/run-cshake-quick.sh; bench_c_direct.py rerun separately",
+    "cshake_timing_256": "python3 scripts/timing_proof_v2.py --suite 256 --repeats 3",
+    "cshake_timing_512": "python3 scripts/timing_proof_v2.py --suite 512 --repeats 3",
+    "host_facts": "ssh onesies: lscpu, uname -srmo, python3 --version, openssl version, gcc --version, uptime, free, df, openssl list -signature-algorithms",
+    "measure": "python3 tools/measure-mtl.py --work-dir ~/dedup-test-20261221/work/measure --counts 16,64,256 --warmup 1 --repeats 3 --seed 20261220 --out-json ~/dedup-test-20261221/logs/measure.json --out-md ~/dedup-test-20261221/logs/measure.md",
+    "regression": "bash ~/dedup-test-20261221/run-regression.sh (six tests/*.py suites and 11 fixtures/vectors/alg*-vectors.json files)"
+  },
+  "cshake_v2_diagnostic": {
+    "concurrency_direct": {
+      "all_ok": true,
+      "prefix_setup_keccak_f_enabled": 2,
+      "prefix_setup_keccak_f_nocount": 2,
+      "runs": [
+        {
+          "aggregate_cshake128_calls": 13760,
+          "aggregate_keccak_f": 28160,
+          "calls": 13760,
+          "errors": 0,
+          "label": "enabled_r1",
+          "ok": true,
+          "passes": 20,
+          "per_call_keccak_f_sum": 28160,
+          "threads": 16,
+          "variant": "enabled",
+          "wall_seconds": 0.15298568597063422
+        },
+        {
+          "aggregate_cshake128_calls": 0,
+          "aggregate_keccak_f": 0,
+          "calls": 13760,
+          "errors": 0,
+          "label": "nocount_r1",
+          "ok": true,
+          "passes": 20,
+          "per_call_keccak_f_sum": 28160,
+          "threads": 16,
+          "variant": "nocount",
+          "wall_seconds": 0.13742513698525727
+        },
+        {
+          "aggregate_cshake128_calls": 0,
+          "aggregate_keccak_f": 0,
+          "calls": 13760,
+          "errors": 0,
+          "label": "nocount_r2",
+          "ok": true,
+          "passes": 20,
+          "per_call_keccak_f_sum": 28160,
+          "threads": 16,
+          "variant": "nocount",
+          "wall_seconds": 0.14975667907856405
+        },
+        {
+          "aggregate_cshake128_calls": 13760,
+          "aggregate_keccak_f": 28160,
+          "calls": 13760,
+          "errors": 0,
+          "label": "enabled_r2",
+          "ok": true,
+          "passes": 20,
+          "per_call_keccak_f_sum": 28160,
+          "threads": 16,
+          "variant": "enabled",
+          "wall_seconds": 0.19304022192955017
+        },
+        {
+          "aggregate_cshake128_calls": 13760,
+          "aggregate_keccak_f": 28160,
+          "calls": 13760,
+          "errors": 0,
+          "label": "enabled_r3",
+          "ok": true,
+          "passes": 20,
+          "per_call_keccak_f_sum": 28160,
+          "threads": 16,
+          "variant": "enabled",
+          "wall_seconds": 0.18159081903286278
+        },
+        {
+          "aggregate_cshake128_calls": 0,
+          "aggregate_keccak_f": 0,
+          "calls": 13760,
+          "errors": 0,
+          "label": "nocount_r3",
+          "ok": true,
+          "passes": 20,
+          "per_call_keccak_f_sum": 28160,
+          "threads": 16,
+          "variant": "nocount",
+          "wall_seconds": 0.18342777190264314
+        },
+        {
+          "aggregate_cshake128_calls": 0,
+          "aggregate_keccak_f": 0,
+          "calls": 13760,
+          "errors": 0,
+          "label": "nocount_r4",
+          "ok": true,
+          "passes": 20,
+          "per_call_keccak_f_sum": 28160,
+          "threads": 16,
+          "variant": "nocount",
+          "wall_seconds": 0.17174484103452414
+        },
+        {
+          "aggregate_cshake128_calls": 13760,
+          "aggregate_keccak_f": 28160,
+          "calls": 13760,
+          "errors": 0,
+          "label": "enabled_r4",
+          "ok": true,
+          "passes": 20,
+          "per_call_keccak_f_sum": 28160,
+          "threads": 16,
+          "variant": "enabled",
+          "wall_seconds": 0.18181735801044852
+        },
+        {
+          "aggregate_cshake128_calls": 13760,
+          "aggregate_keccak_f": 28160,
+          "calls": 13760,
+          "errors": 0,
+          "label": "enabled_r5",
+          "ok": true,
+          "passes": 20,
+          "per_call_keccak_f_sum": 28160,
+          "threads": 16,
+          "variant": "enabled",
+          "wall_seconds": 0.1796534899622202
+        },
+        {
+          "aggregate_cshake128_calls": 0,
+          "aggregate_keccak_f": 0,
+          "calls": 13760,
+          "errors": 0,
+          "label": "nocount_r5",
+          "ok": true,
+          "passes": 20,
+          "per_call_keccak_f_sum": 28160,
+          "threads": 16,
+          "variant": "nocount",
+          "wall_seconds": 0.20022677700035274
+        }
+      ],
+      "total_calls_all_runs": 137600,
+      "total_errors_all_runs": 0
+    },
+    "concurrency_wrapper_counters": {
+      "aggregate_cshake128_calls_c": 5280,
+      "aggregate_keccak_f_c": 10080,
+      "all_ok": true,
+      "c_aggregate_exact": true,
+      "calls": 5280,
+      "description": "concurrent mldsa44.cshake128 wrapper threads",
+      "expected_keccak_f_sum": 10080,
+      "instrumentation_enabled_c": 1,
+      "mtl_counters_enabled_python": true,
+      "output_errors": 0,
+      "passes": 20,
+      "python_counter_deltas": {
+        "cshake128_calls_c": 5280,
+        "cshake128_calls_c_generic": 1440,
+        "cshake128_calls_c_prefix": 3840,
+        "cshake128_calls_total": 5280,
+        "keccak_f_c_calls": 10080,
+        "keccak_f_calls": 10080
+      },
+      "python_counters_exact": true,
+      "tasks": 22,
+      "threads": 12,
+      "wall_seconds": 0.08617602696176618,
+      "wrapper_mode": "prefix"
+    },
+    "concurrency_wrapper_nocount": {
+      "aggregate_cshake128_calls_c": 5280,
+      "aggregate_keccak_f_c": 10080,
+      "all_ok": true,
+      "c_aggregate_exact": true,
+      "calls": 5280,
+      "description": "concurrent mldsa44.cshake128 wrapper threads",
+      "expected_keccak_f_sum": 10080,
+      "instrumentation_enabled_c": 1,
+      "mtl_counters_enabled_python": false,
+      "output_errors": 0,
+      "passes": 20,
+      "tasks": 22,
+      "threads": 12,
+      "wall_seconds": 0.051283427979797125,
+      "wrapper_mode": "prefix"
+    },
+    "differential": {
+      "categories": {
+        "long_customization": {
+          "cases": 162,
+          "mismatches": 0
+        },
+        "random_1000": {
+          "cases": 1000,
+          "mismatches": 0
+        },
+        "rate_boundaries": {
+          "cases": 96,
+          "mismatches": 0
+        },
+        "standard_vectors": {
+          "cases": 28,
+          "mismatches": 0
+        }
+      },
+      "fixture_vectors": 3,
+      "prefix_direct_cases": 263,
+      "prefix_matrix": {
+        "cases": 140,
+        "mismatches": 0
+      },
+      "total_cshake_calls_compared": 32840,
+      "total_mismatches": 0,
+      "total_primitive_cases": 1286,
+      "zero_mismatches": true,
+      "zones": {
+        "alg19-dedup-256.signed": {
+          "alg19_rrsigs": 520,
+          "mismatches": 0,
+          "proof_roots_compared": 520,
+          "total_cshake_calls": 5138
+        },
+        "alg19-dedup-512.signed": {
+          "alg19_rrsigs": 1032,
+          "mismatches": 0,
+          "proof_roots_compared": 1032,
+          "total_cshake_calls": 11282
+        },
+        "alg19-full-256.signed": {
+          "alg19_rrsigs": 520,
+          "mismatches": 0,
+          "proof_roots_compared": 520,
+          "total_cshake_calls": 5138
+        },
+        "alg19-full-512.signed": {
+          "alg19_rrsigs": 1032,
+          "mismatches": 0,
+          "proof_roots_compared": 1032,
+          "total_cshake_calls": 11282
+        }
+      }
+    },
+    "direct_ctypes_benchmark": {
+      "256": {
+        "total_calls": 10276,
+        "variants": {
+          "c_generic_enabled": {
+            "max_seconds": 0.045857244986109436,
+            "median_seconds": 0.045731756021268666,
+            "min_seconds": 0.04567348805721849,
+            "repeats_seconds": [
+              0.04567348805721849,
+              0.045731756021268666,
+              0.04569727694615722,
+              0.045857244986109436,
+              0.04580154607538134
+            ],
+            "stdev_seconds": 7.599265232399936e-05
+          },
+          "c_generic_nocount": {
+            "max_seconds": 0.04569103696849197,
+            "median_seconds": 0.04556775896344334,
+            "min_seconds": 0.045474200043827295,
+            "repeats_seconds": [
+              0.04547589900903404,
+              0.045474200043827295,
+              0.04556775896344334,
+              0.04559002805035561,
+              0.04569103696849197
+            ],
+            "stdev_seconds": 9.023157654540694e-05
+          },
+          "c_prefix_enabled": {
+            "max_seconds": 0.023806854034774005,
+            "median_seconds": 0.023766394006088376,
+            "min_seconds": 0.02374456392135471,
+            "repeats_seconds": [
+              0.02376383391674608,
+              0.02374456392135471,
+              0.023766394006088376,
+              0.023806854034774005,
+              0.023785014054737985
+            ],
+            "stdev_seconds": 2.3591041267013246e-05
+          },
+          "c_prefix_nocount": {
+            "max_seconds": 0.02394766197539866,
+            "median_seconds": 0.02380990399979055,
+            "min_seconds": 0.02368167496751994,
+            "repeats_seconds": [
+              0.02370615501422435,
+              0.02394766197539866,
+              0.02381484303623438,
+              0.02380990399979055,
+              0.02368167496751994
+            ],
+            "stdev_seconds": 0.0001056100978232186
+          }
+        }
+      },
+      "512": {
+        "total_calls": 22564,
+        "variants": {
+          "c_generic_enabled": {
+            "max_seconds": 0.10029181197751313,
+            "median_seconds": 0.10015520395245403,
+            "min_seconds": 0.10009911505039781,
+            "repeats_seconds": [
+              0.1002699009841308,
+              0.10015520395245403,
+              0.10029181197751313,
+              0.10010256292298436,
+              0.10009911505039781
+            ],
+            "stdev_seconds": 9.174512417259617e-05
+          },
+          "c_generic_nocount": {
+            "max_seconds": 0.10000399604905397,
+            "median_seconds": 0.09983253700193018,
+            "min_seconds": 0.09963918896391988,
+            "repeats_seconds": [
+              0.10000399604905397,
+              0.09968456707429141,
+              0.09983253700193018,
+              0.09963918896391988,
+              0.09995815600268543
+            ],
+            "stdev_seconds": 0.00016129589844005683
+          },
+          "c_prefix_enabled": {
+            "max_seconds": 0.05218287103343755,
+            "median_seconds": 0.05214011901989579,
+            "min_seconds": 0.05207374203018844,
+            "repeats_seconds": [
+              0.052151049952954054,
+              0.05218287103343755,
+              0.0520843310514465,
+              0.05207374203018844,
+              0.05214011901989579
+            ],
+            "stdev_seconds": 4.617213706430466e-05
+          },
+          "c_prefix_nocount": {
+            "max_seconds": 0.05218011001124978,
+            "median_seconds": 0.05203401099424809,
+            "min_seconds": 0.051928291912190616,
+            "repeats_seconds": [
+              0.05195501202251762,
+              0.05203401099424809,
+              0.05218011001124978,
+              0.051928291912190616,
+              0.05206230201292783
+            ],
+            "stdev_seconds": 9.942501290010261e-05
+          }
+        }
+      }
+    },
+    "timed_verify": {
+      "256": {
+        "all_verify_ok": true,
+        "recorded_records": 18,
+        "repeats": 3,
+        "total_records": 24,
+        "variants": {
+          "alg19-dedup-256": {
+            "c_generic": {
+              "counters_identical": true,
+              "cshake128_calls": 5138,
+              "cshake128_calls_c": 5138,
+              "cshake128_calls_c_generic": 5138,
+              "cshake128_calls_c_prefix": 0,
+              "cshake128_seconds": {
+                "max": 0.030966554419137537,
+                "median": 0.030874652904458344,
+                "min": 0.03072719508782029,
+                "n": 3,
+                "stdev": 0.00012074945519313303
+              },
+              "keccak_f_calls": 10294,
+              "meta": {
+                "cshake_c_instrumentation_enabled": 1,
+                "cshake_c_mode": "generic",
+                "cshake_c_path": "<remote-scratch>/cshake-proof-v2/toolkit/libmtlcshake.so",
+                "cshake_c_prefix_setup_keccak_f": 2
+              },
+              "proof_root_calls": 520,
+              "proof_root_seconds": {
+                "max": 0.034492022125050426,
+                "median": 0.034345367923378944,
+                "min": 0.03423410118557513,
+                "n": 3,
+                "stdev": 0.00012936444181022277
+              },
+              "runs": 3,
+              "verify_ok": true,
+              "verify_peak_rss_kib": {
+                "max": 24596,
+                "median": 24464,
+                "min": 24464,
+                "n": 3,
+                "stdev": 76.2102355330306
+              },
+              "verify_wall_seconds": {
+                "max": 0.19783190090674907,
+                "median": 0.19513763790018857,
+                "min": 0.19422542699612677,
+                "n": 3,
+                "stdev": 0.0018751815889849611
+              }
+            },
+            "c_prefix": {
+              "counters_identical": true,
+              "cshake128_calls": 5138,
+              "cshake128_calls_c": 5138,
+              "cshake128_calls_c_generic": 0,
+              "cshake128_calls_c_prefix": 5138,
+              "cshake128_seconds": {
+                "max": 0.020153031684458256,
+                "median": 0.020133661688305438,
+                "min": 0.020092900609597564,
+                "n": 3,
+                "stdev": 3.069312749431004e-05
+              },
+              "keccak_f_calls": 5156,
+              "meta": {
+                "cshake_c_instrumentation_enabled": 1,
+                "cshake_c_mode": "prefix",
+                "cshake_c_path": "<remote-scratch>/cshake-proof-v2/toolkit/libmtlcshake.so",
+                "cshake_c_prefix_setup_keccak_f": 2
+              },
+              "proof_root_calls": 520,
+              "proof_root_seconds": {
+                "max": 0.023614115547388792,
+                "median": 0.02359961497131735,
+                "min": 0.023514354252256453,
+                "n": 3,
+                "stdev": 5.390110222692829e-05
+              },
+              "runs": 3,
+              "verify_ok": true,
+              "verify_peak_rss_kib": {
+                "max": 24464,
+                "median": 24460,
+                "min": 24460,
+                "n": 3,
+                "stdev": 2.309401076758503
+              },
+              "verify_wall_seconds": {
+                "max": 0.18573977705091238,
+                "median": 0.18556536606047302,
+                "min": 0.18386898399330676,
+                "n": 3,
+                "stdev": 0.001033440691394104
+              }
+            },
+            "python": {
+              "counters_identical": true,
+              "cshake128_calls": 5138,
+              "cshake128_calls_c": 0,
+              "cshake128_calls_c_generic": 0,
+              "cshake128_calls_c_prefix": 0,
+              "cshake128_seconds": {
+                "max": 3.943522099405527,
+                "median": 3.9259489049436525,
+                "min": 3.9141774341696873,
+                "n": 3,
+                "stdev": 0.014767611325581633
+              },
+              "keccak_f_calls": 10294,
+              "meta": {},
+              "proof_root_calls": 520,
+              "proof_root_seconds": {
+                "max": 3.9494744719704613,
+                "median": 3.931921441340819,
+                "min": 3.9200533455004916,
+                "n": 3,
+                "stdev": 0.014801820079088885
+              },
+              "runs": 3,
+              "verify_ok": true,
+              "verify_peak_rss_kib": {
+                "max": 24340,
+                "median": 24336,
+                "min": 24212,
+                "n": 3,
+                "stdev": 72.77362159464101
+              },
+              "verify_wall_seconds": {
+                "max": 4.121003706008196,
+                "median": 4.10328397504054,
+                "min": 4.090224853018299,
+                "n": 3,
+                "stdev": 0.015448124616122976
+              }
+            }
+          },
+          "alg19-full-256": {
+            "c_generic": {
+              "counters_identical": true,
+              "cshake128_calls": 5138,
+              "cshake128_calls_c": 5138,
+              "cshake128_calls_c_generic": 5138,
+              "cshake128_calls_c_prefix": 0,
+              "cshake128_seconds": {
+                "max": 0.031147852074354887,
+                "median": 0.031052778474986553,
+                "min": 0.030848887749016285,
+                "n": 3,
+                "stdev": 0.00015274711413460428
+              },
+              "keccak_f_calls": 10294,
+              "meta": {
+                "cshake_c_instrumentation_enabled": 1,
+                "cshake_c_mode": "generic",
+                "cshake_c_path": "<remote-scratch>/cshake-proof-v2/toolkit/libmtlcshake.so",
+                "cshake_c_prefix_setup_keccak_f": 2
+              },
+              "proof_root_calls": 520,
+              "proof_root_seconds": {
+                "max": 0.034752386854961514,
+                "median": 0.03466977714560926,
+                "min": 0.03436101763509214,
+                "n": 3,
+                "stdev": 0.0002062872857914415
+              },
+              "runs": 3,
+              "verify_ok": true,
+              "verify_peak_rss_kib": {
+                "max": 27552,
+                "median": 27552,
+                "min": 27472,
+                "n": 3,
+                "stdev": 46.18802153517006
+              },
+              "verify_wall_seconds": {
+                "max": 0.41260611393954605,
+                "median": 0.4111506079789251,
+                "min": 0.4104339180048555,
+                "n": 3,
+                "stdev": 0.0011068406463911181
+              }
+            },
+            "c_prefix": {
+              "counters_identical": true,
+              "cshake128_calls": 5138,
+              "cshake128_calls_c": 5138,
+              "cshake128_calls_c_generic": 0,
+              "cshake128_calls_c_prefix": 5138,
+              "cshake128_seconds": {
+                "max": 0.020488040638156235,
+                "median": 0.02036009926814586,
+                "min": 0.020274824812076986,
+                "n": 3,
+                "stdev": 0.00010731706567350699
+              },
+              "keccak_f_calls": 5156,
+              "meta": {
+                "cshake_c_instrumentation_enabled": 1,
+                "cshake_c_mode": "prefix",
+                "cshake_c_path": "<remote-scratch>/cshake-proof-v2/toolkit/libmtlcshake.so",
+                "cshake_c_prefix_setup_keccak_f": 2
+              },
+              "proof_root_calls": 520,
+              "proof_root_seconds": {
+                "max": 0.024005897575989366,
+                "median": 0.02387185429688543,
+                "min": 0.023822771152481437,
+                "n": 3,
+                "stdev": 9.479103572624365e-05
+              },
+              "runs": 3,
+              "verify_ok": true,
+              "verify_peak_rss_kib": {
+                "max": 27600,
+                "median": 27600,
+                "min": 27596,
+                "n": 3,
+                "stdev": 2.309401076758503
+              },
+              "verify_wall_seconds": {
+                "max": 0.3993399830069393,
+                "median": 0.39733757299836725,
+                "min": 0.3936189489904791,
+                "n": 3,
+                "stdev": 0.002903102954081088
+              }
+            },
+            "python": {
+              "counters_identical": true,
+              "cshake128_calls": 5138,
+              "cshake128_calls_c": 0,
+              "cshake128_calls_c_generic": 0,
+              "cshake128_calls_c_prefix": 0,
+              "cshake128_seconds": {
+                "max": 3.979582895175554,
+                "median": 3.9632215533638373,
+                "min": 3.919453400769271,
+                "n": 3,
+                "stdev": 0.031088317165178184
+              },
+              "keccak_f_calls": 10294,
+              "meta": {},
+              "proof_root_calls": 520,
+              "proof_root_seconds": {
+                "max": 3.985685596591793,
+                "median": 3.969254580908455,
+                "min": 3.925495269941166,
+                "n": 3,
+                "stdev": 0.03111197785159055
+              },
+              "runs": 3,
+              "verify_ok": true,
+              "verify_peak_rss_kib": {
+                "max": 27600,
+                "median": 27600,
+                "min": 27556,
+                "n": 3,
+                "stdev": 25.403411844343534
+              },
+              "verify_wall_seconds": {
+                "max": 4.374475449905731,
+                "median": 4.358476366032846,
+                "min": 4.308739169035107,
+                "n": 3,
+                "stdev": 0.03428074793200279
+              }
+            }
+          }
+        }
+      },
+      "512": {
+        "all_verify_ok": true,
+        "recorded_records": 18,
+        "repeats": 3,
+        "total_records": 24,
+        "variants": {
+          "alg19-dedup-512": {
+            "c_generic": {
+              "counters_identical": true,
+              "cshake128_calls": 11282,
+              "cshake128_calls_c": 11282,
+              "cshake128_calls_c_generic": 11282,
+              "cshake128_calls_c_prefix": 0,
+              "cshake128_seconds": {
+                "max": 0.06753640982788056,
+                "median": 0.06735724420286715,
+                "min": 0.06713364704046398,
+                "n": 3,
+                "stdev": 0.00020178944271557139
+              },
+              "keccak_f_calls": 22582,
+              "meta": {
+                "cshake_c_instrumentation_enabled": 1,
+                "cshake_c_mode": "generic",
+                "cshake_c_path": "<remote-scratch>/cshake-proof-v2/toolkit/libmtlcshake.so",
+                "cshake_c_prefix_setup_keccak_f": 2
+              },
+              "proof_root_calls": 1032,
+              "proof_root_seconds": {
+                "max": 0.07573813840281218,
+                "median": 0.07515679812058806,
+                "min": 0.07480409904383123,
+                "n": 3,
+                "stdev": 0.0004716606630843642
+              },
+              "runs": 3,
+              "verify_ok": true,
+              "verify_peak_rss_kib": {
+                "max": 25924,
+                "median": 25924,
+                "min": 25924,
+                "n": 3,
+                "stdev": 0.0
+              },
+              "verify_wall_seconds": {
+                "max": 0.3191001720260829,
+                "median": 0.31834854499902576,
+                "min": 0.3177045410266146,
+                "n": 3,
+                "stdev": 0.0006985067633842035
+              }
+            },
+            "c_prefix": {
+              "counters_identical": true,
+              "cshake128_calls": 11282,
+              "cshake128_calls_c": 11282,
+              "cshake128_calls_c_generic": 0,
+              "cshake128_calls_c_prefix": 11282,
+              "cshake128_seconds": {
+                "max": 0.0439511111471802,
+                "median": 0.0438413480296731,
+                "min": 0.04368619655724615,
+                "n": 3,
+                "stdev": 0.00013310375734807713
+              },
+              "keccak_f_calls": 11300,
+              "meta": {
+                "cshake_c_instrumentation_enabled": 1,
+                "cshake_c_mode": "prefix",
+                "cshake_c_path": "<remote-scratch>/cshake-proof-v2/toolkit/libmtlcshake.so",
+                "cshake_c_prefix_setup_keccak_f": 2
+              },
+              "proof_root_calls": 1032,
+              "proof_root_seconds": {
+                "max": 0.051563598797656596,
+                "median": 0.051488721976056695,
+                "min": 0.051322384271770716,
+                "n": 3,
+                "stdev": 0.00012346336688695903
+              },
+              "runs": 3,
+              "verify_ok": true,
+              "verify_peak_rss_kib": {
+                "max": 25924,
+                "median": 25924,
+                "min": 25924,
+                "n": 3,
+                "stdev": 0.0
+              },
+              "verify_wall_seconds": {
+                "max": 0.29542596091050655,
+                "median": 0.2938534369459376,
+                "min": 0.293321427074261,
+                "n": 3,
+                "stdev": 0.0010942980086648692
+              }
+            },
+            "python": {
+              "counters_identical": true,
+              "cshake128_calls": 11282,
+              "cshake128_calls_c": 0,
+              "cshake128_calls_c_generic": 0,
+              "cshake128_calls_c_prefix": 0,
+              "cshake128_seconds": {
+                "max": 8.803857728489675,
+                "median": 8.605221155332401,
+                "min": 8.571569158695638,
+                "n": 3,
+                "stdev": 0.12553015887975846
+              },
+              "keccak_f_calls": 22582,
+              "meta": {},
+              "proof_root_calls": 1032,
+              "proof_root_seconds": {
+                "max": 8.817053543170914,
+                "median": 8.618051230092533,
+                "min": 8.58471027307678,
+                "n": 3,
+                "stdev": 0.1256297040136262
+              },
+              "runs": 3,
+              "verify_ok": true,
+              "verify_peak_rss_kib": {
+                "max": 25928,
+                "median": 25924,
+                "min": 25920,
+                "n": 3,
+                "stdev": 4.0
+              },
+              "verify_wall_seconds": {
+                "max": 9.081083612050861,
+                "median": 8.877717231051065,
+                "min": 8.850106141064316,
+                "n": 3,
+                "stdev": 0.12614201607351855
+              }
+            }
+          },
+          "alg19-full-512": {
+            "c_generic": {
+              "counters_identical": true,
+              "cshake128_calls": 11282,
+              "cshake128_calls_c": 11282,
+              "cshake128_calls_c_generic": 11282,
+              "cshake128_calls_c_prefix": 0,
+              "cshake128_seconds": {
+                "max": 0.0678725364850834,
+                "median": 0.06726478284690529,
+                "min": 0.06710378790739924,
+                "n": 3,
+                "stdev": 0.00040543356031058744
+              },
+              "keccak_f_calls": 22582,
+              "meta": {
+                "cshake_c_instrumentation_enabled": 1,
+                "cshake_c_mode": "generic",
+                "cshake_c_path": "<remote-scratch>/cshake-proof-v2/toolkit/libmtlcshake.so",
+                "cshake_c_prefix_setup_keccak_f": 2
+              },
+              "proof_root_calls": 1032,
+              "proof_root_seconds": {
+                "max": 0.07589303224813193,
+                "median": 0.07510694570373744,
+                "min": 0.07480667252093554,
+                "n": 3,
+                "stdev": 0.000560992200846305
+              },
+              "runs": 3,
+              "verify_ok": true,
+              "verify_peak_rss_kib": {
+                "max": 32048,
+                "median": 31796,
+                "min": 31788,
+                "n": 3,
+                "stdev": 147.8557855930343
+              },
+              "verify_wall_seconds": {
+                "max": 0.7432327819988132,
+                "median": 0.7321214810945094,
+                "min": 0.7319651390425861,
+                "n": 3,
+                "stdev": 0.006460717560924059
+              }
+            },
+            "c_prefix": {
+              "counters_identical": true,
+              "cshake128_calls": 11282,
+              "cshake128_calls_c": 11282,
+              "cshake128_calls_c_generic": 0,
+              "cshake128_calls_c_prefix": 11282,
+              "cshake128_seconds": {
+                "max": 0.04431948473211378,
+                "median": 0.04407214536331594,
+                "min": 0.04381251090671867,
+                "n": 3,
+                "stdev": 0.00025351175976852993
+              },
+              "keccak_f_calls": 11300,
+              "meta": {
+                "cshake_c_instrumentation_enabled": 1,
+                "cshake_c_mode": "prefix",
+                "cshake_c_path": "<remote-scratch>/cshake-proof-v2/toolkit/libmtlcshake.so",
+                "cshake_c_prefix_setup_keccak_f": 2
+              },
+              "proof_root_calls": 1032,
+              "proof_root_seconds": {
+                "max": 0.0520652795676142,
+                "median": 0.0518335432279855,
+                "min": 0.051417755777947605,
+                "n": 3,
+                "stdev": 0.0003280924648372034
+              },
+              "runs": 3,
+              "verify_ok": true,
+              "verify_peak_rss_kib": {
+                "max": 32048,
+                "median": 31920,
+                "min": 31920,
+                "n": 3,
+                "stdev": 73.9008344562721
+              },
+              "verify_wall_seconds": {
+                "max": 0.7386269010603428,
+                "median": 0.7220375690376386,
+                "min": 0.7184663920197636,
+                "n": 3,
+                "stdev": 0.010757984376172215
+              }
+            },
+            "python": {
+              "counters_identical": true,
+              "cshake128_calls": 11282,
+              "cshake128_calls_c": 0,
+              "cshake128_calls_c_generic": 0,
+              "cshake128_calls_c_prefix": 0,
+              "cshake128_seconds": {
+                "max": 8.715540886158124,
+                "median": 8.688309780671261,
+                "min": 8.547579442267306,
+                "n": 3,
+                "stdev": 0.09014581510643055
+              },
+              "keccak_f_calls": 22582,
+              "meta": {},
+              "proof_root_calls": 1032,
+              "proof_root_seconds": {
+                "max": 8.72903730487451,
+                "median": 8.701593086123466,
+                "min": 8.560741102555767,
+                "n": 3,
+                "stdev": 0.09029219063012585
+              },
+              "runs": 3,
+              "verify_ok": true,
+              "verify_peak_rss_kib": {
+                "max": 32052,
+                "median": 31916,
+                "min": 31916,
+                "n": 3,
+                "stdev": 78.5196366097891
+              },
+              "verify_wall_seconds": {
+                "max": 9.423574467073195,
+                "median": 9.395598582108505,
+                "min": 9.254578178981319,
+                "n": 3,
+                "stdev": 0.09058067272376948
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "generated_utc": "2026-12-20T14:57:00Z",
+  "host": {
+    "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr wbnoinvd arat npt nrip_save umip pku ospke rdpid fsrm",
+    "cpu_model": "AMD EPYC-Milan Processor",
+    "cpu_vendor": "AuthenticAMD",
+    "date_utc": "2026-12-20T14:56:30Z",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+    "host_alias": "onesies",
+    "host_scratch": "<remote-scratch>",
+    "hostname": "onesies",
+    "hypervisor": "KVM guest, 2 vCPU, 3.7 GiB RAM, 48G disk (40G avail)",
+    "kernel": "Linux 6.8.0-155-generic x86_64 GNU/Linux",
+    "loadavg": "1.12 0.74 0.35 1/269 1319269",
+    "loadavg_idle_start": "0.01, 0.02, 0.00 (14:47Z, before tests)",
+    "nproc": "2",
+    "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "openssl_ml_dsa_algorithms": [
+      "{ 2.16.840.1.101.3.4.3.17, id-ml-dsa-44, ML-DSA-44, MLDSA44 }",
+      "{ 2.16.840.1.101.3.4.3.18, id-ml-dsa-65, ML-DSA-65, MLDSA65 }",
+      "{ 2.16.840.1.101.3.4.3.19, id-ml-dsa-87, ML-DSA-87, MLDSA87 }"
+    ],
+    "openssl_path": "/usr/local/bin/openssl",
+    "os": "Ubuntu 24.04.5 LTS",
+    "python": "Python 3.12.3",
+    "python_note": "Python ssl reports OpenSSL 3.0.13; toolkit ML-DSA/Mint calls use the /usr/local/bin/openssl CLI, which reports OpenSSL 3.5.10 and exposes ML-DSA-44/65/87.",
+    "python_path": "/usr/bin/python3",
+    "python_ssl": "OpenSSL 3.0.13 30 Jan 2024"
+  },
+  "measure_mtl": {
+    "all_ok": true,
+    "counts": [
+      16,
+      64,
+      256
+    ],
+    "generated_utc": "2026-12-20T14:56:22Z",
+    "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "raw_json": "measure/measure.json",
+    "raw_markdown": "measure/measure.md",
+    "repeats": 3,
+    "rows": [
+      {
+        "algorithm": 18,
+        "condensed_rrsig_count": 0,
+        "full_rrsig_count": 40,
+        "input_rrsets": 16,
+        "ml_dsa_sign_calls_actual_median": 40,
+        "ml_dsa_verify_calls_actual_median": 40,
+        "mldsa_verify_seconds_median": 0.3558741067536175,
+        "rrsig_count": 40,
+        "runs": 3,
+        "sign_median_s": 0.2855,
+        "sign_ok": true,
+        "signed_zone_bytes": 139221,
+        "total_rrsig_payload_bytes": 96800,
+        "unique_signed_ladders": 0,
+        "variant": "alg18",
+        "verify_median_s": 0.4362,
+        "verify_ok": true,
+        "verify_peak_rss_kib_median": 23296,
+        "zonemd_median_s": 0.1028,
+        "zonemd_ok": true
+      },
+      {
+        "algorithm": 19,
+        "condensed_rrsig_count": 0,
+        "cshake128_calls_actual_median": 210,
+        "cshake128_seconds_median": 0.16748957592062652,
+        "full_rrsig_count": 40,
+        "input_rrsets": 16,
+        "keccak_f_calls_actual_median": 438,
+        "ladder_cache_hits_actual_median": 77,
+        "ladder_cache_misses_actual_median": 3,
+        "ml_dsa_sign_calls_actual_median": 3,
+        "ml_dsa_verify_calls_actual_median": 3,
+        "mldsa_verify_seconds_median": 0.028373928857035935,
+        "proof_root_seconds_median": 0.16776306531392038,
+        "rrsig_count": 40,
+        "runs": 3,
+        "sign_median_s": 0.1512,
+        "sign_ok": true,
+        "signed_zone_bytes": 153933,
+        "total_rrsig_payload_bytes": 107872,
+        "unique_signed_ladders": 3,
+        "variant": "alg19-full",
+        "verify_median_s": 0.2762,
+        "verify_ok": true,
+        "verify_peak_rss_kib_median": 23168,
+        "zonemd_median_s": 0.1099,
+        "zonemd_ok": true
+      },
+      {
+        "algorithm": 19,
+        "condensed_rrsig_count": 37,
+        "cshake128_calls_actual_median": 210,
+        "cshake128_seconds_median": 0.167031385935843,
+        "full_rrsig_count": 3,
+        "input_rrsets": 16,
+        "keccak_f_calls_actual_median": 438,
+        "ladder_cache_hits_actual_median": 3,
+        "ladder_cache_misses_actual_median": 3,
+        "ml_dsa_sign_calls_actual_median": 3,
+        "ml_dsa_verify_calls_actual_median": 3,
+        "mldsa_verify_seconds_median": 0.027173442067578435,
+        "proof_root_seconds_median": 0.16729901602957398,
+        "rrsig_count": 40,
+        "runs": 3,
+        "sign_median_s": 0.1497,
+        "sign_ok": true,
+        "signed_zone_bytes": 27837,
+        "total_rrsig_payload_bytes": 13300,
+        "unique_signed_ladders": 3,
+        "variant": "alg19-dedup",
+        "verify_median_s": 0.2588,
+        "verify_ok": true,
+        "verify_peak_rss_kib_median": 22912,
+        "zonemd_median_s": 0.0496,
+        "zonemd_ok": true
+      },
+      {
+        "algorithm": 18,
+        "condensed_rrsig_count": 0,
+        "full_rrsig_count": 136,
+        "input_rrsets": 64,
+        "ml_dsa_sign_calls_actual_median": 136,
+        "ml_dsa_verify_calls_actual_median": 136,
+        "mldsa_verify_seconds_median": 1.1963836712529883,
+        "rrsig_count": 136,
+        "runs": 3,
+        "sign_median_s": 0.8154,
+        "sign_ok": true,
+        "signed_zone_bytes": 464325,
+        "total_rrsig_payload_bytes": 329120,
+        "unique_signed_ladders": 0,
+        "variant": "alg18",
+        "verify_median_s": 1.3265,
+        "verify_ok": true,
+        "verify_peak_rss_kib_median": 23928,
+        "zonemd_median_s": 0.2604,
+        "zonemd_ok": true
+      },
+      {
+        "algorithm": 19,
+        "condensed_rrsig_count": 0,
+        "cshake128_calls_actual_median": 1042,
+        "cshake128_seconds_median": 0.823978416621685,
+        "full_rrsig_count": 136,
+        "input_rrsets": 64,
+        "keccak_f_calls_actual_median": 2102,
+        "ladder_cache_hits_actual_median": 269,
+        "ladder_cache_misses_actual_median": 3,
+        "ml_dsa_sign_calls_actual_median": 3,
+        "ml_dsa_verify_calls_actual_median": 3,
+        "mldsa_verify_seconds_median": 0.027633587014861405,
+        "proof_root_seconds_median": 0.82521968241781,
+        "rrsig_count": 136,
+        "runs": 3,
+        "sign_median_s": 0.3169,
+        "sign_ok": true,
+        "signed_zone_bytes": 521917,
+        "total_rrsig_payload_bytes": 372320,
+        "unique_signed_ladders": 3,
+        "variant": "alg19-full",
+        "verify_median_s": 0.9916,
+        "verify_ok": true,
+        "verify_peak_rss_kib_median": 24108,
+        "zonemd_median_s": 0.2894,
+        "zonemd_ok": true
+      },
+      {
+        "algorithm": 19,
+        "condensed_rrsig_count": 133,
+        "cshake128_calls_actual_median": 1042,
+        "cshake128_seconds_median": 0.7936623401474208,
+        "full_rrsig_count": 3,
+        "input_rrsets": 64,
+        "keccak_f_calls_actual_median": 2102,
+        "ladder_cache_hits_actual_median": 3,
+        "ladder_cache_misses_actual_median": 3,
+        "ml_dsa_sign_calls_actual_median": 3,
+        "ml_dsa_verify_calls_actual_median": 3,
+        "mldsa_verify_seconds_median": 0.02808239299338311,
+        "proof_root_seconds_median": 0.7948018281022087,
+        "rrsig_count": 136,
+        "runs": 3,
+        "sign_median_s": 0.3115,
+        "sign_ok": true,
+        "signed_zone_bytes": 68653,
+        "total_rrsig_payload_bytes": 32372,
+        "unique_signed_ladders": 3,
+        "variant": "alg19-dedup",
+        "verify_median_s": 0.9028,
+        "verify_ok": true,
+        "verify_peak_rss_kib_median": 23168,
+        "zonemd_median_s": 0.0739,
+        "zonemd_ok": true
+      },
+      {
+        "algorithm": 18,
+        "condensed_rrsig_count": 0,
+        "full_rrsig_count": 520,
+        "input_rrsets": 256,
+        "ml_dsa_sign_calls_actual_median": 520,
+        "ml_dsa_verify_calls_actual_median": 520,
+        "mldsa_verify_seconds_median": 4.547162857139483,
+        "rrsig_count": 520,
+        "runs": 3,
+        "sign_median_s": 2.9328,
+        "sign_ok": true,
+        "signed_zone_bytes": 1764894,
+        "total_rrsig_payload_bytes": 1258400,
+        "unique_signed_ladders": 0,
+        "variant": "alg18",
+        "verify_median_s": 4.8874,
+        "verify_ok": true,
+        "verify_peak_rss_kib_median": 27036,
+        "zonemd_median_s": 0.903,
+        "zonemd_ok": true
+      },
+      {
+        "algorithm": 19,
+        "condensed_rrsig_count": 0,
+        "cshake128_calls_actual_median": 5138,
+        "cshake128_seconds_median": 3.903376129223034,
+        "full_rrsig_count": 520,
+        "input_rrsets": 256,
+        "keccak_f_calls_actual_median": 10294,
+        "ladder_cache_hits_actual_median": 1037,
+        "ladder_cache_misses_actual_median": 3,
+        "ml_dsa_sign_calls_actual_median": 3,
+        "ml_dsa_verify_calls_actual_median": 3,
+        "mldsa_verify_seconds_median": 0.027977304998785257,
+        "proof_root_seconds_median": 3.9094772306270897,
+        "rrsig_count": 520,
+        "runs": 3,
+        "sign_median_s": 0.9563,
+        "sign_ok": true,
+        "signed_zone_bytes": 2010902,
+        "total_rrsig_payload_bytes": 1442400,
+        "unique_signed_ladders": 3,
+        "variant": "alg19-full",
+        "verify_median_s": 4.3024,
+        "verify_ok": true,
+        "verify_peak_rss_kib_median": 27356,
+        "zonemd_median_s": 1.0091,
+        "zonemd_ok": true
+      },
+      {
+        "algorithm": 19,
+        "condensed_rrsig_count": 517,
+        "cshake128_calls_actual_median": 5138,
+        "cshake128_seconds_median": 3.906019050278701,
+        "full_rrsig_count": 3,
+        "input_rrsets": 256,
+        "keccak_f_calls_actual_median": 10294,
+        "ladder_cache_hits_actual_median": 3,
+        "ladder_cache_misses_actual_median": 3,
+        "ml_dsa_sign_calls_actual_median": 3,
+        "ml_dsa_verify_calls_actual_median": 3,
+        "mldsa_verify_seconds_median": 0.02713435306213796,
+        "proof_root_seconds_median": 3.9118445840431377,
+        "rrsig_count": 520,
+        "runs": 3,
+        "sign_median_s": 0.9505,
+        "sign_ok": true,
+        "signed_zone_bytes": 248966,
+        "total_rrsig_payload_bytes": 120948,
+        "unique_signed_ladders": 3,
+        "variant": "alg19-dedup",
+        "verify_median_s": 4.087,
+        "verify_ok": true,
+        "verify_peak_rss_kib_median": 24168,
+        "zonemd_median_s": 0.1754,
+        "zonemd_ok": true
+      }
+    ],
+    "seed": 20261220,
+    "warmup": 1
+  },
+  "regression": {
+    "all_returncode_zero": true,
+    "suites": [
+      {
+        "checks": 126,
+        "command": "python3 tests/test-assay.py --work-dir <remote-scratch>/work/assay",
+        "log": "regression/test-assay.log",
+        "name": "test-assay",
+        "result_line": "PASS 126 checks",
+        "returncode": 0,
+        "wall_seconds": 18.611
+      },
+      {
+        "checks": 111,
+        "command": "python3 tests/test-generic-canonical.py --work-dir <remote-scratch>/work/generic-canonical",
+        "log": "regression/test-generic-canonical.log",
+        "name": "test-generic-canonical",
+        "result_line": "PASS 111 checks",
+        "returncode": 0,
+        "wall_seconds": 0.592
+      },
+      {
+        "checks": 79,
+        "command": "python3 tests/test-mldsa44.py --work-dir <remote-scratch>/work/mldsa44",
+        "log": "regression/test-mldsa44.log",
+        "name": "test-mldsa44",
+        "result_line": "PASS 79 checks",
+        "returncode": 0,
+        "wall_seconds": 3.193
+      },
+      {
+        "checks": 23,
+        "command": "python3 tests/test-mtl-counters.py --work-dir <remote-scratch>/work/mtl-counters",
+        "log": "regression/test-mtl-counters.log",
+        "name": "test-mtl-counters",
+        "result_line": "PASS 23 checks",
+        "returncode": 0,
+        "wall_seconds": 3.768
+      },
+      {
+        "checks": 83,
+        "command": "python3 tests/test-new-records.py --work-dir <remote-scratch>/work/new-records",
+        "log": "regression/test-new-records.log",
+        "name": "test-new-records",
+        "result_line": "PASS 83 checks",
+        "returncode": 0,
+        "wall_seconds": 5.809
+      },
+      {
+        "checks": 28,
+        "command": "python3 tests/test-service-auth.py --work-dir <remote-scratch>/work/service-auth",
+        "log": "regression/test-service-auth.log",
+        "name": "test-service-auth",
+        "result_line": "PASS 28 checks",
+        "returncode": 0,
+        "wall_seconds": 2.224
+      },
+      {
+        "checks": 37,
+        "command": "python3 tools/verify-vectors.py fixtures/vectors/alg10-vectors.json --work-dir <remote-scratch>/work/vectors/alg10-vectors",
+        "log": "regression/vectors-alg10-vectors.log",
+        "name": "vectors-alg10-vectors",
+        "result_line": "PASS 37 checks: fixtures/vectors/alg10-vectors.json",
+        "returncode": 0,
+        "wall_seconds": 0.115
+      },
+      {
+        "checks": 35,
+        "command": "python3 tools/verify-vectors.py fixtures/vectors/alg13-vectors.json --work-dir <remote-scratch>/work/vectors/alg13-vectors",
+        "log": "regression/vectors-alg13-vectors.log",
+        "name": "vectors-alg13-vectors",
+        "result_line": "PASS 35 checks: fixtures/vectors/alg13-vectors.json",
+        "returncode": 0,
+        "wall_seconds": 0.116
+      },
+      {
+        "checks": 35,
+        "command": "python3 tools/verify-vectors.py fixtures/vectors/alg14-vectors.json --work-dir <remote-scratch>/work/vectors/alg14-vectors",
+        "log": "regression/vectors-alg14-vectors.log",
+        "name": "vectors-alg14-vectors",
+        "result_line": "PASS 35 checks: fixtures/vectors/alg14-vectors.json",
+        "returncode": 0,
+        "wall_seconds": 0.125
+      },
+      {
+        "checks": 38,
+        "command": "python3 tools/verify-vectors.py fixtures/vectors/alg15-vectors.json --work-dir <remote-scratch>/work/vectors/alg15-vectors",
+        "log": "regression/vectors-alg15-vectors.log",
+        "name": "vectors-alg15-vectors",
+        "result_line": "PASS 38 checks: fixtures/vectors/alg15-vectors.json",
+        "returncode": 0,
+        "wall_seconds": 0.116
+      },
+      {
+        "checks": 38,
+        "command": "python3 tools/verify-vectors.py fixtures/vectors/alg16-vectors.json --work-dir <remote-scratch>/work/vectors/alg16-vectors",
+        "log": "regression/vectors-alg16-vectors.log",
+        "name": "vectors-alg16-vectors",
+        "result_line": "PASS 38 checks: fixtures/vectors/alg16-vectors.json",
+        "returncode": 0,
+        "wall_seconds": 0.108
+      },
+      {
+        "checks": 78,
+        "command": "python3 tools/verify-vectors.py fixtures/vectors/alg17-vectors.json --work-dir <remote-scratch>/work/vectors/alg17-vectors",
+        "log": "regression/vectors-alg17-vectors.log",
+        "name": "vectors-alg17-vectors",
+        "result_line": "PASS 78 checks: fixtures/vectors/alg17-vectors.json",
+        "returncode": 0,
+        "wall_seconds": 0.196
+      },
+      {
+        "checks": 87,
+        "command": "python3 tools/verify-vectors.py fixtures/vectors/alg19-draft07-vectors.json --work-dir <remote-scratch>/work/vectors/alg19-draft07-vectors",
+        "log": "regression/vectors-alg19-draft07-vectors.log",
+        "name": "vectors-alg19-draft07-vectors",
+        "result_line": "PASS 87 checks: fixtures/vectors/alg19-draft07-vectors.json",
+        "returncode": 0,
+        "wall_seconds": 0.196
+      },
+      {
+        "checks": 87,
+        "command": "python3 tools/verify-vectors.py fixtures/vectors/alg19-vectors.json --work-dir <remote-scratch>/work/vectors/alg19-vectors",
+        "log": "regression/vectors-alg19-vectors.log",
+        "name": "vectors-alg19-vectors",
+        "result_line": "PASS 87 checks: fixtures/vectors/alg19-vectors.json",
+        "returncode": 0,
+        "wall_seconds": 0.194
+      },
+      {
+        "checks": 67,
+        "command": "python3 tools/verify-vectors.py fixtures/vectors/alg23-vectors.json --work-dir <remote-scratch>/work/vectors/alg23-vectors",
+        "log": "regression/vectors-alg23-vectors.log",
+        "name": "vectors-alg23-vectors",
+        "result_line": "PASS 67 checks: fixtures/vectors/alg23-vectors.json",
+        "returncode": 0,
+        "wall_seconds": 0.128
+      },
+      {
+        "checks": 34,
+        "command": "python3 tools/verify-vectors.py fixtures/vectors/alg7-vectors.json --work-dir <remote-scratch>/work/vectors/alg7-vectors",
+        "log": "regression/vectors-alg7-vectors.log",
+        "name": "vectors-alg7-vectors",
+        "result_line": "PASS 34 checks: fixtures/vectors/alg7-vectors.json",
+        "returncode": 0,
+        "wall_seconds": 0.115
+      },
+      {
+        "checks": 39,
+        "command": "python3 tools/verify-vectors.py fixtures/vectors/alg8-vectors.json --work-dir <remote-scratch>/work/vectors/alg8-vectors",
+        "log": "regression/vectors-alg8-vectors.log",
+        "name": "vectors-alg8-vectors",
+        "result_line": "PASS 39 checks: fixtures/vectors/alg8-vectors.json",
+        "returncode": 0,
+        "wall_seconds": 0.116
+      }
+    ],
+    "total_checks": 1025,
+    "total_suites": 17
+  },
+  "resources_and_limits": [
+    "Target host is a 2 vCPU KVM guest exposing CPU model \"AMD EPYC-Milan Processor\" via guest CPUID; not a bare-metal EPYC-Milan measurement.",
+    "Shared cloud host; co-tenant CPU contention and host steal were not measured. Idle load average before work was 0.01-0.04; load rose during sequential single-process runs and the 1-minute load average reached about 1.1 at the end.",
+    "Onesies is a lab Namingo/BIND host running normal services (redis, fail2ban, systemd, sshd); no services, zones, packages, or system configuration were changed.",
+    "Only <remote-scratch> was written; no cleanup outside that directory and no package installs or restarts.",
+    "One test/benchmark process at a time; Python/OpenSSL versions are the host versions (Python 3.12.3, /usr/local/bin/openssl 3.5.10).",
+    "measure-mtl.py and timing_proof_v2.py include Python and OpenSSL process startup in wall times; these are local toolkit measurements, not DNS traffic measurements.",
+    "cSHAKE timing uses 1 warm-up + 3 recorded repeats per variant/mode for 256 and 512 RRsets; no five-sweep repetition.",
+    "Direct ctypes benchmark uses 1 warm-up + 5 alternating repeats per variant; counters/invariants were verified in the same runs.",
+    "cSHAKE v2 diagnostic is a local diagnostic copy; not an upstream toolkit change. Differential and timing records are in cshake/raw and cshake/logs.",
+    "The exact regression suites run are listed in the table above and in regression/; optional external-tool checks such as BIND, ldns, gmssl and live DNS were not run."
+  ],
+  "title": "Offline testing and measurements on Onesies (AMD EPYC-Milan)"
+}

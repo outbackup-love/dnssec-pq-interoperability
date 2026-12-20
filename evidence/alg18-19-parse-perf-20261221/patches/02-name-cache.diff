@@ -1,0 +1,82 @@
+--- a/Assay	2026-12-21 00:54:54.574508901 +1000
++++ b/Assay	2026-12-21 00:54:58.053883597 +1000
+@@ -192,14 +192,40 @@
+ 
+ 
+ # ---------- zone parsing ----------
++_WIRE_NAME_CACHE = {}
++_CANONICAL_NAME_CACHE = {}
++_TYPE_CODE_CACHE = {}
++_LABEL_COUNT_CACHE = {}
++_OWNER_KEY_CACHE = {}
++
++
+ def wire_name(name):
+-    return _rdata.wire_name(name)
++    cached = _WIRE_NAME_CACHE.get(name)
++    if cached is not None:
++        return cached
++    value = _rdata.wire_name(name)
++    _WIRE_NAME_CACHE[name] = value
++    return value
++
++
++def _canonical_name(name):
++    cached = _CANONICAL_NAME_CACHE.get(name)
++    if cached is not None:
++        return cached
++    value = _rdata.canonical_name(name)
++    _CANONICAL_NAME_CACHE[name] = value
++    return value
+ 
+ 
+ TYPE_CODES = dict(_rdata.TYPE_CODES)
+ 
+ def type_code(t):
+-    return _rdata.type_code_from_name(t)
++    cached = _TYPE_CODE_CACHE.get(t)
++    if cached is not None:
++        return cached
++    value = _rdata.type_code_from_name(t)
++    _TYPE_CODE_CACHE[t] = value
++    return value
+ 
+ 
+ class ZoneFormatError(Exception):
+@@ -255,7 +281,7 @@
+         owner = p[0]
+         if not _rdata.is_absolute_name(owner):
+             fail(lineno, f'owner {owner!r} is not an absolute name')
+-        owner = _rdata.canonical_name(owner)
++        owner = _canonical_name(owner)
+         if not p[1].isdigit():
+             fail(lineno, f'TTL {p[1]!r} is not an integer')
+         ttl = int(p[1])
+@@ -710,7 +736,12 @@
+ 
+ 
+ def owner_label_count(owner):
+-    return _rdata.name_labels_count(owner)
++    cached = _LABEL_COUNT_CACHE.get(owner)
++    if cached is not None:
++        return cached
++    value = _rdata.name_labels_count(owner)
++    _LABEL_COUNT_CACHE[owner] = value
++    return value
+ 
+ 
+ def dnskey_key_tag(rdata):
+@@ -1069,7 +1100,12 @@
+ auth_ok = bool(ds_requested and ds_ok and ds_auth_keyids
+                and ds_signers_ok and dnskey_signers_ok)
+ def _denial_key(name):
+-    return _rdata.canonical_owner_key(name)
++    cached = _OWNER_KEY_CACHE.get(name)
++    if cached is not None:
++        return cached
++    value = _rdata.canonical_owner_key(name)
++    _OWNER_KEY_CACHE[name] = value
++    return value
+ 
+ 
+ def _nsec3_hash(name, salt, iterations):

@@ -1,0 +1,45 @@
+{
+  "counters": {
+    "assay_parse_zone_calls": 1,
+    "cshake128_calls_c": 5138,
+    "cshake128_calls_c_prefix": 5138,
+    "cshake128_calls_total": 5138,
+    "keccak_f_c_calls": 5156,
+    "keccak_f_calls": 5156,
+    "ladder_cache_entries_retained": 3,
+    "ladder_cache_hits": 1037,
+    "ladder_cache_lookups": 1040,
+    "ladder_cache_misses": 3,
+    "ladder_cache_store_calls": 3,
+    "mldsa_pkey_convert_calls": 3,
+    "mldsa_pkeyutl_verify_calls": 3,
+    "mldsa_verify_calls": 3,
+    "mtl_preverify_calls": 520,
+    "mtl_verify_calls": 520,
+    "parse_signature_calls": 1040,
+    "parse_signature_full_calls": 1040,
+    "parse_signed_ladder_calls": 1040,
+    "proof_root_calls": 520,
+    "rrsig_full_verifications": 520,
+    "signed_message_calls": 520
+  },
+  "meta": {
+    "cshake_c_instrumentation_enabled": 1,
+    "cshake_c_mode": "prefix",
+    "cshake_c_path": "<remote-scratch>/cshake-proof-v2/toolkit/libmtlcshake.so",
+    "cshake_c_prefix_setup_keccak_f": 2
+  },
+  "pid": 1309523,
+  "process": "Assay",
+  "timers_seconds": {
+    "assay_parse_zone_seconds": 0.2533318670466542,
+    "cshake128_seconds": 0.020488040638156235,
+    "mldsa_pkey_convert_seconds": 0.013678988092578948,
+    "mldsa_pkeyutl_verify_seconds": 0.012620901921764016,
+    "mldsa_verify_seconds": 0.027484426042065024,
+    "mtl_verify_seconds": 0.028594713425263762,
+    "parse_signed_ladder_seconds": 0.004032016498968005,
+    "proof_root_seconds": 0.024005897575989366,
+    "signed_message_seconds": 0.014079692075029016
+  }
+}

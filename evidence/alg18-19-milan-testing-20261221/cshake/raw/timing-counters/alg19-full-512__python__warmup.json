@@ -1,0 +1,38 @@
+{
+  "counters": {
+    "assay_parse_zone_calls": 1,
+    "cshake128_calls_keccak_pure": 11282,
+    "cshake128_calls_total": 11282,
+    "keccak_f_calls": 22582,
+    "ladder_cache_entries_retained": 3,
+    "ladder_cache_hits": 2061,
+    "ladder_cache_lookups": 2064,
+    "ladder_cache_misses": 3,
+    "ladder_cache_store_calls": 3,
+    "mldsa_pkey_convert_calls": 3,
+    "mldsa_pkeyutl_verify_calls": 3,
+    "mldsa_verify_calls": 3,
+    "mtl_preverify_calls": 1032,
+    "mtl_verify_calls": 1032,
+    "parse_signature_calls": 2064,
+    "parse_signature_full_calls": 2064,
+    "parse_signed_ladder_calls": 2064,
+    "proof_root_calls": 1032,
+    "rrsig_full_verifications": 1032,
+    "signed_message_calls": 1032
+  },
+  "meta": {},
+  "pid": 1309763,
+  "process": "Assay",
+  "timers_seconds": {
+    "assay_parse_zone_seconds": 0.5104240310611203,
+    "cshake128_seconds": 8.579241699771956,
+    "mldsa_pkey_convert_seconds": 0.014373582904227078,
+    "mldsa_pkeyutl_verify_seconds": 0.013082406017929316,
+    "mldsa_verify_seconds": 0.028649985906668007,
+    "mtl_verify_seconds": 8.607248488115147,
+    "parse_signed_ladder_seconds": 0.010257759946398437,
+    "proof_root_seconds": 8.592169219511561,
+    "signed_message_seconds": 0.034223739872686565
+  }
+}

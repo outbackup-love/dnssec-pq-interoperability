@@ -1,0 +1,1 @@
+rc=0 wall_s=18.611 cmd=python3 tests/test-assay.py --work-dir <remote-scratch>/work/assay

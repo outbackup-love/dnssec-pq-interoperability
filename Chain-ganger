@@ -45,6 +45,9 @@ _pq_spec.loader.exec_module(_pq)
 _ds_spec = importlib.util.spec_from_loader('dsdigest', importlib.machinery.SourceFileLoader('dsdigest', os.path.join(HERE, 'dsdigest.py')))
 _ds = importlib.util.module_from_spec(_ds_spec)
 _ds_spec.loader.exec_module(_ds)
+_zc_spec = importlib.util.spec_from_loader('zone_codecs', importlib.machinery.SourceFileLoader('zone_codecs', os.path.join(HERE, 'Zone-Codecs')))
+_zc = importlib.util.module_from_spec(_zc_spec)
+_zc_spec.loader.exec_module(_zc)
 
 ap = argparse.ArgumentParser(description='Independent DNSSEC chain verifier')
 ap.add_argument('zone', nargs='?', default=os.path.join(
@@ -60,9 +63,17 @@ ap.add_argument('--at-time', default=None,
 ap.add_argument('--mtl-draft', choices=('05', '07'), default='05',
                 help='algorithm 19 MTL draft framing: 05 (default, leading 0x01 MTL-Type octet) '
                      'or 07 (no type octet; condensed signature starts with Flags)')
+ap.add_argument('--hash-backend', choices=('python', 'native', 'auto'), default='python',
+                help='cSHAKE128 backend for algorithms 18/19: python reference (default), '
+                     'native libmtlcshake.so, or auto (native when built, else python)')
 ap.add_argument('--json', action='store_true',
                 help='append a JSON result object as the final stdout line')
 args = ap.parse_args()
+try:
+    _pq.configure_hash_backend(args.hash_backend)
+except Exception as exc:
+    print(f"FAIL: {exc}")
+    sys.exit(1)
 ZONE = args.zone
 ROOT_ANCHOR = args.root_anchor
 VERIFY = os.path.join(HERE, "Assay")
@@ -88,12 +99,7 @@ EDDSA_VERIFY = {15: 32, 16: 57}
 
 
 def wire_name(name):
-    name = name.rstrip(".").lower()
-    out = b""
-    if name:
-        for label in name.split("."):
-            out += bytes([len(label)]) + label.encode()
-    return out + b"\x00"
+    return _zc.wire_name(name)
 
 
 def der_len(n):
@@ -676,7 +682,8 @@ def main():
             cmd = [sys.executable, VERIFY, ZONE,
                    '--require-dnskey-signers-any', signer_arg,
                    '--require-algorithms', req_algs,
-                   '--mtl-draft', args.mtl_draft, '--json']
+                   '--mtl-draft', args.mtl_draft,
+                   '--hash-backend', args.hash_backend, '--json']
             if args.at_time:
                 cmd += ['--at-time', args.at_time]
             p = subprocess.run(cmd, capture_output=True, text=True,

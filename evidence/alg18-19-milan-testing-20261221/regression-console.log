@@ -1,0 +1,109 @@
+== host facts ==
+2026-12-20T14:49:37Z
+onesies
+Linux 6.8.0-155-generic x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+VERSION_ID="24.04"
+Python 3.12.3
+/usr/bin/python3
+OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)
+/usr/local/bin/openssl
+python ssl: OpenSSL 3.0.13 30 Jan 2024
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+2
+ 14:49:37 up 7 days, 13:15,  1 user,  load average: 0.04, 0.04, 0.01
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        48G  7.7G   40G  17% /
+/dev/sda1        48G  7.7G   40G  17% /
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       958Mi       981Mi        67Mi       2.2Gi       2.8Gi
+Swap:             0B          0B          0B
+== end host facts ==
+=== RUN test-generic-canonical: python3 tests/test-generic-canonical.py --work-dir <remote-scratch>/work/generic-canonical
+test-generic-canonical rc=0 wall_s=0.592
+PASS 111 checks
+---
+=== RUN test-assay: python3 tests/test-assay.py --work-dir <remote-scratch>/work/assay
+test-assay rc=0 wall_s=18.611
+PASS 126 checks
+---
+=== RUN test-mldsa44: python3 tests/test-mldsa44.py --work-dir <remote-scratch>/work/mldsa44
+test-mldsa44 rc=0 wall_s=3.193
+PASS 79 checks
+---
+=== RUN test-new-records: python3 tests/test-new-records.py --work-dir <remote-scratch>/work/new-records
+test-new-records rc=0 wall_s=5.809
+PASS 83 checks
+---
+=== RUN test-service-auth: python3 tests/test-service-auth.py --work-dir <remote-scratch>/work/service-auth
+test-service-auth rc=0 wall_s=2.224
+PASS 28 checks
+---
+=== RUN test-mtl-counters: python3 tests/test-mtl-counters.py --work-dir <remote-scratch>/work/mtl-counters
+test-mtl-counters rc=0 wall_s=3.768
+PASS 23 checks
+---
+=== RUN vectors-alg10-vectors: python3 tools/verify-vectors.py fixtures/vectors/alg10-vectors.json --work-dir <remote-scratch>/work/vectors/alg10-vectors
+vectors-alg10-vectors rc=0 wall_s=0.115
+PASS 37 checks: fixtures/vectors/alg10-vectors.json
+---
+=== RUN vectors-alg13-vectors: python3 tools/verify-vectors.py fixtures/vectors/alg13-vectors.json --work-dir <remote-scratch>/work/vectors/alg13-vectors
+vectors-alg13-vectors rc=0 wall_s=0.116
+PASS 35 checks: fixtures/vectors/alg13-vectors.json
+---
+=== RUN vectors-alg14-vectors: python3 tools/verify-vectors.py fixtures/vectors/alg14-vectors.json --work-dir <remote-scratch>/work/vectors/alg14-vectors
+vectors-alg14-vectors rc=0 wall_s=0.125
+PASS 35 checks: fixtures/vectors/alg14-vectors.json
+---
+=== RUN vectors-alg15-vectors: python3 tools/verify-vectors.py fixtures/vectors/alg15-vectors.json --work-dir <remote-scratch>/work/vectors/alg15-vectors
+vectors-alg15-vectors rc=0 wall_s=0.116
+PASS 38 checks: fixtures/vectors/alg15-vectors.json
+---
+=== RUN vectors-alg16-vectors: python3 tools/verify-vectors.py fixtures/vectors/alg16-vectors.json --work-dir <remote-scratch>/work/vectors/alg16-vectors
+vectors-alg16-vectors rc=0 wall_s=0.108
+PASS 38 checks: fixtures/vectors/alg16-vectors.json
+---
+=== RUN vectors-alg17-vectors: python3 tools/verify-vectors.py fixtures/vectors/alg17-vectors.json --work-dir <remote-scratch>/work/vectors/alg17-vectors
+vectors-alg17-vectors rc=0 wall_s=0.196
+PASS 78 checks: fixtures/vectors/alg17-vectors.json
+---
+=== RUN vectors-alg19-draft07-vectors: python3 tools/verify-vectors.py fixtures/vectors/alg19-draft07-vectors.json --work-dir <remote-scratch>/work/vectors/alg19-draft07-vectors
+vectors-alg19-draft07-vectors rc=0 wall_s=0.196
+PASS 87 checks: fixtures/vectors/alg19-draft07-vectors.json
+---
+=== RUN vectors-alg19-vectors: python3 tools/verify-vectors.py fixtures/vectors/alg19-vectors.json --work-dir <remote-scratch>/work/vectors/alg19-vectors
+vectors-alg19-vectors rc=0 wall_s=0.194
+PASS 87 checks: fixtures/vectors/alg19-vectors.json
+---
+=== RUN vectors-alg23-vectors: python3 tools/verify-vectors.py fixtures/vectors/alg23-vectors.json --work-dir <remote-scratch>/work/vectors/alg23-vectors
+vectors-alg23-vectors rc=0 wall_s=0.128
+PASS 67 checks: fixtures/vectors/alg23-vectors.json
+---
+=== RUN vectors-alg7-vectors: python3 tools/verify-vectors.py fixtures/vectors/alg7-vectors.json --work-dir <remote-scratch>/work/vectors/alg7-vectors
+vectors-alg7-vectors rc=0 wall_s=0.115
+PASS 34 checks: fixtures/vectors/alg7-vectors.json
+---
+=== RUN vectors-alg8-vectors: python3 tools/verify-vectors.py fixtures/vectors/alg8-vectors.json --work-dir <remote-scratch>/work/vectors/alg8-vectors
+vectors-alg8-vectors rc=0 wall_s=0.116
+PASS 39 checks: fixtures/vectors/alg8-vectors.json
+---
+== summary ==
+test-assay: rc=0 wall_s=18.611 cmd=python3 tests/test-assay.py --work-dir <remote-scratch>/work/assay
+test-generic-canonical: rc=0 wall_s=0.592 cmd=python3 tests/test-generic-canonical.py --work-dir <remote-scratch>/work/generic-canonical
+test-mldsa44: rc=0 wall_s=3.193 cmd=python3 tests/test-mldsa44.py --work-dir <remote-scratch>/work/mldsa44
+test-mtl-counters: rc=0 wall_s=3.768 cmd=python3 tests/test-mtl-counters.py --work-dir <remote-scratch>/work/mtl-counters
+test-new-records: rc=0 wall_s=5.809 cmd=python3 tests/test-new-records.py --work-dir <remote-scratch>/work/new-records
+test-service-auth: rc=0 wall_s=2.224 cmd=python3 tests/test-service-auth.py --work-dir <remote-scratch>/work/service-auth
+vectors-alg10-vectors: rc=0 wall_s=0.115 cmd=python3 tools/verify-vectors.py fixtures/vectors/alg10-vectors.json --work-dir <remote-scratch>/work/vectors/alg10-vectors
+vectors-alg13-vectors: rc=0 wall_s=0.116 cmd=python3 tools/verify-vectors.py fixtures/vectors/alg13-vectors.json --work-dir <remote-scratch>/work/vectors/alg13-vectors
+vectors-alg14-vectors: rc=0 wall_s=0.125 cmd=python3 tools/verify-vectors.py fixtures/vectors/alg14-vectors.json --work-dir <remote-scratch>/work/vectors/alg14-vectors
+vectors-alg15-vectors: rc=0 wall_s=0.116 cmd=python3 tools/verify-vectors.py fixtures/vectors/alg15-vectors.json --work-dir <remote-scratch>/work/vectors/alg15-vectors
+vectors-alg16-vectors: rc=0 wall_s=0.108 cmd=python3 tools/verify-vectors.py fixtures/vectors/alg16-vectors.json --work-dir <remote-scratch>/work/vectors/alg16-vectors
+vectors-alg17-vectors: rc=0 wall_s=0.196 cmd=python3 tools/verify-vectors.py fixtures/vectors/alg17-vectors.json --work-dir <remote-scratch>/work/vectors/alg17-vectors
+vectors-alg19-draft07-vectors: rc=0 wall_s=0.196 cmd=python3 tools/verify-vectors.py fixtures/vectors/alg19-draft07-vectors.json --work-dir <remote-scratch>/work/vectors/alg19-draft07-vectors
+vectors-alg19-vectors: rc=0 wall_s=0.194 cmd=python3 tools/verify-vectors.py fixtures/vectors/alg19-vectors.json --work-dir <remote-scratch>/work/vectors/alg19-vectors
+vectors-alg23-vectors: rc=0 wall_s=0.128 cmd=python3 tools/verify-vectors.py fixtures/vectors/alg23-vectors.json --work-dir <remote-scratch>/work/vectors/alg23-vectors
+vectors-alg7-vectors: rc=0 wall_s=0.115 cmd=python3 tools/verify-vectors.py fixtures/vectors/alg7-vectors.json --work-dir <remote-scratch>/work/vectors/alg7-vectors
+vectors-alg8-vectors: rc=0 wall_s=0.116 cmd=python3 tools/verify-vectors.py fixtures/vectors/alg8-vectors.json --work-dir <remote-scratch>/work/vectors/alg8-vectors
+2026-12-20T14:50:13Z

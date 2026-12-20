@@ -1,0 +1,72 @@
+--- a/mldsa44.py	2026-12-20 23:38:37.615569598 +1000
++++ b/mldsa44.py	2026-12-21 00:55:07.590117789 +1000
+@@ -474,19 +474,26 @@
+         return False, err
+     if not parsed['tail']:
+         return False, 'condensed signature has no signed ladder'
+-    ladder, err = _parse_signed_ladder(parsed['tail'], parsed['sid'])
++    sid = parsed['sid']
++    tail = parsed['tail']
++    bucket = _cache_bucket(ladder_cache, sid, pubkey)
++    if bucket is not None:
++        _th = hashlib.sha256(tail).digest()
++        if _th in bucket:
++            if _mc.ENABLED:
++                _mc.inc('ladder_cache_lookups')
++                _mc.inc('ladder_cache_hits')
++                _mc.inc('ladder_decode_skipped_cached')
++            return True, 'cached signed ladder for SID ' + sid.hex()
++    ladder, err = _parse_signed_ladder(tail, sid)
+     if err:
+         return False, err
+-    bucket = _cache_bucket(ladder_cache, parsed['sid'], pubkey)
+-    _hit = bucket is not None and ladder['tailhash'] in bucket
+     if _mc.ENABLED and ladder_cache is not None:
+         _mc.inc('ladder_cache_lookups')
+-        _mc.inc('ladder_cache_hits' if _hit else 'ladder_cache_misses')
+-    if _hit:
+-        return True, 'cached signed ladder for SID ' + parsed['sid'].hex()
++        _mc.inc('ladder_cache_misses')
+     ok, out = mldsa_verify(ladder['signed_ladder'], pubkey, ladder['inner_sig'], workdir)
+     if ok:
+-        _store_ladder(ladder_cache, parsed['sid'], pubkey, ladder)
++        _store_ladder(ladder_cache, sid, pubkey, ladder)
+     return ok, out
+ 
+ 
+@@ -515,19 +522,29 @@
+     rung_right = parsed['rung_right']
+     rung = (rung_left, rung_right)
+     if parsed['tail']:
+-        ladder, err = _parse_signed_ladder(parsed['tail'], sid)
++        tail = parsed['tail']
++        bucket = _cache_bucket(ladder_cache, sid, pubkey)
++        cached = None
++        if bucket is not None:
++            cached = bucket.get(hashlib.sha256(tail).digest())
++        if cached is not None:
++            root = _proof_root(parsed, msg, rung_left, rung_right)
++            if root is None or root != cached['rungs'].get(rung):
++                return False, False, 'Merkle path mismatch'
++            if _mc.ENABLED:
++                _mc.inc('ladder_cache_lookups')
++                _mc.inc('ladder_cache_hits')
++                _mc.inc('ladder_decode_skipped_cached')
++            return True, True, 'signed ladder reused for SID ' + sid.hex()
++        ladder, err = _parse_signed_ladder(tail, sid)
+         if err:
+             return False, False, err
+         root = _proof_root(parsed, msg, rung_left, rung_right)
+         if root is None or root != ladder['rungs'].get(rung):
+             return False, False, 'Merkle path mismatch'
+-        bucket = _cache_bucket(ladder_cache, sid, pubkey)
+-        _hit = bucket is not None and ladder['tailhash'] in bucket
+         if _mc.ENABLED and ladder_cache is not None:
+             _mc.inc('ladder_cache_lookups')
+-            _mc.inc('ladder_cache_hits' if _hit else 'ladder_cache_misses')
+-        if _hit:
+-            return True, True, 'signed ladder reused for SID ' + sid.hex()
++            _mc.inc('ladder_cache_misses')
+         ok, out = mldsa_verify(ladder['signed_ladder'], pubkey, ladder['inner_sig'], workdir)
+         if ok:
+             _store_ladder(ladder_cache, sid, pubkey, ladder)

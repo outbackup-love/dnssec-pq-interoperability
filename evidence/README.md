@@ -9,9 +9,11 @@ Archived public capture bundles. Lab host paths and credentials in historical ca
 | `evidence/alg18-19-cshake-c-20261220/` | cSHAKE128 C helper local diagnostic for algorithm 19 — 2026-12-20 |
 | `evidence/alg18-19-cshake-c-v2-20261220/` | Thread-safe prefix-cached cSHAKE128 C diagnostic v2, concurrency proof and timings — 2026-12-20 |
 | `evidence/alg18-19-live-wire-20261220/` | Live DNS wire and RRSIG observations, algorithms 18/19 — 2026-12-20 |
+| `evidence/alg18-19-milan-testing-20261221/` | Extra EPYC-Milan host testing: regression, cSHAKE v2 concurrency/differential and Assay/measure timings on Onesies — 2026-12-21 |
 | `evidence/alg18-19-mtl-instrumentation-20261220/` | Instrumented algorithm 18/19 MTL toolkit counters and timers — 2026-12-20 |
 | `evidence/alg18-19-mtl-measurements-20261220/` | First-run local algorithm 18/19 MTL toolkit measurements — 2026-12-20 |
 | `evidence/alg18-19-mtl-sweeps-20261220/` | Five independent instrumented algorithm 18/19 MTL sweeps, combined statistics and raw records — 2026-12-20 |
+| `evidence/alg18-19-parse-perf-20261221/` | Assay parsing profile, wire/name/ladder/parser prototypes and integrated 0.4.2 native-backend benchmark — 2026-12-21 |
 | `evidence/alg19-20261214/` | Algorithm-19 public test-zone snapshot — 2026-12-14 |
 | `evidence/alg19-audit-20261214/` | Algorithm-13/18/19 audit and chain evidence — 2026-12-14 |
 | `evidence/alg19-bind-live-20261220/` | Live `9teen-bind.outbackup.love` trial — serial `2026122004` |
@@ -27,6 +29,7 @@ Archived public capture bundles. Lab host paths and credentials in historical ca
 | `evidence/alg19-generic-fixes-20261220/` | Generic DNSKEY/NSEC/NSEC3/NSEC3PARAM/RRSIG decoding, canonical folding, SSHFP/TLSA/SMIMEA length checks and regression output — 2026-12-20 |
 | `evidence/alg19-independent-signer-20261215/` | Independent algorithm-19 signer evidence — 2026-12-15 |
 | `evidence/alg19-independent-wire-20261215/` | Independent signer on the wire with stock NSD — 2026-12-15 |
+| `evidence/alg19-native-generic-fixes-20261221/` | 0.4.2 lossless native/generic names, ZonedUp shared codec, UnsupportedRdataError and test output — 2026-12-21 |
 | `evidence/alg19-polkadot-rollover-20261215/` | Live `.polkadot` algorithm-19 KSK rollover — 2026-12-15 |
 | `evidence/alg19-public-fixtures-zonemd-20261215/` | Public algorithm 18/19 fixtures with ZONEMD — 2026-12-15 |
 | `evidence/alg19-resolver-matrix-20261215/` | Public resolver behaviour matrix — snapshot 2026-12-15T01:47Z |

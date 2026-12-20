@@ -1,0 +1,12 @@
+assay: PASS 126 checks
+chain-ganger: PASS 9 checks
+dhcid: PASS 12 checks
+dsdigest: PASS 13 checks
+generic-canonical: PASS 127 checks
+mldsa44: PASS 85 checks
+mtl-counters: PASS 25 checks
+new-records: PASS 83 checks
+openpgp-rfc9980: PASS 6 checks
+operator-report: PASS 38 checks
+service-auth: PASS 28 checks
+verify-vectors: PASS 87 checks: <remote-scratch>/v042-toolkit/fixtures/vectors/alg19-vectors.json

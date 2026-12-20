@@ -1,0 +1,17 @@
+{
+  "aggregate_cshake128_calls_c": 5280,
+  "aggregate_keccak_f_c": 10080,
+  "all_ok": true,
+  "c_aggregate_exact": true,
+  "calls": 5280,
+  "description": "concurrent mldsa44.cshake128 wrapper threads",
+  "expected_keccak_f_sum": 10080,
+  "instrumentation_enabled_c": 1,
+  "mtl_counters_enabled_python": false,
+  "output_errors": 0,
+  "passes": 20,
+  "tasks": 22,
+  "threads": 12,
+  "wall_seconds": 0.051283427979797125,
+  "wrapper_mode": "prefix"
+}

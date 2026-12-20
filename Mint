@@ -159,6 +159,9 @@ def canonical_owner_key(name):
 def abs_name(name, origin):
     return _rdata.abs_name(name, origin)
 
+def abs_name_preserve(name, origin):
+    return _rdata.abs_name_preserve(name, origin)
+
 
 def txt_wire(tokens):
     out = b''
@@ -253,6 +256,7 @@ def name_labels(name):
 # ---------- zone parsing ----------
 def parse_zone(path):
     origin = None
+    origin_raw = None
     default_ttl = 300
     last_owner = None
     records = []
@@ -275,6 +279,7 @@ def parse_zone(path):
                     origin = tokens[1].lower()
                     if not origin.endswith('.'):
                         origin += '.'
+                    origin_raw = tokens[1] if tokens[1].endswith('.') else tokens[1] + '.'
                 elif d == '$TTL':
                     default_ttl = int(tokens[1])
                 else:
@@ -356,25 +361,25 @@ def parse_zone(path):
             elif rtype in ('HTTPS', 'SVCB'):
                 if len(tokens) < 2:
                     raise ValueError(f'{path}:{lineno}: bad {rtype} RDATA')
-                tokens[1] = abs_name(tokens[1], origin)
+                tokens[1] = abs_name_preserve(tokens[1], origin_raw or origin)
             elif rtype == 'DSYNC':
                 if len(tokens) != 4:
                     raise ValueError(f'{path}:{lineno}: bad DSYNC RDATA')
-                tokens[3] = abs_name(tokens[3], origin)
+                tokens[3] = abs_name_preserve(tokens[3], origin_raw or origin)
             elif rtype == 'IPSECKEY':
                 if len(tokens) < 4:
                     raise ValueError(f'{path}:{lineno}: bad IPSECKEY RDATA')
                 if tokens[1] == '3':
-                    tokens[3] = abs_name(tokens[3], origin)
+                    tokens[3] = abs_name_preserve(tokens[3], origin_raw or origin)
             elif rtype == 'HIP':
                 if len(tokens) < 3:
                     raise ValueError(f'{path}:{lineno}: bad HIP RDATA')
-                tokens[3:] = [abs_name(x, origin) for x in tokens[3:]]
+                tokens[3:] = [abs_name_preserve(x, origin_raw or origin) for x in tokens[3:]]
             elif rtype == 'AMTRELAY':
                 if len(tokens) != 4:
                     raise ValueError(f'{path}:{lineno}: bad AMTRELAY RDATA')
                 if tokens[2] == '3':
-                    tokens[3] = abs_name(tokens[3], origin)
+                    tokens[3] = abs_name_preserve(tokens[3], origin_raw or origin)
             elif rtype in ('DELEG', 'DELEGPARAM'):
                 for idx, tok in enumerate(tokens):
                     if '=' not in tok:
@@ -382,7 +387,7 @@ def parse_zone(path):
                     k, v = tok.split('=', 1)
                     if k.lower() in ('server-name', 'include-delegparam'):
                         names = _rdata._split_commas(v)
-                        tokens[idx] = k + '=' + ','.join(abs_name(x, origin) for x in names)
+                        tokens[idx] = k + '=' + ','.join(abs_name_preserve(x, origin_raw or origin) for x in names)
             try:
                 rdata_wire({'type': rtype, 'rdata': tokens})
             except Exception as exc:

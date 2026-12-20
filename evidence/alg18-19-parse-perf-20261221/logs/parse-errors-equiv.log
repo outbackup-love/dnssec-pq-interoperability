@@ -1,0 +1,18 @@
+match bad-month rc=1 FAIL: <workdir>/parse-perf/work/parse-errors/bad-month.zone:16: malformed RRSIG re
+match bad-day rc=1 FAIL: <workdir>/parse-perf/work/parse-errors/bad-day.zone:16: malformed RRSIG reco
+match bad-hour rc=1 FAIL: <workdir>/parse-perf/work/parse-errors/bad-hour.zone:16: malformed RRSIG rec
+match short-ts rc=1 owner: vector.test.
+match nondigit-ts rc=1 FAIL: <workdir>/parse-perf/work/parse-errors/nondigit-ts.zone:16: malformed RRSIG 
+match escaped-owner rc=1 owner: vector.test.
+match upper-owner rc=1 owner: vector.test.
+match nonascii-owner rc=1 
+match empty-label rc=1 
+match long-label rc=1 
+match quoted-txt rc=1 owner: vector.test.
+match semicolon-comment rc=1 owner: vector.test.
+match backslash-name rc=1 owner: vector.test.
+match unterminated-quote rc=1 FAIL: <workdir>/parse-perf/work/parse-errors/unterminated-quote.zone:16: malformed
+match parenthesized rc=1 FAIL: <workdir>/parse-perf/work/parse-errors/parenthesized.zone:16: multiline or p
+match leading-space rc=1 FAIL: <workdir>/parse-perf/work/parse-errors/leading-space.zone:16: omitted owner/
+match directive rc=1 FAIL: <workdir>/parse-perf/work/parse-errors/directive.zone:16: directive $ORIGIN 
+cases=17 mismatches=0

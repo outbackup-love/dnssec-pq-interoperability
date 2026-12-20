@@ -1,0 +1,2 @@
+strptime n 2064 median_s 0.04575 min_s 0.04479
+datetime_ctor n 2064 median_s 0.00832 min_s 0.00819

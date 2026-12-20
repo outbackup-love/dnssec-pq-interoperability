@@ -9,6 +9,7 @@ import argparse
 import base64
 import json
 import os
+import shutil
 import struct
 import subprocess
 import sys
@@ -88,6 +89,12 @@ def main():
     os.makedirs(args.work_dir, exist_ok=True)
     checks = 0
     with tempfile.TemporaryDirectory(prefix='mtl-counters-', dir=args.work_dir) as td:
+        native_lib = None
+        cc = shutil.which('cc') or shutil.which('gcc')
+        if cc:
+            native_lib = os.path.join(td, 'libmtlcshake.so')
+            run([cc, '-O2', '-shared', '-fPIC', '-Wall', '-Wextra',
+                 '-o', native_lib, os.path.join(REPO, 'csrc', 'mtlcshake.c')])
         ksk = os.path.join(td, 'ksk.pem')
         zsk = os.path.join(td, 'zsk.pem')
         for path, seed in ((ksk, KSK_SEED), (zsk, ZSK_SEED)):
@@ -202,6 +209,32 @@ def main():
                 if ac.get('parse_signature_full_calls') != 6 or ac.get('parse_signature_condensed_calls') != 2 * cond:
                     raise AssertionError(f'dedup signature parse counters wrong: {ac}')
                 checks += 1
+                if native_lib is not None:
+                    native_c = os.path.join(td, variant + '-assay-native.json')
+                    env = clean_env()
+                    env['ASSAY_WORK'] = os.path.join(td, 'assay-native-' + variant)
+                    env['MTL_COUNTERS_OUT'] = native_c
+                    env['MTL_CSHAKE_LIB'] = native_lib
+                    p_nat = run([sys.executable, os.path.join(REPO, 'Assay'), signed,
+                                 '--profile', 'complete', '--require-algorithms', '19',
+                                 '--at-time', '20261220000000', '--json', '--mtl-draft', '07',
+                                 '--hash-backend', 'native'], env=env)
+                    if '"ok": true' not in p_nat.stdout:
+                        raise AssertionError(f'native Assay verification failed: {p_nat.stdout[-400:]}')
+                    checks += 1
+                    nac = read_json(native_c)
+                    nc = nac['counters']
+                    if (nac.get('meta', {}).get('hash_backend') != 'native'
+                            or nc.get('cshake128_calls_total') != proof_expected
+                            or nc.get('cshake128_calls_native') != proof_expected
+                            or nc.get('cshake128_calls_native_prefix') != proof_expected
+                            or nc.get('cshake128_calls_native_generic', 0) != 0
+                            or nc.get('keccak_f_calls') != nc.get('keccak_f_native_calls')
+                            or nc.get('keccak_f_calls', 0) <= 0
+                            or nc.get('keccak_f_calls', 0) > ac.get('keccak_f_calls', 0)):
+                        raise AssertionError(f'native dedup counters wrong: meta={nac.get("meta")} '
+                                             f'native={nc} python={ac}')
+                    checks += 1
 
         # measure-mtl.py repeated harness smoke test with warm-up and counters.
         mdir = os.path.join(td, 'measure')

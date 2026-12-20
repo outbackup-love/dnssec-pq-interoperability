@@ -95,10 +95,7 @@ def parse_eval_time(value):
 
 
 def wire_name(name):
-    name = name.rstrip('.').lower()
-    if not name:
-        return b'\x00'
-    return b''.join(bytes([len(l)]) + l.encode('ascii') for l in name.split('.')) + b'\x00'
+    return _zone_codecs.wire_name(name)
 
 
 def key_tag(rdata):
@@ -109,11 +106,7 @@ def key_tag(rdata):
 
 
 def fqdn(name, apex):
-    if name == '@':
-        return apex
-    if name.endswith('.'):
-        return name.lower()
-    return name.lower() + '.' + apex
+    return _zone_codecs.abs_name(name, apex)
 
 
 def canonical_type(name):

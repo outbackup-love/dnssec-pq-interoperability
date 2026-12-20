@@ -12,6 +12,7 @@ compatible retained ladder, and repeated full signatures reuse an exact
 authenticated tail.  Rung proofs use offsets relative to rung_left, so an
 unaligned perfect-binary rung such as (1, 2) is accepted.
 """
+import ctypes
 import hashlib
 import os
 import struct
@@ -24,6 +25,119 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 import mtl_counters as _mc
+
+# Optional native cSHAKE128 backend. The pure-Python path is the default
+# reference; csrc/mtlcshake.c builds libmtlcshake.so for --hash-backend native.
+_HASH_BACKEND = 'python'
+_CSHAKE_C_LIB = None
+_CSHAKE_C_FUNCS = None
+_CSHAKE_C_PATH = None
+
+
+class _MtlCounts(ctypes.Structure):
+    _fields_ = [('keccak_f', ctypes.c_uint64),
+                ('cshake128', ctypes.c_uint64)]
+
+
+def _load_native_cshake(path):
+    lib = ctypes.CDLL(path)
+    funcs = {}
+    for name in ('mtl_cshake128_counted', 'mtl_cshake128_mtlleaf_counted',
+                 'mtl_cshake128_mtlint_counted'):
+        fn = getattr(lib, name)
+        if name == 'mtl_cshake128_counted':
+            fn.argtypes = [
+                ctypes.c_char_p, ctypes.c_size_t,
+                ctypes.c_char_p, ctypes.c_size_t,
+                ctypes.c_char_p, ctypes.c_size_t,
+                ctypes.c_size_t, ctypes.c_void_p, ctypes.c_void_p,
+            ]
+        else:
+            fn.argtypes = [
+                ctypes.c_char_p, ctypes.c_size_t,
+                ctypes.c_size_t, ctypes.c_void_p, ctypes.c_void_p,
+            ]
+        fn.restype = None
+        funcs[name] = fn
+    for name in ('mtl_keccak_f_count', 'mtl_cshake128_count',
+                 'mtl_prefix_setup_keccak_f'):
+        fn = getattr(lib, name)
+        fn.argtypes = []
+        fn.restype = ctypes.c_uint64
+        funcs[name] = fn
+    fn = lib.mtl_instrumentation_enabled
+    fn.argtypes = []
+    fn.restype = ctypes.c_int
+    funcs['mtl_instrumentation_enabled'] = fn
+    fn = lib.mtl_counters_reset
+    fn.argtypes = []
+    fn.restype = None
+    funcs['mtl_counters_reset'] = fn
+    return lib, funcs
+
+
+def configure_hash_backend(name='python', lib_path=None):
+    """Select the cSHAKE128 backend: python (default), native or auto.
+
+    native loads libmtlcshake.so from lib_path, MTL_CSHAKE_LIB or next to
+    mldsa44.py and raises when it cannot be loaded. auto uses the native
+    library when loadable and otherwise keeps the Python reference path.
+    Returns the selected backend name ('python' or 'native').
+    """
+    global _HASH_BACKEND, _CSHAKE_C_LIB, _CSHAKE_C_FUNCS, _CSHAKE_C_PATH
+    if name not in ('python', 'native', 'auto'):
+        raise ValueError(f'unknown hash backend {name!r}')
+    if name == 'python':
+        _HASH_BACKEND = 'python'
+        if _mc.ENABLED:
+            _mc.set_meta('hash_backend', 'python')
+        return 'python'
+    path = lib_path or os.environ.get('MTL_CSHAKE_LIB') or os.path.join(_HERE, 'libmtlcshake.so')
+    if _CSHAKE_C_FUNCS is None or _CSHAKE_C_PATH != path:
+        try:
+            lib, funcs = _load_native_cshake(path)
+        except Exception as exc:
+            if name == 'auto':
+                _HASH_BACKEND = 'python'
+                if _mc.ENABLED:
+                    _mc.set_meta('hash_backend', 'python')
+                    _mc.set_meta('hash_backend_fallback', f'{path}: {exc}')
+                return 'python'
+            raise RuntimeError(f'native cSHAKE128 backend unavailable ({path}): {exc}') from exc
+        _CSHAKE_C_LIB, _CSHAKE_C_FUNCS, _CSHAKE_C_PATH = lib, funcs, path
+    _HASH_BACKEND = 'native'
+    if _mc.ENABLED:
+        _mc.set_meta('hash_backend', 'native')
+        _mc.set_meta('cshake_native_path', path)
+        _mc.set_meta('cshake_native_instrumentation_enabled',
+                     _CSHAKE_C_FUNCS['mtl_instrumentation_enabled']())
+        _mc.set_meta('cshake_native_prefix_setup_keccak_f',
+                     _CSHAKE_C_FUNCS['mtl_prefix_setup_keccak_f']())
+    return 'native'
+
+
+def _cshake128_native(data, outlen, n, s):
+    if _CSHAKE_C_FUNCS is None:
+        raise RuntimeError('native cSHAKE128 backend is not configured')
+    funcs = _CSHAKE_C_FUNCS
+    if not n and s in (b'MTLLEAF', b'MTLINT'):
+        fn = funcs['mtl_cshake128_mtlleaf_counted' if s == b'MTLLEAF'
+                    else 'mtl_cshake128_mtlint_counted']
+        kind = 'prefix'
+    else:
+        fn = funcs['mtl_cshake128_counted']
+        kind = 'generic'
+    out = ctypes.create_string_buffer(outlen) if outlen else None
+    counts = _MtlCounts()
+    if kind == 'prefix':
+        fn(data, len(data), outlen, out, ctypes.byref(counts))
+    else:
+        fn(data, len(data), n, len(n), s, len(s), outlen, out,
+           ctypes.byref(counts))
+    return (out.raw if out is not None else b''), counts.keccak_f, kind
+
+
+_mc.set_meta('hash_backend', 'python')
 
 MLDSA44_PUBLIC_KEY_SIZE = 1312
 MLDSA44_SIGNATURE_SIZE = 2420
@@ -103,6 +217,22 @@ def bytepad(x, w):
 
 
 def cshake128(data, outlen, n=b'', s=b''):
+    if _HASH_BACKEND == 'native':
+        if _mc.ENABLED:
+            _t0 = time.perf_counter()
+            _mc.inc('cshake128_calls_total')
+            try:
+                out, kf, kind = _cshake128_native(data, outlen, n, s)
+                _mc.inc('cshake128_calls_native')
+                _mc.inc('cshake128_calls_native_prefix' if kind == 'prefix'
+                        else 'cshake128_calls_native_generic')
+                if kf:
+                    _mc.inc('keccak_f_calls', kf)
+                    _mc.inc('keccak_f_native_calls', kf)
+                return out
+            finally:
+                _mc.add_timer('cshake128_seconds', time.perf_counter() - _t0)
+        return _cshake128_native(data, outlen, n, s)[0]
     if _mc.ENABLED:
         _t0 = time.perf_counter()
         _mc.inc('cshake128_calls_total')
@@ -355,19 +485,26 @@ def mtl_preverify(sig, pubkey, workdir, draft='07', ladder_cache=None):
         return False, err
     if not parsed['tail']:
         return False, 'condensed signature has no signed ladder'
-    ladder, err = _parse_signed_ladder(parsed['tail'], parsed['sid'])
+    sid = parsed['sid']
+    tail = parsed['tail']
+    bucket = _cache_bucket(ladder_cache, sid, pubkey)
+    if bucket is not None:
+        _th = hashlib.sha256(tail).digest()
+        if _th in bucket:
+            if _mc.ENABLED:
+                _mc.inc('ladder_cache_lookups')
+                _mc.inc('ladder_cache_hits')
+                _mc.inc('ladder_decode_skipped_cached')
+            return True, 'cached signed ladder for SID ' + sid.hex()
+    ladder, err = _parse_signed_ladder(tail, sid)
     if err:
         return False, err
-    bucket = _cache_bucket(ladder_cache, parsed['sid'], pubkey)
-    _hit = bucket is not None and ladder['tailhash'] in bucket
     if _mc.ENABLED and ladder_cache is not None:
         _mc.inc('ladder_cache_lookups')
-        _mc.inc('ladder_cache_hits' if _hit else 'ladder_cache_misses')
-    if _hit:
-        return True, 'cached signed ladder for SID ' + parsed['sid'].hex()
+        _mc.inc('ladder_cache_misses')
     ok, out = mldsa_verify(ladder['signed_ladder'], pubkey, ladder['inner_sig'], workdir)
     if ok:
-        _store_ladder(ladder_cache, parsed['sid'], pubkey, ladder)
+        _store_ladder(ladder_cache, sid, pubkey, ladder)
     return ok, out
 
 
@@ -396,19 +533,29 @@ def _mtl_verify_impl(msg, sig, pubkey, workdir, draft='05', ladder_cache=None):
     rung_right = parsed['rung_right']
     rung = (rung_left, rung_right)
     if parsed['tail']:
-        ladder, err = _parse_signed_ladder(parsed['tail'], sid)
+        tail = parsed['tail']
+        bucket = _cache_bucket(ladder_cache, sid, pubkey)
+        cached = None
+        if bucket is not None:
+            cached = bucket.get(hashlib.sha256(tail).digest())
+        if cached is not None:
+            root = _proof_root(parsed, msg, rung_left, rung_right)
+            if root is None or root != cached['rungs'].get(rung):
+                return False, False, 'Merkle path mismatch'
+            if _mc.ENABLED:
+                _mc.inc('ladder_cache_lookups')
+                _mc.inc('ladder_cache_hits')
+                _mc.inc('ladder_decode_skipped_cached')
+            return True, True, 'signed ladder reused for SID ' + sid.hex()
+        ladder, err = _parse_signed_ladder(tail, sid)
         if err:
             return False, False, err
         root = _proof_root(parsed, msg, rung_left, rung_right)
         if root is None or root != ladder['rungs'].get(rung):
             return False, False, 'Merkle path mismatch'
-        bucket = _cache_bucket(ladder_cache, sid, pubkey)
-        _hit = bucket is not None and ladder['tailhash'] in bucket
         if _mc.ENABLED and ladder_cache is not None:
             _mc.inc('ladder_cache_lookups')
-            _mc.inc('ladder_cache_hits' if _hit else 'ladder_cache_misses')
-        if _hit:
-            return True, True, 'signed ladder reused for SID ' + sid.hex()
+            _mc.inc('ladder_cache_misses')
         ok, out = mldsa_verify(ladder['signed_ladder'], pubkey, ladder['inner_sig'], workdir)
         if ok:
             _store_ladder(ladder_cache, sid, pubkey, ladder)

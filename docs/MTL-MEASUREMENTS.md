@@ -1,6 +1,6 @@
 # Algorithm 18 and 19 MTL measurements
 
-Status: 2026-12-20, toolkit 0.4.1. The single-run table is the first-run
+Status: 2026-12-21, toolkit 0.4.2. Sections dated 2026-12-20 record 0.3.24 to 0.4.1 measurements; the parsing profile and integrated native backend are recorded below. The single-run table is the first-run
 capture from `evidence/alg18-19-mtl-measurements-20261220/` (recorded on
 toolkit 0.3.24). The repeated instrumented sweeps ran on an instrumented copy
 of toolkit 0.3.25 (HEAD `2a4c617`); 0.4.0 ships the same instrumentation and
@@ -8,7 +8,7 @@ of toolkit 0.3.25 (HEAD `2a4c617`); 0.4.0 ships the same instrumentation and
 OpenSSL 3.5.3.
 
 Toolkit timings are local observations. Separate sections cover measured
-counters and component timers, a local C cSHAKE128 diagnostic, offline patched
+counters and component timers, a local C cSHAKE128 diagnostic (merged as optional native backend in 0.4.2), a 0.4.2 parsing profile, offline patched
 BIND `dnssec-verify` timings on Love and live DNS wire observations. None are
 resolver throughput benchmarks.
 
@@ -163,10 +163,12 @@ handling. Algorithm 19 `proof_root` carries a cSHAKE128 subset of 10.3970 s
 calls. At 512 RRsets the combined medians for `proof_root` are 22.5645 s
 (full) and 22.4911 s (dedup).
 
-## cSHAKE128 C-helper diagnostic (v2)
+## cSHAKE128 C-helper diagnostic (v2) and 0.4.2 native backend
 
-Local diagnostic only; not an upstream toolkit change, and the C helper is not
-shippable production code unless merged. The v2 helper addresses review §8:
+The v2 diagnostic measured on 0.3.25 evidence is now merged as the optional
+native backend in 0.4.2 (`csrc/mtlcshake.c`, `--hash-backend python|native|auto`
+in Assay and Chain-ganger; Python remains default). The original diagnostic
+record below is retained as historical evidence. The v2 helper addresses review §8:
 all sponge state is per call, per-call `mtl_counts_t` counters are returned by
 the counted APIs, aggregate counters use C11 `_Atomic uint64_t` relaxed
 increments, and `-DMTL_DISABLE_COUNTERS` compiles aggregate instrumentation
@@ -211,6 +213,43 @@ at 512. The compiled shared library is not archived; C source, patches,
 scripts, summary and raw records are in
 `evidence/alg18-19-cshake-c-v2-20261220/` (v1 in
 `evidence/alg18-19-cshake-c-20261220/`).
+
+## 0.4.2 parsing profile and integrated native backend
+
+The 0.4.1 profile on the same 256/512 zones with the C prefix helper found
+zone parsing was 0.2720 s of 0.8497 s (32%) at 512 dedup and 1.2558 s of
+1.8888 s (66%) at 512 full; tokenization was 48% of dedup parse (137.6 ms)
+and 86% of full parse (1,094.8 ms), owner canonicalization was 50.9 ms, and
+RRSIG timestamp/field parsing was 55.7 ms. Assay also encoded RDATA twice per
+RR (2,068 `rdata_wire` calls for 1,032 signed messages) and parsed 2,064
+signed ladders for three distinct tails in the full zone.
+
+0.4.2 integrates the measured prototype changes: canonical RDATA wire cache
+and one-pass RRset ordering, per-process name/type/predicate caches with
+Zone-Codecs fallback, tokenizer regex fast path for escape-free lines, a
+14-digit timestamp constructor with `strptime` fallback, single `strip` and
+list membership for parentheses, and raw-tail SHA-256 lookup before
+signed-ladder decode (new `ladder_decode_skipped_cached` counter). The
+native cSHAKE128 backend is selectable with `--hash-backend python|native|auto`
+and loads `libmtlcshake.so` from `MTL_CSHAKE_LIB` or next to the toolkit.
+
+Medians of five alternating repeats after one warm-up on the local R710 with
+`--hash-backend native` on both baseline and 0.4.2:
+
+| RRsets | Variant | 0.4.1 wall s | 0.4.2 wall s | 0.4.1 parse s | 0.4.2 parse s | 0.4.2 `proof_root` s |
+|---:|---|---:|---:|---:|---:|---:|
+| 256 | alg 19 dedup | 0.4858 | 0.3385 | 0.1378 | 0.0241 | 0.0780 |
+| 256 | alg 19 full | 1.0275 | 0.3797 | 0.6335 | 0.0469 | 0.0777 |
+| 512 | alg 19 dedup | 0.8497 | 0.5391 | 0.2720 | 0.0482 | 0.1657 |
+| 512 | alg 19 full | 1.8888 | 0.6208 | 1.2558 | 0.0914 | 0.1682 |
+
+At 512 full, signed-ladder parses drop from 2,064 to 3
+(`ladder_decode_skipped_cached` 2,061); at 512 dedup and full, cSHAKE calls
+stay 11,282 and per-call `keccak_f` 11,300 (plus 2 prefix setup). Full
+per-stage prototype progression, raw summaries/records and differential logs
+are in `evidence/alg18-19-parse-perf-20261221/`. Native Merkle batch proof
+processing and parallel verification are not integrated; `proof_root` remains
+the largest component after parsing.
 
 ## Patched BIND `dnssec-verify` on Love
 
@@ -289,7 +328,9 @@ signatures are available together.
   `evidence/alg18-19-mtl-sweeps-20261220/`.
 - Counter/timer instrumentation, invariants and 256 accounting:
   `evidence/alg18-19-mtl-instrumentation-20261220/`.
-- cSHAKE128 C diagnostic: `evidence/alg18-19-cshake-c-20261220/` (v1) and `evidence/alg18-19-cshake-c-v2-20261220/` (v2).
+- cSHAKE128 C diagnostic: `evidence/alg18-19-cshake-c-20261220/` (v1) and `evidence/alg18-19-cshake-c-v2-20261220/` (v2); native backend merged in 0.4.2 (`csrc/mtlcshake.c`).
+- Parsing profile, prototypes and integrated 0.4.2 timings: `evidence/alg18-19-parse-perf-20261221/`.
+- Extra EPYC-Milan host check: `evidence/alg18-19-milan-testing-20261221/`.
 - Patched BIND `dnssec-verify` benchmark: `evidence/alg18-19-bind-verify-20261220/`.
 - Live DNS wire and fresh confirmation:
   `evidence/alg18-19-live-wire-20261220/`.
@@ -304,5 +345,8 @@ signatures are available together.
   recursive validation or query throughput.
 - Live wire sizes are dated observations for 2026-12-20; latency is
   network-dependent and query counts were not logged.
-- The cSHAKE128 C helper is a local diagnostic only and is not shipped
-  production code.
+- The cSHAKE128 C helper is optional source (`csrc/mtlcshake.c`) in 0.4.2;
+  Python is the default reference path and the compiled shared library is not
+  archived. Earlier diagnostic evidence remains labelled local diagnostic.
+- Parser timings are presentation-zone observations; no binary wire-format
+  zone parser is implemented.

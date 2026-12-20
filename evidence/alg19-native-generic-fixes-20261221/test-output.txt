@@ -1,0 +1,13 @@
+test-generic-canonical.py: PASS 127 checks
+test-assay.py: PASS 126 checks
+test-mldsa44.py: PASS 85 checks (Python and native cSHAKE128 backends)
+test-mtl-counters.py: PASS 25 checks (Python and native counters)
+test-new-records.py: PASS 83 checks
+test-service-auth.py: PASS 28 checks
+test-operator-report.py: PASS 38 checks
+test-chain-ganger.py: PASS 9 checks
+test-dsdigest.py: PASS 13 checks
+test-dhcid.py: PASS 12 checks
+test-openpgp-rfc9980.py: PASS 6 checks
+verify-vectors.py alg19: PASS 87 checks
+Escaped-name ZONEMD: Mint signed edge.test. with a\046b; Assay complete profile ok=true; ZonedUp --require-all valid=1 digest=ba7ce31ba11de67e3d05727d94a9e42f687ec16fa7889c541f626dcf3b8ae19e8458d0b2775ddacd63a55909db46547b payload_bytes=1345

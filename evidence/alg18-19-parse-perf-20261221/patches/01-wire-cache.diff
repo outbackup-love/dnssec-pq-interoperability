@@ -1,0 +1,33 @@
+--- a/Assay	2026-12-20 23:21:56.490710891 +1000
++++ b/Assay	2026-12-21 00:54:54.574508901 +1000
+@@ -537,9 +537,16 @@
+ 
+ 
+ def rdata_wire(rr):
++    wire = rr.get('_canon_wire')
++    if wire is not None:
++        return wire
+     if rr.get('wire') is not None:
+-        return _rdata.canonical_rdata_wire(rr['type'], rr['wire'])
+-    return _rdata.rdata_wire(rr['type'], rr['rdata'])
++        # parse_zone stores canonical generic wire bytes
++        wire = rr['wire']
++    else:
++        wire = _rdata.rdata_wire(rr['type'], rr['rdata'])
++    rr['_canon_wire'] = wire
++    return wire
+ 
+ def rrsig_rdata_wo_sig(rr, sig_override=None):
+     covered = type_code(rr['covered'])
+@@ -562,8 +569,9 @@
+ def _signed_message_impl(rrset, rrsig):
+     data = rrsig_rdata_wo_sig(rrsig)
+     seen = set()
+-    for rr in sorted(rrset, key=rdata_wire):
+-        rd = rdata_wire(rr)
++    items = [(rdata_wire(rr), rr) for rr in rrset]
++    items.sort(key=lambda item: item[0])
++    for rd, rr in items:
+         dedupe = (rr['owner'].lower(), type_code(rr['type']), rd)
+         if dedupe in seen:
+             continue

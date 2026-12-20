@@ -1,0 +1,49 @@
+{
+  "counters": {
+    "assay_parse_zone_calls": 1,
+    "condensed_candidate_ladders_examined": 1029,
+    "cshake128_calls_c": 11282,
+    "cshake128_calls_c_prefix": 11282,
+    "cshake128_calls_total": 11282,
+    "keccak_f_c_calls": 11300,
+    "keccak_f_calls": 11300,
+    "ladder_cache_condensed_bucket_lookups": 1029,
+    "ladder_cache_entries_retained": 3,
+    "ladder_cache_hits": 3,
+    "ladder_cache_lookups": 6,
+    "ladder_cache_misses": 3,
+    "ladder_cache_store_calls": 3,
+    "mldsa_pkey_convert_calls": 3,
+    "mldsa_pkeyutl_verify_calls": 3,
+    "mldsa_verify_calls": 3,
+    "mtl_preverify_calls": 1032,
+    "mtl_verify_calls": 1032,
+    "parse_signature_calls": 2064,
+    "parse_signature_condensed_calls": 2058,
+    "parse_signature_full_calls": 6,
+    "parse_signed_ladder_calls": 6,
+    "proof_root_calls": 1032,
+    "rrsig_condensed_verifications": 1029,
+    "rrsig_full_verifications": 3,
+    "signed_message_calls": 1032
+  },
+  "meta": {
+    "cshake_c_instrumentation_enabled": 1,
+    "cshake_c_mode": "prefix",
+    "cshake_c_path": "<remote-scratch>/cshake-proof-v2/toolkit/libmtlcshake.so",
+    "cshake_c_prefix_setup_keccak_f": 2
+  },
+  "pid": 1309851,
+  "process": "Assay",
+  "timers_seconds": {
+    "assay_parse_zone_seconds": 0.09622711001429707,
+    "cshake128_seconds": 0.0438413480296731,
+    "mldsa_pkey_convert_seconds": 0.01381961687002331,
+    "mldsa_pkeyutl_verify_seconds": 0.012914436054416,
+    "mldsa_verify_seconds": 0.02791254105977714,
+    "mtl_verify_seconds": 0.055590680334717035,
+    "parse_signed_ladder_seconds": 7.048901170492172e-05,
+    "proof_root_seconds": 0.051488721976056695,
+    "signed_message_seconds": 0.027404330670833588
+  }
+}

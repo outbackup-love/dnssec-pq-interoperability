@@ -1,0 +1,1 @@
+rc=0 wall_s=5.809 cmd=python3 tests/test-new-records.py --work-dir <remote-scratch>/work/new-records
