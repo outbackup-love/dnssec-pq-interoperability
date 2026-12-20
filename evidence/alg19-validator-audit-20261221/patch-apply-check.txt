@@ -1,0 +1,9 @@
+MTL patch apply-check: OK
+Draft 07 Unbound patch apply-check: OK
+Draft 05 Unbound patch apply-check: OK
+Draft 05 OpenSSL4 patch apply-check together: OK
+1b51da7785a0f4fea84228bfa4595852e5ead862e3e234b9c856ada5602f42cb  patches/alg19-mtl-cshake.patch
+ac7b179039f3a161b44249be389928cd181c8c2dabd2f9efec0f3456cd6eaa67  patches/alg19-unbound-19.patch
+d60a595f4125dfb84b99c0c5e3fb1d1310d7dd3e4f53d1b0979219402918696a  patches/alg19-unbound-openssl4.patch
+1b51da7785a0f4fea84228bfa4595852e5ead862e3e234b9c856ada5602f42cb  patches/draft07/alg19-mtl-cshake.patch
+5e9f17e30074e06ec16e5d286eaa8f7c9522468d935184be0455fc299628a0ac  patches/draft07/alg19-unbound-19.patch

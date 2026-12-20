@@ -112,6 +112,32 @@ def marked_truncated(raw):
     return raw[:-1], True
 
 
+def marked_bad_rungs(raw):
+    c = condensed_len(raw)
+    rung_count = struct.unpack('>H', raw[c + 34:c + 36])[0]
+    if rung_count < 2:
+        raise RuntimeError('zone RRSIG ladder has fewer than two rungs')
+    b = bytearray(raw)
+    # Point the second rung's left index at the first rung, overlapping it.
+    b[c + 36 + 32:c + 36 + 40] = b'\x00' * 8
+    return bytes(b), True
+
+
+def marked_sibling_count(raw):
+    b = bytearray(raw)
+    b[74:76] = struct.pack('>H', 65)
+    return bytes(b), True
+
+
+def marked_dedup_condensed(raw):
+    c = condensed_len(raw)
+    if c <= 76:
+        raise RuntimeError('condensed RRSIG has no sibling hash to tamper')
+    b = bytearray(raw)
+    b[c - 1] ^= 0x01
+    return bytes(b), True
+
+
 def condensed_len(raw):
     sib = struct.unpack('>H', raw[74:76])[0]
     return 76 + 16 * sib
@@ -219,20 +245,49 @@ def main():
     apex_flags = 'flags.' + SUITE
     apex_trunc = 'truncated.' + SUITE
     apex_dedup = 'dedup.' + SUITE
+    apex_rungs = 'rungs.' + SUITE
+    apex_sibs = 'siblings.' + SUITE
+    apex_dedupbad = 'dedupbad.' + SUITE
     z07, signed07, ds07 = sign_zone(w, apex07, '07', ksk, zsk)
     z05, signed05, ds05 = sign_zone(w, apex05, '05', ksk, zsk)
     ztr, signed_tr, ds_tr = sign_zone(w, apex_trail, '07', ksk, zsk)
     zfl, signed_fl, ds_fl = sign_zone(w, apex_flags, '07', ksk, zsk)
     ztc, signed_tc, ds_tc = sign_zone(w, apex_trunc, '07', ksk, zsk)
     zd, signed_dedup, ds_dedup = sign_zone(w, apex_dedup, '07', ksk, zsk, dedup=True)
+    zru, signed_ru, ds_ru = sign_zone(w, apex_rungs, '07', ksk, zsk)
+    zsb, signed_sb, ds_sb = sign_zone(w, apex_sibs, '07', ksk, zsk)
+    zdb, signed_db, ds_db = sign_zone(w, apex_dedupbad, '07', ksk, zsk, dedup=True)
     trailing_zone = os.path.join(w, 'trailing.signed')
     flags_zone = os.path.join(w, 'flags.signed')
     truncated_zone = os.path.join(w, 'truncated.signed')
     dedup_zone = os.path.join(w, 'dedup-response.signed')
+    rungs_zone = os.path.join(w, 'rungs.signed')
+    sibs_zone = os.path.join(w, 'siblings.signed')
+    dedupbad_src = os.path.join(w, 'dedupbad-response.signed')
+    dedupbad_zone = os.path.join(w, 'dedupbad-response-tampered.signed')
     rewrite_sig(signed_tr, trailing_zone, marked_trailing)
     rewrite_sig(signed_fl, flags_zone, marked_flags)
     rewrite_sig(signed_tc, truncated_zone, marked_truncated)
+    rewrite_sig(signed_ru, rungs_zone, marked_bad_rungs)
+    rewrite_sig(signed_sb, sibs_zone, marked_sibling_count)
     build_dedup_response_zone(signed_dedup, dedup_zone, apex_dedup)
+    build_dedup_response_zone(signed_db, dedupbad_src, apex_dedupbad)
+    out = []
+    changed = 0
+    for line in open(dedupbad_src):
+        p = line.rstrip('\n').split()
+        if (len(p) >= 13 and p[3] == 'RRSIG' and p[5] == '19'
+                and p[4] == 'SOA' and p[0] == apex_dedupbad):
+            raw = base64.b64decode(p[-1])
+            raw2, did = marked_dedup_condensed(raw)
+            if did:
+                p[-1] = base64.b64encode(raw2).decode('ascii')
+                line = '\t'.join(p[:4] + [' '.join(p[4:])]) + '\n'
+                changed += 1
+        out.append(line)
+    if changed != 1:
+        raise RuntimeError(f'expected one SOA RRSIG tamper, got {changed}')
+    open(dedupbad_zone, 'w').writelines(out)
 
     os.makedirs(os.path.join(w, 'nsd-xfrd'), exist_ok=True)
     nsd_conf = os.path.join(w, 'nsd.conf')
@@ -243,6 +298,9 @@ def main():
         (apex_flags, flags_zone),
         (apex_trunc, truncated_zone),
         (apex_dedup, dedup_zone),
+        (apex_rungs, rungs_zone),
+        (apex_sibs, sibs_zone),
+        (apex_dedupbad, dedupbad_zone),
     )
     zone_conf = '\n'.join(f'''zone:
     name: "{apex.rstrip('.')}"
@@ -267,6 +325,9 @@ def main():
     ds_fl_line = open(ds_fl).read().strip()
     ds_tc_line = open(ds_tc).read().strip()
     ds_dedup_line = open(ds_dedup).read().strip()
+    ds_ru_line = open(ds_ru).read().strip()
+    ds_sb_line = open(ds_sb).read().strip()
+    ds_db_line = open(ds_db).read().strip()
     ub_conf = os.path.join(w, 'unbound.conf')
     open(ub_conf, 'w').write(f'''server:
     interface: 127.0.0.1
@@ -288,6 +349,9 @@ def main():
     trust-anchor: "{ds_fl_line}"
     trust-anchor: "{ds_tc_line}"
     trust-anchor: "{ds_dedup_line}"
+    trust-anchor: "{ds_ru_line}"
+    trust-anchor: "{ds_sb_line}"
+    trust-anchor: "{ds_db_line}"
 forward-zone:
     name: "{SUITE}"
     forward-addr: 127.0.0.1@{args.nsd_port}
@@ -333,7 +397,9 @@ forward-zone:
         record('draft05-under-draft07', q05,
                lambda out: (_ for _ in ()).throw(AssertionError('draft05 zone was not rejected')) if 'status: SERVFAIL' not in out else None)
 
-        for label, apex in (('trailing', apex_trail), ('flags', apex_flags), ('truncated', apex_trunc)):
+        for label, apex in (('trailing', apex_trail), ('flags', apex_flags),
+                            ('truncated', apex_trunc), ('rungs', apex_rungs),
+                            ('siblings', apex_sibs)):
             out = query(args.unbound_port, 'www.' + apex, 'A')
             record(label, out,
                    lambda o, label=label: (_ for _ in ()).throw(
@@ -354,6 +420,15 @@ forward-zone:
                ('Full Signature Verification SUCCESS!',
                 'MTL signature (19) - No Full Signature',
                 'Condensed Signature Verification SUCCESS!'))
+
+        qdb = query(args.unbound_port, 'nothere.' + apex_dedupbad, 'SOA')
+        record('dedupbad', qdb,
+               lambda out: (_ for _ in ()).throw(
+                   AssertionError('tampered condensed signature was not rejected')) if 'status: SERVFAIL' not in out else None,
+               ('Condensed Signature Verification FAILED, signature BOGUS.',))
+        db_log = open(os.path.join(e, 'dedupbad-log.txt')).read()
+        if 'Condensed Signature needs full ladder' in db_log:
+            raise AssertionError('cached-ladder proof failure requested another ladder')
 
         qn = query(args.nsd_port, 'www.' + apex07, 'A')
         open(os.path.join(e, 'nsd-draft07-query.txt'), 'w').write(qn)
@@ -396,6 +471,13 @@ unbound_sha256: {sha(args.unbound)}
             ('dedup-zone.signed', signed_dedup),
             ('dedup-response.signed', dedup_zone),
             ('dedup-zone.ds', ds_dedup),
+            ('rungs.signed', rungs_zone),
+            ('rungs.ds', ds_ru),
+            ('siblings.signed', sibs_zone),
+            ('siblings.ds', ds_sb),
+            ('dedupbad-zone.signed', signed_db),
+            ('dedupbad-response.signed', dedupbad_zone),
+            ('dedupbad-zone.ds', ds_db),
             ('nsd.conf', nsd_conf),
             ('unbound.conf', ub_conf),
             ('nsd.log', os.path.join(w, 'nsd.log')),

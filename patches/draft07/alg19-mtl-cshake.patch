@@ -1,3 +1,271 @@
+diff --git a/src/mtl.c b/src/mtl.c
+index 8a3948a..5f621e4 100644
+--- a/src/mtl.c
++++ b/src/mtl.c
+@@ -395,68 +395,51 @@ LADDER *mtl_ladder(MTL_CTX * ctx)
+  * @return assoc_rung, the rung in the ladder associated with the
+  *     authentication path, NULL on error
+  */
++static int
++mtl_authpath_range_valid(const AUTHPATH *auth_path)
++{
++	MTL_INDEX width;
++
++	if (auth_path == NULL || auth_path->sibling_hash_count > 64)
++		return 0;
++	if (auth_path->rung_right < auth_path->rung_left)
++		return 0;
++	if (auth_path->leaf_index < auth_path->rung_left ||
++	    auth_path->leaf_index > auth_path->rung_right)
++		return 0;
++	if (auth_path->sibling_hash_count == 64) {
++		return auth_path->rung_left == 0 &&
++		       auth_path->rung_right == (MTL_INDEX)~0;
++	}
++	width = ((MTL_INDEX)1) << auth_path->sibling_hash_count;
++	return (auth_path->rung_right - auth_path->rung_left) == width - 1;
++}
++
+ RUNG *mtl_rung(AUTHPATH * auth_path, LADDER * ladder)
+ {
+-	MTL_INDEX leaf_index = 0;
+-	uint32_t sibling_hash_count = 0;
+-	MTL_INDEX left_index;
+-	MTL_INDEX right_index;
+ 	uint32_t i;
+-	RUNG *assoc_rung = NULL;
+ 	RUNG *rung = NULL;
+-	// Minimum degree is updated after first rung is found
+-	uint32_t min_degree = -1;
+-	uint32_t degree;
+-	uint32_t bin_power;
+ 
+ 	if ((auth_path == NULL) || (ladder == NULL)) {
+ 		LOG_ERROR("NULL Input Pointers");
+ 		return NULL;
+ 	}
+-	// Check that authentication path and ladder have same SID
+-	if (memcmp(auth_path->sid.id, ladder->sid.id, auth_path->sid.length) !=
+-	    0) {
++	if (auth_path->sid.length != ladder->sid.length ||
++	    memcmp(auth_path->sid.id, ladder->sid.id, auth_path->sid.length) != 0) {
+ 		LOG_ERROR("SID value not consistent");
+ 		return NULL;
+ 	}
+-
+-	leaf_index = auth_path->leaf_index;
+-	sibling_hash_count = auth_path->sibling_hash_count;
+-
+-	// Check that authentication path is a binary rung strategy path
+-	bin_power = (1 << sibling_hash_count) - 1;
+-	left_index = leaf_index & ~bin_power;
+-	right_index = left_index + bin_power;
+-	if ((auth_path->rung_left != left_index) ||
+-	    (auth_path->rung_right != right_index)) {
+-		LOG_ERROR("Bad Index Not Covered");
++	if (!mtl_authpath_range_valid(auth_path)) {
++		LOG_ERROR("Bad authentication path rung range");
+ 		return NULL;
+ 	}
+-	// Find associated rung with lowest degree, if present
+ 	for (i = 0; i < ladder->rung_count; i++) {
+-		rung =
+-		    (RUNG *) ((uint8_t *) ladder->rungs + (sizeof(RUNG) * i));
+-		// Check if rung index pair would be encountered in
+-		//     evaluating authentication path for leaf node
+-		left_index = rung->left_index;
+-		right_index = rung->right_index;
+-		if ((left_index <= leaf_index) && (right_index >= leaf_index)) {
+-			degree = mtl_lsb(right_index - left_index + 1);
+-			if (((degree <= mtl_lsb(left_index)) ||
+-			     (mtl_lsb(left_index) == 0)) &&
+-			    (right_index - left_index + 1 ==
+-			     (uint32_t) (1 << degree))
+-			    && (degree <= sibling_hash_count)) {
+-				if ((assoc_rung == NULL)
+-				    || (degree < min_degree)) {
+-					assoc_rung = rung;
+-					min_degree = degree;
+-				}
+-			}
+-		}
++		rung = (RUNG *)((uint8_t *)ladder->rungs + (sizeof(RUNG) * i));
++		if (rung->left_index == auth_path->rung_left &&
++		    rung->right_index == auth_path->rung_right)
++			return rung;
+ 	}
+-
+-	return assoc_rung;
++	return NULL;
+ }
+ 
+ /*****************************************************************
+@@ -499,8 +482,14 @@ MTLSTATUS mtl_verify(MTL_CTX * ctx,
+ 	    || (assoc_rung == NULL)) {
+ 		return MTL_NULL_PTR;
+ 	}
++	if (!mtl_authpath_range_valid(auth_path) ||
++	    auth_path->rung_left != assoc_rung->left_index ||
++	    auth_path->rung_right != assoc_rung->right_index)
++		return MTL_BOGUS;
+ 	leaf_index = auth_path->leaf_index;
+ 	sibling_hash_count = auth_path->sibling_hash_count;
++	if (sibling_hash_count > 0 && auth_path->sibling_hash == NULL)
++		return MTL_NULL_PTR;
+ 
+ 	// Recompute leaf node hash value
+ 	if (ctx->hash_leaf != NULL) {
+@@ -527,11 +516,25 @@ MTLSTATUS mtl_verify(MTL_CTX * ctx,
+ 			      assoc_rung->hash_length);
+ 	}
+ 	// Recompute internal node hash values and compare to associated
+-	//     rung hash value if index pairs match
+-	for (i = 1; i < sibling_hash_count + 1; i++) {
+-		left_index = leaf_index & ~((1 << i) - 1);
+-		right_index = left_index + (1 << i) - 1;
+-		mid_index = left_index + (1 << (i - 1));
++	//     rung hash value if index pairs match.  The proof path is
++	//     relative to rung_left, so unaligned perfect-binary rungs such
++	//     as (1,2) are accepted.  A sibling count of 64 covers the full
++	//     64-bit index space.
++	{
++		MTL_INDEX offset = leaf_index - auth_path->rung_left;
++		for (i = 1; i <= sibling_hash_count; i++) {
++			if (i == 64) {
++				left_index = 0;
++				right_index = (MTL_INDEX)~0;
++				mid_index = ((MTL_INDEX)1) << 63;
++			} else {
++				MTL_INDEX size_k = ((MTL_INDEX)1) << i;
++				MTL_INDEX start = auth_path->rung_left +
++					(offset & ~(size_k - 1));
++				left_index = start;
++				right_index = start + size_k - 1;
++				mid_index = start + (size_k >> 1);
++			}
+ 
+ 		sibling_hash =
+ 		    auth_path->sibling_hash +
+@@ -575,6 +578,7 @@ MTLSTATUS mtl_verify(MTL_CTX * ctx,
+ 						return MTL_BOGUS;
+ 					  }
+ 		}
++		}
+ 	}
+ 
+ 	LOG_ERROR("Associated rung not on index's path");
+diff --git a/src/mtl_buffer.c b/src/mtl_buffer.c
+index 2c09f36..2d90a7c 100644
+--- a/src/mtl_buffer.c
++++ b/src/mtl_buffer.c
+@@ -61,7 +61,7 @@ uint32_t mtl_auth_path_from_buffer(uint8_t *buffer, size_t buffer_size,
+ 	size_t sibling_hash_length = 0;
+ 
+ 	if ((auth_path == NULL) || (buffer == NULL) ||
+-	    (hash_size == 0) || (randomizer == NULL)) {
++	    (hash_size == 0) || (hash_size > 32) || (randomizer == NULL)) {
+ 		LOG_ERROR("Bad Function Parameters");
+ 		return 0;
+ 	}
+@@ -80,6 +80,13 @@ uint32_t mtl_auth_path_from_buffer(uint8_t *buffer, size_t buffer_size,
+ 	// Flags (2)
+ 	VERIFY_AUTH_BUFFER_LEN	(sig_ptr, sizeof(path->flags), sig_end_ptr, path, mtl_rand, auth_path);
+ 	sig_ptr += bytes_to_uint16(sig_ptr, &path->flags);
++	if (path->flags != 0) {
++		LOG_ERROR("Unsupported authentication path flags");
++		mtl_authpath_free(path);
++		mtl_randomizer_free(mtl_rand);
++		*auth_path = NULL;
++		return 0;
++	}
+ 	sig_size += sizeof(path->flags);
+ 
+ 	// SID (Variable - set by scheme)
+@@ -119,18 +126,30 @@ uint32_t mtl_auth_path_from_buffer(uint8_t *buffer, size_t buffer_size,
+ 	// Sibiling Node Count (2)
+ 	VERIFY_AUTH_BUFFER_LEN	(sig_ptr, 2, sig_end_ptr, path, mtl_rand, auth_path);	
+ 	sig_ptr += bytes_to_uint16(sig_ptr, &path->sibling_hash_count);
++	if (path->sibling_hash_count > 64) {
++		LOG_ERROR("Sibling hash count exceeds 64");
++		mtl_authpath_free(path);
++		mtl_randomizer_free(mtl_rand);
++		*auth_path = NULL;
++		return 0;
++	}
+ 	sig_size += 2;
+ 
+ 	// Sibiling Hash Values (*)
+ 	sibling_hash_length = (size_t)path->sibling_hash_count *
+ 	                      (size_t)hash_size;
+ 	VERIFY_AUTH_BUFFER_LEN	(sig_ptr, sibling_hash_length, sig_end_ptr, path, mtl_rand, auth_path);
+-	path->sibling_hash = malloc(sibling_hash_length);
+-	if(path->sibling_hash == NULL) {
+-		LOG_ERROR("Unable allocate path buffer space");
+-		return 0;
++	if (sibling_hash_length > 0) {
++		path->sibling_hash = malloc(sibling_hash_length);
++		if(path->sibling_hash == NULL) {
++			LOG_ERROR("Unable allocate path buffer space");
++			mtl_authpath_free(path);
++			mtl_randomizer_free(mtl_rand);
++			*auth_path = NULL;
++			return 0;
++		}
++		memcpy(path->sibling_hash, sig_ptr, sibling_hash_length);
+ 	}
+-	memcpy(path->sibling_hash, sig_ptr, sibling_hash_length);
+ 	sig_ptr += sibling_hash_length;
+ 	sig_size += sibling_hash_length;
+ 
+@@ -248,12 +267,19 @@ uint32_t mtl_ladder_from_buffer(uint8_t *buffer, size_t buffer_size,
+ 	}
+ 	uint16_t i;
+ 	RUNG *rung;
++	RUNG *prev_rung = NULL;
+ 	size_t rung_hash_length = 0;
+ 
+ 	// Ladder from draft-kaizer-dnsop-ml-dsa-mtl-dnssec-00 section 5.1.2.1
+ 	// Flags (2)
+ 	VERIFY_LADDER_BUFFER_LEN(sig_ptr, sizeof(ladder->flags), sig_end_ptr, ladder, ladder_ptr);	
+ 	sig_ptr += bytes_to_uint16(sig_ptr, &ladder->flags);
++	if (ladder->flags != 0) {
++		LOG_ERROR("Unsupported ladder flags");
++		mtl_ladder_free(ladder);
++		*ladder_ptr = NULL;
++		return 0;
++	}
+ 	ladder_size += sizeof(ladder->flags);
+ 
+ 	// SID (Variable - set by scheme)
+@@ -266,6 +292,12 @@ uint32_t mtl_ladder_from_buffer(uint8_t *buffer, size_t buffer_size,
+ 	// Rung Count (2)
+ 	VERIFY_LADDER_BUFFER_LEN(sig_ptr, sizeof(ladder->rung_count), sig_end_ptr, ladder, ladder_ptr);	
+ 	sig_ptr += bytes_to_uint16(sig_ptr, &ladder->rung_count);
++	if (ladder->rung_count == 0) {
++		LOG_ERROR("Empty ladder");
++		mtl_ladder_free(ladder);
++		*ladder_ptr = NULL;
++		return 0;
++	}
+ 	ladder_size += sizeof(ladder->rung_count);
+ 
+ 	// Rung from draft-kaizer-dnsop-ml-dsa-mtl-dnssec-00 section 5.1.2.1
+@@ -290,6 +322,15 @@ uint32_t mtl_ladder_from_buffer(uint8_t *buffer, size_t buffer_size,
+ 		sig_ptr += bytes_to_mtl_index(sig_ptr, &rung->right_index);
+ 		ladder_size += sizeof(MTL_INDEX);
+ 
++		if (rung->right_index < rung->left_index ||
++		    (prev_rung != NULL && rung->left_index <= prev_rung->right_index)) {
++			LOG_ERROR("Ladder rungs are reversed, overlapping or out of order");
++			mtl_ladder_free(ladder);
++			*ladder_ptr = NULL;
++			return 0;
++		}
++		prev_rung = rung;
++
+ 		// Rung's Hash
+ 		VERIFY_LADDER_BUFFER_LEN(sig_ptr, hash_size, sig_end_ptr, ladder, ladder_ptr);	
+ 		memcpy(rung->hash, sig_ptr, hash_size);
 diff --git a/src/mtl_hash.c b/src/mtl_hash.c
 index 54c4f99..feb27a7 100644
 --- a/src/mtl_hash.c
@@ -320,6 +588,92 @@ index 0499070..80bd198 100644
   * @return MTL_OK on success
   */
  MTLSTATUS mtl_hash_shake(uint8_t * out, const uint8_t * in, size_t in_len, size_t out_len);
+diff --git a/src/mtllib.c b/src/mtllib.c
+index 0b62221..cb4ff65 100644
+--- a/src/mtllib.c
++++ b/src/mtllib.c
+@@ -985,7 +985,6 @@ MTLLIB_STATUS mtllib_verify_with_ctx_str(MTLLIB_CTX *ctx,
+                 LOG_ERROR("Unable to read ladder from buffer");
+                 mtl_randomizer_free(mtl_rand);
+                 mtl_authpath_free(auth_path);
+-                mtllib_buffer_free(mtl_ladder_buffer);
+                 return MTLLIB_BUFFER_ISSUE;
+             }
+ 
+@@ -1079,11 +1078,25 @@ MTLLIB_STATUS mtllib_verify_signed_ladder(MTLLIB_CTX *ctx, MTLLIB_BUFFER *buffer
+     }
+     mtl_ladder_free(ladder);
+ 
+-    if (ladder_len + ctx->signature->length_signature + 4 > mtllib_buffer_in_use(buffer))
++    if (ladder_len + 4 > mtllib_buffer_in_use(buffer))
+     {
+         LOG_ERROR("Unable to read ladder from buffer");
+         return MTLLIB_INDETERMINATE;
+     }
++    {
++        uint32_t inner_len = 0;
++        bytes_to_uint32(mtllib_buffer_data_ptr(buffer) + ladder_len, &inner_len);
++        if (inner_len != ctx->signature->length_signature)
++        {
++            LOG_ERROR("Inner signature length mismatch");
++            return MTLLIB_BAD_VALUE;
++        }
++        if (ladder_len + 4 + (size_t)inner_len != mtllib_buffer_in_use(buffer))
++        {
++            LOG_ERROR("Trailing bytes or truncated inner signature");
++            return MTLLIB_BAD_VALUE;
++        }
++    }
+ 
+     // Verify the signature on the ladder...
+     if (ctx->signature->sig_with_ctx_support) {
+@@ -1168,7 +1181,8 @@ uint16_t mtllib_sig_buffer_get_hash_size(char* keystr) {
+ MTLLIB_STATUS mtllib_sig_buffer_get_sid(MTLLIB_BUFFER *buffer,
+                                         uint16_t hash_size, SERIESID* sid)
+ {
+-    if((buffer == NULL)||(mtllib_buffer_in_use(buffer) < 2 + 32)) {
++    if ((buffer == NULL) || (hash_size == 0) || (hash_size > 32) ||
++        (mtllib_buffer_in_use(buffer) < 2 + (size_t)hash_size * 2)) {
+         return MTLLIB_BUFFER_ISSUE;
+     }
+     if(sid == NULL) {
+@@ -1196,7 +1210,8 @@ MTLLIB_STATUS mtllib_sig_buffer_get_leaf_index(MTLLIB_BUFFER *buffer,
+ {
+     size_t buffer_offset = 0;
+ 
+-    if((buffer == NULL)||(mtllib_buffer_in_use(buffer) < 2 + 32 + 16 + sizeof(MTL_INDEX))) {
++    if ((buffer == NULL) || (hash_size == 0) || (hash_size > 32) ||
++        (mtllib_buffer_in_use(buffer) < 2 + (size_t)hash_size * 3 + sizeof(MTL_INDEX))) {
+         return MTLLIB_BUFFER_ISSUE;
+     }
+     if(leaf_index == NULL) {
+@@ -1228,7 +1243,8 @@ size_t mtllib_sig_buffer_condensed_sig_len(MTLLIB_BUFFER *buffer,
+     size_t mtl_id_len = sizeof(MTL_INDEX);
+     uint16_t sib_hash_count = 0;
+ 
+-    if((buffer == NULL)||(mtllib_buffer_in_use(buffer) < 2 + (2 * hash_size) + hash_size + (mtl_id_len * 3) + 2)) {
++    if ((buffer == NULL) || (hash_size == 0) || (hash_size > 32) ||
++        (mtllib_buffer_in_use(buffer) < 2 + (size_t)hash_size * 3 + (mtl_id_len * 3) + 2)) {
+         return 0;
+     }
+ 
+@@ -1243,8 +1259,14 @@ size_t mtllib_sig_buffer_condensed_sig_len(MTLLIB_BUFFER *buffer,
+     buffer_offset = 2 + (2 * hash_size) + hash_size + (mtl_id_len * 3);
+      // Sibiling Hash Count: 2 bytes
+     buffer_offset += bytes_to_uint16(&buffer->buffer_data[buffer_offset], &sib_hash_count);
++    if (sib_hash_count > 64) {
++        return 0;
++    }
+      // Sibiling Hash Values: count * hash_size bytes
+-    buffer_offset += (sib_hash_count * hash_size);
++    buffer_offset += (size_t)sib_hash_count * hash_size;
++    if (buffer_offset > mtllib_buffer_in_use(buffer)) {
++        return 0;
++    }
+ 
+     return buffer_offset;
+ }
+\ No newline at end of file
 diff --git a/test/mtltest_mtl_hash.c b/test/mtltest_mtl_hash.c
 index b64eb16..97598c7 100644
 --- a/test/mtltest_mtl_hash.c
@@ -445,6 +799,34 @@ index b64eb16..97598c7 100644
  	uint8_t output_shake128[] = {
  		0x50, 0xd9, 0xcc, 0xcf, 0x84, 0x1a, 0x65, 0x95, 
  		0xee, 0xc0, 0xb2, 0x46, 0x06, 0xd9, 0x7c, 0x02, 
+diff --git a/test/mtltest_mtllib.c b/test/mtltest_mtllib.c
+index 80d3467..5444d6e 100644
+--- a/test/mtltest_mtllib.c
++++ b/test/mtltest_mtllib.c
+@@ -1179,18 +1179,18 @@ uint8_t mtltest_mtllib_verify_signed_ladder_corrupt(void) {
+ 	size_t signed_ladder_len = full_signature_len - authpath_len;
+ 	uint8_t* signed_ladder = full_signature + authpath_len;
+ 	MTLLIB_BUFFER *pubkey_buffer = NULL;
+-	MTLLIB_BUFFER *full_signature_buffer = NULL;
++	MTLLIB_BUFFER *signed_ladder_buffer = NULL;
+ 
+ 	assert(mtllib_buffer_initialize(&pubkey_buffer, pubkey_len, pubkey) == MTLLIB_OK);
+ 	assert(mtllib_pubkey_from_buffer(MTL_TEST_VECTOR_SCHEME_NAME, &ctx, pubkey_buffer, sid) == MTLLIB_OK);
+ 
+-	signed_ladder[signed_ladder_len/2]++;
+-	assert(mtllib_buffer_initialize(&full_signature_buffer, full_signature_len, full_signature) == MTLLIB_OK);		
+-	assert(mtllib_verify_signed_ladder(ctx, full_signature_buffer) == MTLLIB_BOGUS_CRYPTO);
++	assert(mtllib_buffer_initialize(&signed_ladder_buffer, signed_ladder_len, signed_ladder) == MTLLIB_OK);
++	signed_ladder_buffer->buffer_data[signed_ladder_len/2]++;
++	assert(mtllib_verify_signed_ladder(ctx, signed_ladder_buffer) == MTLLIB_BOGUS_CRYPTO);
+ 
+ 	mtllib_key_free(ctx);
+ 	mtllib_buffer_free(pubkey_buffer);
+-	mtllib_buffer_free(full_signature_buffer);
++	mtllib_buffer_free(signed_ladder_buffer);
+ 	return 0;
+ }
+ 
 diff --git a/test/mtltest_test_vectors.h b/test/mtltest_test_vectors.h
 index 713d789..7a27c81 100644
 --- a/test/mtltest_test_vectors.h

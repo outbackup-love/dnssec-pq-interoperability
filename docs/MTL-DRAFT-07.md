@@ -1,6 +1,6 @@
 # MTL-ML-DSA draft 07 migration plan
 
-Status: 2026-12-21 at toolkit 0.4.2. Draft 05 remains the tool default and
+Status: 2026-12-21 at toolkit 0.4.3. Draft 05 remains the tool default and
 the frozen vector/evidence baseline. Draft 07 is the live framing for
 `draft07.postquantum.love`, `nineteen.postquantum.love` and
 `9teen-bind.outbackup.love`. Draft 07 migration rows through 0.3.25 increment the version
@@ -39,6 +39,12 @@ measurement and instrumentation release.
   any compatible retained ladder, and expand to exact full signatures through
   `mldsa44.mtl_expand`. The cache is scoped to one verifier invocation or
   chain traversal.
+- Patched Unbound (draft 05 and draft 07) keys its ladder cache by SID,
+  canonical lowercase signer name, SHA-256 DNSKEY public bytes and SHA-256
+  full signed ladder, retains every authenticated tail, and returns a copy
+  from lookup. Condensed verification tries every matching cached ladder; a
+  matching cached candidate that fails the proof returns bogus. Draft 05
+  accepts full `0x01` signatures only.
 - Mint and Assay exclude duplicate RRs from the RFC 4034 canonical RRset.
   Draft 07 deterministic test seeds bind SID and randomizer derivation to the
   public key so colliding key tags cannot share a SID; draft 05 deterministic
@@ -85,6 +91,7 @@ Draft 05 remains the default until the cutover row.
 | 0.4.0 | Measurement and instrumentation release: optional `mtl_counters.py` counters and timers in Mint, Assay, ZonedUp and `mldsa44.py`; `tools/measure-mtl.py` warm-up, repeated shuffled rounds, 512-RRset runs, measured counters and summary statistics; five independent sweeps combined; cSHAKE128 C-helper diagnostic proof; native patched BIND `dnssec-verify` benchmark; live DNS wire observations; documentation and evidence tidy-up. No live zone or server changes. | Done in 0.4.0 |
 | 0.4.1 | Review corrective actions: generic DNSKEY/CDNSKEY/NSEC/NSEC3/NSEC3PARAM/RRSIG decoded from wire in Assay; generic SOA/ZONEMD/RRSIG decoded where needed in Mint and ZonedUp; RFC 4034/6840 canonical name folding for generic RDATA with NSEC/newer types excluded; SSHFP fingerprint length and TLSA/SMIMEA usage/selector/matching/length checks in native and generic paths; thread-safe prefix-cached C cSHAKE128 diagnostic v2; 111-check generic-record regression suite. No live zone or server changes. | Done in 0.4.1 |
 | 0.4.2 | Second review corrective actions: case-preserving native/generic encoding for SVCB/HTTPS/IPSECKEY/HIP/DSYNC/AMTRELAY/DELEG/NSEC and Mint parser resolution; ZonedUp uses shared Zone-Codecs tokenizer/name encoder/label-aware zone membership fixing escaped-name ZONEMD; shared name encoder in Chain-ganger and Operator-Report; TLSA/SMIMEA unsupported parameter subclass; 127-check mixed-case/escaped-name and error-class regression suite. Performance: Assay RDATA/name/type caches and one-pass canonicalisation, ladder decode skipped on cached tail, regex tokenizer fast path and timestamp constructor fast path; optional native prefix-cached cSHAKE128 backend with `--hash-backend python|native|auto` and `csrc/mtlcshake.c`; 512-RRset dedup/full Assay medians 0.5391/0.6208 s with native backend (0.8497/1.8888 s baseline). No live zone or server changes. | Done in 0.4.2 |
+| 0.4.3 | Patched-stack validator audit: MTL auth-path/ladder flags, 64-sibling bound, rung width/containment/order and exact inner/tail length validation with relative-offset proofs; draft 05 and draft 07 Unbound strict framing, key/signer/tail-bound ladder cache retaining every authenticated tail, all-candidate condensed verification and cached-candidate proof failure bogus, extended-response bounds/frees and bounded ladder restarts; regenerated unit vectors, 9-check draft 07 server run and 88-check draft 05 operational run. No live zone or server changes. | Done in 0.4.3 |
 
 ## Zone and server rules for the steps
 

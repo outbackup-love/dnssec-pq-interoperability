@@ -1,0 +1,817 @@
+[1797782572] unbound[3255934:0] debug: comm point start listening 9 (30000 msec)
+[1797782572] unbound[3255934:0] debug: Reading tcp query of length 73
+[1797782572] unbound[3255934:0] debug: mesh_run: start
+[1797782572] unbound[3255934:0] debug: validator[module 0] operate: extstate:module_state_initial event:module_event_new
+[1797782572] unbound[3255934:0] info: validator operate: query www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: validator: pass to next module
+[1797782572] unbound[3255934:0] debug: mesh_run: validator module exit state is module_wait_module
+[1797782572] unbound[3255934:0] debug: iterator[module 1] operate: extstate:module_state_initial event:module_event_pass
+[1797782572] unbound[3255934:0] debug: process_request: new external request event
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state INIT REQUEST STATE
+[1797782572] unbound[3255934:0] info: resolving www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: request has dependency depth of 0
+[1797782572] unbound[3255934:0] debug: forwarding request
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state QUERY TARGETS STATE
+[1797782572] unbound[3255934:0] info: processQueryTargets: www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: processQueryTargets: targetqueries 0, currentqueries 0 sentcount 0
+[1797782572] unbound[3255934:0] info: DelegationPoint<suite.sk8scott.love.>: 0 names (0 missing), 1 addrs (0 result, 1 avail) parentNS
+[1797782572] unbound[3255934:0] debug:    ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: attempt to get extra 3 targets
+[1797782572] unbound[3255934:0] debug: rpz: iterator module callback: have_rpz=0
+[1797782572] unbound[3255934:0] debug: servselect ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug:    rtt=12
+[1797782572] unbound[3255934:0] debug: selrtt 12
+[1797782572] unbound[3255934:0] info: sending query: www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: sending to target: <suite.sk8scott.love.> 127.0.0.1#15596
+[1797782572] unbound[3255934:0] debug: dnssec status: not expected
+[1797782572] unbound[3255934:0] debug: mesh_run: iterator module exit state is module_wait_reply
+[1797782572] unbound[3255934:0] info: mesh_run: end 1 recursion states (1 with reply, 0 detached), 1 waiting replies, 7 recursion replies sent, 0 replies dropped, 0 states jostled out
+[1797782572] unbound[3255934:0] info: average recursion processing time 0.002464 sec
+[1797782572] unbound[3255934:0] info: histogram of recursion processing times
+[1797782572] unbound[3255934:0] info: [25%]=0.000896 median[50%]=0.0026624 [75%]=0.0033792
+[1797782572] unbound[3255934:0] info: lower(secs) upper(secs) recursions
+[1797782572] unbound[3255934:0] info:    0.000128    0.000256 1
+[1797782572] unbound[3255934:0] info:    0.000512    0.001024 1
+[1797782572] unbound[3255934:0] info:    0.002048    0.004096 5
+[1797782572] unbound[3255934:0] info: 0RDd mod1 rep www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: cache memory msg=71902 rrset=193187 infra=8541 val=96096
+[1797782572] unbound[3255934:0] debug: comm point stop listening 9
+[1797782572] unbound[3255934:0] debug: comm point start listening 9 (30000 msec)
+[1797782572] unbound[3255934:0] debug: serviced send timer
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (-1 msec)
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: outnettcp cb
+[1797782572] unbound[3255934:0] debug: outnet tcp pkt was written event
+[1797782572] unbound[3255934:0] debug: outnet tcp writes done, wait
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (60000 msec)
+[1797782572] unbound[3255934:0] debug: Reading tcp query of length 8267
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: outnettcp cb
+[1797782572] unbound[3255934:0] debug: measured TCP-time at 0 msec
+[1797782572] unbound[3255934:0] debug: svcd callbacks start
+[1797782572] unbound[3255934:0] debug: worker svcd callback for qstate 0x3717a0d0
+[1797782572] unbound[3255934:0] debug: mesh_run: start
+[1797782572] unbound[3255934:0] debug: iterator[module 1] operate: extstate:module_wait_reply event:module_event_reply
+[1797782572] unbound[3255934:0] info: iterator operate: query www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: process_response: new external response event
+[1797782572] unbound[3255934:0] info: scrub for suite.sk8scott.love. NS IN
+[1797782572] unbound[3255934:0] info: response for www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] info: reply from <suite.sk8scott.love.> 127.0.0.1#15596
+[1797782572] unbound[3255934:0] info: incoming scrubbed packet: ;; ->>HEADER<<- opcode: QUERY, rcode: NOERROR, id: 0
+;; flags: qr aa rd ; QUERY: 1, ANSWER: 2, AUTHORITY: 2, ADDITIONAL: 2 
+;; QUESTION SECTION:
+www.siblings.suite.sk8scott.love.	IN	A
+
+;; ANSWER SECTION:
+www.siblings.suite.sk8scott.love.	300	IN	A	192.0.2.80
+www.siblings.suite.sk8scott.love.	300	IN	RRSIG	A 19 5 300 20270116000000 20261217000000 53129 siblings.suite.sk8scott.love. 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 ;{id = 53129}
+
+;; AUTHORITY SECTION:
+siblings.suite.sk8scott.love.	300	IN	NS	ns1.siblings.suite.sk8scott.love.
+siblings.suite.sk8scott.love.	300	IN	RRSIG	NS 19 4 300 20270116000000 20261217000000 53129 siblings.suite.sk8scott.love. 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 ;{id = 53129}
+
+;; ADDITIONAL SECTION:
+ns1.siblings.suite.sk8scott.love.	300	IN	A	127.0.0.1
+ns1.siblings.suite.sk8scott.love.	300	IN	RRSIG	A 19 5 300 20270116000000 20261217000000 53129 siblings.suite.sk8scott.love. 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
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state QUERY RESPONSE STATE
+[1797782572] unbound[3255934:0] info: query response was ANSWER
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state FINISHED RESPONSE STATE
+[1797782572] unbound[3255934:0] info: finishing processing for www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: mesh_run: iterator module exit state is module_finished
+[1797782572] unbound[3255934:0] debug: validator[module 0] operate: extstate:module_wait_module event:module_event_moddone
+[1797782572] unbound[3255934:0] info: validator operate: query www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: validator: nextmodule returned
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_INIT_STATE
+[1797782572] unbound[3255934:0] debug: validator classification positive
+[1797782572] unbound[3255934:0] info: signer is siblings.suite.sk8scott.love. TYPE0 CLASS0
+[1797782572] unbound[3255934:0] info: prime trust anchor
+[1797782572] unbound[3255934:0] info: generate request siblings.suite.sk8scott.love. DNSKEY IN
+[1797782572] unbound[3255934:0] info: generate keytag query _ta-e9b6.siblings.suite.sk8scott.love. NULL IN
+[1797782572] unbound[3255934:0] info: generate request _ta-e9b6.siblings.suite.sk8scott.love. NULL IN
+[1797782572] unbound[3255934:0] debug: mesh_run: validator module exit state is module_wait_subquery
+[1797782572] unbound[3255934:0] debug: validator[module 0] operate: extstate:module_state_initial event:module_event_pass
+[1797782572] unbound[3255934:0] info: validator operate: query siblings.suite.sk8scott.love. DNSKEY IN
+[1797782572] unbound[3255934:0] debug: validator: pass to next module
+[1797782572] unbound[3255934:0] debug: mesh_run: validator module exit state is module_wait_module
+[1797782572] unbound[3255934:0] debug: iterator[module 1] operate: extstate:module_state_initial event:module_event_pass
+[1797782572] unbound[3255934:0] debug: process_request: new external request event
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state INIT REQUEST STATE
+[1797782572] unbound[3255934:0] info: resolving siblings.suite.sk8scott.love. DNSKEY IN
+[1797782572] unbound[3255934:0] debug: request has dependency depth of 0
+[1797782572] unbound[3255934:0] debug: forwarding request
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state QUERY TARGETS STATE
+[1797782572] unbound[3255934:0] info: processQueryTargets: siblings.suite.sk8scott.love. DNSKEY IN
+[1797782572] unbound[3255934:0] debug: processQueryTargets: targetqueries 0, currentqueries 0 sentcount 0
+[1797782572] unbound[3255934:0] info: DelegationPoint<suite.sk8scott.love.>: 0 names (0 missing), 1 addrs (0 result, 1 avail) parentNS
+[1797782572] unbound[3255934:0] debug:    ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: attempt to get extra 3 targets
+[1797782572] unbound[3255934:0] debug: rpz: iterator module callback: have_rpz=0
+[1797782572] unbound[3255934:0] debug: servselect ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug:    rtt=12
+[1797782572] unbound[3255934:0] debug: selrtt 12
+[1797782572] unbound[3255934:0] info: sending query: siblings.suite.sk8scott.love. DNSKEY IN
+[1797782572] unbound[3255934:0] debug: sending to target: <suite.sk8scott.love.> 127.0.0.1#15596
+[1797782572] unbound[3255934:0] debug: dnssec status: not expected
+[1797782572] unbound[3255934:0] debug: mesh_run: iterator module exit state is module_wait_reply
+[1797782572] unbound[3255934:0] debug: validator[module 0] operate: extstate:module_state_initial event:module_event_pass
+[1797782572] unbound[3255934:0] info: validator operate: query _ta-e9b6.siblings.suite.sk8scott.love. NULL IN
+[1797782572] unbound[3255934:0] debug: validator: pass to next module
+[1797782572] unbound[3255934:0] debug: mesh_run: validator module exit state is module_wait_module
+[1797782572] unbound[3255934:0] debug: iterator[module 1] operate: extstate:module_state_initial event:module_event_pass
+[1797782572] unbound[3255934:0] debug: process_request: new external request event
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state INIT REQUEST STATE
+[1797782572] unbound[3255934:0] info: resolving _ta-e9b6.siblings.suite.sk8scott.love. NULL IN
+[1797782572] unbound[3255934:0] debug: request has dependency depth of 0
+[1797782572] unbound[3255934:0] debug: forwarding request
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state QUERY TARGETS STATE
+[1797782572] unbound[3255934:0] info: processQueryTargets: _ta-e9b6.siblings.suite.sk8scott.love. NULL IN
+[1797782572] unbound[3255934:0] debug: processQueryTargets: targetqueries 0, currentqueries 0 sentcount 0
+[1797782572] unbound[3255934:0] info: DelegationPoint<suite.sk8scott.love.>: 0 names (0 missing), 1 addrs (0 result, 1 avail) parentNS
+[1797782572] unbound[3255934:0] debug:    ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: attempt to get extra 3 targets
+[1797782572] unbound[3255934:0] debug: rpz: iterator module callback: have_rpz=0
+[1797782572] unbound[3255934:0] debug: servselect ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug:    rtt=12
+[1797782572] unbound[3255934:0] debug: selrtt 12
+[1797782572] unbound[3255934:0] info: sending query: _ta-e9b6.siblings.suite.sk8scott.love. NULL IN
+[1797782572] unbound[3255934:0] debug: sending to target: <suite.sk8scott.love.> 127.0.0.1#15596
+[1797782572] unbound[3255934:0] debug: dnssec status: not expected
+[1797782572] unbound[3255934:0] debug: mesh_run: iterator module exit state is module_wait_reply
+[1797782572] unbound[3255934:0] info: mesh_run: end 3 recursion states (1 with reply, 1 detached), 1 waiting replies, 7 recursion replies sent, 0 replies dropped, 0 states jostled out
+[1797782572] unbound[3255934:0] info: average recursion processing time 0.002464 sec
+[1797782572] unbound[3255934:0] info: histogram of recursion processing times
+[1797782572] unbound[3255934:0] info: [25%]=0.000896 median[50%]=0.0026624 [75%]=0.0033792
+[1797782572] unbound[3255934:0] info: lower(secs) upper(secs) recursions
+[1797782572] unbound[3255934:0] info:    0.000128    0.000256 1
+[1797782572] unbound[3255934:0] info:    0.000512    0.001024 1
+[1797782572] unbound[3255934:0] info:    0.002048    0.004096 5
+[1797782572] unbound[3255934:0] info: 0vRDCD mod1  siblings.suite.sk8scott.love. DNSKEY IN
+[1797782572] unbound[3255934:0] info: 1vRDd mod1  _ta-e9b6.siblings.suite.sk8scott.love. NULL IN
+[1797782572] unbound[3255934:0] info: 2RDdc mod0 rep www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: cache memory msg=72232 rrset=202203 infra=8541 val=96096
+[1797782572] unbound[3255934:0] debug: svcd callbacks end
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (60000 msec)
+[1797782572] unbound[3255934:0] debug: serviced send timer
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (-1 msec)
+[1797782572] unbound[3255934:0] debug: serviced send timer
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: outnettcp cb
+[1797782572] unbound[3255934:0] debug: outnet tcp pkt was written event
+[1797782572] unbound[3255934:0] debug: outnet tcp setup next pkt
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (-1 msec)
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: outnettcp cb
+[1797782572] unbound[3255934:0] debug: outnet tcp pkt was written event
+[1797782572] unbound[3255934:0] debug: outnet tcp writes done, wait
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (60000 msec)
+[1797782572] unbound[3255934:0] debug: Reading tcp query of length 5620
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: outnettcp cb
+[1797782572] unbound[3255934:0] debug: measured TCP-time at 0 msec
+[1797782572] unbound[3255934:0] debug: svcd callbacks start
+[1797782572] unbound[3255934:0] debug: worker svcd callback for qstate 0x371720b0
+[1797782572] unbound[3255934:0] debug: mesh_run: start
+[1797782572] unbound[3255934:0] debug: iterator[module 1] operate: extstate:module_wait_reply event:module_event_reply
+[1797782572] unbound[3255934:0] info: iterator operate: query _ta-e9b6.siblings.suite.sk8scott.love. NULL IN
+[1797782572] unbound[3255934:0] debug: process_response: new external response event
+[1797782572] unbound[3255934:0] info: scrub for suite.sk8scott.love. NS IN
+[1797782572] unbound[3255934:0] info: response for _ta-e9b6.siblings.suite.sk8scott.love. NULL IN
+[1797782572] unbound[3255934:0] info: reply from <suite.sk8scott.love.> 127.0.0.1#15596
+[1797782572] unbound[3255934:0] info: incoming scrubbed packet: ;; ->>HEADER<<- opcode: QUERY, rcode: NXDOMAIN, id: 0
+;; flags: qr aa rd ; QUERY: 1, ANSWER: 0, AUTHORITY: 4, ADDITIONAL: 0 
+;; QUESTION SECTION:
+_ta-e9b6.siblings.suite.sk8scott.love.	IN	NULL
+
+;; ANSWER SECTION:
+
+;; AUTHORITY SECTION:
+siblings.suite.sk8scott.love.	300	IN	NSEC	ns1.siblings.suite.sk8scott.love. NS SOA RRSIG NSEC DNSKEY
+siblings.suite.sk8scott.love.	300	IN	RRSIG	NSEC 19 4 300 20270116000000 20261217000000 53129 siblings.suite.sk8scott.love. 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 ;{id = 53129}
+siblings.suite.sk8scott.love.	300	IN	SOA	ns1.siblings.suite.sk8scott.love. hostmaster.siblings.suite.sk8scott.love. 2026121701 300 60 86400 300
+siblings.suite.sk8scott.love.	300	IN	RRSIG	SOA 19 4 300 20270116000000 20261217000000 53129 siblings.suite.sk8scott.love. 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 ;{id = 53129}
+
+;; ADDITIONAL SECTION:
+;; MSG SIZE  rcvd: 5609
+
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state QUERY RESPONSE STATE
+[1797782572] unbound[3255934:0] info: query response was NXDOMAIN ANSWER
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state FINISHED RESPONSE STATE
+[1797782572] unbound[3255934:0] info: finishing processing for _ta-e9b6.siblings.suite.sk8scott.love. NULL IN
+[1797782572] unbound[3255934:0] debug: mesh_run: iterator module exit state is module_finished
+[1797782572] unbound[3255934:0] debug: validator[module 0] operate: extstate:module_wait_module event:module_event_moddone
+[1797782572] unbound[3255934:0] info: validator operate: query _ta-e9b6.siblings.suite.sk8scott.love. NULL IN
+[1797782572] unbound[3255934:0] debug: validator: nextmodule returned
+[1797782572] unbound[3255934:0] debug: not validating response, is valrec(validation recursion lookup)
+[1797782572] unbound[3255934:0] debug: mesh_run: validator module exit state is module_finished
+[1797782572] unbound[3255934:0] info: mesh_run: end 2 recursion states (1 with reply, 0 detached), 1 waiting replies, 7 recursion replies sent, 0 replies dropped, 0 states jostled out
+[1797782572] unbound[3255934:0] info: average recursion processing time 0.002464 sec
+[1797782572] unbound[3255934:0] info: histogram of recursion processing times
+[1797782572] unbound[3255934:0] info: [25%]=0.000896 median[50%]=0.0026624 [75%]=0.0033792
+[1797782572] unbound[3255934:0] info: lower(secs) upper(secs) recursions
+[1797782572] unbound[3255934:0] info:    0.000128    0.000256 1
+[1797782572] unbound[3255934:0] info:    0.000512    0.001024 1
+[1797782572] unbound[3255934:0] info:    0.002048    0.004096 5
+[1797782572] unbound[3255934:0] info: 0vRDCD mod1  siblings.suite.sk8scott.love. DNSKEY IN
+[1797782572] unbound[3255934:0] info: 1RDdc mod0 rep www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: cache memory msg=72543 rrset=208329 infra=8541 val=96096
+[1797782572] unbound[3255934:0] debug: svcd callbacks end
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (60000 msec)
+[1797782572] unbound[3255934:0] debug: Reading tcp query of length 5341
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: outnettcp cb
+[1797782572] unbound[3255934:0] debug: measured TCP-time at 0 msec
+[1797782572] unbound[3255934:0] debug: svcd callbacks start
+[1797782572] unbound[3255934:0] debug: worker svcd callback for qstate 0x371760c0
+[1797782572] unbound[3255934:0] debug: mesh_run: start
+[1797782572] unbound[3255934:0] debug: iterator[module 1] operate: extstate:module_wait_reply event:module_event_reply
+[1797782572] unbound[3255934:0] info: iterator operate: query siblings.suite.sk8scott.love. DNSKEY IN
+[1797782572] unbound[3255934:0] debug: process_response: new external response event
+[1797782572] unbound[3255934:0] info: scrub for suite.sk8scott.love. NS IN
+[1797782572] unbound[3255934:0] info: response for siblings.suite.sk8scott.love. DNSKEY IN
+[1797782572] unbound[3255934:0] info: reply from <suite.sk8scott.love.> 127.0.0.1#15596
+[1797782572] unbound[3255934:0] info: incoming scrubbed packet: ;; ->>HEADER<<- opcode: QUERY, rcode: NOERROR, id: 0
+;; flags: qr aa rd ; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 0 
+;; QUESTION SECTION:
+siblings.suite.sk8scott.love.	IN	DNSKEY
+
+;; ANSWER SECTION:
+siblings.suite.sk8scott.love.	300	IN	DNSKEY	257 3 19 17K0clSq4NtF55MNSpjSyX2PE5fReJ2voXAksxbpvslPyZRtQvGbeadBO7qjPnFJy0LtURVpOsBB+suYit61/g4dhjEYSZW1ksOX0ilOLhT5CqQUujgmiZrEP0zMrLwm6agyuVEY1ctDPL75ZgsAE44IF/YediyidMNq1VTrIqrBFi5KsBrLoeOMTv2PgLZbMz0PcuVd/nHOnB67mInnxWEGwP1zgDoq7P6v3teqPLLO2lTRK9jNNqeM+XWUO0er0l6ICsRS5XQu0ejRqCr6huWQx1jBWuTShA2SvKGlCQ9ASWWX/KfYuVE/GhvabpUKqpjeRnUH1KT1pPBZkhZYLDVy9i7aiQWrNYFnDEoCd3oz4Mpylf2PT/bRoKOnaD1l9fX3/GDaAj6CbF+SFEwC99G6EHWYdVPqk2f8122ZC3+pnNRa/biDbUPkWfUYffBYR5cJoB6mg1k1+nBGCZDNPcG6QBupS6sd3kGsZ6szGdysoGBI1MTu8n7hOpwX0FOPQw8tZC3CQVZg3niHfY2KvHJSOXjAQuQoX0MZhGxEEmJCl2hEwQ5Va6IVtacZ5Z0MayqW05hZBx/cws3nUkp77a5U6FsxjoVOj+Ky8+36yXGRKCcKr9HlBEw6T9r9n/MfkHhLjo5FlhRKDa9YZRHT2ZYrnqla8Ze05fxg8rHtFd46W+9fib3HnZEFHZsoFudPpUUx79wcvnTUSIV/R2vNWPIcC2U7O3ak4HamVZowJxhVXMY/dIWaq6uSXwI4YcqM0Pe62yhx9n1VMm10URNa1F9KG6aRGPuyyKMO7JOS7z+XcGbJrdXHEMxkexUU0hfZWMcBfD6Q/SDATmdLkEhuk3CjGgAdMvRzl55JBnSefkd/oLdFCPil8jeDErg8Jb04jKCw//dHi69CtxZn7arJfEaxKWQ+WG5bBVoMIRlG1PNuZ1vtWGD6BCoxXZgmFk1qkjfDWl+/SVSQpb1N8ki5XEqud4S2BWcxZqxCRbW0sIKgnpMj5i8geMW3Z4NEbe/XNq06NwLUmwiYRJAKYYMzl7xEGbMNepegs4fBkRR0xNQbU+Mql3rLbw6nXbZbs55Z5wHnaVfe9vLURVnDGncSK1IE47XCGfFoixTtC8C4AbPm6C3NQ+nA6fQXRM2YFb0byIINi7Ej8E+s0bG2hd1aKxuNu/PtkzZw8JWhgLTxktCLELj6u9/MKyRRjjLuoKXgyQTKhEeACD87DNLQuLavZ7w1W5SUAl3HsKePqA46Lb/rUTKIUdYHgZjpSTZRrnh+wCUfkiujDp9R32Km1yeEzz3SBTkxdt+jJKUSvZSXCjbdNKUUqGeR8Os28BRbCatkZRtKAxOymWEaKhxIiRYnWYdooxFAYLpEQ0ht9RUioc6IswmFwhb45u0XjdVnswSg1Mr7qIKig0LxepqiauWNtjAIPSw1j99WbD9dYqQoVnvJ6ozpXKoPNUdLC/qPM5olCrTfzyCDvo7vvBBV4Y/hU3DuyyYFZtg/8GshGq7EPKKbVMzQD4gVokZe8LRlFcx+QfMSTwnv/3OTCatYspoUWaALzlA46TjJZ49y6w5O5f2q5m2fhXP8l/xCtJWfS/i2HXhDPoawM11ukZHE2L9IezkFwQjP1qwksM633LfPUfhNDtaHuV6uscUzwG8NlwI9kqcIJYN7Wbpst9TlawqHwgOGKujzFbpZJejt76Z5NpoiAnZhUfFqll+fgeznbMBwtVhp5NuXhM8FyDCzJCyDEg== ;{id = 59830 (ksk), size = 1312b}
+siblings.suite.sk8scott.love.	300	IN	DNSKEY	256 3 19 FSHvzGa5czJZDGTxYIe0mRGJQnZKJ0s2SB644TF4AmPo1OOjfSpfHp1cI8fmX1ybxa8GCfbhRI7gT6WociR1KXymAdH0jpCJRVeNRTjs3eojTQGipqfOOqpbfPCCF1NXvSoBgRxOZaFe1atMXm6X0P7gfi6G0piySykkCVsgIujx6iC/iA0wScqTSSfuLhdtj1frTSgb7yZ5aP6BPlzR7SqNeFQUhkEjU34iS2KH6QokIOtS9Xv6xOI907qg5QWYwWEMax2uhWsuI3hDIklxrGe6VWg/Mw+iQjpvMOJGbHmvHssQCuclGX2L8yRGXgOP3TBJVSHAMVq8/vOBxAy5ACNkFggVB+j+EcrPJOPBJ0FADe8XQN+SsjGpZlJqFwOyWoz5TLL0rwH53TXz3iL+5XbZfsqMHZvYPi/yh4g4KllZFWOVAyvmRKAnIqw8zdSQvN/FUo3PiyvxWLuzaVwvGVO/TGt4T8NiuI/nTzm6ZsceEHxnm1LrF2wsI/ua/g+7ODR+qsw43N74P3MrolK+G1PvH5q/eLrdXCjwvF8+cdNyAQGD3Tb8ucNAtJJSrENZZjtMxGxFGu0HconpHj6DnM0cTSK2UleEbHHCGPC+3YIugWIgueJol2gLzjQQXrWHHuczp0pumnMXqWxjcL1sBveUX6TBU4fGsEXsYUtyedT0uYLm1gh8Ge6g4vz0sa3TwhZqr5es7LPAfAbk9Z3q2uyUKSUMi/KEvuy9n6pFQfJeU7i/GJ7yg9FOPAeP8Y2RZs8AWcgEspCUgNik6z/DarKnD1ipQZXfkLrd6EKrneQxHOrwJMfeJPgDExdhPP7a9iVB49ZMYaKBqPAIJLactKaLbPI+y7PI1FiiLgTsyWe2WforsxdO31iYO805d8QECbsoPzkRzNhG25sJTsEq+U59DXVhX1zigQZmTPHdF0s/KamoG2+sdl+D82AuCwgy6WZ3KpzxAOMAKEIw4R9+3xeygVL2RX292R7FQRB3Z61AnYvoOW/qC6mNyFXlUzjYuXDyRh7PtQYEoR2cWh//ZCszqH9cveOuNgs6NS3vmTfqEYNecNUDqPHBSowfS2pZtmtkly0jrRO6LLbKS+7oZ45apcvwVPg/UYA+iVA9UIahI/CzdrcgqrIXnkfb424Dr9FJS+3w0OBmfF5wzEsBCS1hhY54MI8/1/Pt+AEwUfKqX6w/Lb03rPIIJWfA5377TrF1BFFT65CpVXtfnD7HL5dqeVdCppniGoJVHAq5KbSDYOH1SCgUIWHqbgdsg7e8rhj9S9fmXWwrVLZn2mKRVeTCb6sTPS5SKG2Vkacbxxd7x7RdgpBAxWTzv0Bi7Y1/XFqa6ByhWe4yg6BOizjwaz5U37QmO3mxlQa0E5J1o0xgaNI1uWF5A2r3TXQcRfZhlFaB7gkrmANGb19N5rOKkyv6un4PL49vPSrbl7JKZxh/lRP/HWcmeqelBOYWVTMO6Z+xVeUVKnXZq9rBSJdnSSffUGSVb9p19rexVjqi339NKcGhW4gr2PYfx85b/rxiFi5qMwFqql4Z9zKKPN+l+8C4ukvXxhJ4JlEZLUYL72Gp5CIkX6HCx8d5kW1oC6kgzNCIge7ZAWWEqMYTG5rXmhHQEA35D5hu8Ds30DA1kg9h9MwVD8wf/yc3bA+Oeyy66Mey8nYp1Ie7aXjW7iUBIWwIHOyfdTyp8knqFiPRQzwv7Wu2BIhc/BvdnB0d6+dLyOXh76MDLnehhuWavGI7/g== ;{id = 53129 (zsk), size = 1312b}
+siblings.suite.sk8scott.love.	300	IN	RRSIG	DNSKEY 19 4 300 20270116000000 20261217000000 59830 siblings.suite.sk8scott.love. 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 ;{id = 59830}
+
+;; AUTHORITY SECTION:
+
+;; ADDITIONAL SECTION:
+;; MSG SIZE  rcvd: 5330
+
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state QUERY RESPONSE STATE
+[1797782572] unbound[3255934:0] info: query response was ANSWER
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state FINISHED RESPONSE STATE
+[1797782572] unbound[3255934:0] info: finishing processing for siblings.suite.sk8scott.love. DNSKEY IN
+[1797782572] unbound[3255934:0] debug: mesh_run: iterator module exit state is module_finished
+[1797782572] unbound[3255934:0] debug: validator[module 0] operate: extstate:module_wait_module event:module_event_moddone
+[1797782572] unbound[3255934:0] info: validator operate: query siblings.suite.sk8scott.love. DNSKEY IN
+[1797782572] unbound[3255934:0] debug: validator: nextmodule returned
+[1797782572] unbound[3255934:0] debug: not validating response, is valrec(validation recursion lookup)
+[1797782572] unbound[3255934:0] debug: mesh_run: validator module exit state is module_finished
+[1797782572] unbound[3255934:0] info: validator: inform_super, sub is siblings.suite.sk8scott.love. DNSKEY IN
+[1797782572] unbound[3255934:0] info: super is www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: attempt DS match algo 19 keytag 59830
+[1797782572] unbound[3255934:0] debug: DS match digest ok, trying signature
+[1797782572] unbound[3255934:0] debug: verify: Using PQ / PQ-MTL Algorithms 19
+[1797782572] unbound[3255934:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+[1797782572] unbound[3255934:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+[1797782572] unbound[3255934:0] debug: DS matched DNSKEY.
+[1797782572] unbound[3255934:0] info: validate keys with anchor(DS): sec_status_secure
+[1797782572] unbound[3255934:0] info: Successfully primed trust anchor siblings.suite.sk8scott.love. DNSKEY IN
+[1797782572] unbound[3255934:0] debug: validator[module 0] operate: extstate:module_wait_subquery event:module_event_pass
+[1797782572] unbound[3255934:0] info: validator operate: query www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_FINDKEY_STATE
+[1797782572] unbound[3255934:0] info: validator: FindKey www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_VALIDATE_STATE
+[1797782572] unbound[3255934:0] info: verify rrset www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: verify sig 53129 19
+[1797782572] unbound[3255934:0] debug: verify: Using PQ / PQ-MTL Algorithms 19
+[1797782572] unbound[3255934:0] info: MTL signature (19) - Draft 07 signature format invalid, signature BOGUS.
+[1797782572] unbound[3255934:0] debug: rrset failed to verify: no valid signatures
+[1797782572] unbound[3255934:0] debug: verify result: sec_status_bogus
+[1797782572] unbound[3255934:0] info: validator: response has failed ANSWER rrset: www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] info: Validate: message contains bad rrsets
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_FINISHED_STATE
+[1797782572] unbound[3255934:0] debug: validation failed, blacklist and retry to fetch data
+[1797782572] unbound[3255934:0] debug: blacklist add ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: pass back to next module
+[1797782572] unbound[3255934:0] debug: mesh_run: validator module exit state is module_restart_next
+[1797782572] unbound[3255934:0] debug: iterator[module 1] operate: extstate:module_finished event:module_event_pass
+[1797782572] unbound[3255934:0] debug: process_request: new external request event
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state INIT REQUEST STATE
+[1797782572] unbound[3255934:0] info: resolving www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: request has dependency depth of 0
+[1797782572] unbound[3255934:0] debug: cache blacklisted, going to the network
+[1797782572] unbound[3255934:0] debug: forwarding request
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state QUERY TARGETS STATE
+[1797782572] unbound[3255934:0] info: processQueryTargets: www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: processQueryTargets: targetqueries 0, currentqueries 0 sentcount 0
+[1797782572] unbound[3255934:0] info: DelegationPoint<suite.sk8scott.love.>: 0 names (0 missing), 1 addrs (0 result, 1 avail) parentNS
+[1797782572] unbound[3255934:0] debug:    ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: attempt to get extra 3 targets
+[1797782572] unbound[3255934:0] debug: rpz: iterator module callback: have_rpz=0
+[1797782572] unbound[3255934:0] debug: servselect ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug:    rtt=12
+[1797782572] unbound[3255934:0] debug: selrtt 480012
+[1797782572] unbound[3255934:0] info: sending query: www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: sending to target: <suite.sk8scott.love.> 127.0.0.1#15596
+[1797782572] unbound[3255934:0] debug: dnssec status: not expected
+[1797782572] unbound[3255934:0] debug: mesh_run: iterator module exit state is module_wait_reply
+[1797782572] unbound[3255934:0] info: mesh_run: end 1 recursion states (1 with reply, 0 detached), 1 waiting replies, 7 recursion replies sent, 0 replies dropped, 0 states jostled out
+[1797782572] unbound[3255934:0] info: average recursion processing time 0.002464 sec
+[1797782572] unbound[3255934:0] info: histogram of recursion processing times
+[1797782572] unbound[3255934:0] info: [25%]=0.000896 median[50%]=0.0026624 [75%]=0.0033792
+[1797782572] unbound[3255934:0] info: lower(secs) upper(secs) recursions
+[1797782572] unbound[3255934:0] info:    0.000128    0.000256 1
+[1797782572] unbound[3255934:0] info:    0.000512    0.001024 1
+[1797782572] unbound[3255934:0] info:    0.002048    0.004096 5
+[1797782572] unbound[3255934:0] info: 0RDd mod1 rep www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: cache memory msg=72821 rrset=213885 infra=8541 val=101694
+[1797782572] unbound[3255934:0] debug: svcd callbacks end
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (60000 msec)
+[1797782572] unbound[3255934:0] debug: serviced send timer
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (-1 msec)
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: outnettcp cb
+[1797782572] unbound[3255934:0] debug: outnet tcp pkt was written event
+[1797782572] unbound[3255934:0] debug: outnet tcp writes done, wait
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (60000 msec)
+[1797782572] unbound[3255934:0] debug: Reading tcp query of length 8267
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: outnettcp cb
+[1797782572] unbound[3255934:0] debug: measured TCP-time at 0 msec
+[1797782572] unbound[3255934:0] debug: svcd callbacks start
+[1797782572] unbound[3255934:0] debug: worker svcd callback for qstate 0x3717a0d0
+[1797782572] unbound[3255934:0] debug: mesh_run: start
+[1797782572] unbound[3255934:0] debug: iterator[module 1] operate: extstate:module_wait_reply event:module_event_reply
+[1797782572] unbound[3255934:0] info: iterator operate: query www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: process_response: new external response event
+[1797782572] unbound[3255934:0] info: scrub for suite.sk8scott.love. NS IN
+[1797782572] unbound[3255934:0] info: response for www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] info: reply from <suite.sk8scott.love.> 127.0.0.1#15596
+[1797782572] unbound[3255934:0] info: incoming scrubbed packet: ;; ->>HEADER<<- opcode: QUERY, rcode: NOERROR, id: 0
+;; flags: qr aa rd ; QUERY: 1, ANSWER: 2, AUTHORITY: 2, ADDITIONAL: 2 
+;; QUESTION SECTION:
+www.siblings.suite.sk8scott.love.	IN	A
+
+;; ANSWER SECTION:
+www.siblings.suite.sk8scott.love.	300	IN	A	192.0.2.80
+www.siblings.suite.sk8scott.love.	300	IN	RRSIG	A 19 5 300 20270116000000 20261217000000 53129 siblings.suite.sk8scott.love. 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 ;{id = 53129}
+
+;; AUTHORITY SECTION:
+siblings.suite.sk8scott.love.	300	IN	NS	ns1.siblings.suite.sk8scott.love.
+siblings.suite.sk8scott.love.	300	IN	RRSIG	NS 19 4 300 20270116000000 20261217000000 53129 siblings.suite.sk8scott.love. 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 ;{id = 53129}
+
+;; ADDITIONAL SECTION:
+ns1.siblings.suite.sk8scott.love.	300	IN	A	127.0.0.1
+ns1.siblings.suite.sk8scott.love.	300	IN	RRSIG	A 19 5 300 20270116000000 20261217000000 53129 siblings.suite.sk8scott.love. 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
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state QUERY RESPONSE STATE
+[1797782572] unbound[3255934:0] info: query response was ANSWER
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state FINISHED RESPONSE STATE
+[1797782572] unbound[3255934:0] info: finishing processing for www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: mesh_run: iterator module exit state is module_finished
+[1797782572] unbound[3255934:0] debug: validator[module 0] operate: extstate:module_restart_next event:module_event_moddone
+[1797782572] unbound[3255934:0] info: validator operate: query www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] info: validator operate: chased to . TYPE0 CLASS0
+[1797782572] unbound[3255934:0] debug: validator: nextmodule returned
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_INIT_STATE
+[1797782572] unbound[3255934:0] debug: validator classification positive
+[1797782572] unbound[3255934:0] info: signer is siblings.suite.sk8scott.love. TYPE0 CLASS0
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_FINDKEY_STATE
+[1797782572] unbound[3255934:0] info: validator: FindKey www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_VALIDATE_STATE
+[1797782572] unbound[3255934:0] info: verify rrset www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: verify sig 53129 19
+[1797782572] unbound[3255934:0] debug: verify: Using PQ / PQ-MTL Algorithms 19
+[1797782572] unbound[3255934:0] info: MTL signature (19) - Draft 07 signature format invalid, signature BOGUS.
+[1797782572] unbound[3255934:0] debug: rrset failed to verify: no valid signatures
+[1797782572] unbound[3255934:0] debug: verify result: sec_status_bogus
+[1797782572] unbound[3255934:0] info: validator: response has failed ANSWER rrset: www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] info: Validate: message contains bad rrsets
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_FINISHED_STATE
+[1797782572] unbound[3255934:0] debug: validation failed, blacklist and retry to fetch data
+[1797782572] unbound[3255934:0] debug: blacklist ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: blacklist add ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: pass back to next module
+[1797782572] unbound[3255934:0] debug: mesh_run: validator module exit state is module_restart_next
+[1797782572] unbound[3255934:0] debug: iterator[module 1] operate: extstate:module_finished event:module_event_pass
+[1797782572] unbound[3255934:0] debug: process_request: new external request event
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state INIT REQUEST STATE
+[1797782572] unbound[3255934:0] info: resolving www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: request has dependency depth of 0
+[1797782572] unbound[3255934:0] debug: cache blacklisted, going to the network
+[1797782572] unbound[3255934:0] debug: forwarding request
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state QUERY TARGETS STATE
+[1797782572] unbound[3255934:0] info: processQueryTargets: www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: processQueryTargets: targetqueries 0, currentqueries 0 sentcount 0
+[1797782572] unbound[3255934:0] info: DelegationPoint<suite.sk8scott.love.>: 0 names (0 missing), 1 addrs (0 result, 1 avail) parentNS
+[1797782572] unbound[3255934:0] debug:    ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: attempt to get extra 3 targets
+[1797782572] unbound[3255934:0] debug: rpz: iterator module callback: have_rpz=0
+[1797782572] unbound[3255934:0] debug: servselect ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug:    rtt=12
+[1797782572] unbound[3255934:0] debug: selrtt 480012
+[1797782572] unbound[3255934:0] info: sending query: www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: sending to target: <suite.sk8scott.love.> 127.0.0.1#15596
+[1797782572] unbound[3255934:0] debug: dnssec status: not expected
+[1797782572] unbound[3255934:0] debug: mesh_run: iterator module exit state is module_wait_reply
+[1797782572] unbound[3255934:0] info: mesh_run: end 1 recursion states (1 with reply, 0 detached), 1 waiting replies, 7 recursion replies sent, 0 replies dropped, 0 states jostled out
+[1797782572] unbound[3255934:0] info: average recursion processing time 0.002464 sec
+[1797782572] unbound[3255934:0] info: histogram of recursion processing times
+[1797782572] unbound[3255934:0] info: [25%]=0.000896 median[50%]=0.0026624 [75%]=0.0033792
+[1797782572] unbound[3255934:0] info: lower(secs) upper(secs) recursions
+[1797782572] unbound[3255934:0] info:    0.000128    0.000256 1
+[1797782572] unbound[3255934:0] info:    0.000512    0.001024 1
+[1797782572] unbound[3255934:0] info:    0.002048    0.004096 5
+[1797782572] unbound[3255934:0] info: 0RDd mod1 rep www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: cache memory msg=72821 rrset=213885 infra=8541 val=101694
+[1797782572] unbound[3255934:0] debug: svcd callbacks end
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (60000 msec)
+[1797782572] unbound[3255934:0] debug: serviced send timer
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (-1 msec)
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: outnettcp cb
+[1797782572] unbound[3255934:0] debug: outnet tcp pkt was written event
+[1797782572] unbound[3255934:0] debug: outnet tcp writes done, wait
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (60000 msec)
+[1797782572] unbound[3255934:0] debug: Reading tcp query of length 8267
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: outnettcp cb
+[1797782572] unbound[3255934:0] debug: measured TCP-time at 0 msec
+[1797782572] unbound[3255934:0] debug: svcd callbacks start
+[1797782572] unbound[3255934:0] debug: worker svcd callback for qstate 0x3717a0d0
+[1797782572] unbound[3255934:0] debug: mesh_run: start
+[1797782572] unbound[3255934:0] debug: iterator[module 1] operate: extstate:module_wait_reply event:module_event_reply
+[1797782572] unbound[3255934:0] info: iterator operate: query www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: process_response: new external response event
+[1797782572] unbound[3255934:0] info: scrub for suite.sk8scott.love. NS IN
+[1797782572] unbound[3255934:0] info: response for www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] info: reply from <suite.sk8scott.love.> 127.0.0.1#15596
+[1797782572] unbound[3255934:0] info: incoming scrubbed packet: ;; ->>HEADER<<- opcode: QUERY, rcode: NOERROR, id: 0
+;; flags: qr aa rd ; QUERY: 1, ANSWER: 2, AUTHORITY: 2, ADDITIONAL: 2 
+;; QUESTION SECTION:
+www.siblings.suite.sk8scott.love.	IN	A
+
+;; ANSWER SECTION:
+www.siblings.suite.sk8scott.love.	300	IN	A	192.0.2.80
+www.siblings.suite.sk8scott.love.	300	IN	RRSIG	A 19 5 300 20270116000000 20261217000000 53129 siblings.suite.sk8scott.love. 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 ;{id = 53129}
+
+;; AUTHORITY SECTION:
+siblings.suite.sk8scott.love.	300	IN	NS	ns1.siblings.suite.sk8scott.love.
+siblings.suite.sk8scott.love.	300	IN	RRSIG	NS 19 4 300 20270116000000 20261217000000 53129 siblings.suite.sk8scott.love. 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 ;{id = 53129}
+
+;; ADDITIONAL SECTION:
+ns1.siblings.suite.sk8scott.love.	300	IN	A	127.0.0.1
+ns1.siblings.suite.sk8scott.love.	300	IN	RRSIG	A 19 5 300 20270116000000 20261217000000 53129 siblings.suite.sk8scott.love. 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
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state QUERY RESPONSE STATE
+[1797782572] unbound[3255934:0] info: query response was ANSWER
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state FINISHED RESPONSE STATE
+[1797782572] unbound[3255934:0] info: finishing processing for www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: mesh_run: iterator module exit state is module_finished
+[1797782572] unbound[3255934:0] debug: validator[module 0] operate: extstate:module_restart_next event:module_event_moddone
+[1797782572] unbound[3255934:0] info: validator operate: query www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] info: validator operate: chased to . TYPE0 CLASS0
+[1797782572] unbound[3255934:0] debug: validator: nextmodule returned
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_INIT_STATE
+[1797782572] unbound[3255934:0] debug: validator classification positive
+[1797782572] unbound[3255934:0] info: signer is siblings.suite.sk8scott.love. TYPE0 CLASS0
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_FINDKEY_STATE
+[1797782572] unbound[3255934:0] info: validator: FindKey www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_VALIDATE_STATE
+[1797782572] unbound[3255934:0] info: verify rrset www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: verify sig 53129 19
+[1797782572] unbound[3255934:0] debug: verify: Using PQ / PQ-MTL Algorithms 19
+[1797782572] unbound[3255934:0] info: MTL signature (19) - Draft 07 signature format invalid, signature BOGUS.
+[1797782572] unbound[3255934:0] debug: rrset failed to verify: no valid signatures
+[1797782572] unbound[3255934:0] debug: verify result: sec_status_bogus
+[1797782572] unbound[3255934:0] info: validator: response has failed ANSWER rrset: www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] info: Validate: message contains bad rrsets
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_FINISHED_STATE
+[1797782572] unbound[3255934:0] debug: validation failed, blacklist and retry to fetch data
+[1797782572] unbound[3255934:0] debug: blacklist ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: blacklist ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: blacklist add ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: pass back to next module
+[1797782572] unbound[3255934:0] debug: mesh_run: validator module exit state is module_restart_next
+[1797782572] unbound[3255934:0] debug: iterator[module 1] operate: extstate:module_finished event:module_event_pass
+[1797782572] unbound[3255934:0] debug: process_request: new external request event
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state INIT REQUEST STATE
+[1797782572] unbound[3255934:0] info: resolving www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: request has dependency depth of 0
+[1797782572] unbound[3255934:0] debug: cache blacklisted, going to the network
+[1797782572] unbound[3255934:0] debug: forwarding request
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state QUERY TARGETS STATE
+[1797782572] unbound[3255934:0] info: processQueryTargets: www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: processQueryTargets: targetqueries 0, currentqueries 0 sentcount 0
+[1797782572] unbound[3255934:0] info: DelegationPoint<suite.sk8scott.love.>: 0 names (0 missing), 1 addrs (0 result, 1 avail) parentNS
+[1797782572] unbound[3255934:0] debug:    ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: attempt to get extra 3 targets
+[1797782572] unbound[3255934:0] debug: rpz: iterator module callback: have_rpz=0
+[1797782572] unbound[3255934:0] debug: servselect ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug:    rtt=12
+[1797782572] unbound[3255934:0] debug: selrtt 480012
+[1797782572] unbound[3255934:0] info: sending query: www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: sending to target: <suite.sk8scott.love.> 127.0.0.1#15596
+[1797782572] unbound[3255934:0] debug: dnssec status: not expected
+[1797782572] unbound[3255934:0] debug: mesh_run: iterator module exit state is module_wait_reply
+[1797782572] unbound[3255934:0] info: mesh_run: end 1 recursion states (1 with reply, 0 detached), 1 waiting replies, 7 recursion replies sent, 0 replies dropped, 0 states jostled out
+[1797782572] unbound[3255934:0] info: average recursion processing time 0.002464 sec
+[1797782572] unbound[3255934:0] info: histogram of recursion processing times
+[1797782572] unbound[3255934:0] info: [25%]=0.000896 median[50%]=0.0026624 [75%]=0.0033792
+[1797782572] unbound[3255934:0] info: lower(secs) upper(secs) recursions
+[1797782572] unbound[3255934:0] info:    0.000128    0.000256 1
+[1797782572] unbound[3255934:0] info:    0.000512    0.001024 1
+[1797782572] unbound[3255934:0] info:    0.002048    0.004096 5
+[1797782572] unbound[3255934:0] info: 0RDd mod1 rep www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: cache memory msg=72821 rrset=213885 infra=8541 val=101694
+[1797782572] unbound[3255934:0] debug: svcd callbacks end
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (60000 msec)
+[1797782572] unbound[3255934:0] debug: serviced send timer
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (-1 msec)
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: outnettcp cb
+[1797782572] unbound[3255934:0] debug: outnet tcp pkt was written event
+[1797782572] unbound[3255934:0] debug: outnet tcp writes done, wait
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (60000 msec)
+[1797782572] unbound[3255934:0] debug: Reading tcp query of length 8267
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: outnettcp cb
+[1797782572] unbound[3255934:0] debug: measured TCP-time at 0 msec
+[1797782572] unbound[3255934:0] debug: svcd callbacks start
+[1797782572] unbound[3255934:0] debug: worker svcd callback for qstate 0x3717a0d0
+[1797782572] unbound[3255934:0] debug: mesh_run: start
+[1797782572] unbound[3255934:0] debug: iterator[module 1] operate: extstate:module_wait_reply event:module_event_reply
+[1797782572] unbound[3255934:0] info: iterator operate: query www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: process_response: new external response event
+[1797782572] unbound[3255934:0] info: scrub for suite.sk8scott.love. NS IN
+[1797782572] unbound[3255934:0] info: response for www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] info: reply from <suite.sk8scott.love.> 127.0.0.1#15596
+[1797782572] unbound[3255934:0] info: incoming scrubbed packet: ;; ->>HEADER<<- opcode: QUERY, rcode: NOERROR, id: 0
+;; flags: qr aa rd ; QUERY: 1, ANSWER: 2, AUTHORITY: 2, ADDITIONAL: 2 
+;; QUESTION SECTION:
+www.siblings.suite.sk8scott.love.	IN	A
+
+;; ANSWER SECTION:
+www.siblings.suite.sk8scott.love.	300	IN	A	192.0.2.80
+www.siblings.suite.sk8scott.love.	300	IN	RRSIG	A 19 5 300 20270116000000 20261217000000 53129 siblings.suite.sk8scott.love. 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 ;{id = 53129}
+
+;; AUTHORITY SECTION:
+siblings.suite.sk8scott.love.	300	IN	NS	ns1.siblings.suite.sk8scott.love.
+siblings.suite.sk8scott.love.	300	IN	RRSIG	NS 19 4 300 20270116000000 20261217000000 53129 siblings.suite.sk8scott.love. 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 ;{id = 53129}
+
+;; ADDITIONAL SECTION:
+ns1.siblings.suite.sk8scott.love.	300	IN	A	127.0.0.1
+ns1.siblings.suite.sk8scott.love.	300	IN	RRSIG	A 19 5 300 20270116000000 20261217000000 53129 siblings.suite.sk8scott.love. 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
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state QUERY RESPONSE STATE
+[1797782572] unbound[3255934:0] info: query response was ANSWER
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state FINISHED RESPONSE STATE
+[1797782572] unbound[3255934:0] info: finishing processing for www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: mesh_run: iterator module exit state is module_finished
+[1797782572] unbound[3255934:0] debug: validator[module 0] operate: extstate:module_restart_next event:module_event_moddone
+[1797782572] unbound[3255934:0] info: validator operate: query www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] info: validator operate: chased to . TYPE0 CLASS0
+[1797782572] unbound[3255934:0] debug: validator: nextmodule returned
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_INIT_STATE
+[1797782572] unbound[3255934:0] debug: validator classification positive
+[1797782572] unbound[3255934:0] info: signer is siblings.suite.sk8scott.love. TYPE0 CLASS0
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_FINDKEY_STATE
+[1797782572] unbound[3255934:0] info: validator: FindKey www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_VALIDATE_STATE
+[1797782572] unbound[3255934:0] info: verify rrset www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: verify sig 53129 19
+[1797782572] unbound[3255934:0] debug: verify: Using PQ / PQ-MTL Algorithms 19
+[1797782572] unbound[3255934:0] info: MTL signature (19) - Draft 07 signature format invalid, signature BOGUS.
+[1797782572] unbound[3255934:0] debug: rrset failed to verify: no valid signatures
+[1797782572] unbound[3255934:0] debug: verify result: sec_status_bogus
+[1797782572] unbound[3255934:0] info: validator: response has failed ANSWER rrset: www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] info: Validate: message contains bad rrsets
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_FINISHED_STATE
+[1797782572] unbound[3255934:0] debug: validation failed, blacklist and retry to fetch data
+[1797782572] unbound[3255934:0] debug: blacklist ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: blacklist ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: blacklist ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: blacklist add ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: pass back to next module
+[1797782572] unbound[3255934:0] debug: mesh_run: validator module exit state is module_restart_next
+[1797782572] unbound[3255934:0] debug: iterator[module 1] operate: extstate:module_finished event:module_event_pass
+[1797782572] unbound[3255934:0] debug: process_request: new external request event
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state INIT REQUEST STATE
+[1797782572] unbound[3255934:0] info: resolving www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: request has dependency depth of 0
+[1797782572] unbound[3255934:0] debug: cache blacklisted, going to the network
+[1797782572] unbound[3255934:0] debug: forwarding request
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state QUERY TARGETS STATE
+[1797782572] unbound[3255934:0] info: processQueryTargets: www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: processQueryTargets: targetqueries 0, currentqueries 0 sentcount 0
+[1797782572] unbound[3255934:0] info: DelegationPoint<suite.sk8scott.love.>: 0 names (0 missing), 1 addrs (0 result, 1 avail) parentNS
+[1797782572] unbound[3255934:0] debug:    ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: attempt to get extra 3 targets
+[1797782572] unbound[3255934:0] debug: rpz: iterator module callback: have_rpz=0
+[1797782572] unbound[3255934:0] debug: servselect ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug:    rtt=12
+[1797782572] unbound[3255934:0] debug: selrtt 480012
+[1797782572] unbound[3255934:0] info: sending query: www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: sending to target: <suite.sk8scott.love.> 127.0.0.1#15596
+[1797782572] unbound[3255934:0] debug: dnssec status: not expected
+[1797782572] unbound[3255934:0] debug: mesh_run: iterator module exit state is module_wait_reply
+[1797782572] unbound[3255934:0] info: mesh_run: end 1 recursion states (1 with reply, 0 detached), 1 waiting replies, 7 recursion replies sent, 0 replies dropped, 0 states jostled out
+[1797782572] unbound[3255934:0] info: average recursion processing time 0.002464 sec
+[1797782572] unbound[3255934:0] info: histogram of recursion processing times
+[1797782572] unbound[3255934:0] info: [25%]=0.000896 median[50%]=0.0026624 [75%]=0.0033792
+[1797782572] unbound[3255934:0] info: lower(secs) upper(secs) recursions
+[1797782572] unbound[3255934:0] info:    0.000128    0.000256 1
+[1797782572] unbound[3255934:0] info:    0.000512    0.001024 1
+[1797782572] unbound[3255934:0] info:    0.002048    0.004096 5
+[1797782572] unbound[3255934:0] info: 0RDd mod1 rep www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: cache memory msg=72821 rrset=213885 infra=8541 val=101694
+[1797782572] unbound[3255934:0] debug: svcd callbacks end
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (60000 msec)
+[1797782572] unbound[3255934:0] debug: serviced send timer
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (-1 msec)
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: outnettcp cb
+[1797782572] unbound[3255934:0] debug: outnet tcp pkt was written event
+[1797782572] unbound[3255934:0] debug: outnet tcp writes done, wait
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (60000 msec)
+[1797782572] unbound[3255934:0] debug: Reading tcp query of length 8267
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: outnettcp cb
+[1797782572] unbound[3255934:0] debug: measured TCP-time at 0 msec
+[1797782572] unbound[3255934:0] debug: svcd callbacks start
+[1797782572] unbound[3255934:0] debug: worker svcd callback for qstate 0x3717a0d0
+[1797782572] unbound[3255934:0] debug: mesh_run: start
+[1797782572] unbound[3255934:0] debug: iterator[module 1] operate: extstate:module_wait_reply event:module_event_reply
+[1797782572] unbound[3255934:0] info: iterator operate: query www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: process_response: new external response event
+[1797782572] unbound[3255934:0] info: scrub for suite.sk8scott.love. NS IN
+[1797782572] unbound[3255934:0] info: response for www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] info: reply from <suite.sk8scott.love.> 127.0.0.1#15596
+[1797782572] unbound[3255934:0] info: incoming scrubbed packet: ;; ->>HEADER<<- opcode: QUERY, rcode: NOERROR, id: 0
+;; flags: qr aa rd ; QUERY: 1, ANSWER: 2, AUTHORITY: 2, ADDITIONAL: 2 
+;; QUESTION SECTION:
+www.siblings.suite.sk8scott.love.	IN	A
+
+;; ANSWER SECTION:
+www.siblings.suite.sk8scott.love.	300	IN	A	192.0.2.80
+www.siblings.suite.sk8scott.love.	300	IN	RRSIG	A 19 5 300 20270116000000 20261217000000 53129 siblings.suite.sk8scott.love. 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 ;{id = 53129}
+
+;; AUTHORITY SECTION:
+siblings.suite.sk8scott.love.	300	IN	NS	ns1.siblings.suite.sk8scott.love.
+siblings.suite.sk8scott.love.	300	IN	RRSIG	NS 19 4 300 20270116000000 20261217000000 53129 siblings.suite.sk8scott.love. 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 ;{id = 53129}
+
+;; ADDITIONAL SECTION:
+ns1.siblings.suite.sk8scott.love.	300	IN	A	127.0.0.1
+ns1.siblings.suite.sk8scott.love.	300	IN	RRSIG	A 19 5 300 20270116000000 20261217000000 53129 siblings.suite.sk8scott.love. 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
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state QUERY RESPONSE STATE
+[1797782572] unbound[3255934:0] info: query response was ANSWER
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state FINISHED RESPONSE STATE
+[1797782572] unbound[3255934:0] info: finishing processing for www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: mesh_run: iterator module exit state is module_finished
+[1797782572] unbound[3255934:0] debug: validator[module 0] operate: extstate:module_restart_next event:module_event_moddone
+[1797782572] unbound[3255934:0] info: validator operate: query www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] info: validator operate: chased to . TYPE0 CLASS0
+[1797782572] unbound[3255934:0] debug: validator: nextmodule returned
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_INIT_STATE
+[1797782572] unbound[3255934:0] debug: validator classification positive
+[1797782572] unbound[3255934:0] info: signer is siblings.suite.sk8scott.love. TYPE0 CLASS0
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_FINDKEY_STATE
+[1797782572] unbound[3255934:0] info: validator: FindKey www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_VALIDATE_STATE
+[1797782572] unbound[3255934:0] info: verify rrset www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: verify sig 53129 19
+[1797782572] unbound[3255934:0] debug: verify: Using PQ / PQ-MTL Algorithms 19
+[1797782572] unbound[3255934:0] info: MTL signature (19) - Draft 07 signature format invalid, signature BOGUS.
+[1797782572] unbound[3255934:0] debug: rrset failed to verify: no valid signatures
+[1797782572] unbound[3255934:0] debug: verify result: sec_status_bogus
+[1797782572] unbound[3255934:0] info: validator: response has failed ANSWER rrset: www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] info: Validate: message contains bad rrsets
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_FINISHED_STATE
+[1797782572] unbound[3255934:0] debug: validation failed, blacklist and retry to fetch data
+[1797782572] unbound[3255934:0] debug: blacklist ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: blacklist ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: blacklist ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: blacklist ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: blacklist add ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: pass back to next module
+[1797782572] unbound[3255934:0] debug: mesh_run: validator module exit state is module_restart_next
+[1797782572] unbound[3255934:0] debug: iterator[module 1] operate: extstate:module_finished event:module_event_pass
+[1797782572] unbound[3255934:0] debug: process_request: new external request event
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state INIT REQUEST STATE
+[1797782572] unbound[3255934:0] info: resolving www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: request has dependency depth of 0
+[1797782572] unbound[3255934:0] debug: cache blacklisted, going to the network
+[1797782572] unbound[3255934:0] debug: forwarding request
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state QUERY TARGETS STATE
+[1797782572] unbound[3255934:0] info: processQueryTargets: www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: processQueryTargets: targetqueries 0, currentqueries 0 sentcount 0
+[1797782572] unbound[3255934:0] info: DelegationPoint<suite.sk8scott.love.>: 0 names (0 missing), 1 addrs (0 result, 1 avail) parentNS
+[1797782572] unbound[3255934:0] debug:    ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug: attempt to get extra 3 targets
+[1797782572] unbound[3255934:0] debug: rpz: iterator module callback: have_rpz=0
+[1797782572] unbound[3255934:0] debug: servselect ip4 127.0.0.1 port 15596 (len 16)
+[1797782572] unbound[3255934:0] debug:    rtt=12
+[1797782572] unbound[3255934:0] debug: selrtt 480012
+[1797782572] unbound[3255934:0] info: sending query: www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: sending to target: <suite.sk8scott.love.> 127.0.0.1#15596
+[1797782572] unbound[3255934:0] debug: dnssec status: not expected
+[1797782572] unbound[3255934:0] debug: mesh_run: iterator module exit state is module_wait_reply
+[1797782572] unbound[3255934:0] info: mesh_run: end 1 recursion states (1 with reply, 0 detached), 1 waiting replies, 7 recursion replies sent, 0 replies dropped, 0 states jostled out
+[1797782572] unbound[3255934:0] info: average recursion processing time 0.002464 sec
+[1797782572] unbound[3255934:0] info: histogram of recursion processing times
+[1797782572] unbound[3255934:0] info: [25%]=0.000896 median[50%]=0.0026624 [75%]=0.0033792
+[1797782572] unbound[3255934:0] info: lower(secs) upper(secs) recursions
+[1797782572] unbound[3255934:0] info:    0.000128    0.000256 1
+[1797782572] unbound[3255934:0] info:    0.000512    0.001024 1
+[1797782572] unbound[3255934:0] info:    0.002048    0.004096 5
+[1797782572] unbound[3255934:0] info: 0RDd mod1 rep www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: cache memory msg=72821 rrset=213885 infra=8541 val=101694
+[1797782572] unbound[3255934:0] debug: svcd callbacks end
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (60000 msec)
+[1797782572] unbound[3255934:0] debug: serviced send timer
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (-1 msec)
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: outnettcp cb
+[1797782572] unbound[3255934:0] debug: outnet tcp pkt was written event
+[1797782572] unbound[3255934:0] debug: outnet tcp writes done, wait
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (60000 msec)
+[1797782572] unbound[3255934:0] debug: Reading tcp query of length 8267
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: outnettcp cb
+[1797782572] unbound[3255934:0] debug: measured TCP-time at 0 msec
+[1797782572] unbound[3255934:0] debug: svcd callbacks start
+[1797782572] unbound[3255934:0] debug: worker svcd callback for qstate 0x3717a0d0
+[1797782572] unbound[3255934:0] debug: mesh_run: start
+[1797782572] unbound[3255934:0] debug: iterator[module 1] operate: extstate:module_wait_reply event:module_event_reply
+[1797782572] unbound[3255934:0] info: iterator operate: query www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: process_response: new external response event
+[1797782572] unbound[3255934:0] info: scrub for suite.sk8scott.love. NS IN
+[1797782572] unbound[3255934:0] info: response for www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] info: reply from <suite.sk8scott.love.> 127.0.0.1#15596
+[1797782572] unbound[3255934:0] info: incoming scrubbed packet: ;; ->>HEADER<<- opcode: QUERY, rcode: NOERROR, id: 0
+;; flags: qr aa rd ; QUERY: 1, ANSWER: 2, AUTHORITY: 2, ADDITIONAL: 2 
+;; QUESTION SECTION:
+www.siblings.suite.sk8scott.love.	IN	A
+
+;; ANSWER SECTION:
+www.siblings.suite.sk8scott.love.	300	IN	A	192.0.2.80
+www.siblings.suite.sk8scott.love.	300	IN	RRSIG	A 19 5 300 20270116000000 20261217000000 53129 siblings.suite.sk8scott.love. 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 ;{id = 53129}
+
+;; AUTHORITY SECTION:
+siblings.suite.sk8scott.love.	300	IN	NS	ns1.siblings.suite.sk8scott.love.
+siblings.suite.sk8scott.love.	300	IN	RRSIG	NS 19 4 300 20270116000000 20261217000000 53129 siblings.suite.sk8scott.love. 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 ;{id = 53129}
+
+;; ADDITIONAL SECTION:
+ns1.siblings.suite.sk8scott.love.	300	IN	A	127.0.0.1
+ns1.siblings.suite.sk8scott.love.	300	IN	RRSIG	A 19 5 300 20270116000000 20261217000000 53129 siblings.suite.sk8scott.love. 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
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state QUERY RESPONSE STATE
+[1797782572] unbound[3255934:0] info: query response was ANSWER
+[1797782572] unbound[3255934:0] debug: iter_handle processing q with state FINISHED RESPONSE STATE
+[1797782572] unbound[3255934:0] info: finishing processing for www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: mesh_run: iterator module exit state is module_finished
+[1797782572] unbound[3255934:0] debug: validator[module 0] operate: extstate:module_restart_next event:module_event_moddone
+[1797782572] unbound[3255934:0] info: validator operate: query www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] info: validator operate: chased to . TYPE0 CLASS0
+[1797782572] unbound[3255934:0] debug: validator: nextmodule returned
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_INIT_STATE
+[1797782572] unbound[3255934:0] debug: validator classification positive
+[1797782572] unbound[3255934:0] info: signer is siblings.suite.sk8scott.love. TYPE0 CLASS0
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_FINDKEY_STATE
+[1797782572] unbound[3255934:0] info: validator: FindKey www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_VALIDATE_STATE
+[1797782572] unbound[3255934:0] info: verify rrset www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] debug: verify sig 53129 19
+[1797782572] unbound[3255934:0] debug: verify: Using PQ / PQ-MTL Algorithms 19
+[1797782572] unbound[3255934:0] info: MTL signature (19) - Draft 07 signature format invalid, signature BOGUS.
+[1797782572] unbound[3255934:0] debug: rrset failed to verify: no valid signatures
+[1797782572] unbound[3255934:0] debug: verify result: sec_status_bogus
+[1797782572] unbound[3255934:0] info: validator: response has failed ANSWER rrset: www.siblings.suite.sk8scott.love. A IN
+[1797782572] unbound[3255934:0] info: Validate: message contains bad rrsets
+[1797782572] unbound[3255934:0] debug: val handle processing q with state VAL_FINISHED_STATE
+[1797782572] unbound[3255934:0] debug: mesh_run: validator module exit state is module_finished
+[1797782572] unbound[3255934:0] debug: comm point stop listening 9
+[1797782572] unbound[3255934:0] debug: comm point start listening 9 (30000 msec)
+[1797782572] unbound[3255934:0] debug: query took 0.002870 sec
+[1797782572] unbound[3255934:0] info: mesh_run: end 0 recursion states (0 with reply, 0 detached), 0 waiting replies, 8 recursion replies sent, 0 replies dropped, 0 states jostled out
+[1797782572] unbound[3255934:0] info: average recursion processing time 0.002515 sec
+[1797782572] unbound[3255934:0] info: histogram of recursion processing times
+[1797782572] unbound[3255934:0] info: [25%]=0.001024 median[50%]=0.00273067 [75%]=0.00341333
+[1797782572] unbound[3255934:0] info: lower(secs) upper(secs) recursions
+[1797782572] unbound[3255934:0] info:    0.000128    0.000256 1
+[1797782572] unbound[3255934:0] info:    0.000512    0.001024 1
+[1797782572] unbound[3255934:0] info:    0.002048    0.004096 6
+[1797782572] unbound[3255934:0] debug: cache memory msg=72821 rrset=213885 infra=8541 val=101694
+[1797782572] unbound[3255934:0] debug: svcd callbacks end
+[1797782572] unbound[3255934:0] debug: comm point stop listening 8
+[1797782572] unbound[3255934:0] debug: comm point start listening 8 (60000 msec)
+[1797782572] unbound[3255934:0] debug: comm point stop listening 9
+[1797782572] unbound[3255934:0] debug: comm point start listening 9 (30000 msec)
+[1797782572] unbound[3255934:0] debug: tcp channel read side closed 9
+[1797782572] unbound[3255934:0] debug: close fd 9

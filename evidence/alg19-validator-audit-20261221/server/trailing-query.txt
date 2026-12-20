@@ -1,0 +1,18 @@
+
+; <<>> DiG 9.20.30 <<>> @127.0.0.1 -p 15597 www.trailing.suite.sk8scott.love. A +dnssec +tcp +time=5 +tries=1
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 53156
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+;; QUESTION SECTION:
+;www.trailing.suite.sk8scott.love. IN	A
+
+;; Query time: 4 msec
+;; SERVER: 127.0.0.1#15597(127.0.0.1) (TCP)
+;; WHEN: Mon Dec 21 02:02:51 AEST 2026
+;; MSG SIZE  rcvd: 61
+

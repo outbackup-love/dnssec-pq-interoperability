@@ -1,0 +1,113 @@
+[31m    ERROR (mtl_util.c:bytes_to_uint32:163): NULL Parameters[0m
+[31m    ERROR (mtl_util.c:bytes_to_uint32:163): NULL Parameters[0m
+[31m    ERROR (mtllib_util.c:mtllib_util_setup_sig_scheme_liboqs:154): Public key length does not match[0m
+[31m    ERROR (mtllib.c:mtllib_pubkey_from_buffer:197): Key Setup Failed[0m
+[31m    ERROR (mtllib_util.c:mtllib_util_setup_sig_scheme_liboqs:154): Public key length does not match[0m
+[31m    ERROR (mtllib.c:mtllib_pubkey_from_buffer:197): Key Setup Failed[0m
+[31m    ERROR (mtllib.c:mtllib_verify_signed_ladder:1117): OQS_SIG_verify - Failed![0m
+[1797782738] unbound[3274844:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+[1797782738] unbound[3274844:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+[1797782738] unbound[3274844:0] info: MTL signature (19) - Draft 05 signature format invalid, signature BOGUS.
+[1797782738] unbound[3274844:0] info: MTL signature (19) - Draft 05 signature format invalid, signature BOGUS.
+[31m    ERROR (mtllib_util.c:mtllib_util_setup_sig_scheme_liboqs:154): Public key length does not match[0m
+[31m    ERROR (mtllib.c:mtllib_pubkey_from_buffer:197): Key Setup Failed[0m
+[1797782738] unbound[3274844:0] info: MTL signature (112) - Full Signature Verification FAILED!
+[1797782738] unbound[3274844:0] info: MTL signature (19) - Draft 05 signature format invalid, signature BOGUS.
+[1797782738] unbound[3274844:0] info: MTL signature (19) - Draft 05 signature format invalid, signature BOGUS.
+[1797782738] unbound[3274844:0] info: MTL signature (19) - Draft 05 signature format invalid, signature BOGUS.
+[1797782738] unbound[3274844:0] info: MTL signature (19) - Draft 05 signature format invalid, signature BOGUS.
+[1797782738] unbound[3274844:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+[31m    ERROR (mtllib.c:mtllib_verify_with_ctx_str:956): Provided ladder failed validation[0m
+[31m    ERROR (mtllib.c:mtllib_verify_with_ctx_str:1010): Ladder was valid, but authpath could not authenticate with the ladder[0m
+[31m    ERROR (mtllib.c:mtllib_verify_with_ctx_str:1010): Ladder was valid, but authpath could not authenticate with the ladder[0m
+[1797782738] unbound[3274844:0] info: MTL signature (19) - Condensed Signature Verification FAILED, signature BOGUS.
+[31m    ERROR (mtllib.c:mtllib_verify_signed_ladder:1117): OQS_SIG_verify - Failed![0m
+[1797782738] unbound[3274844:0] info: MTL signature (19) - Full Signature Verification FAILED!
+[1797782738] unbound[3274844:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+[1797782738] unbound[3274844:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+Start of unbound 1.21.0 unit test.
+test authzone functions
+test negative cache functions
+test ub_random functions
+test per-view respip config data apply functions
+test global respip config data apply functions
+test per-view respip config actions apply functions
+test global respip config actions apply functions
+test signature verify functions
+test signature verify:./testdata/test_signatures.1
+test signature verify:./testdata/test_signatures.8
+test signature verify:./testdata/test_sigs.rsasha256
+test signature verify:./testdata/test_sigs.sha1_and_256
+test signature verify:./testdata/test_sigs.rsasha256_draft
+test signature verify:./testdata/test_sigs.rsasha512_draft
+test signature verify:./testdata/test_signatures.9
+test signature verify:./testdata/test_sigs.hinfo
+test signature verify:./testdata/test_sigs.revoked
+test signature verify:./testdata/test_sigs.ecdsa_p256
+test signature verify:./testdata/test_sigs.ecdsa_p384
+test DS verify:./testdata/test_ds.sha384
+test signature verify:./testdata/test_sigs.ed25519
+test signature verify:./testdata/test_sigs.ed448
+test DS verify:./testdata/test_ds.sha1
+test NSEC3 hash:./testdata/test_nsec3_hash.1
+test util/net_help.c:str_is_ip6
+test util/net_help.c:is_pow2
+test util/net_help.c:addr_mask
+test util/net_help.c:addr_in_common
+test util/net_help.c:sockaddr_cmp_addr
+test util/net_help.c:addr_is_ip4mapped
+test util/net_help.c:addr_is_any
+test util/config_file.c:cfg_parse_memsize
+test util/config_file.c:taglist_intersect
+test util/data/dname.c:query_dname_len
+test util/data/dname.c:query_dname_tolower
+test util/data/dname.c:pkt_dname_tolower
+test util/data/dname.c:query_dname_compare
+test util/data/dname.c:dname_count_labels
+test util/data/dname.c:dname_count_size_labels
+test util/data/dname.c:dname_lab_cmp
+test util/data/dname.c:pkt_dname_len
+test util/data/dname.c:dname_strict_subdomain
+test util/data/dname.c:dname_subdomain
+test util/data/dname.c:dname_isroot
+test util/data/dname.c:dname_remove_label
+test util/data/dname.c:dname_sigtag_label_count
+test util/data/dname.c:dname_iswild
+test util/data/dname.c:dname_canonical_compare
+test util/data/dname.c:dname_get_shared_topdomain
+test util/data/dname.c:dname_valid
+test util/data/dname.c:dname_has_label
+test util/rtt.c:rtt_timeout
+test trust anchor store functions
+test alloc_special_obtain functions
+test regional functions
+test lruhash functions
+test slabhash functions
+test infra cache functions
+test sldns functions
+test interoperable dns cookies functions
+test zonemd functions
+test services/authzone.c:auth_zone_generate_zonemd_hash
+test services/authzone.c:auth_zone_generate_zonemd_check
+test services/authzone.c:auth_zone_verify_zonemd
+test tcp_reuse functions
+test services/outside_network.c:reuse_tcp_select_id
+test services/outside_network.c:reuse_tcp_insert
+test services/outside_network.c:reuse_tcp_lru_touch
+test services/outside_network.c:reuse_tcp_remove_tree_list
+test services/outside_network.c:reuse_tcp_lru_snip
+test services/outside_network.c:outnet_waiting_tcp_list_add_first
+test services/outside_network.c:outnet_waiting_tcp_list_add
+test services/outside_network.c:outnet_waiting_tcp_list_add_first
+test services/outside_network.c:outnet_waiting_tcp_list_remove
+test services/outside_network.c:outnet_waiting_tcp_list_pop
+test services/outside_network.c:reuse_write_wait_push_back
+test services/outside_network.c:reuse_write_wait_remove
+test services/outside_network.c:reuse_write_wait_pop
+test message parse functions
+[0] did 10000 in 113.603 msec for 88025.844388 encode/sec size 615
+test edns ede optional encoding functions
+test localzones parent calculation functions
+test MTL Ladder Cache functions
+test post-quantum DNSSEC functions
+1305620 checks ok.
