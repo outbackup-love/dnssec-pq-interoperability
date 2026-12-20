@@ -36,6 +36,6 @@ python3 ZonedUp --require-all zone.signed
 Digest codes:
 
 - ZONEMD hash algorithms: `1` = SHA-384, `2` = SHA-512.
-- DNSSEC DS digest types: `1` = SHA-1, `2` = SHA-256, `4` = SHA-384, `5` = GOST R 34.11-2012.
+- DNSSEC DS digest types: `1` = SHA-1, `2` = SHA-256, `4` = SHA-384, `5` = GOST R 34.11-2012, `6` = SM3.
 
 Evidence: `evidence/alg19-zonemd-20261215/`, `evidence/alg19-public-fixtures-zonemd-20261215/` and `evidence/alg19-bind-live-20261220/`.

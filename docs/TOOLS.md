@@ -177,6 +177,39 @@ Report sections:
 
 Limits in v0.3: root-to-child chain verification is left to Chain-ganger and is listed under `Not checked`; ZONEMD needs a complete signed zone file; target matching for TLSA/SMIMEA/SSHFP is not performed; RRSIG records are excluded from inventory comparison because Assay verifies signatures. Exit status is 0 when the summary has no issues and 1 otherwise.
 
+## Measurement and instrumentation
+
+`Mint`, `Assay`, `ZonedUp` and `mldsa44.py` load `mtl_counters.py` and stay
+inert unless `MTL_COUNTERS_OUT` names a JSON output path. When enabled, each
+process writes counters and `time.perf_counter()` timers at exit; `MTL_PROCESS_TAG`
+sets the process label. Counter names cover ML-DSA sign and verify calls,
+OpenSSL `pkey`/`pkeyutl` conversion and verification subprocess launches,
+cSHAKE128 calls split by hashlib fast path and pure-Python Keccak path,
+`keccak_f` calls, signature and signed-ladder parses, ladder-cache lookups,
+hits, misses and retained entries, condensed candidate ladders examined,
+`mtl_preverify` and `mtl_verify` calls, and proof roots. Timers cover zone
+parse, canonicalisation, ladder parse, ML-DSA verify (including `pkey`
+conversion and `pkeyutl` verify subsets), `proof_root`, cSHAKE128 and
+`mtl_verify`. With `MTL_COUNTERS_OUT` unset the tools write no counter file and
+produce byte-identical output for deterministic fixtures.
+
+`tools/measure-mtl.py` runs the generated `bench.mtl.test.` zone for
+algorithm 18, algorithm 19 draft 07 full and algorithm 19 draft 07
+`--mtl-dedup`. Options: `--counts` (default `1,16,64,256`; `512` is supported),
+`--repeats` (default `1`), `--repeats-512` (default `--repeats`), `--warmup`
+(default `0` unrecorded warm-up rounds), `--seed` (default `20261220`),
+`--no-shuffle`, `--theoretical-counts`, `--at-time`, `--out-json` and
+`--out-md`. Recorded rounds are written as `measurements` with per-round
+counters and timers; `summary` holds median, minimum, maximum, mean and
+standard deviation per count and variant; the Markdown output includes the
+median wall-time and counter tables and the theoretical payload model.
+
+```sh
+python3 tools/measure-mtl.py --work-dir ./work/measure \
+  --counts 1,16,64,256,512 --warmup 1 --repeats 5 --repeats-512 3 \
+  --seed 20261220 --out-json ./work/measure.json --out-md ./work/measure.md
+```
+
 ## Helper tools
 
 | Path | Purpose |
@@ -189,7 +222,7 @@ Limits in v0.3: root-to-child chain verification is left to Chain-ganger and is 
 | `tools/to-nsd-generic.py` | Convert non-structural RRsets to RFC 3597 generic presentation for NSD 4.10.1, preserving signed wire RDATA. |
 | `tools/compact-auth-server.py` | Authoritative RFC 9824 NSEC compact-denial responder with on-demand ZSK signing; explicit NXNAME queries return FORMERR. |
 | `tools/resolver-matrix.py` | Query the public zone list through configured resolvers (public defaults, `--resolvers-file` for lab endpoints) and write JSON and Markdown. |
-| `tools/measure-mtl.py` | Measure algorithm 18/19 signing, verification, ZONEMD, signature payload sizes, unique ladders and peak RSS; write JSON and Markdown. |
+| `tools/measure-mtl.py` | Measure algorithm 18/19 signing, verification, ZONEMD, signature payload sizes, unique ladders, peak RSS, warm-up and repeated round statistics and measured MTL counters; write JSON and Markdown. |
 | `tools/dhcid.py` | Compute RFC 4701 DHCID RDATA from a DHCP client-id/DUID, read a dnsmasq IPv4/IPv6 lease file, and print base64 or JSON. |
 | `tools/monitor-draft07-zone.py` | Check `draft07.postquantum.love` primary/NS-Global serial parity, algorithm-19 RRSIG lifetime, parent DS and optional draft 07 resolver AD. |
 | `tools/rollover-lab/`, `tools/rollover/` | Rollover fixture generator/validator and lab/live controllers. |
@@ -197,3 +230,4 @@ Limits in v0.3: root-to-child chain verification is left to Chain-ganger and is 
 | `tools/test_ec_keys.py`, `tools/test_rsa_keys.py`, `tools/test_sm2_keys.py`, `tools/test_gost_keys.py` | Public test-only key material for vectors and fixtures. |
 | `mldsa44.py` | Shared ML-DSA-44 and MTL draft 05/07 verification, per-key exact-tail ladder cache, concurrent-safe OpenSSL workspaces and key-bound condensed expansion (`mtl_verify`, `mtl_preverify`, `mtl_expand`). |
 | `dsdigest.py` | Shared DS digest types 1/2/4/5/6, DS file parser and exact DNSKEY matching helper used by Assay, Chain-ganger and Operator-Report. |
+| `mtl_counters.py` | Optional `MTL_COUNTERS_OUT` counter and timer collector used by Mint, Assay, ZonedUp and mldsa44.py; inert when unset. |

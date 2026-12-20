@@ -1,0 +1,1413 @@
+{
+ "title": "Patched BIND dnssec-verify wall time: algorithm 18, algorithm 19 draft 07 full, and algorithm 19 draft 07 dedup",
+ "generated_utc": "2026-12-20T08:01:39Z",
+ "question": "Does the verification cost pattern recorded by the Python toolkit (alg18 6.1951 s, alg19 full 11.1507 s, alg19 dedup 10.5684 s at 256 RRsets) appear in native BIND dnssec-verify?",
+ "environment": {
+  "host": "outbackup.love",
+  "uname": {
+   "system": "Linux",
+   "node": "outbackup.love",
+   "release": "7.3.8-1-default",
+   "version": "#1 SMP PREEMPT_DYNAMIC Mon Dec  7 07:50:55 UTC 2026 (896cf5f)",
+   "machine": "x86_64",
+   "processor": "x86_64"
+  },
+  "nproc": 2,
+  "cpu_model": "Common KVM Processor v5",
+  "loadavg_before": "1.39 0.59 0.35 2/223 3882344",
+  "loadavg_after": "1.78 0.73 0.41 4/225 3896214",
+  "openssl_version": "OpenSSL 3.5.3 16 Sep 2025 (Library: OpenSSL 3.5.3 16 Sep 2025)",
+  "patched_bind": {
+   "prefix": "/opt/bind-9.21",
+   "dnssec_verify_path": "/opt/bind-9.21/bin/dnssec-verify",
+   "dnssec_verify_sha256": "3992c84a3e907d265b9979faf6beff6f20bafe830826dcbf858d78fe05ef60ce",
+   "dnssec_verify_version": "dnssec-verify 9.21.30-dev",
+   "named_checkzone_path": "/opt/bind-9.21/bin/named-checkzone",
+   "named_checkzone_sha256": "f174007b20656ebf35f3d366a03df7be5b4eccbb978859e7046847dc465e1342",
+   "named_checkzone_version": "9.21.30-dev",
+   "libdns_sha256": "4ca6b966142942d3cde1fe73de2fcfb4b0be5e186edb416c4f27f45c82bb4b67",
+   "libisc_sha256": "95c22fc55a41af46b3508e4b7ab626bfcd8c5cd5b7c818212f3c1acdc1c1b880",
+   "source": {
+    "branch": "alg19-conformance",
+    "base_commit": "9e83bfb09a11aea51eb66212809548f5c0a7fb0d",
+    "tested_tree": "2e83ffde",
+    "submitted_signed_commit": "50ded4e4",
+    "merge_request": "https://gitlab.com/isc-projects/bind9/-/merge_requests/1",
+    "patch_sha256": "c64bfa26e125fe4a394340ec973410abdc222cc2abac2750e0208210e17da086",
+    "public_package_sha256": "98e187b2b3883da6510b51cbc51d9271f63acc5260c31510a2cf9dfc84aa7eb1",
+    "evidence_source": "docs/BIND-ALG19.md in read-only alg19-public-clone",
+    "note": "Commit identifiers are from the repository record; the binary reports 9.21.30-dev and its SHA-256 is recorded above. The binary-to-commit link is inferred from that record."
+   }
+  },
+  "stock_local_bind": {
+   "path": "/usr/bin/dnssec-verify",
+   "version": "dnssec-verify 9.20.30 (local R710)",
+   "sha256": "c52987f8b513fdd56fe2c80781ed492c0b41d3a38ea654b3e9dba57395b49401",
+   "alg18_1_result": "rc=1: No self-signed KSK DNSKEY found (unsupported algorithm 18)",
+   "alg19_full_1_result": "rc=1: No self-signed KSK DNSKEY found",
+   "alg19_dedup_1_result": "rc=1: No self-signed KSK DNSKEY found",
+   "alg13_1_result": "rc=0: Zone fully signed (ECDSAP256SHA256 control)",
+   "raw_log": "raw/stock-local-bind.txt"
+  }
+ },
+ "method": {
+  "dnssec_verify_command": "/opt/bind-9.21/bin/dnssec-verify -o bench.mtl.test. <zonefile>",
+  "origin_flag_required": true,
+  "without_origin_flag": "rc=1: dns_master_load: ... ns1.bench.mtl.test: out-of-zone data; fatal: failed loading zone 'alg18-1.signed' ... use -o to specify a different zone origin",
+  "named_checkzone_command": "/opt/bind-9.21/bin/named-checkzone bench.mtl.test. <zonefile>",
+  "timing": "On Love: time.perf_counter_ns() around Popen + os.wait4() per child; ssh transport excluded; warmed page cache (one untimed run per file).",
+  "repeats": {
+   "counts_1_16_64_256": 6,
+   "count_512": 3,
+   "named_checkzone_all_counts": 3
+  },
+  "order": "variants rotated cyclically per repeat (alg18, alg19-full, alg19-dedup, alg13)",
+  "peak_rss": "GNU time /usr/bin/time -f %M, 3 runs per variant/count. os.wait4 ru_maxrss was ~22.5 MiB for every run due to the Python parent fork RSS floor and is not used as true zone peak RSS.",
+  "zone_files": "bench.mtl.test template; alg18/alg19 signed zones pre-existing for 1/16/64/256; 512 variants and alg13 controls generated with Mint (same keys/params/dual ZONEMD) under bind/zones-extra/."
+ },
+ "results": {
+  "dnssec_verify": {
+   "1": {
+    "alg13": {
+     "n": 6,
+     "wall_seconds": {
+      "n": 6,
+      "median": 0.055571,
+      "min": 0.05088,
+      "max": 0.061072,
+      "mean": 0.055397,
+      "stdev": 0.003486
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": true,
+     "user_seconds_median": 0.008874,
+     "sys_seconds_median": 0.00522,
+     "peak_rss_kib_gnu_time": {
+      "n": 3,
+      "median": 13272,
+      "min": 13196,
+      "max": 13380
+     },
+     "zone": {
+      "signed_zone_bytes": 2906,
+      "rrsig_count": 10,
+      "full_rrsig_count": 10,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 64,
+      "max_rrsig_bytes": 64,
+      "total_rrsig_payload_bytes": 640
+     }
+    },
+    "alg18": {
+     "n": 6,
+     "wall_seconds": {
+      "n": 6,
+      "median": 0.055789,
+      "min": 0.053615,
+      "max": 0.06411,
+      "mean": 0.057865,
+      "stdev": 0.004605
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": true,
+     "user_seconds_median": 0.01119,
+     "sys_seconds_median": 0.003701,
+     "peak_rss_kib_gnu_time": {
+      "n": 3,
+      "median": 13188,
+      "min": 13180,
+      "max": 13256
+     },
+     "zone": {
+      "signed_zone_bytes": 37634,
+      "rrsig_count": 10,
+      "full_rrsig_count": 10,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 2420,
+      "max_rrsig_bytes": 2420,
+      "total_rrsig_payload_bytes": 24200
+     }
+    },
+    "alg19-full": {
+     "n": 6,
+     "wall_seconds": {
+      "n": 6,
+      "median": 0.056003,
+      "min": 0.052952,
+      "max": 0.068028,
+      "mean": 0.058959,
+      "stdev": 0.00687
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": true,
+     "user_seconds_median": 0.011414,
+     "sys_seconds_median": 0.00394,
+     "peak_rss_kib_gnu_time": {
+      "n": 3,
+      "median": 13140,
+      "min": 13012,
+      "max": 13340
+     },
+     "zone": {
+      "signed_zone_bytes": 40106,
+      "rrsig_count": 10,
+      "full_rrsig_count": 10,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 2568,
+      "max_rrsig_bytes": 2616,
+      "total_rrsig_payload_bytes": 26064
+     }
+    },
+    "alg19-dedup": {
+     "n": 6,
+     "wall_seconds": {
+      "n": 6,
+      "median": 0.055413,
+      "min": 0.051651,
+      "max": 0.065158,
+      "mean": 0.05723,
+      "stdev": 0.005976
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": true,
+     "user_seconds_median": 0.010719,
+     "sys_seconds_median": 0.003266,
+     "peak_rss_kib_gnu_time": {
+      "n": 3,
+      "median": 13124,
+      "min": 13048,
+      "max": 13232
+     },
+     "zone": {
+      "signed_zone_bytes": 16866,
+      "rrsig_count": 10,
+      "full_rrsig_count": 3,
+      "condensed_rrsig_count": 7,
+      "min_rrsig_bytes": 124,
+      "max_rrsig_bytes": 2616,
+      "total_rrsig_payload_bytes": 8620
+     }
+    }
+   },
+   "16": {
+    "alg13": {
+     "n": 6,
+     "wall_seconds": {
+      "n": 6,
+      "median": 0.053124,
+      "min": 0.047012,
+      "max": 0.05688,
+      "mean": 0.052783,
+      "stdev": 0.003563
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": true,
+     "user_seconds_median": 0.008293,
+     "sys_seconds_median": 0.004538,
+     "peak_rss_kib_gnu_time": {
+      "n": 3,
+      "median": 13228,
+      "min": 13152,
+      "max": 13300
+     },
+     "zone": {
+      "signed_zone_bytes": 10293,
+      "rrsig_count": 40,
+      "full_rrsig_count": 40,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 64,
+      "max_rrsig_bytes": 64,
+      "total_rrsig_payload_bytes": 2560
+     }
+    },
+    "alg18": {
+     "n": 6,
+     "wall_seconds": {
+      "n": 6,
+      "median": 0.0627,
+      "min": 0.052577,
+      "max": 0.065281,
+      "mean": 0.060215,
+      "stdev": 0.005363
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": true,
+     "user_seconds_median": 0.017379,
+     "sys_seconds_median": 0.004013,
+     "peak_rss_kib_gnu_time": {
+      "n": 3,
+      "median": 13228,
+      "min": 13072,
+      "max": 13276
+     },
+     "zone": {
+      "signed_zone_bytes": 139221,
+      "rrsig_count": 40,
+      "full_rrsig_count": 40,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 2420,
+      "max_rrsig_bytes": 2420,
+      "total_rrsig_payload_bytes": 96800
+     }
+    },
+    "alg19-full": {
+     "n": 6,
+     "wall_seconds": {
+      "n": 6,
+      "median": 0.065145,
+      "min": 0.054068,
+      "max": 0.066481,
+      "mean": 0.063499,
+      "stdev": 0.004661
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": true,
+     "user_seconds_median": 0.017142,
+     "sys_seconds_median": 0.004354,
+     "peak_rss_kib_gnu_time": {
+      "n": 3,
+      "median": 13328,
+      "min": 13236,
+      "max": 13344
+     },
+     "zone": {
+      "signed_zone_bytes": 153933,
+      "rrsig_count": 40,
+      "full_rrsig_count": 40,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 2568,
+      "max_rrsig_bytes": 2712,
+      "total_rrsig_payload_bytes": 107872
+     }
+    },
+    "alg19-dedup": {
+     "n": 6,
+     "wall_seconds": {
+      "n": 6,
+      "median": 0.056359,
+      "min": 0.055581,
+      "max": 0.05836,
+      "mean": 0.05663,
+      "stdev": 0.000948
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": true,
+     "user_seconds_median": 0.011962,
+     "sys_seconds_median": 0.00212,
+     "peak_rss_kib_gnu_time": {
+      "n": 3,
+      "median": 13176,
+      "min": 13016,
+      "max": 13324
+     },
+     "zone": {
+      "signed_zone_bytes": 27837,
+      "rrsig_count": 40,
+      "full_rrsig_count": 3,
+      "condensed_rrsig_count": 37,
+      "min_rrsig_bytes": 92,
+      "max_rrsig_bytes": 2712,
+      "total_rrsig_payload_bytes": 13300
+     }
+    }
+   },
+   "64": {
+    "alg13": {
+     "n": 6,
+     "wall_seconds": {
+      "n": 6,
+      "median": 0.062316,
+      "min": 0.05305,
+      "max": 0.066421,
+      "mean": 0.06167,
+      "stdev": 0.00468
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": true,
+     "user_seconds_median": 0.016393,
+     "sys_seconds_median": 0.003567,
+     "peak_rss_kib_gnu_time": {
+      "n": 3,
+      "median": 13480,
+      "min": 13420,
+      "max": 13484
+     },
+     "zone": {
+      "signed_zone_bytes": 33957,
+      "rrsig_count": 136,
+      "full_rrsig_count": 136,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 64,
+      "max_rrsig_bytes": 64,
+      "total_rrsig_payload_bytes": 8704
+     }
+    },
+    "alg18": {
+     "n": 6,
+     "wall_seconds": {
+      "n": 6,
+      "median": 0.093598,
+      "min": 0.092617,
+      "max": 0.097802,
+      "mean": 0.094212,
+      "stdev": 0.001956
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": true,
+     "user_seconds_median": 0.046567,
+     "sys_seconds_median": 0.003017,
+     "peak_rss_kib_gnu_time": {
+      "n": 3,
+      "median": 13440,
+      "min": 13248,
+      "max": 13728
+     },
+     "zone": {
+      "signed_zone_bytes": 464325,
+      "rrsig_count": 136,
+      "full_rrsig_count": 136,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 2420,
+      "max_rrsig_bytes": 2420,
+      "total_rrsig_payload_bytes": 329120
+     }
+    },
+    "alg19-full": {
+     "n": 6,
+     "wall_seconds": {
+      "n": 6,
+      "median": 0.097628,
+      "min": 0.092914,
+      "max": 0.102048,
+      "mean": 0.09781,
+      "stdev": 0.00304
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": true,
+     "user_seconds_median": 0.050352,
+     "sys_seconds_median": 0.00484,
+     "peak_rss_kib_gnu_time": {
+      "n": 3,
+      "median": 13536,
+      "min": 13404,
+      "max": 13572
+     },
+     "zone": {
+      "signed_zone_bytes": 521917,
+      "rrsig_count": 136,
+      "full_rrsig_count": 136,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 2568,
+      "max_rrsig_bytes": 2744,
+      "total_rrsig_payload_bytes": 372320
+     }
+    },
+    "alg19-dedup": {
+     "n": 6,
+     "wall_seconds": {
+      "n": 6,
+      "median": 0.077022,
+      "min": 0.075377,
+      "max": 0.080695,
+      "mean": 0.077432,
+      "stdev": 0.002236
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": true,
+     "user_seconds_median": 0.028566,
+     "sys_seconds_median": 0.003889,
+     "peak_rss_kib_gnu_time": {
+      "n": 3,
+      "median": 13092,
+      "min": 13052,
+      "max": 13176
+     },
+     "zone": {
+      "signed_zone_bytes": 68653,
+      "rrsig_count": 136,
+      "full_rrsig_count": 3,
+      "condensed_rrsig_count": 133,
+      "min_rrsig_bytes": 92,
+      "max_rrsig_bytes": 2744,
+      "total_rrsig_payload_bytes": 32372
+     }
+    }
+   },
+   "256": {
+    "alg13": {
+     "n": 6,
+     "wall_seconds": {
+      "n": 6,
+      "median": 0.093439,
+      "min": 0.092537,
+      "max": 0.097397,
+      "mean": 0.094317,
+      "stdev": 0.002026
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": true,
+     "user_seconds_median": 0.048393,
+     "sys_seconds_median": 0.002514,
+     "peak_rss_kib_gnu_time": {
+      "n": 3,
+      "median": 13628,
+      "min": 13556,
+      "max": 13728
+     },
+     "zone": {
+      "signed_zone_bytes": 128766,
+      "rrsig_count": 520,
+      "full_rrsig_count": 520,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 64,
+      "max_rrsig_bytes": 64,
+      "total_rrsig_payload_bytes": 33280
+     }
+    },
+    "alg18": {
+     "n": 6,
+     "wall_seconds": {
+      "n": 6,
+      "median": 0.201574,
+      "min": 0.197713,
+      "max": 0.233239,
+      "mean": 0.206615,
+      "stdev": 0.013259
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": true,
+     "user_seconds_median": 0.151996,
+     "sys_seconds_median": 0.003501,
+     "peak_rss_kib_gnu_time": {
+      "n": 3,
+      "median": 14676,
+      "min": 14620,
+      "max": 14692
+     },
+     "zone": {
+      "signed_zone_bytes": 1764894,
+      "rrsig_count": 520,
+      "full_rrsig_count": 520,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 2420,
+      "max_rrsig_bytes": 2420,
+      "total_rrsig_payload_bytes": 1258400
+     }
+    },
+    "alg19-full": {
+     "n": 6,
+     "wall_seconds": {
+      "n": 6,
+      "median": 0.248408,
+      "min": 0.240329,
+      "max": 0.256687,
+      "mean": 0.248845,
+      "stdev": 0.006023
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": true,
+     "user_seconds_median": 0.19563,
+     "sys_seconds_median": 0.005973,
+     "peak_rss_kib_gnu_time": {
+      "n": 3,
+      "median": 14892,
+      "min": 14796,
+      "max": 14988
+     },
+     "zone": {
+      "signed_zone_bytes": 2010902,
+      "rrsig_count": 520,
+      "full_rrsig_count": 520,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 2568,
+      "max_rrsig_bytes": 2776,
+      "total_rrsig_payload_bytes": 1442400
+     }
+    },
+    "alg19-dedup": {
+     "n": 6,
+     "wall_seconds": {
+      "n": 6,
+      "median": 0.156365,
+      "min": 0.154783,
+      "max": 0.165211,
+      "mean": 0.158064,
+      "stdev": 0.004137
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": true,
+     "user_seconds_median": 0.109765,
+     "sys_seconds_median": 0.002959,
+     "peak_rss_kib_gnu_time": {
+      "n": 3,
+      "median": 13512,
+      "min": 13492,
+      "max": 13536
+     },
+     "zone": {
+      "signed_zone_bytes": 248966,
+      "rrsig_count": 520,
+      "full_rrsig_count": 3,
+      "condensed_rrsig_count": 517,
+      "min_rrsig_bytes": 92,
+      "max_rrsig_bytes": 2776,
+      "total_rrsig_payload_bytes": 120948
+     }
+    }
+   },
+   "512": {
+    "alg13": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.146443,
+      "min": 0.14415,
+      "max": 0.147806,
+      "mean": 0.146133,
+      "stdev": 0.001848
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": true,
+     "user_seconds_median": 0.093764,
+     "sys_seconds_median": 0.004892,
+     "peak_rss_kib_gnu_time": {
+      "n": 3,
+      "median": 14092,
+      "min": 13972,
+      "max": 14092
+     },
+     "zone": {
+      "signed_zone_bytes": 255118,
+      "rrsig_count": 1032,
+      "full_rrsig_count": 1032,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 64,
+      "max_rrsig_bytes": 64,
+      "total_rrsig_payload_bytes": 66048
+     }
+    },
+    "alg18": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.370053,
+      "min": 0.342832,
+      "max": 0.376508,
+      "mean": 0.363131,
+      "stdev": 0.017873
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": true,
+     "user_seconds_median": 0.29274,
+     "sys_seconds_median": 0.014658,
+     "peak_rss_kib_gnu_time": {
+      "n": 3,
+      "median": 16296,
+      "min": 16068,
+      "max": 16320
+     },
+     "zone": {
+      "signed_zone_bytes": 3498926,
+      "rrsig_count": 1032,
+      "full_rrsig_count": 1032,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 2420,
+      "max_rrsig_bytes": 2420,
+      "total_rrsig_payload_bytes": 2497440
+     }
+    },
+    "alg19-full": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.484802,
+      "min": 0.471936,
+      "max": 0.486309,
+      "mean": 0.481016,
+      "stdev": 0.007899
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": true,
+     "user_seconds_median": 0.399729,
+     "sys_seconds_median": 0.012929,
+     "peak_rss_kib_gnu_time": {
+      "n": 3,
+      "median": 16632,
+      "min": 16628,
+      "max": 16644
+     },
+     "zone": {
+      "signed_zone_bytes": 4009126,
+      "rrsig_count": 1032,
+      "full_rrsig_count": 1032,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 2568,
+      "max_rrsig_bytes": 2792,
+      "total_rrsig_payload_bytes": 2880096
+     }
+    },
+    "alg19-dedup": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.284605,
+      "min": 0.283764,
+      "max": 0.297524,
+      "mean": 0.288631,
+      "stdev": 0.007713
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": true,
+     "user_seconds_median": 0.235337,
+     "sys_seconds_median": 0.002957,
+     "peak_rss_kib_gnu_time": {
+      "n": 3,
+      "median": 14080,
+      "min": 14008,
+      "max": 14092
+     },
+     "zone": {
+      "signed_zone_bytes": 502294,
+      "rrsig_count": 1032,
+      "full_rrsig_count": 3,
+      "condensed_rrsig_count": 1029,
+      "min_rrsig_bytes": 92,
+      "max_rrsig_bytes": 2792,
+      "total_rrsig_payload_bytes": 249972
+     }
+    }
+   }
+  },
+  "named_checkzone": {
+   "1": {
+    "alg13": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.039362,
+      "min": 0.039355,
+      "max": 0.04941,
+      "mean": 0.042709,
+      "stdev": 0.005803
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": null,
+     "user_seconds_median": 0.004398,
+     "sys_seconds_median": 0.003519,
+     "zone": {
+      "signed_zone_bytes": 2906,
+      "rrsig_count": 10,
+      "full_rrsig_count": 10,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 64,
+      "max_rrsig_bytes": 64,
+      "total_rrsig_payload_bytes": 640
+     }
+    },
+    "alg18": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.041296,
+      "min": 0.039947,
+      "max": 0.045234,
+      "mean": 0.042159,
+      "stdev": 0.002747
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": null,
+     "user_seconds_median": 0.00638,
+     "sys_seconds_median": 0.003024,
+     "zone": {
+      "signed_zone_bytes": 37634,
+      "rrsig_count": 10,
+      "full_rrsig_count": 10,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 2420,
+      "max_rrsig_bytes": 2420,
+      "total_rrsig_payload_bytes": 24200
+     }
+    },
+    "alg19-full": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.041247,
+      "min": 0.033244,
+      "max": 0.051316,
+      "mean": 0.041936,
+      "stdev": 0.009056
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": null,
+     "user_seconds_median": 0.007884,
+     "sys_seconds_median": 0.002925,
+     "zone": {
+      "signed_zone_bytes": 40106,
+      "rrsig_count": 10,
+      "full_rrsig_count": 10,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 2568,
+      "max_rrsig_bytes": 2616,
+      "total_rrsig_payload_bytes": 26064
+     }
+    },
+    "alg19-dedup": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.040612,
+      "min": 0.030301,
+      "max": 0.050778,
+      "mean": 0.040564,
+      "stdev": 0.010239
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": null,
+     "user_seconds_median": 0.00522,
+     "sys_seconds_median": 0.003482,
+     "zone": {
+      "signed_zone_bytes": 16866,
+      "rrsig_count": 10,
+      "full_rrsig_count": 3,
+      "condensed_rrsig_count": 7,
+      "min_rrsig_bytes": 124,
+      "max_rrsig_bytes": 2616,
+      "total_rrsig_payload_bytes": 8620
+     }
+    }
+   },
+   "16": {
+    "alg13": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.051274,
+      "min": 0.042699,
+      "max": 0.052234,
+      "mean": 0.048736,
+      "stdev": 0.00525
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": null,
+     "user_seconds_median": 0.006721,
+     "sys_seconds_median": 0.003378,
+     "zone": {
+      "signed_zone_bytes": 10293,
+      "rrsig_count": 40,
+      "full_rrsig_count": 40,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 64,
+      "max_rrsig_bytes": 64,
+      "total_rrsig_payload_bytes": 2560
+     }
+    },
+    "alg18": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.049298,
+      "min": 0.045818,
+      "max": 0.058979,
+      "mean": 0.051365,
+      "stdev": 0.00682
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": null,
+     "user_seconds_median": 0.012333,
+     "sys_seconds_median": 0.002846,
+     "zone": {
+      "signed_zone_bytes": 139221,
+      "rrsig_count": 40,
+      "full_rrsig_count": 40,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 2420,
+      "max_rrsig_bytes": 2420,
+      "total_rrsig_payload_bytes": 96800
+     }
+    },
+    "alg19-full": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.049388,
+      "min": 0.048184,
+      "max": 0.062382,
+      "mean": 0.053318,
+      "stdev": 0.007873
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": null,
+     "user_seconds_median": 0.010669,
+     "sys_seconds_median": 0.006397,
+     "zone": {
+      "signed_zone_bytes": 153933,
+      "rrsig_count": 40,
+      "full_rrsig_count": 40,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 2568,
+      "max_rrsig_bytes": 2712,
+      "total_rrsig_payload_bytes": 107872
+     }
+    },
+    "alg19-dedup": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.041441,
+      "min": 0.03316,
+      "max": 0.051877,
+      "mean": 0.042159,
+      "stdev": 0.009379
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": null,
+     "user_seconds_median": 0.006394,
+     "sys_seconds_median": 0.004263,
+     "zone": {
+      "signed_zone_bytes": 27837,
+      "rrsig_count": 40,
+      "full_rrsig_count": 3,
+      "condensed_rrsig_count": 37,
+      "min_rrsig_bytes": 92,
+      "max_rrsig_bytes": 2712,
+      "total_rrsig_payload_bytes": 13300
+     }
+    }
+   },
+   "64": {
+    "alg13": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.049493,
+      "min": 0.048882,
+      "max": 0.051041,
+      "mean": 0.049805,
+      "stdev": 0.001113
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": null,
+     "user_seconds_median": 0.005021,
+     "sys_seconds_median": 0.003013,
+     "zone": {
+      "signed_zone_bytes": 33957,
+      "rrsig_count": 136,
+      "full_rrsig_count": 136,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 64,
+      "max_rrsig_bytes": 64,
+      "total_rrsig_payload_bytes": 8704
+     }
+    },
+    "alg18": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.067374,
+      "min": 0.064606,
+      "max": 0.072249,
+      "mean": 0.068076,
+      "stdev": 0.00387
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": null,
+     "user_seconds_median": 0.028697,
+     "sys_seconds_median": 0.001033,
+     "zone": {
+      "signed_zone_bytes": 464325,
+      "rrsig_count": 136,
+      "full_rrsig_count": 136,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 2420,
+      "max_rrsig_bytes": 2420,
+      "total_rrsig_payload_bytes": 329120
+     }
+    },
+    "alg19-full": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.068641,
+      "min": 0.064286,
+      "max": 0.075184,
+      "mean": 0.06937,
+      "stdev": 0.005485
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": null,
+     "user_seconds_median": 0.030687,
+     "sys_seconds_median": 0.001969,
+     "zone": {
+      "signed_zone_bytes": 521917,
+      "rrsig_count": 136,
+      "full_rrsig_count": 136,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 2568,
+      "max_rrsig_bytes": 2744,
+      "total_rrsig_payload_bytes": 372320
+     }
+    },
+    "alg19-dedup": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.051917,
+      "min": 0.041296,
+      "max": 0.054414,
+      "mean": 0.049209,
+      "stdev": 0.006966
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": null,
+     "user_seconds_median": 0.008841,
+     "sys_seconds_median": 0.002924,
+     "zone": {
+      "signed_zone_bytes": 68653,
+      "rrsig_count": 136,
+      "full_rrsig_count": 3,
+      "condensed_rrsig_count": 133,
+      "min_rrsig_bytes": 92,
+      "max_rrsig_bytes": 2744,
+      "total_rrsig_payload_bytes": 32372
+     }
+    }
+   },
+   "256": {
+    "alg13": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.059006,
+      "min": 0.058534,
+      "max": 0.059755,
+      "mean": 0.059098,
+      "stdev": 0.000616
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": null,
+     "user_seconds_median": 0.014966,
+     "sys_seconds_median": 0.00187,
+     "zone": {
+      "signed_zone_bytes": 128766,
+      "rrsig_count": 520,
+      "full_rrsig_count": 520,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 64,
+      "max_rrsig_bytes": 64,
+      "total_rrsig_payload_bytes": 33280
+     }
+    },
+    "alg18": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.142331,
+      "min": 0.139866,
+      "max": 0.145739,
+      "mean": 0.142645,
+      "stdev": 0.002949
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": null,
+     "user_seconds_median": 0.090907,
+     "sys_seconds_median": 0.002996,
+     "zone": {
+      "signed_zone_bytes": 1764894,
+      "rrsig_count": 520,
+      "full_rrsig_count": 520,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 2420,
+      "max_rrsig_bytes": 2420,
+      "total_rrsig_payload_bytes": 1258400
+     }
+    },
+    "alg19-full": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.150973,
+      "min": 0.150835,
+      "max": 0.153767,
+      "mean": 0.151858,
+      "stdev": 0.001654
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": null,
+     "user_seconds_median": 0.099942,
+     "sys_seconds_median": 0.003958,
+     "zone": {
+      "signed_zone_bytes": 2010902,
+      "rrsig_count": 520,
+      "full_rrsig_count": 520,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 2568,
+      "max_rrsig_bytes": 2776,
+      "total_rrsig_payload_bytes": 1442400
+     }
+    },
+    "alg19-dedup": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.055393,
+      "min": 0.0448,
+      "max": 0.067825,
+      "mean": 0.056006,
+      "stdev": 0.011525
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": null,
+     "user_seconds_median": 0.021633,
+     "sys_seconds_median": 0.002075,
+     "zone": {
+      "signed_zone_bytes": 248966,
+      "rrsig_count": 520,
+      "full_rrsig_count": 3,
+      "condensed_rrsig_count": 517,
+      "min_rrsig_bytes": 92,
+      "max_rrsig_bytes": 2776,
+      "total_rrsig_payload_bytes": 120948
+     }
+    }
+   },
+   "512": {
+    "alg13": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.071511,
+      "min": 0.069668,
+      "max": 0.072127,
+      "mean": 0.071102,
+      "stdev": 0.00128
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": null,
+     "user_seconds_median": 0.02339,
+     "sys_seconds_median": 0.005084,
+     "zone": {
+      "signed_zone_bytes": 255118,
+      "rrsig_count": 1032,
+      "full_rrsig_count": 1032,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 64,
+      "max_rrsig_bytes": 64,
+      "total_rrsig_payload_bytes": 66048
+     }
+    },
+    "alg18": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.237046,
+      "min": 0.225317,
+      "max": 0.302878,
+      "mean": 0.25508,
+      "stdev": 0.041807
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": null,
+     "user_seconds_median": 0.173679,
+     "sys_seconds_median": 0.006947,
+     "zone": {
+      "signed_zone_bytes": 3498926,
+      "rrsig_count": 1032,
+      "full_rrsig_count": 1032,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 2420,
+      "max_rrsig_bytes": 2420,
+      "total_rrsig_payload_bytes": 2497440
+     }
+    },
+    "alg19-full": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.247957,
+      "min": 0.240483,
+      "max": 0.391366,
+      "mean": 0.293269,
+      "stdev": 0.085037
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": null,
+     "user_seconds_median": 0.198719,
+     "sys_seconds_median": 0.009373,
+     "zone": {
+      "signed_zone_bytes": 4009126,
+      "rrsig_count": 1032,
+      "full_rrsig_count": 1032,
+      "condensed_rrsig_count": 0,
+      "min_rrsig_bytes": 2568,
+      "max_rrsig_bytes": 2792,
+      "total_rrsig_payload_bytes": 2880096
+     }
+    },
+    "alg19-dedup": {
+     "n": 3,
+     "wall_seconds": {
+      "n": 3,
+      "median": 0.081809,
+      "min": 0.080748,
+      "max": 0.083556,
+      "mean": 0.082038,
+      "stdev": 0.001418
+     },
+     "returncodes": [
+      0
+     ],
+     "fully_signed_all": null,
+     "user_seconds_median": 0.037403,
+     "sys_seconds_median": 0.001038,
+     "zone": {
+      "signed_zone_bytes": 502294,
+      "rrsig_count": 1032,
+      "full_rrsig_count": 3,
+      "condensed_rrsig_count": 1029,
+      "min_rrsig_bytes": 92,
+      "max_rrsig_bytes": 2792,
+      "total_rrsig_payload_bytes": 249972
+     }
+    }
+   }
+  }
+ },
+ "derived": {
+  "1": {
+   "medians_seconds": {
+    "alg13": 0.055571,
+    "alg18": 0.055789,
+    "alg19-full": 0.056003,
+    "alg19-dedup": 0.055413
+   },
+   "ratios": {
+    "alg19_full_over_alg18": 1.0038,
+    "alg19_dedup_over_alg18": 0.9933,
+    "alg19_dedup_over_full": 0.9895
+   },
+   "verify_minus_checkzone_median_seconds": {
+    "alg13": 0.016209,
+    "alg18": 0.014493,
+    "alg19-full": 0.014756,
+    "alg19-dedup": 0.014801
+   }
+  },
+  "16": {
+   "medians_seconds": {
+    "alg13": 0.053124,
+    "alg18": 0.0627,
+    "alg19-full": 0.065145,
+    "alg19-dedup": 0.056359
+   },
+   "ratios": {
+    "alg19_full_over_alg18": 1.039,
+    "alg19_dedup_over_alg18": 0.8989,
+    "alg19_dedup_over_full": 0.8651
+   },
+   "verify_minus_checkzone_median_seconds": {
+    "alg13": 0.00185,
+    "alg18": 0.013402,
+    "alg19-full": 0.015757,
+    "alg19-dedup": 0.014918
+   }
+  },
+  "64": {
+   "medians_seconds": {
+    "alg13": 0.062316,
+    "alg18": 0.093598,
+    "alg19-full": 0.097628,
+    "alg19-dedup": 0.077022
+   },
+   "ratios": {
+    "alg19_full_over_alg18": 1.0431,
+    "alg19_dedup_over_alg18": 0.8229,
+    "alg19_dedup_over_full": 0.7889
+   },
+   "verify_minus_checkzone_median_seconds": {
+    "alg13": 0.012823,
+    "alg18": 0.026224,
+    "alg19-full": 0.028987,
+    "alg19-dedup": 0.025105
+   }
+  },
+  "256": {
+   "medians_seconds": {
+    "alg13": 0.093439,
+    "alg18": 0.201574,
+    "alg19-full": 0.248408,
+    "alg19-dedup": 0.156365
+   },
+   "ratios": {
+    "alg19_full_over_alg18": 1.2323,
+    "alg19_dedup_over_alg18": 0.7757,
+    "alg19_dedup_over_full": 0.6295
+   },
+   "verify_minus_checkzone_median_seconds": {
+    "alg13": 0.034433,
+    "alg18": 0.059243,
+    "alg19-full": 0.097435,
+    "alg19-dedup": 0.100972
+   }
+  },
+  "512": {
+   "medians_seconds": {
+    "alg13": 0.146443,
+    "alg18": 0.370053,
+    "alg19-full": 0.484802,
+    "alg19-dedup": 0.284605
+   },
+   "ratios": {
+    "alg19_full_over_alg18": 1.3101,
+    "alg19_dedup_over_alg18": 0.7691,
+    "alg19_dedup_over_full": 0.5871
+   },
+   "verify_minus_checkzone_median_seconds": {
+    "alg13": 0.074932,
+    "alg18": 0.133007,
+    "alg19-full": 0.236845,
+    "alg19-dedup": 0.202796
+   }
+  }
+ },
+ "toolkit_reference_at_256": {
+  "alg18": {
+   "verify_wall_seconds": 6.1951,
+   "verify_peak_rss_kib": 29872,
+   "verify_ok": true
+  },
+  "alg19-full": {
+   "verify_wall_seconds": 11.1507,
+   "verify_peak_rss_kib": 30248,
+   "verify_ok": true
+  },
+  "alg19-dedup": {
+   "verify_wall_seconds": 10.5684,
+   "verify_peak_rss_kib": 27296,
+   "verify_ok": true
+  }
+ },
+ "unsigned_baseline": [
+  {
+   "phase": "dnssec-verify-unsigned",
+   "wall_seconds": 0.040814,
+   "returncode": 1,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/bench-1.zone'\n\n",
+   "stderr": "Zone contains no DNSSEC keys\n"
+  },
+  {
+   "phase": "named-checkzone-unsigned",
+   "wall_seconds": 0.051587,
+   "returncode": 0,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001\nOK\n",
+   "stderr": ""
+  }
+ ],
+ "raw_files": [
+  "raw/bind-bench-raw.json",
+  "raw/bind-bench-runs.csv",
+  "raw/gnu-time-rss.txt",
+  "raw/gnu-time-samples.txt",
+  "raw/system-info.txt",
+  "raw/stock-local-bind.txt",
+  "raw/zone-stats.json",
+  "raw/local-zone-sha256.txt",
+  "raw/remote-zone-sha256.txt"
+ ],
+ "limits": [
+  "dnssec-verify is offline whole-zone presentation-file verification, not live query-path validation, recursive validation, transfer, or response serving.",
+  "The absolute times include process startup, zone-file parsing/loading and signature verification; they are not pure ML-DSA verification timings.",
+  "named-checkzone checks zone load/syntax; its time is used as an approximate parse/load baseline and does not verify DNSSEC signatures.",
+  "Small-zone runs (1-16 RRsets) consist largely of startup/parse noise; single-run spread of tens of milliseconds was observed under shared-host load.",
+  "Love is a 2-vCPU KVM guest with other system activity; load average during benchmark was non-zero (recorded before/after).",
+  "Peak RSS from GNU time is whole-process virtual-memory high-water mark in KiB; differences reflect zone size and OpenSSL allocations.",
+  "The toolkit comparison is a reference to recorded Python/Assay measurements on another host; it is not a controlled head-to-head implementation benchmark.",
+  "Commit identifiers come from the repository record, not from build metadata embedded in the installed binary."
+ ],
+ "findings": [
+  "Patched BIND dnssec-verify accepts alg18, alg19 draft 07 full, and alg19 draft 07 dedup zones: all 108 timed runs returned rc=0 and printed Zone fully signed (MLDSA44, MTLMLDSA44, ECDSAP256SHA256).",
+  "The dedup zone is accepted with its condensed RRSIGs; -o bench.mtl.test. is required because the signed files contain absolute names for bench.mtl.test.",
+  "Native BIND verification time is sub-second at 256-512 RRsets; the recorded Python toolkit times at 256 RRsets are 6.1951 s (alg18), 11.1507 s (alg19 full) and 10.5684 s (alg19 dedup). At 256 RRsets BIND medians: alg18 0.2016 s, alg19-full 0.2484 s, alg19-dedup 0.1564 s, alg13 control 0.0934 s.",
+  "Native BIND ratios: alg19-full/alg18 1.23 at 256 RRsets and 1.31 at 512 RRsets; dedup/alg18 0.78 at 256 and 0.77 at 512; dedup/full 0.63 at 256 and 0.59 at 512.",
+  "named-checkzone load times track zone file size: at 256 RRsets alg18 0.1423 s, full 0.1510 s, dedup 0.0554 s. Verify-minus-load deltas at 256: dedup 0.1010 s, full 0.0974 s; at 512: dedup 0.2028 s, full 0.2368 s. These delta values are consistent with per-condensed-RRSIG expansion/proof handling; the dedup zone size is 248966 bytes at 256 RRsets and 502294 bytes at 512, and its total wall time is 0.1564 s at 256 and 0.2846 s at 512 (inference from medians and documented BIND behavior).",
+  "Stock local BIND 9.20.30 rejects alg18 and alg19 (No self-signed KSK DNSKEY found, rc=1) and verifies the alg13 control (rc=0)."
+ ]
+}

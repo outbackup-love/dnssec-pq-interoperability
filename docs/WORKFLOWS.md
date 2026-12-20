@@ -179,6 +179,7 @@ Expected: 21 checks with every optional tool supplied.
 for alg in 7 8 10 13 14 15 16 17 19 23; do
   python3 tools/verify-vectors.py "fixtures/vectors/alg${alg}-vectors.json" --work-dir ./work
 done
+python3 tools/verify-vectors.py fixtures/vectors/alg19-draft07-vectors.json --work-dir ./work
 python3 tools/gen-vectors.py --out-dir ./work/vectors-new --work-dir ./work
 python3 tools/verify-vectors.py ./work/vectors-new/alg19-vectors.json --work-dir ./work
 ```
@@ -257,11 +258,20 @@ python3 Operator-Report example.love \
 
 Each inventory record shows `served_count/nameserver_count`; a record missing from any nameserver or an explicit owner with no record exits 1. Add explicit resolver expectations with `--expect-resolver NAME=STATUS[,ad|no-ad]`; use `all` to apply a policy to every resolver. Consistency alone is informational; an unexpected result or an agreed failure against a success expectation exits 1.
 
-Measure algorithm 18/19 signing, verification and sizes:
+Measure algorithm 18/19 signing, verification and sizes with warm-up, repeated rounds and measured counters:
 
 ```sh
-python3 tools/measure-mtl.py --work-dir ./work/measure --counts 1,16,64,256 \
-  --out-json ./work/measure.json --out-md ./work/measure.md
+python3 tools/measure-mtl.py --work-dir ./work/measure \
+  --counts 1,16,64,256,512 --warmup 1 --repeats 5 --repeats-512 3 \
+  --seed 20261220 --out-json ./work/measure.json --out-md ./work/measure.md
+```
+
+Enable counters on a single tool run by setting `MTL_COUNTERS_OUT`:
+
+```sh
+MTL_COUNTERS_OUT=./work/assay-counters.json ASSAY_WORK=./work/assay \
+  python3 Assay ./work/example.signed --profile complete --require-algorithms 19 \
+  --at-time 20261220000000 --mtl-draft 07 --json
 ```
 
 Check SMIMEA for an email address and use an IPv6 resolver:

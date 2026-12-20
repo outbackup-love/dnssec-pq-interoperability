@@ -1,0 +1,76 @@
+== date ==
+Sun Dec 20 07:55:36 AM UTC 2026
+== uname ==
+Linux outbackup.love 7.3.8-1-default #1 SMP PREEMPT_DYNAMIC Mon Dec  7 07:50:55 UTC 2026 (896cf5f) x86_64 x86_64 x86_64 GNU/Linux
+== nproc ==
+2
+== lscpu ==
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           40 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  2
+On-line CPU(s) list:                     0,1
+Vendor ID:                               AuthenticAMD
+Model name:                              Common KVM Processor v5
+CPU family:                              6
+Model:                                   94
+Thread(s) per core:                      1
+Core(s) per socket:                      2
+Socket(s):                               1
+Stepping:                                3
+Microcode version:                       0x1000065
+BogoMIPS:                                5699.99
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx pdpe1gb rdtscp lm nopl xtopology cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy abm 3dnowprefetch ssbd ibrs ibpb vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap xsaveopt xsavec xgetbv1 arat
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               128 KiB (2 instances)
+L1i cache:                               128 KiB (2 instances)
+L2 cache:                                1 MiB (2 instances)
+L3 cache:                                32 MiB (2 instances)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0,1
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Not affected
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Not affected
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+== meminfo ==
+MemTotal:        4006836 kB
+MemFree:          816372 kB
+MemAvailable:    3107264 kB
+Buffers:               8 kB
+Cached:          2521852 kB
+== loadavg ==
+0.09 0.15 0.22 1/220 3850483
+== binaries ==
+-rwxr-xr-x 1 root root 136568 Dec 20 13:02 /opt/bind-9.21/bin/dnssec-verify
+-rwxr-xr-x 1 root root 121912 Dec 20 13:02 /opt/bind-9.21/bin/named-checkzone
+3992c84a3e907d265b9979faf6beff6f20bafe830826dcbf858d78fe05ef60ce  /opt/bind-9.21/bin/dnssec-verify
+f174007b20656ebf35f3d366a03df7be5b4eccbb978859e7046847dc465e1342  /opt/bind-9.21/bin/named-checkzone
+4ca6b966142942d3cde1fe73de2fcfb4b0be5e186edb416c4f27f45c82bb4b67  /opt/bind-9.21/lib64/libdns-9.21.30-dev.so
+95c22fc55a41af46b3508e4b7ab626bfcd8c5cd5b7c818212f3c1acdc1c1b880  /opt/bind-9.21/lib64/libisc-9.21.30-dev.so
+== versions ==
+dnssec-verify 9.21.30-dev
+9.21.30-dev
+OpenSSL 3.5.3 16 Sep 2025 (Library: OpenSSL 3.5.3 16 Sep 2025)
+bind-utils-9.20.31-1.1.x86_64
+-rwxr-xr-x 1 root root 35096 Dec  7 21:07 /usr/bin/dnssec-verify
+lrwxrwxrwx 1 root root    32 Dec 10 18:32 /usr/local/bin/dnssec-verify -> /opt/bind-9.21/bin/dnssec-verify
+dnssec-verify 9.20.31
+== time ==
+time (GNU Time) 1.10

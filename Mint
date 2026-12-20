@@ -44,6 +44,11 @@ _gost_spec.loader.exec_module(_gost)
 _sm2_spec = importlib.util.spec_from_loader('sm2', importlib.machinery.SourceFileLoader('sm2', os.path.join(_HERE, 'sm2.py')))
 _sm2 = importlib.util.module_from_spec(_sm2_spec)
 _sm2_spec.loader.exec_module(_sm2)
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+import mtl_counters as _mc
+_mc.set_process('Mint')
+_SIGN_STAGE = 'main'
 
 # ---------- Keccak / cSHAKE128 (SP 800-185) ----------
 MASK = (1 << 64) - 1
@@ -63,6 +68,8 @@ def rol(x, n):
 
 
 def keccak_f(a):
+    if _mc.ENABLED:
+        _mc.inc('keccak_f_calls')
     for rnd in range(24):
         c = [a[x] ^ a[x + 5] ^ a[x + 10] ^ a[x + 15] ^ a[x + 20] for x in range(5)]
         d = [c[(x - 1) % 5] ^ rol(c[(x + 1) % 5], 1) for x in range(5)]
@@ -115,6 +122,17 @@ def bytepad(x, w):
 
 
 def cshake128(data, outlen, n=b'', s=b''):
+    if _mc.ENABLED:
+        _t0 = time.perf_counter()
+        _mc.inc('cshake128_calls_total')
+        try:
+            if not n and not s:
+                _mc.inc('cshake128_calls_hashlib_fast')
+                return hashlib.shake_128(data).digest(outlen)
+            _mc.inc('cshake128_calls_keccak_pure')
+            return keccak(bytepad(encode_string(n) + encode_string(s), 168) + data, outlen)
+        finally:
+            _mc.add_timer('cshake128_seconds', time.perf_counter() - _t0)
     if not n and not s:
         return hashlib.shake_128(data).digest(outlen)
     return keccak(bytepad(encode_string(n) + encode_string(s), 168) + data, outlen)
@@ -580,6 +598,14 @@ class SignerKey:
         }
 
     def sign(self, msg, workdir, deterministic=False, seed=None):
+        if _mc.ENABLED and self.algorithm in (18, 19):
+            _mc.inc('ml_dsa_sign_calls_total')
+            if self.algorithm == 18:
+                _mc.inc('ml_dsa_sign_calls_alg18_rrsig')
+                _mc.inc('ml_dsa_sign_calls_alg18_' + _SIGN_STAGE)
+            else:
+                _mc.inc('ml_dsa_sign_calls_alg19_ladder_inner')
+                _mc.inc('ml_dsa_sign_calls_alg19_ladder_' + _SIGN_STAGE)
         if self.algorithm == 17:
             digest = _sm2.sm2_digest(msg, self.pub)
             if deterministic:
@@ -659,6 +685,8 @@ class SignerKey:
                    '-rawin', '-in', mf, '-out', sf]
             if deterministic:
                 cmd += ['-pkeyopt', 'deterministic:1']
+            if _mc.ENABLED:
+                _mc.inc('openssl_sign_subprocess_launches')
             p = subprocess.run(cmd, capture_output=True)
             if p.returncode != 0:
                 raise RuntimeError(f'OpenSSL sign failed: {p.stderr.decode().strip()}')
@@ -899,6 +927,7 @@ def fault_matches(faults, name, alg):
 
 
 def main():
+    global _SIGN_STAGE
     ap = argparse.ArgumentParser(description='Independent DNSSEC algorithms 7/8/10/13/14/15/16/17/18/19/23 signer')
     ap.add_argument('zone', help='unsigned input zone file')
     ap.add_argument('--ksk', help='private key PEM for the KSK (single-algorithm mode)')
@@ -1269,6 +1298,7 @@ def main():
             msg = signed_message(zonemd_rrset, rrsig)
             zonemd_pending.append({'key': zsk, 'rrsig': rrsig, 'msg': msg,
                                    'rrset': zonemd_rrset})
+        _SIGN_STAGE = 'zonemd'
         for item in zonemd_pending:
             key = item['key']
             if key.algorithm == 19:

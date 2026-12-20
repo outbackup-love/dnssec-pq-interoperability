@@ -1,0 +1,1768 @@
+{
+  "accounting_256": {
+    "alg18": {
+      "based_on_runs": 5,
+      "canonicalise_signed_message_seconds_measured": 0.06072901329025626,
+      "cshake128_seconds_measured_subset": 0.0,
+      "ladder_parse_seconds_measured": 0.0,
+      "measured_additive_sum_seconds": 6.202679588925093,
+      "mldsa_pkey_convert_seconds_measured_subset": 2.7024375691544265,
+      "mldsa_pkeyutl_verify_seconds_measured_subset": 2.536670634523034,
+      "mldsa_verify_file_temp_residual_seconds_residual": 0.3430754807777703,
+      "mldsa_verify_seconds_measured": 5.582183684455231,
+      "mtl_verify_seconds_measured_overlapping_reference": 0.0,
+      "other_process_startup_unmeasured_residual_seconds_residual": 0.16623233119025826,
+      "proof_root_arithmetic_residual_seconds_residual": 0.0,
+      "proof_root_seconds_measured": 0.0,
+      "verify_wall_seconds_measured_external": 6.368911920115352,
+      "zone_parse_seconds_measured": 0.5597668911796063
+    },
+    "alg19-dedup": {
+      "based_on_runs": 5,
+      "canonicalise_signed_message_seconds_measured": 0.0535285952500999,
+      "cshake128_seconds_measured_subset": 10.36122439801693,
+      "ladder_parse_seconds_measured": 0.0001873769797384739,
+      "measured_additive_sum_seconds": 10.604889690177515,
+      "mldsa_pkey_convert_seconds_measured_subset": 0.015839227940887213,
+      "mldsa_pkeyutl_verify_seconds_measured_subset": 0.014237789204344153,
+      "mldsa_verify_file_temp_residual_seconds_residual": 0.0017654348630458117,
+      "mldsa_verify_seconds_measured": 0.03184245200827718,
+      "mtl_verify_seconds_measured_overlapping_reference": 10.393255958799273,
+      "other_process_startup_unmeasured_residual_seconds_residual": 0.1766017887275666,
+      "proof_root_arithmetic_residual_seconds_residual": 0.02086833491921425,
+      "proof_root_seconds_measured": 10.382092732936144,
+      "verify_wall_seconds_measured_external": 10.781491478905082,
+      "zone_parse_seconds_measured": 0.13723853300325572
+    },
+    "alg19-full": {
+      "based_on_runs": 5,
+      "canonicalise_signed_message_seconds_measured": 0.05484849656932056,
+      "cshake128_seconds_measured_subset": 10.532921291189268,
+      "ladder_parse_seconds_measured": 0.024089574813842773,
+      "measured_additive_sum_seconds": 11.320113411173224,
+      "mldsa_pkey_convert_seconds_measured_subset": 0.016894473927095532,
+      "mldsa_pkeyutl_verify_seconds_measured_subset": 0.01475078403018415,
+      "mldsa_verify_file_temp_residual_seconds_residual": 0.0023394590243697166,
+      "mldsa_verify_seconds_measured": 0.0339847169816494,
+      "mtl_verify_seconds_measured_overlapping_reference": 10.581502086948603,
+      "other_process_startup_unmeasured_residual_seconds_residual": 0.14975017379038036,
+      "proof_root_arithmetic_residual_seconds_residual": 0.020795167656615376,
+      "proof_root_seconds_measured": 10.553716458845884,
+      "verify_wall_seconds_measured_external": 11.469863584963605,
+      "zone_parse_seconds_measured": 0.6534741639625281
+    }
+  },
+  "all_counts_invariants_flags": {
+    "all_counters_identical_across_repeats": true,
+    "all_ok": true,
+    "all_runs_ok": true,
+    "mismatches": []
+  },
+  "derived_stats_256": {
+    "256": {
+      "alg18": {
+        "assay_assay_parse_zone_calls": {
+          "max": 1,
+          "mean": 1,
+          "median": 1,
+          "min": 1,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_assay_parse_zone_seconds": {
+          "max": 0.5931980148889124,
+          "mean": 0.5671997292432934,
+          "median": 0.5597668911796063,
+          "min": 0.5567485420033336,
+          "n": 5,
+          "stdev": 0.01523614991173384
+        },
+        "assay_mldsa_pkey_convert_calls": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_mldsa_pkey_convert_seconds": {
+          "max": 2.8242433010600507,
+          "mean": 2.7131294067017735,
+          "median": 2.7024375691544265,
+          "min": 2.633708925684914,
+          "n": 5,
+          "stdev": 0.06930943276106004
+        },
+        "assay_mldsa_pkeyutl_verify_calls": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_mldsa_pkeyutl_verify_seconds": {
+          "max": 2.562573033152148,
+          "mean": 2.518427577847615,
+          "median": 2.536670634523034,
+          "min": 2.452437242027372,
+          "n": 5,
+          "stdev": 0.04427692576668655
+        },
+        "assay_mldsa_verify_calls": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_mldsa_verify_seconds": {
+          "max": 6.071028453763574,
+          "mean": 5.618667945684865,
+          "median": 5.582183684455231,
+          "min": 5.368200835073367,
+          "n": 5,
+          "stdev": 0.2684948108352098
+        },
+        "assay_signed_message_calls": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_signed_message_seconds": {
+          "max": 0.07795365736819804,
+          "mean": 0.06509399474598468,
+          "median": 0.06072901329025626,
+          "min": 0.05939741665497422,
+          "n": 5,
+          "stdev": 0.007747753810554305
+        },
+        "condensed_rrsig_count": {
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "full_rrsig_count": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "max_rrsig_bytes": {
+          "max": 2420,
+          "mean": 2420,
+          "median": 2420,
+          "min": 2420,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "min_rrsig_bytes": {
+          "max": 2420,
+          "mean": 2420,
+          "median": 2420,
+          "min": 2420,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "mint_ml_dsa_sign_calls_alg18_main": {
+          "max": 519,
+          "mean": 519,
+          "median": 519,
+          "min": 519,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "mint_ml_dsa_sign_calls_alg18_rrsig": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "mint_ml_dsa_sign_calls_alg18_zonemd": {
+          "max": 1,
+          "mean": 1,
+          "median": 1,
+          "min": 1,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "mint_ml_dsa_sign_calls_total": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "mint_openssl_sign_subprocess_launches": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "ml_dsa_sign_ops_model": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "rrsig_count": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "sign_wall_seconds": {
+          "max": 4.36601292504929,
+          "mean": 4.035330616403371,
+          "median": 4.006849362049252,
+          "min": 3.8394436358939856,
+          "n": 5,
+          "stdev": 0.19910921399230505
+        },
+        "signed_zone_bytes": {
+          "max": 1764894,
+          "mean": 1764894,
+          "median": 1764894,
+          "min": 1764894,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "total_rrsig_payload_bytes": {
+          "max": 1258400,
+          "mean": 1258400,
+          "median": 1258400,
+          "min": 1258400,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "unique_signed_ladders": {
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "unsigned_zone_bytes": {
+          "max": 6215,
+          "mean": 6215,
+          "median": 6215,
+          "min": 6215,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "verify_ml_dsa_ops_model": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "verify_ok": {
+          "max": true,
+          "mean": 1,
+          "median": true,
+          "min": true,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "verify_peak_rss_kib": {
+          "max": 30328,
+          "mean": 30324.8,
+          "median": 30328,
+          "min": 30312,
+          "n": 5,
+          "stdev": 7.155417527999327
+        },
+        "verify_wall_seconds": {
+          "max": 6.877665200037882,
+          "mean": 6.423100019013509,
+          "median": 6.368911920115352,
+          "min": 6.161582046886906,
+          "n": 5,
+          "stdev": 0.27015941049870573
+        },
+        "zonedup_zonedup_parse_zone_calls": {
+          "max": 1,
+          "mean": 1,
+          "median": 1,
+          "min": 1,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "zonedup_zonedup_parse_zone_seconds": {
+          "max": 2.246561106061563,
+          "mean": 2.233038512384519,
+          "median": 2.2304857280105352,
+          "min": 2.220090268878266,
+          "n": 5,
+          "stdev": 0.010973480508872868
+        },
+        "zonemd_ok": {
+          "max": true,
+          "mean": 1,
+          "median": true,
+          "min": true,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "zonemd_wall_seconds": {
+          "max": 2.4130868080537766,
+          "mean": 2.4051727117504926,
+          "median": 2.4103416849393398,
+          "min": 2.388760281028226,
+          "n": 5,
+          "stdev": 0.01038444395628193
+        }
+      },
+      "alg19-dedup": {
+        "assay_assay_parse_zone_calls": {
+          "max": 1,
+          "mean": 1,
+          "median": 1,
+          "min": 1,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_assay_parse_zone_seconds": {
+          "max": 0.1481713131070137,
+          "mean": 0.1390324763953686,
+          "median": 0.13723853300325572,
+          "min": 0.13468178291805089,
+          "n": 5,
+          "stdev": 0.005526522002334819
+        },
+        "assay_condensed_candidate_ladders_examined": {
+          "max": 517,
+          "mean": 517,
+          "median": 517,
+          "min": 517,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_cshake128_calls_keccak_pure": {
+          "max": 5138,
+          "mean": 5138,
+          "median": 5138,
+          "min": 5138,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_cshake128_calls_total": {
+          "max": 5138,
+          "mean": 5138,
+          "median": 5138,
+          "min": 5138,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_cshake128_seconds": {
+          "max": 10.66909114504233,
+          "mean": 10.362372709112242,
+          "median": 10.36122439801693,
+          "min": 10.05230418452993,
+          "n": 5,
+          "stdev": 0.23247056260626905
+        },
+        "assay_keccak_f_calls": {
+          "max": 10294,
+          "mean": 10294,
+          "median": 10294,
+          "min": 10294,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_ladder_cache_condensed_bucket_lookups": {
+          "max": 517,
+          "mean": 517,
+          "median": 517,
+          "min": 517,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_ladder_cache_entries_retained": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_ladder_cache_hits": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_ladder_cache_lookups": {
+          "max": 6,
+          "mean": 6,
+          "median": 6,
+          "min": 6,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_ladder_cache_misses": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_ladder_cache_store_calls": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_mldsa_pkey_convert_calls": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_mldsa_pkey_convert_seconds": {
+          "max": 0.016396700171753764,
+          "mean": 0.015932847652584313,
+          "median": 0.015839227940887213,
+          "min": 0.015455801971256733,
+          "n": 5,
+          "stdev": 0.0003955754804228623
+        },
+        "assay_mldsa_pkeyutl_verify_calls": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_mldsa_pkeyutl_verify_seconds": {
+          "max": 0.014509219909086823,
+          "mean": 0.014229787606745958,
+          "median": 0.014237789204344153,
+          "min": 0.014036544831469655,
+          "n": 5,
+          "stdev": 0.00019270177497776527
+        },
+        "assay_mldsa_verify_calls": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_mldsa_verify_seconds": {
+          "max": 0.03269298607483506,
+          "mean": 0.0320004534907639,
+          "median": 0.03184245200827718,
+          "min": 0.031215891242027283,
+          "n": 5,
+          "stdev": 0.0006290905145020341
+        },
+        "assay_mtl_preverify_calls": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_mtl_verify_calls": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_mtl_verify_seconds": {
+          "max": 10.699549715965986,
+          "mean": 10.394214909942821,
+          "median": 10.393255958799273,
+          "min": 10.08364153560251,
+          "n": 5,
+          "stdev": 0.2322205683768987
+        },
+        "assay_parse_signature_calls": {
+          "max": 1040,
+          "mean": 1040,
+          "median": 1040,
+          "min": 1040,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_parse_signature_condensed_calls": {
+          "max": 1034,
+          "mean": 1034,
+          "median": 1034,
+          "min": 1034,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_parse_signature_full_calls": {
+          "max": 6,
+          "mean": 6,
+          "median": 6,
+          "min": 6,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_parse_signed_ladder_calls": {
+          "max": 6,
+          "mean": 6,
+          "median": 6,
+          "min": 6,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_parse_signed_ladder_seconds": {
+          "max": 0.0002509967889636755,
+          "mean": 0.00020149131305515766,
+          "median": 0.0001873769797384739,
+          "min": 0.00018230476416647434,
+          "n": 5,
+          "stdev": 2.8678562015042166e-05
+        },
+        "assay_proof_root_calls": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_proof_root_seconds": {
+          "max": 10.68864855193533,
+          "mean": 10.38269899925217,
+          "median": 10.382092732936144,
+          "min": 10.072444905992597,
+          "n": 5,
+          "stdev": 0.23218568071137566
+        },
+        "assay_rrsig_condensed_verifications": {
+          "max": 517,
+          "mean": 517,
+          "median": 517,
+          "min": 517,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_rrsig_full_verifications": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_signed_message_calls": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_signed_message_seconds": {
+          "max": 0.061633032048121095,
+          "mean": 0.05508916010148823,
+          "median": 0.0535285952500999,
+          "min": 0.05276610259898007,
+          "n": 5,
+          "stdev": 0.0037117418504410975
+        },
+        "condensed_rrsig_count": {
+          "max": 517,
+          "mean": 517,
+          "median": 517,
+          "min": 517,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "full_rrsig_count": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "max_rrsig_bytes": {
+          "max": 2776,
+          "mean": 2776,
+          "median": 2776,
+          "min": 2776,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "min_rrsig_bytes": {
+          "max": 92,
+          "mean": 92,
+          "median": 92,
+          "min": 92,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "mint_cshake128_calls_keccak_pure": {
+          "max": 1035,
+          "mean": 1035,
+          "median": 1035,
+          "min": 1035,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "mint_cshake128_calls_total": {
+          "max": 1035,
+          "mean": 1035,
+          "median": 1035,
+          "min": 1035,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "mint_cshake128_seconds": {
+          "max": 2.0758005117531866,
+          "mean": 2.05018639373593,
+          "median": 2.048717135330662,
+          "min": 2.024773365352303,
+          "n": 5,
+          "stdev": 0.01862958555905723
+        },
+        "mint_keccak_f_calls": {
+          "max": 2088,
+          "mean": 2088,
+          "median": 2088,
+          "min": 2088,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "mint_ml_dsa_sign_calls_alg19_ladder_inner": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "mint_ml_dsa_sign_calls_alg19_ladder_main": {
+          "max": 2,
+          "mean": 2,
+          "median": 2,
+          "min": 2,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "mint_ml_dsa_sign_calls_alg19_ladder_zonemd": {
+          "max": 1,
+          "mean": 1,
+          "median": 1,
+          "min": 1,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "mint_ml_dsa_sign_calls_total": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "mint_openssl_sign_subprocess_launches": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "ml_dsa_sign_ops_model": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "rrsig_count": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "sign_wall_seconds": {
+          "max": 2.4518646381329745,
+          "mean": 2.4138585510198025,
+          "median": 2.4186202329583466,
+          "min": 2.3773457689676434,
+          "n": 5,
+          "stdev": 0.027240801035609087
+        },
+        "signed_zone_bytes": {
+          "max": 248966,
+          "mean": 248966,
+          "median": 248966,
+          "min": 248966,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "total_rrsig_payload_bytes": {
+          "max": 120948,
+          "mean": 120948,
+          "median": 120948,
+          "min": 120948,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "unique_signed_ladders": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "unsigned_zone_bytes": {
+          "max": 6215,
+          "mean": 6215,
+          "median": 6215,
+          "min": 6215,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "verify_ml_dsa_ops_model": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "verify_ok": {
+          "max": true,
+          "mean": 1,
+          "median": true,
+          "min": true,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "verify_peak_rss_kib": {
+          "max": 27772,
+          "mean": 27660,
+          "median": 27676,
+          "min": 27492,
+          "n": 5,
+          "stdev": 102.29369482035537
+        },
+        "verify_wall_seconds": {
+          "max": 11.083776362007484,
+          "mean": 10.788881902396678,
+          "median": 10.781491478905082,
+          "min": 10.467840729048476,
+          "n": 5,
+          "stdev": 0.23699847848582034
+        },
+        "zonedup_zonedup_parse_zone_calls": {
+          "max": 1,
+          "mean": 1,
+          "median": 1,
+          "min": 1,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "zonedup_zonedup_parse_zone_seconds": {
+          "max": 0.3186010729987174,
+          "mean": 0.31225759303197265,
+          "median": 0.31171759706921875,
+          "min": 0.305063707055524,
+          "n": 5,
+          "stdev": 0.005871052653395413
+        },
+        "zonemd_ok": {
+          "max": true,
+          "mean": 1,
+          "median": true,
+          "min": true,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "zonemd_wall_seconds": {
+          "max": 0.4743331060744822,
+          "mean": 0.46720836563035845,
+          "median": 0.46754671400412917,
+          "min": 0.458520979154855,
+          "n": 5,
+          "stdev": 0.006584596134461616
+        }
+      },
+      "alg19-full": {
+        "assay_assay_parse_zone_calls": {
+          "max": 1,
+          "mean": 1,
+          "median": 1,
+          "min": 1,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_assay_parse_zone_seconds": {
+          "max": 0.665032405173406,
+          "mean": 0.6459833311848342,
+          "median": 0.6534741639625281,
+          "min": 0.6172018649522215,
+          "n": 5,
+          "stdev": 0.020105520012394164
+        },
+        "assay_cshake128_calls_keccak_pure": {
+          "max": 5138,
+          "mean": 5138,
+          "median": 5138,
+          "min": 5138,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_cshake128_calls_total": {
+          "max": 5138,
+          "mean": 5138,
+          "median": 5138,
+          "min": 5138,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_cshake128_seconds": {
+          "max": 10.7076607986819,
+          "mean": 10.54204234634526,
+          "median": 10.532921291189268,
+          "min": 10.456472366349772,
+          "n": 5,
+          "stdev": 0.099181984783817
+        },
+        "assay_keccak_f_calls": {
+          "max": 10294,
+          "mean": 10294,
+          "median": 10294,
+          "min": 10294,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_ladder_cache_entries_retained": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_ladder_cache_hits": {
+          "max": 1037,
+          "mean": 1037,
+          "median": 1037,
+          "min": 1037,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_ladder_cache_lookups": {
+          "max": 1040,
+          "mean": 1040,
+          "median": 1040,
+          "min": 1040,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_ladder_cache_misses": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_ladder_cache_store_calls": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_mldsa_pkey_convert_calls": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_mldsa_pkey_convert_seconds": {
+          "max": 0.018037122208625078,
+          "mean": 0.017117640050128103,
+          "median": 0.016894473927095532,
+          "min": 0.0167514868080616,
+          "n": 5,
+          "stdev": 0.000525481971877603
+        },
+        "assay_mldsa_pkeyutl_verify_calls": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_mldsa_pkeyutl_verify_seconds": {
+          "max": 0.015186437871307135,
+          "mean": 0.014789514057338238,
+          "median": 0.01475078403018415,
+          "min": 0.014302187133580446,
+          "n": 5,
+          "stdev": 0.00036370324537176495
+        },
+        "assay_mldsa_verify_calls": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_mldsa_verify_seconds": {
+          "max": 0.03468209411948919,
+          "mean": 0.03391936882399023,
+          "median": 0.0339847169816494,
+          "min": 0.03312028502114117,
+          "n": 5,
+          "stdev": 0.0006174270751377921
+        },
+        "assay_mtl_preverify_calls": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_mtl_verify_calls": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_mtl_verify_seconds": {
+          "max": 10.755409431410953,
+          "mean": 10.590123591199518,
+          "median": 10.581502086948603,
+          "min": 10.504399724071845,
+          "n": 5,
+          "stdev": 0.09904117088217854
+        },
+        "assay_parse_signature_calls": {
+          "max": 1040,
+          "mean": 1040,
+          "median": 1040,
+          "min": 1040,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_parse_signature_full_calls": {
+          "max": 1040,
+          "mean": 1040,
+          "median": 1040,
+          "min": 1040,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_parse_signed_ladder_calls": {
+          "max": 1040,
+          "mean": 1040,
+          "median": 1040,
+          "min": 1040,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_parse_signed_ladder_seconds": {
+          "max": 0.024747998686507344,
+          "mean": 0.024158294871449472,
+          "median": 0.024089574813842773,
+          "min": 0.02390743442811072,
+          "n": 5,
+          "stdev": 0.00034317786411789444
+        },
+        "assay_proof_root_calls": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_proof_root_seconds": {
+          "max": 10.728452215902507,
+          "mean": 10.563018752913923,
+          "median": 10.553716458845884,
+          "min": 10.47742216149345,
+          "n": 5,
+          "stdev": 0.0990582973842265
+        },
+        "assay_rrsig_full_verifications": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_signed_message_calls": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "assay_signed_message_seconds": {
+          "max": 0.055394980823621154,
+          "mean": 0.05471999663859606,
+          "median": 0.05484849656932056,
+          "min": 0.053671206114813685,
+          "n": 5,
+          "stdev": 0.000738694143295451
+        },
+        "condensed_rrsig_count": {
+          "max": 0,
+          "mean": 0,
+          "median": 0,
+          "min": 0,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "full_rrsig_count": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "max_rrsig_bytes": {
+          "max": 2776,
+          "mean": 2776,
+          "median": 2776,
+          "min": 2776,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "min_rrsig_bytes": {
+          "max": 2568,
+          "mean": 2568,
+          "median": 2568,
+          "min": 2568,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "mint_cshake128_calls_keccak_pure": {
+          "max": 1035,
+          "mean": 1035,
+          "median": 1035,
+          "min": 1035,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "mint_cshake128_calls_total": {
+          "max": 1035,
+          "mean": 1035,
+          "median": 1035,
+          "min": 1035,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "mint_cshake128_seconds": {
+          "max": 2.1025078906677663,
+          "mean": 2.0893952406942846,
+          "median": 2.0887183216400445,
+          "min": 2.0752063111867756,
+          "n": 5,
+          "stdev": 0.009962836353543024
+        },
+        "mint_keccak_f_calls": {
+          "max": 2088,
+          "mean": 2088,
+          "median": 2088,
+          "min": 2088,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "mint_ml_dsa_sign_calls_alg19_ladder_inner": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "mint_ml_dsa_sign_calls_alg19_ladder_main": {
+          "max": 2,
+          "mean": 2,
+          "median": 2,
+          "min": 2,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "mint_ml_dsa_sign_calls_alg19_ladder_zonemd": {
+          "max": 1,
+          "mean": 1,
+          "median": 1,
+          "min": 1,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "mint_ml_dsa_sign_calls_total": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "mint_openssl_sign_subprocess_launches": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "ml_dsa_sign_ops_model": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "rrsig_count": {
+          "max": 520,
+          "mean": 520,
+          "median": 520,
+          "min": 520,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "sign_wall_seconds": {
+          "max": 2.496472405968234,
+          "mean": 2.484256498981267,
+          "median": 2.4879921809770167,
+          "min": 2.4696400070097297,
+          "n": 5,
+          "stdev": 0.013206853321396386
+        },
+        "signed_zone_bytes": {
+          "max": 2010902,
+          "mean": 2010902,
+          "median": 2010902,
+          "min": 2010902,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "total_rrsig_payload_bytes": {
+          "max": 1442400,
+          "mean": 1442400,
+          "median": 1442400,
+          "min": 1442400,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "unique_signed_ladders": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "unsigned_zone_bytes": {
+          "max": 6215,
+          "mean": 6215,
+          "median": 6215,
+          "min": 6215,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "verify_ml_dsa_ops_model": {
+          "max": 3,
+          "mean": 3,
+          "median": 3,
+          "min": 3,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "verify_ok": {
+          "max": true,
+          "mean": 1,
+          "median": true,
+          "min": true,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "verify_peak_rss_kib": {
+          "max": 30760,
+          "mean": 30628.8,
+          "median": 30564,
+          "min": 30520,
+          "n": 5,
+          "stdev": 117.21433359448835
+        },
+        "verify_wall_seconds": {
+          "max": 11.685669027967378,
+          "mean": 11.502581310132518,
+          "median": 11.469863584963605,
+          "min": 11.431238241959363,
+          "n": 5,
+          "stdev": 0.10458198018225864
+        },
+        "zonedup_zonedup_parse_zone_calls": {
+          "max": 1,
+          "mean": 1,
+          "median": 1,
+          "min": 1,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "zonedup_zonedup_parse_zone_seconds": {
+          "max": 2.560347406892106,
+          "mean": 2.541029930813238,
+          "median": 2.5479853861033916,
+          "min": 2.5060429021250457,
+          "n": 5,
+          "stdev": 0.020902111723614374
+        },
+        "zonemd_ok": {
+          "max": true,
+          "mean": 1,
+          "median": true,
+          "min": true,
+          "n": 5,
+          "stdev": 0.0
+        },
+        "zonemd_wall_seconds": {
+          "max": 2.737172677880153,
+          "mean": 2.7150252502411605,
+          "median": 2.7200326090678573,
+          "min": 2.6776786490809172,
+          "n": 5,
+          "stdev": 0.02289621178698246
+        }
+      }
+    }
+  },
+  "invariants_256": {
+    "all_counters_identical_across_repeats": true,
+    "all_ok": true,
+    "all_runs_ok": true,
+    "checks": {
+      "alg18": {
+        "assay_parse_zone_calls_eq_1": {
+          "actual": 1,
+          "expected": 1,
+          "ok": true,
+          "runs": 5
+        },
+        "condensed_rrsig_count_eq_0": {
+          "actual": 0,
+          "expected": 0,
+          "ok": true,
+          "runs": 5
+        },
+        "counters_identical_across_repeats": {
+          "actual": true,
+          "expected": true,
+          "ok": true,
+          "runs": 5
+        },
+        "cshake128_calls_total_eq_0": {
+          "actual": 0,
+          "expected": 0,
+          "ok": true,
+          "runs": 5
+        },
+        "full_rrsig_count_eq_rrsig_count": {
+          "actual": 520,
+          "expected": 520,
+          "ok": true,
+          "runs": 5
+        },
+        "mldsa_pkey_convert_calls_eq_verify_calls": {
+          "actual": 520,
+          "expected": 520,
+          "ok": true,
+          "runs": 5
+        },
+        "mldsa_pkeyutl_verify_calls_eq_verify_calls": {
+          "actual": 520,
+          "expected": 520,
+          "ok": true,
+          "runs": 5
+        },
+        "mldsa_sign_calls_total_eq_op_model": {
+          "actual": 520,
+          "expected": 520,
+          "ok": true,
+          "runs": 5
+        },
+        "mldsa_verify_calls_eq_op_model": {
+          "actual": 520,
+          "expected": 520,
+          "ok": true,
+          "runs": 5
+        },
+        "mtl_preverify_calls_eq_0": {
+          "actual": 0,
+          "expected": 0,
+          "ok": true,
+          "runs": 5
+        },
+        "mtl_verify_calls_eq_0": {
+          "actual": 0,
+          "expected": 0,
+          "ok": true,
+          "runs": 5
+        },
+        "openssl_sign_subprocess_launches_eq_sign_calls": {
+          "actual": 520,
+          "expected": 520,
+          "ok": true,
+          "runs": 5
+        },
+        "parse_signature_calls_eq_0": {
+          "actual": 0,
+          "expected": 0,
+          "ok": true,
+          "runs": 5
+        },
+        "proof_root_calls_eq_0": {
+          "actual": 0,
+          "expected": 0,
+          "ok": true,
+          "runs": 5
+        },
+        "signed_message_calls_eq_rrsig_count": {
+          "actual": 520,
+          "expected": 520,
+          "ok": true,
+          "runs": 5
+        },
+        "zonedup_parse_zone_calls_eq_1": {
+          "actual": 1,
+          "expected": 1,
+          "ok": true,
+          "runs": 5
+        }
+      },
+      "alg19-dedup": {
+        "assay_parse_zone_calls_eq_1": {
+          "actual": 1,
+          "expected": 1,
+          "ok": true,
+          "runs": 5
+        },
+        "condensed_candidate_ladders_examined_eq_condensed": {
+          "actual": 517,
+          "expected": 517,
+          "ok": true,
+          "runs": 5
+        },
+        "counters_identical_across_repeats": {
+          "actual": true,
+          "expected": true,
+          "ok": true,
+          "runs": 5
+        },
+        "cshake128_calls_256_expected_5138": {
+          "actual": 5138,
+          "expected": 5138,
+          "ok": true,
+          "runs": 5
+        },
+        "ladder_cache_condensed_bucket_lookups_eq_condensed": {
+          "actual": 517,
+          "expected": 517,
+          "ok": true,
+          "runs": 5
+        },
+        "ladder_cache_entries_retained_eq_unique_ladders": {
+          "actual": 3,
+          "expected": 3,
+          "ok": true,
+          "runs": 5
+        },
+        "ladder_cache_hits_eq_full": {
+          "actual": 3,
+          "expected": 3,
+          "ok": true,
+          "runs": 5
+        },
+        "ladder_cache_lookups_eq_2x_full": {
+          "actual": 6,
+          "expected": 6,
+          "ok": true,
+          "runs": 5
+        },
+        "ladder_cache_misses_eq_unique_ladders": {
+          "actual": 3,
+          "expected": 3,
+          "ok": true,
+          "runs": 5
+        },
+        "ladder_cache_store_calls_eq_unique_ladders": {
+          "actual": 3,
+          "expected": 3,
+          "ok": true,
+          "runs": 5
+        },
+        "mldsa_pkey_convert_calls_eq_verify_calls": {
+          "actual": 3,
+          "expected": 3,
+          "ok": true,
+          "runs": 5
+        },
+        "mldsa_pkeyutl_verify_calls_eq_verify_calls": {
+          "actual": 3,
+          "expected": 3,
+          "ok": true,
+          "runs": 5
+        },
+        "mldsa_sign_calls_total_eq_op_model": {
+          "actual": 3,
+          "expected": 3,
+          "ok": true,
+          "runs": 5
+        },
+        "mldsa_verify_calls_256_expected_520_or_3": {
+          "actual": 3,
+          "expected": 3,
+          "ok": true,
+          "runs": 5
+        },
+        "mldsa_verify_calls_eq_op_model": {
+          "actual": 3,
+          "expected": 3,
+          "ok": true,
+          "runs": 5
+        },
+        "mtl_preverify_calls_eq_rrsig_count": {
+          "actual": 520,
+          "expected": 520,
+          "ok": true,
+          "runs": 5
+        },
+        "mtl_verify_calls_eq_rrsig_count": {
+          "actual": 520,
+          "expected": 520,
+          "ok": true,
+          "runs": 5
+        },
+        "openssl_sign_subprocess_launches_eq_sign_calls": {
+          "actual": 3,
+          "expected": 3,
+          "ok": true,
+          "runs": 5
+        },
+        "parse_signature_calls_eq_preverify_plus_verify": {
+          "actual": 1040,
+          "expected": 1040,
+          "ok": true,
+          "runs": 5
+        },
+        "parse_signature_condensed_calls_eq_2x_condensed": {
+          "actual": 1034,
+          "expected": 1034,
+          "ok": true,
+          "runs": 5
+        },
+        "parse_signature_full_calls_eq_2x_full": {
+          "actual": 6,
+          "expected": 6,
+          "ok": true,
+          "runs": 5
+        },
+        "parse_signed_ladder_calls_eq_2x_full": {
+          "actual": 6,
+          "expected": 6,
+          "ok": true,
+          "runs": 5
+        },
+        "proof_root_calls_256_expected_520": {
+          "actual": 520,
+          "expected": 520,
+          "ok": true,
+          "runs": 5
+        },
+        "proof_root_calls_eq_rrsig_count": {
+          "actual": 520,
+          "expected": 520,
+          "ok": true,
+          "runs": 5
+        },
+        "rrsig_condensed_verifications_eq_condensed_rrsig_count": {
+          "actual": 517,
+          "expected": 517,
+          "ok": true,
+          "runs": 5
+        },
+        "rrsig_full_verifications_eq_full_rrsig_count": {
+          "actual": 3,
+          "expected": 3,
+          "ok": true,
+          "runs": 5
+        },
+        "signed_message_calls_eq_rrsig_count": {
+          "actual": 520,
+          "expected": 520,
+          "ok": true,
+          "runs": 5
+        },
+        "zonedup_parse_zone_calls_eq_1": {
+          "actual": 1,
+          "expected": 1,
+          "ok": true,
+          "runs": 5
+        }
+      },
+      "alg19-full": {
+        "assay_parse_zone_calls_eq_1": {
+          "actual": 1,
+          "expected": 1,
+          "ok": true,
+          "runs": 5
+        },
+        "condensed_candidate_ladders_examined_eq_0": {
+          "actual": 0,
+          "expected": 0,
+          "ok": true,
+          "runs": 5
+        },
+        "counters_identical_across_repeats": {
+          "actual": true,
+          "expected": true,
+          "ok": true,
+          "runs": 5
+        },
+        "cshake128_calls_256_expected_5138": {
+          "actual": 5138,
+          "expected": 5138,
+          "ok": true,
+          "runs": 5
+        },
+        "ladder_cache_entries_retained_eq_unique_ladders": {
+          "actual": 3,
+          "expected": 3,
+          "ok": true,
+          "runs": 5
+        },
+        "ladder_cache_hits_eq_lookups_minus_misses": {
+          "actual": 1037,
+          "expected": 1037,
+          "ok": true,
+          "runs": 5
+        },
+        "ladder_cache_lookups_eq_2x_rrsig": {
+          "actual": 1040,
+          "expected": 1040,
+          "ok": true,
+          "runs": 5
+        },
+        "ladder_cache_misses_eq_unique_ladders": {
+          "actual": 3,
+          "expected": 3,
+          "ok": true,
+          "runs": 5
+        },
+        "ladder_cache_store_calls_eq_unique_ladders": {
+          "actual": 3,
+          "expected": 3,
+          "ok": true,
+          "runs": 5
+        },
+        "mldsa_pkey_convert_calls_eq_verify_calls": {
+          "actual": 3,
+          "expected": 3,
+          "ok": true,
+          "runs": 5
+        },
+        "mldsa_pkeyutl_verify_calls_eq_verify_calls": {
+          "actual": 3,
+          "expected": 3,
+          "ok": true,
+          "runs": 5
+        },
+        "mldsa_sign_calls_total_eq_op_model": {
+          "actual": 3,
+          "expected": 3,
+          "ok": true,
+          "runs": 5
+        },
+        "mldsa_verify_calls_256_expected_520_or_3": {
+          "actual": 3,
+          "expected": 3,
+          "ok": true,
+          "runs": 5
+        },
+        "mldsa_verify_calls_eq_op_model": {
+          "actual": 3,
+          "expected": 3,
+          "ok": true,
+          "runs": 5
+        },
+        "mtl_preverify_calls_eq_rrsig_count": {
+          "actual": 520,
+          "expected": 520,
+          "ok": true,
+          "runs": 5
+        },
+        "mtl_verify_calls_eq_rrsig_count": {
+          "actual": 520,
+          "expected": 520,
+          "ok": true,
+          "runs": 5
+        },
+        "openssl_sign_subprocess_launches_eq_sign_calls": {
+          "actual": 3,
+          "expected": 3,
+          "ok": true,
+          "runs": 5
+        },
+        "parse_signature_calls_eq_preverify_plus_verify": {
+          "actual": 1040,
+          "expected": 1040,
+          "ok": true,
+          "runs": 5
+        },
+        "parse_signature_condensed_calls_eq_0": {
+          "actual": 0,
+          "expected": 0,
+          "ok": true,
+          "runs": 5
+        },
+        "parse_signature_full_calls_eq_2x_rrsig": {
+          "actual": 1040,
+          "expected": 1040,
+          "ok": true,
+          "runs": 5
+        },
+        "parse_signed_ladder_calls_eq_2x_rrsig": {
+          "actual": 1040,
+          "expected": 1040,
+          "ok": true,
+          "runs": 5
+        },
+        "proof_root_calls_256_expected_520": {
+          "actual": 520,
+          "expected": 520,
+          "ok": true,
+          "runs": 5
+        },
+        "proof_root_calls_eq_rrsig_count": {
+          "actual": 520,
+          "expected": 520,
+          "ok": true,
+          "runs": 5
+        },
+        "rrsig_condensed_verifications_eq_0": {
+          "actual": 0,
+          "expected": 0,
+          "ok": true,
+          "runs": 5
+        },
+        "rrsig_full_verifications_eq_rrsig_count": {
+          "actual": 520,
+          "expected": 520,
+          "ok": true,
+          "runs": 5
+        },
+        "signed_message_calls_eq_rrsig_count": {
+          "actual": 520,
+          "expected": 520,
+          "ok": true,
+          "runs": 5
+        },
+        "zonedup_parse_zone_calls_eq_1": {
+          "actual": 1,
+          "expected": 1,
+          "ok": true,
+          "runs": 5
+        }
+      }
+    },
+    "mismatches": []
+  },
+  "meta": {
+    "at_time": "20261220000000",
+    "counts": [
+      1,
+      16,
+      64,
+      256,
+      512
+    ],
+    "expiration": "20270114000000",
+    "generated_utc": "2026-12-20T08:44:12Z",
+    "inception": "20261215000000",
+    "instrumented_toolkit": "<workdir>/instrumented/instrumented-toolkit",
+    "master_seed": 20261220,
+    "mtl_draft_alg19": "07",
+    "openssl": "OpenSSL 3.5.3 16 Sep 2025 (Library: OpenSSL 3.5.3 16 Sep 2025)",
+    "platform": "Linux-7.3.6-2-default-x86_64-with-glibc2.44",
+    "profile": "complete",
+    "python": "3.13.18",
+    "repeats": 5,
+    "repeats_512": 3,
+    "tool": "sweep_instrumented",
+    "variants": [
+      "alg18",
+      "alg19-full",
+      "alg19-dedup"
+    ],
+    "warmup": true,
+    "zone_template": "bench.mtl.test. with N distinct A RRsets and dual ZONEMD"
+  },
+  "notes": [
+    "All counters are instrumented inside the copied toolkit; raw counter JSON is embedded in each raw record.",
+    "Timers use time.perf_counter; nested timers overlap and are marked measured subset or residual.",
+    "Accounting residual includes process startup/import, parse_signature, cache checks, preverify wrapper, Assay coverage/output work and other unmeasured code.",
+    "verify_peak_rss_kib is Assay peak RSS from /usr/bin/time -f %M, matching tools/measure-mtl.py."
+  ],
+  "source": "<workdir>/instrumented/summary.json",
+  "toolkit": {
+    "head_commit": "2a4c617bee81fc1454a0e6f009ffab2cf1a20e3c",
+    "version": "0.3.25"
+  }
+}

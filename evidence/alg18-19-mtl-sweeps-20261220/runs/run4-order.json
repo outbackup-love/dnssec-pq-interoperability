@@ -1,0 +1,239 @@
+{
+  "counts": {
+    "1": {
+      "repeats": {
+        "1": {
+          "order": [
+            "alg19-full",
+            "alg18",
+            "alg19-dedup"
+          ],
+          "seed": 2026122005
+        },
+        "2": {
+          "order": [
+            "alg19-full",
+            "alg18",
+            "alg19-dedup"
+          ],
+          "seed": 2026122006
+        },
+        "3": {
+          "order": [
+            "alg18",
+            "alg19-full",
+            "alg19-dedup"
+          ],
+          "seed": 2026122007
+        },
+        "4": {
+          "order": [
+            "alg19-full",
+            "alg18",
+            "alg19-dedup"
+          ],
+          "seed": 2026122008
+        },
+        "5": {
+          "order": [
+            "alg18",
+            "alg19-full",
+            "alg19-dedup"
+          ],
+          "seed": 2026122009
+        }
+      },
+      "warmup_order": [
+        "alg19-full",
+        "alg18",
+        "alg19-dedup"
+      ],
+      "warmup_seed": 2026122504
+    },
+    "16": {
+      "repeats": {
+        "1": {
+          "order": [
+            "alg19-dedup",
+            "alg19-full",
+            "alg18"
+          ],
+          "seed": 2026123005
+        },
+        "2": {
+          "order": [
+            "alg18",
+            "alg19-full",
+            "alg19-dedup"
+          ],
+          "seed": 2026123006
+        },
+        "3": {
+          "order": [
+            "alg18",
+            "alg19-dedup",
+            "alg19-full"
+          ],
+          "seed": 2026123007
+        },
+        "4": {
+          "order": [
+            "alg18",
+            "alg19-dedup",
+            "alg19-full"
+          ],
+          "seed": 2026123008
+        },
+        "5": {
+          "order": [
+            "alg19-dedup",
+            "alg19-full",
+            "alg18"
+          ],
+          "seed": 2026123009
+        }
+      },
+      "warmup_order": [
+        "alg18",
+        "alg19-full",
+        "alg19-dedup"
+      ],
+      "warmup_seed": 2026123504
+    },
+    "256": {
+      "repeats": {
+        "1": {
+          "order": [
+            "alg19-full",
+            "alg19-dedup",
+            "alg18"
+          ],
+          "seed": 2026125005
+        },
+        "2": {
+          "order": [
+            "alg18",
+            "alg19-full",
+            "alg19-dedup"
+          ],
+          "seed": 2026125006
+        },
+        "3": {
+          "order": [
+            "alg18",
+            "alg19-full",
+            "alg19-dedup"
+          ],
+          "seed": 2026125007
+        },
+        "4": {
+          "order": [
+            "alg19-dedup",
+            "alg18",
+            "alg19-full"
+          ],
+          "seed": 2026125008
+        },
+        "5": {
+          "order": [
+            "alg18",
+            "alg19-full",
+            "alg19-dedup"
+          ],
+          "seed": 2026125009
+        }
+      },
+      "warmup_order": [
+        "alg19-dedup",
+        "alg19-full",
+        "alg18"
+      ],
+      "warmup_seed": 2026125504
+    },
+    "512": {
+      "repeats": {
+        "1": {
+          "order": [
+            "alg18",
+            "alg19-dedup",
+            "alg19-full"
+          ],
+          "seed": 2026126005
+        },
+        "2": {
+          "order": [
+            "alg18",
+            "alg19-full",
+            "alg19-dedup"
+          ],
+          "seed": 2026126006
+        },
+        "3": {
+          "order": [
+            "alg19-dedup",
+            "alg18",
+            "alg19-full"
+          ],
+          "seed": 2026126007
+        }
+      },
+      "warmup_order": [
+        "alg19-full",
+        "alg18",
+        "alg19-dedup"
+      ],
+      "warmup_seed": 2026126504
+    },
+    "64": {
+      "repeats": {
+        "1": {
+          "order": [
+            "alg19-full",
+            "alg19-dedup",
+            "alg18"
+          ],
+          "seed": 2026124005
+        },
+        "2": {
+          "order": [
+            "alg18",
+            "alg19-full",
+            "alg19-dedup"
+          ],
+          "seed": 2026124006
+        },
+        "3": {
+          "order": [
+            "alg19-dedup",
+            "alg19-full",
+            "alg18"
+          ],
+          "seed": 2026124007
+        },
+        "4": {
+          "order": [
+            "alg19-dedup",
+            "alg18",
+            "alg19-full"
+          ],
+          "seed": 2026124008
+        },
+        "5": {
+          "order": [
+            "alg19-dedup",
+            "alg18",
+            "alg19-full"
+          ],
+          "seed": 2026124009
+        }
+      },
+      "warmup_order": [
+        "alg19-dedup",
+        "alg18",
+        "alg19-full"
+      ],
+      "warmup_seed": 2026124504
+    }
+  },
+  "master_seed": 2026122004
+}

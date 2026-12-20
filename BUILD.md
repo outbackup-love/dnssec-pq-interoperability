@@ -16,13 +16,18 @@ Mint, Assay, Chain-ganger, ZonedUp and Zone-Codecs require Python; RSA, ECDSA, E
 for alg in 7 8 10 13 14 15 16 17 19 23; do
   python3 tools/verify-vectors.py "fixtures/vectors/alg${alg}-vectors.json" --work-dir ./work
 done
+python3 tools/verify-vectors.py fixtures/vectors/alg19-draft07-vectors.json --work-dir ./work
 python3 tools/gen-vectors.py --out-dir ./vectors-new --work-dir ./work
 python3 tests/test-mldsa44.py --work-dir ./work/mldsa44
+python3 tests/test-dsdigest.py --work-dir ./work/dsdigest
 python3 tests/test-assay.py --work-dir ./work/assay-tests
 python3 tests/test-chain-ganger.py --work-dir ./work/chain-ganger
 python3 tests/test-service-auth.py --work-dir ./work/service-auth
 python3 tests/test-new-records.py --work-dir ./work/new-records
 python3 tests/test-openpgp-rfc9980.py --work-dir ./work/openpgp-rfc9980
+python3 tests/test-operator-report.py --work-dir ./work/operator-report
+python3 tests/test-dhcid.py --work-dir ./work/dhcid
+python3 tests/test-mtl-counters.py --work-dir ./work/mtl-counters
 ```
 
 External algorithm 17 validation with gmssl:

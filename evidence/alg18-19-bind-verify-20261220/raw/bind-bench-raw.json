@@ -1,0 +1,5531 @@
+{
+ "started_utc": "2026-12-20T08:01:18Z",
+ "finished_utc": "2026-12-20T08:01:39Z",
+ "origin_flag": "bench.mtl.test.",
+ "notes": [
+  "Wall time uses time.perf_counter_ns around Popen..os.wait4 on Love; ssh latency excluded.",
+  "maxrss_kib/user_seconds/sys_seconds come from os.wait4 rusage of the timed child.",
+  "One untimed warm-up per file precedes timed repeats; files are in page cache.",
+  "Variant order rotates cyclically per repeat.",
+  "dnssec-verify is offline zone-file verification, not live query-path validation."
+ ],
+ "system_before": {
+  "hostname": "outbackup.love",
+  "uname": {
+   "system": "Linux",
+   "node": "outbackup.love",
+   "release": "7.3.8-1-default",
+   "version": "#1 SMP PREEMPT_DYNAMIC Mon Dec  7 07:50:55 UTC 2026 (896cf5f)",
+   "machine": "x86_64",
+   "processor": "x86_64"
+  },
+  "nproc": 2,
+  "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           40 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  2\nOn-line CPU(s) list:                     0,1\nVendor ID:                               AuthenticAMD\nModel name:                              Common KVM Processor v5\nCPU family:                              6\nModel:                                   94\nThread(s) per core:                      1\nCore(s) per socket:                      2\nSocket(s):                               1\nStepping:                                3\nMicrocode version:                       0x1000065\nBogoMIPS:                                5699.99\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx pdpe1gb rdtscp lm nopl xtopology cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy abm 3dnowprefetch ssbd ibrs ibpb vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap xsaveopt xsavec xgetbv1 arat\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               128 KiB (2 instances)\nL1i cache:                               128 KiB (2 instances)\nL2 cache:                                1 MiB (2 instances)\nL3 cache:                                32 MiB (2 instances)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0,1\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected",
+  "meminfo_head": "MemTotal:        4006836 kB\nMemFree:          349964 kB\nMemAvailable:    3006380 kB\nBuffers:               8 kB\nCached:          2887136 kB",
+  "loadavg": "1.39 0.59 0.35 2/223 3882344",
+  "dnssec_verify_path": "/opt/bind-9.21/bin/dnssec-verify",
+  "dnssec_verify_sha256": "3992c84a3e907d265b9979faf6beff6f20bafe830826dcbf858d78fe05ef60ce",
+  "dnssec_verify_V": "dnssec-verify 9.21.30-dev",
+  "named_checkzone_path": "/opt/bind-9.21/bin/named-checkzone",
+  "named_checkzone_sha256": "f174007b20656ebf35f3d366a03df7be5b4eccbb978859e7046847dc465e1342",
+  "named_checkzone_V": "9.21.30-dev",
+  "openssl_version": "OpenSSL 3.5.3 16 Sep 2025 (Library: OpenSSL 3.5.3 16 Sep 2025)",
+  "zone_hashes": {
+   "alg13-1.signed": "cb363dc04d58d944cab4345492cebf09c903c8efd01c947b87bacb1e5fbe7bdd",
+   "alg13-16.signed": "edec17648b37c428989cf8a2b8f06594086a210d3c37edda1ed8a4b5ae18988f",
+   "alg13-256.signed": "8b5a67680da0900e8fcfb58c9d4a62053a2405b57842a159f994ac0a4549c0c0",
+   "alg13-512.signed": "67f77e738c17934b4fdbcb27766256b50e7326936e65115ad0f1753f3c8e2d53",
+   "alg13-64.signed": "eb69b30d655fdad7de16c6efa8b87442fb10ec2fbb9108cf41c43351253c6109",
+   "alg18-1.signed": "4029578f0556812939ef3652bfa150c5923076e4cf68e11b6560d02b4c750e90",
+   "alg18-16.signed": "ff16ff2758ee2ae057d90f04aa9404765424788acf18183189e3ffcc1b658273",
+   "alg18-256.signed": "660ab0eab191f37e3dcea30adb5cbf73613bd9bb7fb375de8569e957bd4fa0b2",
+   "alg18-512.signed": "3a6ef1d0870210477bcb637ad3411c1cf38c30fef87d06ed2534a8e91cf897b5",
+   "alg18-64.signed": "aa3eef098ea8bae906c2506b2764d1f00fd49de7f527b7c67fedf8ea778625a5",
+   "alg19-dedup-1.signed": "58e8c6781ce13b09e91b1be445a737a26d902246171767ee07201baa6af8de35",
+   "alg19-dedup-16.signed": "4c13d4983bdcbc5d4731ef14b9827876bcab8c5e97b90a4444fc455d16d76366",
+   "alg19-dedup-256.signed": "cc1521b74d21f27a208494e30fbb4c5731bb502d53be4c5c9f093306334e2c32",
+   "alg19-dedup-512.signed": "119c67e819c306157361ee829707a5307113e44b18e59c877d43c1443af233d8",
+   "alg19-dedup-64.signed": "abb6ab2a3ab79c2466596cce63c2fbb2d10c1c88869cc20b1e141a19af6e77a6",
+   "alg19-full-1.signed": "7552b93b06fd54e84e699997158b099e792238c776365d56ed35068bd7867ab1",
+   "alg19-full-16.signed": "883ce17e9d4fdc96360127ce649129c854de931ce1a170754deba41c49e93594",
+   "alg19-full-256.signed": "ec92758ebb5fc239bd309ef20852fc3517782c10ad3cbf29de640305cf914a59",
+   "alg19-full-512.signed": "3894c29f45b6074fcd96615f96af18d92e162fd482bcbf1505ce38110ce93933",
+   "alg19-full-64.signed": "af7869107cef86285f6d6a64697188784e8b05825f24f10e39a906d052cf3d30",
+   "bench-1.zone": "00baf0ff21e643d58f2fcdce4f3c065af4f8a3612ad7db58c86ae507c3f48f27"
+  }
+ },
+ "system_after": {
+  "loadavg": "1.78 0.73 0.41 4/225 3896214",
+  "meminfo_head": "MemTotal:        4006836 kB\nMemFree:          216876 kB\nMemAvailable:    2991344 kB\nBuffers:               8 kB\nCached:          3013444 kB"
+ },
+ "config": {
+  "counts": [
+   1,
+   16,
+   64,
+   256,
+   512
+  ],
+  "repeats_default": 6,
+  "repeats_512": 3,
+  "checkzone_repeats": 3,
+  "variants": [
+   "alg18",
+   "alg19-full",
+   "alg19-dedup",
+   "alg13"
+  ]
+ },
+ "skipped": [],
+ "warmups": [
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-1.signed"
+   ],
+   "wall_seconds": 0.055217,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.007386,
+   "sys_seconds": 0.004644,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-1.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 1,
+   "phase": "dnssec-verify-warmup"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-1.signed"
+   ],
+   "wall_seconds": 0.04511,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.008786,
+   "sys_seconds": 0.003294,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-1.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 1,
+   "phase": "dnssec-verify-warmup"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-1.signed"
+   ],
+   "wall_seconds": 0.051708,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.008014,
+   "sys_seconds": 0.001144,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-1.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 1,
+   "phase": "dnssec-verify-warmup"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-1.signed"
+   ],
+   "wall_seconds": 0.049335,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.005157,
+   "sys_seconds": 0.003094,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-1.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 1,
+   "phase": "dnssec-verify-warmup"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-16.signed"
+   ],
+   "wall_seconds": 0.061334,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.015456,
+   "sys_seconds": 0.00488,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-16.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 16,
+   "phase": "dnssec-verify-warmup"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-16.signed"
+   ],
+   "wall_seconds": 0.062957,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.01768,
+   "sys_seconds": 0.004066,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-16.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 16,
+   "phase": "dnssec-verify-warmup"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-16.signed"
+   ],
+   "wall_seconds": 0.058154,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.013061,
+   "sys_seconds": 0.004052,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-16.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 16,
+   "phase": "dnssec-verify-warmup"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-16.signed"
+   ],
+   "wall_seconds": 0.053849,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.008398,
+   "sys_seconds": 0.004015,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-16.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 16,
+   "phase": "dnssec-verify-warmup"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-64.signed"
+   ],
+   "wall_seconds": 0.100658,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.046196,
+   "sys_seconds": 0.004812,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-64.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 64,
+   "phase": "dnssec-verify-warmup"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-64.signed"
+   ],
+   "wall_seconds": 0.104013,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.051152,
+   "sys_seconds": 0.007721,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-64.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 64,
+   "phase": "dnssec-verify-warmup"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-64.signed"
+   ],
+   "wall_seconds": 0.079635,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.030826,
+   "sys_seconds": 0.003736,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-64.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 64,
+   "phase": "dnssec-verify-warmup"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-64.signed"
+   ],
+   "wall_seconds": 0.06539,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.016157,
+   "sys_seconds": 0.006058,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-64.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 64,
+   "phase": "dnssec-verify-warmup"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-256.signed"
+   ],
+   "wall_seconds": 0.212629,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.155355,
+   "sys_seconds": 0.003983,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-256.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 256,
+   "phase": "dnssec-verify-warmup"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-256.signed"
+   ],
+   "wall_seconds": 0.329977,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.25839,
+   "sys_seconds": 0.008709,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-256.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 256,
+   "phase": "dnssec-verify-warmup"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-256.signed"
+   ],
+   "wall_seconds": 0.156338,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.109716,
+   "sys_seconds": 0.002912,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-256.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 256,
+   "phase": "dnssec-verify-warmup"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-256.signed"
+   ],
+   "wall_seconds": 0.096545,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.051377,
+   "sys_seconds": 0.0,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-256.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 256,
+   "phase": "dnssec-verify-warmup"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-512.signed"
+   ],
+   "wall_seconds": 0.357286,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.294597,
+   "sys_seconds": 0.01073,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-512.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 512,
+   "phase": "dnssec-verify-warmup"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-512.signed"
+   ],
+   "wall_seconds": 0.478289,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.396025,
+   "sys_seconds": 0.014703,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-512.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 512,
+   "phase": "dnssec-verify-warmup"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-512.signed"
+   ],
+   "wall_seconds": 0.283298,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.232086,
+   "sys_seconds": 0.00295,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-512.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 512,
+   "phase": "dnssec-verify-warmup"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-512.signed"
+   ],
+   "wall_seconds": 0.138279,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.091686,
+   "sys_seconds": 0.002989,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-512.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 512,
+   "phase": "dnssec-verify-warmup"
+  }
+ ],
+ "dnssec_verify": [
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-1.signed"
+   ],
+   "wall_seconds": 0.06411,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.015761,
+   "sys_seconds": 0.006825,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-1.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 1,
+   "repeat": 0,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-1.signed"
+   ],
+   "wall_seconds": 0.068028,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.022676,
+   "sys_seconds": 0.003164,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-1.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 1,
+   "repeat": 0,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-1.signed"
+   ],
+   "wall_seconds": 0.065158,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.014891,
+   "sys_seconds": 0.007942,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-1.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 1,
+   "repeat": 0,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-1.signed"
+   ],
+   "wall_seconds": 0.061072,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.012552,
+   "sys_seconds": 0.007001,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-1.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 1,
+   "repeat": 0,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-1.signed"
+   ],
+   "wall_seconds": 0.067316,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.01849,
+   "sys_seconds": 0.007123,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-1.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 1,
+   "repeat": 1,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-1.signed"
+   ],
+   "wall_seconds": 0.064007,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.017586,
+   "sys_seconds": 0.004577,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-1.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 1,
+   "repeat": 1,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-1.signed"
+   ],
+   "wall_seconds": 0.056254,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.009609,
+   "sys_seconds": 0.004984,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-1.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 1,
+   "repeat": 1,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-1.signed"
+   ],
+   "wall_seconds": 0.063251,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.016643,
+   "sys_seconds": 0.005186,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-1.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 1,
+   "repeat": 1,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-1.signed"
+   ],
+   "wall_seconds": 0.051741,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.00705,
+   "sys_seconds": 0.003466,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-1.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 1,
+   "repeat": 2,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-1.signed"
+   ],
+   "wall_seconds": 0.054888,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.009594,
+   "sys_seconds": 0.003976,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-1.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 1,
+   "repeat": 2,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-1.signed"
+   ],
+   "wall_seconds": 0.054638,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.011458,
+   "sys_seconds": 0.002051,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-1.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 1,
+   "repeat": 2,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-1.signed"
+   ],
+   "wall_seconds": 0.056083,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.011991,
+   "sys_seconds": 0.002777,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-1.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 1,
+   "repeat": 2,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-1.signed"
+   ],
+   "wall_seconds": 0.056381,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.008154,
+   "sys_seconds": 0.006633,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-1.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 1,
+   "repeat": 3,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg13",
+    "alg18",
+    "alg19-full",
+    "alg19-dedup"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-1.signed"
+   ],
+   "wall_seconds": 0.056467,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.010922,
+   "sys_seconds": 0.004312,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-1.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 1,
+   "repeat": 3,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg13",
+    "alg18",
+    "alg19-full",
+    "alg19-dedup"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-1.signed"
+   ],
+   "wall_seconds": 0.053453,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.008205,
+   "sys_seconds": 0.004061,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-1.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 1,
+   "repeat": 3,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg13",
+    "alg18",
+    "alg19-full",
+    "alg19-dedup"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-1.signed"
+   ],
+   "wall_seconds": 0.051651,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.00745,
+   "sys_seconds": 0.002993,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-1.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 1,
+   "repeat": 3,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg13",
+    "alg18",
+    "alg19-full",
+    "alg19-dedup"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-1.signed"
+   ],
+   "wall_seconds": 0.055111,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.010601,
+   "sys_seconds": 0.003091,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-1.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 1,
+   "repeat": 4,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-1.signed"
+   ],
+   "wall_seconds": 0.055924,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.010836,
+   "sys_seconds": 0.00394,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-1.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 1,
+   "repeat": 4,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-1.signed"
+   ],
+   "wall_seconds": 0.056387,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.011728,
+   "sys_seconds": 0.003065,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-1.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 1,
+   "repeat": 4,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-1.signed"
+   ],
+   "wall_seconds": 0.052906,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.006751,
+   "sys_seconds": 0.004594,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-1.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 1,
+   "repeat": 4,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-1.signed"
+   ],
+   "wall_seconds": 0.052952,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.007879,
+   "sys_seconds": 0.003939,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-1.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 1,
+   "repeat": 5,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-1.signed"
+   ],
+   "wall_seconds": 0.054438,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.00971,
+   "sys_seconds": 0.002913,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-1.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 1,
+   "repeat": 5,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-1.signed"
+   ],
+   "wall_seconds": 0.05088,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.003637,
+   "sys_seconds": 0.005455,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-1.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 1,
+   "repeat": 5,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-1.signed"
+   ],
+   "wall_seconds": 0.053615,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.009673,
+   "sys_seconds": 0.002149,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-1.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 1,
+   "repeat": 5,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-16.signed"
+   ],
+   "wall_seconds": 0.052577,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.01969,
+   "sys_seconds": 0.004723,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-16.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 16,
+   "repeat": 0,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-16.signed"
+   ],
+   "wall_seconds": 0.064681,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.016148,
+   "sys_seconds": 0.005732,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-16.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 16,
+   "repeat": 0,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-16.signed"
+   ],
+   "wall_seconds": 0.05691,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.012475,
+   "sys_seconds": 0.002079,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-16.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 16,
+   "repeat": 0,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-16.signed"
+   ],
+   "wall_seconds": 0.053676,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.006265,
+   "sys_seconds": 0.005238,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-16.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 16,
+   "repeat": 0,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-16.signed"
+   ],
+   "wall_seconds": 0.065473,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.017039,
+   "sys_seconds": 0.005011,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-16.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 16,
+   "repeat": 1,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-16.signed"
+   ],
+   "wall_seconds": 0.05836,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.011286,
+   "sys_seconds": 0.004104,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-16.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 16,
+   "repeat": 1,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-16.signed"
+   ],
+   "wall_seconds": 0.052571,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.008609,
+   "sys_seconds": 0.002879,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-16.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 16,
+   "repeat": 1,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-16.signed"
+   ],
+   "wall_seconds": 0.061894,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.017437,
+   "sys_seconds": 0.003304,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-16.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 16,
+   "repeat": 1,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-16.signed"
+   ],
+   "wall_seconds": 0.055581,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.011947,
+   "sys_seconds": 0.002162,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-16.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 16,
+   "repeat": 2,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-16.signed"
+   ],
+   "wall_seconds": 0.05688,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.007977,
+   "sys_seconds": 0.004786,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-16.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 16,
+   "repeat": 2,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-16.signed"
+   ],
+   "wall_seconds": 0.063506,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.017322,
+   "sys_seconds": 0.002887,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-16.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 16,
+   "repeat": 2,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-16.signed"
+   ],
+   "wall_seconds": 0.066481,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.020116,
+   "sys_seconds": 0.002743,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-16.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 16,
+   "repeat": 2,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-16.signed"
+   ],
+   "wall_seconds": 0.050824,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.007795,
+   "sys_seconds": 0.004454,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-16.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 16,
+   "repeat": 3,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg13",
+    "alg18",
+    "alg19-full",
+    "alg19-dedup"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-16.signed"
+   ],
+   "wall_seconds": 0.063665,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.01519,
+   "sys_seconds": 0.006254,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-16.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 16,
+   "repeat": 3,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg13",
+    "alg18",
+    "alg19-full",
+    "alg19-dedup"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-16.signed"
+   ],
+   "wall_seconds": 0.065314,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.021233,
+   "sys_seconds": 0.001011,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-16.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 16,
+   "repeat": 3,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg13",
+    "alg18",
+    "alg19-full",
+    "alg19-dedup"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-16.signed"
+   ],
+   "wall_seconds": 0.056361,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.013281,
+   "sys_seconds": 0.001106,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-16.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 16,
+   "repeat": 3,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg13",
+    "alg18",
+    "alg19-full",
+    "alg19-dedup"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-16.signed"
+   ],
+   "wall_seconds": 0.065281,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.018088,
+   "sys_seconds": 0.002713,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-16.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 16,
+   "repeat": 4,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-16.signed"
+   ],
+   "wall_seconds": 0.054068,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.016644,
+   "sys_seconds": 0.003698,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-16.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 16,
+   "repeat": 4,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-16.signed"
+   ],
+   "wall_seconds": 0.056213,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.011977,
+   "sys_seconds": 0.001996,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-16.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 16,
+   "repeat": 4,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-16.signed"
+   ],
+   "wall_seconds": 0.047012,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.009246,
+   "sys_seconds": 0.004623,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-16.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 16,
+   "repeat": 4,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-16.signed"
+   ],
+   "wall_seconds": 0.064977,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.017246,
+   "sys_seconds": 0.005072,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-16.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 16,
+   "repeat": 5,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-16.signed"
+   ],
+   "wall_seconds": 0.056356,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.011863,
+   "sys_seconds": 0.002965,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-16.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 16,
+   "repeat": 5,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-16.signed"
+   ],
+   "wall_seconds": 0.055733,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.011155,
+   "sys_seconds": 0.002028,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-16.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 16,
+   "repeat": 5,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-16.signed"
+   ],
+   "wall_seconds": 0.054364,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.01556,
+   "sys_seconds": 0.004862,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-16.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 16,
+   "repeat": 5,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-64.signed"
+   ],
+   "wall_seconds": 0.094914,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.0472,
+   "sys_seconds": 0.001926,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-64.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 64,
+   "repeat": 0,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-64.signed"
+   ],
+   "wall_seconds": 0.102048,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.052322,
+   "sys_seconds": 0.00691,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-64.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 64,
+   "repeat": 0,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-64.signed"
+   ],
+   "wall_seconds": 0.07897,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.031057,
+   "sys_seconds": 0.004705,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-64.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 64,
+   "repeat": 0,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-64.signed"
+   ],
+   "wall_seconds": 0.066421,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.015835,
+   "sys_seconds": 0.006927,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-64.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 64,
+   "repeat": 0,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-64.signed"
+   ],
+   "wall_seconds": 0.092914,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.050303,
+   "sys_seconds": 0.007042,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-64.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 64,
+   "repeat": 1,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-64.signed"
+   ],
+   "wall_seconds": 0.080695,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.032696,
+   "sys_seconds": 0.002885,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-64.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 64,
+   "repeat": 1,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-64.signed"
+   ],
+   "wall_seconds": 0.05305,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.01627,
+   "sys_seconds": 0.004785,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-64.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 64,
+   "repeat": 1,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-64.signed"
+   ],
+   "wall_seconds": 0.097802,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.047593,
+   "sys_seconds": 0.003966,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-64.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 64,
+   "repeat": 1,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-64.signed"
+   ],
+   "wall_seconds": 0.075659,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.02751,
+   "sys_seconds": 0.004912,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-64.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 64,
+   "repeat": 2,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-64.signed"
+   ],
+   "wall_seconds": 0.060908,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.018812,
+   "sys_seconds": 0.0,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-64.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 64,
+   "repeat": 2,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-64.signed"
+   ],
+   "wall_seconds": 0.092617,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.040792,
+   "sys_seconds": 0.005969,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-64.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 64,
+   "repeat": 2,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-64.signed"
+   ],
+   "wall_seconds": 0.099654,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.049625,
+   "sys_seconds": 0.005726,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-64.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 64,
+   "repeat": 2,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-64.signed"
+   ],
+   "wall_seconds": 0.062127,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.018425,
+   "sys_seconds": 0.001939,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-64.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 64,
+   "repeat": 3,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg13",
+    "alg18",
+    "alg19-full",
+    "alg19-dedup"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-64.signed"
+   ],
+   "wall_seconds": 0.09398,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.047238,
+   "sys_seconds": 0.000964,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-64.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 64,
+   "repeat": 3,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg13",
+    "alg18",
+    "alg19-full",
+    "alg19-dedup"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-64.signed"
+   ],
+   "wall_seconds": 0.097872,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.050401,
+   "sys_seconds": 0.003953,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-64.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 64,
+   "repeat": 3,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg13",
+    "alg18",
+    "alg19-full",
+    "alg19-dedup"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-64.signed"
+   ],
+   "wall_seconds": 0.075504,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.028433,
+   "sys_seconds": 0.003046,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-64.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 64,
+   "repeat": 3,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg13",
+    "alg18",
+    "alg19-full",
+    "alg19-dedup"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-64.signed"
+   ],
+   "wall_seconds": 0.092743,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.045935,
+   "sys_seconds": 0.002995,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-64.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 64,
+   "repeat": 4,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-64.signed"
+   ],
+   "wall_seconds": 0.097384,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.051397,
+   "sys_seconds": 0.003879,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-64.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 64,
+   "repeat": 4,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-64.signed"
+   ],
+   "wall_seconds": 0.075377,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.028698,
+   "sys_seconds": 0.003074,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-64.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 64,
+   "repeat": 4,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-64.signed"
+   ],
+   "wall_seconds": 0.065011,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.016383,
+   "sys_seconds": 0.003276,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-64.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 64,
+   "repeat": 4,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-64.signed"
+   ],
+   "wall_seconds": 0.096987,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.048985,
+   "sys_seconds": 0.003918,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-64.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 64,
+   "repeat": 5,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-64.signed"
+   ],
+   "wall_seconds": 0.078386,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.028116,
+   "sys_seconds": 0.005623,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-64.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 64,
+   "repeat": 5,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-64.signed"
+   ],
+   "wall_seconds": 0.062505,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.016403,
+   "sys_seconds": 0.003859,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-64.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 64,
+   "repeat": 5,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-64.signed"
+   ],
+   "wall_seconds": 0.093216,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.04559,
+   "sys_seconds": 0.003039,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-64.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 64,
+   "repeat": 5,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-256.signed"
+   ],
+   "wall_seconds": 0.233239,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.152978,
+   "sys_seconds": 0.007554,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-256.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 256,
+   "repeat": 0,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-256.signed"
+   ],
+   "wall_seconds": 0.253963,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.191293,
+   "sys_seconds": 0.010735,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-256.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 256,
+   "repeat": 0,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-256.signed"
+   ],
+   "wall_seconds": 0.157534,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.11041,
+   "sys_seconds": 0.002931,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-256.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 256,
+   "repeat": 0,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-256.signed"
+   ],
+   "wall_seconds": 0.092537,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.049453,
+   "sys_seconds": 0.001009,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-256.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 256,
+   "repeat": 0,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-256.signed"
+   ],
+   "wall_seconds": 0.256687,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.193294,
+   "sys_seconds": 0.008012,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-256.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 256,
+   "repeat": 1,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-256.signed"
+   ],
+   "wall_seconds": 0.15508,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.108933,
+   "sys_seconds": 0.002944,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-256.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 256,
+   "repeat": 1,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-256.signed"
+   ],
+   "wall_seconds": 0.092783,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.048077,
+   "sys_seconds": 0.001962,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-256.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 256,
+   "repeat": 1,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-256.signed"
+   ],
+   "wall_seconds": 0.200479,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.152553,
+   "sys_seconds": 0.001994,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-256.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 256,
+   "repeat": 1,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-256.signed"
+   ],
+   "wall_seconds": 0.16058,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.10876,
+   "sys_seconds": 0.004988,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-256.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 256,
+   "repeat": 2,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-256.signed"
+   ],
+   "wall_seconds": 0.093432,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.046024,
+   "sys_seconds": 0.005002,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-256.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 256,
+   "repeat": 2,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-256.signed"
+   ],
+   "wall_seconds": 0.205108,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.15144,
+   "sys_seconds": 0.003008,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-256.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 256,
+   "repeat": 2,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-256.signed"
+   ],
+   "wall_seconds": 0.246403,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.197182,
+   "sys_seconds": 0.003983,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-256.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 256,
+   "repeat": 2,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-256.signed"
+   ],
+   "wall_seconds": 0.093445,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.048708,
+   "sys_seconds": 0.002029,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-256.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 256,
+   "repeat": 3,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg13",
+    "alg18",
+    "alg19-full",
+    "alg19-dedup"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-256.signed"
+   ],
+   "wall_seconds": 0.197713,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.149773,
+   "sys_seconds": 0.003993,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-256.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 256,
+   "repeat": 3,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg13",
+    "alg18",
+    "alg19-full",
+    "alg19-dedup"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-256.signed"
+   ],
+   "wall_seconds": 0.250412,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.19861,
+   "sys_seconds": 0.001986,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-256.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 256,
+   "repeat": 3,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg13",
+    "alg18",
+    "alg19-full",
+    "alg19-dedup"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-256.signed"
+   ],
+   "wall_seconds": 0.154783,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.109517,
+   "sys_seconds": 0.002009,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-256.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 256,
+   "repeat": 3,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg13",
+    "alg18",
+    "alg19-full",
+    "alg19-dedup"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-256.signed"
+   ],
+   "wall_seconds": 0.201896,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.155231,
+   "sys_seconds": 0.000995,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-256.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 256,
+   "repeat": 4,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-256.signed"
+   ],
+   "wall_seconds": 0.240329,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.195567,
+   "sys_seconds": 0.006017,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-256.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 256,
+   "repeat": 4,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-256.signed"
+   ],
+   "wall_seconds": 0.165211,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.110715,
+   "sys_seconds": 0.003919,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-256.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 256,
+   "repeat": 4,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-256.signed"
+   ],
+   "wall_seconds": 0.096311,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.047998,
+   "sys_seconds": 0.002999,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-256.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 256,
+   "repeat": 4,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-256.signed"
+   ],
+   "wall_seconds": 0.245276,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.195693,
+   "sys_seconds": 0.00593,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-256.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 256,
+   "repeat": 5,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-256.signed"
+   ],
+   "wall_seconds": 0.155195,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.110012,
+   "sys_seconds": 0.002973,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-256.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 256,
+   "repeat": 5,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-256.signed"
+   ],
+   "wall_seconds": 0.097397,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.049209,
+   "sys_seconds": 0.003936,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-256.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 256,
+   "repeat": 5,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-256.signed"
+   ],
+   "wall_seconds": 0.201253,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.14985,
+   "sys_seconds": 0.005876,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-256.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 256,
+   "repeat": 5,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-512.signed"
+   ],
+   "wall_seconds": 0.342832,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.29274,
+   "sys_seconds": 0.007885,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-512.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 512,
+   "repeat": 0,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-512.signed"
+   ],
+   "wall_seconds": 0.471936,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.398831,
+   "sys_seconds": 0.012929,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-512.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 512,
+   "repeat": 0,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-512.signed"
+   ],
+   "wall_seconds": 0.297524,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.235337,
+   "sys_seconds": 0.003955,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-512.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 512,
+   "repeat": 0,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-512.signed"
+   ],
+   "wall_seconds": 0.14415,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.09622,
+   "sys_seconds": 0.004909,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-512.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 512,
+   "repeat": 0,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-512.signed"
+   ],
+   "wall_seconds": 0.486309,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.399729,
+   "sys_seconds": 0.015141,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-512.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 512,
+   "repeat": 1,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-512.signed"
+   ],
+   "wall_seconds": 0.283764,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.232658,
+   "sys_seconds": 0.002957,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-512.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 512,
+   "repeat": 1,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-512.signed"
+   ],
+   "wall_seconds": 0.147806,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.091973,
+   "sys_seconds": 0.004892,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-512.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 512,
+   "repeat": 1,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-512.signed"
+   ],
+   "wall_seconds": 0.376508,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.297065,
+   "sys_seconds": 0.017943,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-512.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 512,
+   "repeat": 1,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-512.signed"
+   ],
+   "wall_seconds": 0.284605,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.23792,
+   "sys_seconds": 0.000999,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-512.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-dedup",
+   "count": 512,
+   "repeat": 2,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-dedup-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg13-512.signed"
+   ],
+   "wall_seconds": 0.146443,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.093764,
+   "sys_seconds": 0.003866,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg13-512.signed'\n\nVerifying the zone using the following algorithms:\n- ECDSAP256SHA256\nZone fully signed:\nAlgorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked\n                            ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg13",
+   "count": 512,
+   "repeat": 2,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg13-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg18-512.signed"
+   ],
+   "wall_seconds": 0.370053,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.291218,
+   "sys_seconds": 0.014658,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg18-512.signed'\n\nVerifying the zone using the following algorithms:\n- MLDSA44\nZone fully signed:\nAlgorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                    ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg18",
+   "count": 512,
+   "repeat": 2,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg18-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/alg19-full-512.signed"
+   ],
+   "wall_seconds": 0.484802,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.412299,
+   "sys_seconds": 0.009863,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-512.signed'\n\nVerifying the zone using the following algorithms:\n- MTLMLDSA44\nZone fully signed:\nAlgorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked\n                       ZSKs: 1 active, 0 stand-by, 0 revoked\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": true,
+   "variant": "alg19-full",
+   "count": 512,
+   "repeat": 2,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "dnssec-verify",
+   "zone_path": "zones/alg19-full-512.signed"
+  }
+ ],
+ "named_checkzone": [
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg18-1.signed"
+   ],
+   "wall_seconds": 0.041296,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.006049,
+   "sys_seconds": 0.003024,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg18",
+   "count": 1,
+   "repeat": 0,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg18-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-full-1.signed"
+   ],
+   "wall_seconds": 0.041247,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.005995,
+   "sys_seconds": 0.003996,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-full",
+   "count": 1,
+   "repeat": 0,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-full-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-1.signed"
+   ],
+   "wall_seconds": 0.030301,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.005223,
+   "sys_seconds": 0.003482,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-dedup",
+   "count": 1,
+   "repeat": 0,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-dedup-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg13-1.signed"
+   ],
+   "wall_seconds": 0.04941,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.004398,
+   "sys_seconds": 0.003519,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg13",
+   "count": 1,
+   "repeat": 0,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg13-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-full-1.signed"
+   ],
+   "wall_seconds": 0.051316,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.007884,
+   "sys_seconds": 0.001971,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-full",
+   "count": 1,
+   "repeat": 1,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-full-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-1.signed"
+   ],
+   "wall_seconds": 0.040612,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.00522,
+   "sys_seconds": 0.00348,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-dedup",
+   "count": 1,
+   "repeat": 1,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-dedup-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg13-1.signed"
+   ],
+   "wall_seconds": 0.039355,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.005617,
+   "sys_seconds": 0.00278,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg13",
+   "count": 1,
+   "repeat": 1,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg13-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg18-1.signed"
+   ],
+   "wall_seconds": 0.039947,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.00638,
+   "sys_seconds": 0.002552,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg18",
+   "count": 1,
+   "repeat": 1,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg18-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-1.signed"
+   ],
+   "wall_seconds": 0.050778,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.004351,
+   "sys_seconds": 0.004941,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-dedup",
+   "count": 1,
+   "repeat": 2,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-dedup-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg13-1.signed"
+   ],
+   "wall_seconds": 0.039362,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.004046,
+   "sys_seconds": 0.004046,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg13",
+   "count": 1,
+   "repeat": 2,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg13-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg18-1.signed"
+   ],
+   "wall_seconds": 0.045234,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.007338,
+   "sys_seconds": 0.006289,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg18",
+   "count": 1,
+   "repeat": 2,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg18-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-full-1.signed"
+   ],
+   "wall_seconds": 0.033244,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.008777,
+   "sys_seconds": 0.002925,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-full",
+   "count": 1,
+   "repeat": 2,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-full-1.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg18-16.signed"
+   ],
+   "wall_seconds": 0.045818,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.013175,
+   "sys_seconds": 0.001013,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg18",
+   "count": 16,
+   "repeat": 0,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg18-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-full-16.signed"
+   ],
+   "wall_seconds": 0.062382,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.010669,
+   "sys_seconds": 0.007386,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-full",
+   "count": 16,
+   "repeat": 0,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-full-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-16.signed"
+   ],
+   "wall_seconds": 0.041441,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.007494,
+   "sys_seconds": 0.00281,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-dedup",
+   "count": 16,
+   "repeat": 0,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-dedup-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg13-16.signed"
+   ],
+   "wall_seconds": 0.042699,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.006721,
+   "sys_seconds": 0.00288,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg13",
+   "count": 16,
+   "repeat": 0,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg13-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-full-16.signed"
+   ],
+   "wall_seconds": 0.049388,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.012695,
+   "sys_seconds": 0.004534,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-full",
+   "count": 16,
+   "repeat": 1,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-full-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-16.signed"
+   ],
+   "wall_seconds": 0.051877,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.005498,
+   "sys_seconds": 0.004398,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-dedup",
+   "count": 16,
+   "repeat": 1,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-dedup-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg13-16.signed"
+   ],
+   "wall_seconds": 0.052234,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.006757,
+   "sys_seconds": 0.003378,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg13",
+   "count": 16,
+   "repeat": 1,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg13-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg18-16.signed"
+   ],
+   "wall_seconds": 0.049298,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.012333,
+   "sys_seconds": 0.002846,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg18",
+   "count": 16,
+   "repeat": 1,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg18-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-16.signed"
+   ],
+   "wall_seconds": 0.03316,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.006394,
+   "sys_seconds": 0.004263,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-dedup",
+   "count": 16,
+   "repeat": 2,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-dedup-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg13-16.signed"
+   ],
+   "wall_seconds": 0.051274,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.002998,
+   "sys_seconds": 0.005996,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg13",
+   "count": 16,
+   "repeat": 2,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg13-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg18-16.signed"
+   ],
+   "wall_seconds": 0.058979,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.012132,
+   "sys_seconds": 0.004044,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg18",
+   "count": 16,
+   "repeat": 2,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg18-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-full-16.signed"
+   ],
+   "wall_seconds": 0.048184,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.009139,
+   "sys_seconds": 0.006397,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-full",
+   "count": 16,
+   "repeat": 2,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-full-16.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg18-64.signed"
+   ],
+   "wall_seconds": 0.067374,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.03203,
+   "sys_seconds": 0.001033,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg18",
+   "count": 64,
+   "repeat": 0,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg18-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-full-64.signed"
+   ],
+   "wall_seconds": 0.068641,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.0325,
+   "sys_seconds": 0.001969,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-full",
+   "count": 64,
+   "repeat": 0,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-full-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-64.signed"
+   ],
+   "wall_seconds": 0.054414,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.008983,
+   "sys_seconds": 0.003368,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-dedup",
+   "count": 64,
+   "repeat": 0,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-dedup-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg13-64.signed"
+   ],
+   "wall_seconds": 0.051041,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.009615,
+   "sys_seconds": 0.0,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg13",
+   "count": 64,
+   "repeat": 0,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg13-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-full-64.signed"
+   ],
+   "wall_seconds": 0.075184,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.030687,
+   "sys_seconds": 0.000958,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-full",
+   "count": 64,
+   "repeat": 1,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-full-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-64.signed"
+   ],
+   "wall_seconds": 0.041296,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.006823,
+   "sys_seconds": 0.002924,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-dedup",
+   "count": 64,
+   "repeat": 1,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-dedup-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg13-64.signed"
+   ],
+   "wall_seconds": 0.048882,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.00414,
+   "sys_seconds": 0.00414,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg13",
+   "count": 64,
+   "repeat": 1,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg13-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg18-64.signed"
+   ],
+   "wall_seconds": 0.072249,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.02596,
+   "sys_seconds": 0.002995,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg18",
+   "count": 64,
+   "repeat": 1,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg18-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-64.signed"
+   ],
+   "wall_seconds": 0.051917,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.008841,
+   "sys_seconds": 0.000884,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-dedup",
+   "count": 64,
+   "repeat": 2,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-dedup-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg13-64.signed"
+   ],
+   "wall_seconds": 0.049493,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.005021,
+   "sys_seconds": 0.003013,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg13",
+   "count": 64,
+   "repeat": 2,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg13-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg18-64.signed"
+   ],
+   "wall_seconds": 0.064606,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.028697,
+   "sys_seconds": 0.000956,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg18",
+   "count": 64,
+   "repeat": 2,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg18-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-full-64.signed"
+   ],
+   "wall_seconds": 0.064286,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.028618,
+   "sys_seconds": 0.002769,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-full",
+   "count": 64,
+   "repeat": 2,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-full-64.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg18-256.signed"
+   ],
+   "wall_seconds": 0.142331,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.094782,
+   "sys_seconds": 0.0,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg18",
+   "count": 256,
+   "repeat": 0,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg18-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-full-256.signed"
+   ],
+   "wall_seconds": 0.150835,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.096765,
+   "sys_seconds": 0.00713,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-full",
+   "count": 256,
+   "repeat": 0,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-full-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-256.signed"
+   ],
+   "wall_seconds": 0.055393,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.021633,
+   "sys_seconds": 0.000983,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-dedup",
+   "count": 256,
+   "repeat": 0,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-dedup-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg13-256.signed"
+   ],
+   "wall_seconds": 0.059755,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.013604,
+   "sys_seconds": 0.003627,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg13",
+   "count": 256,
+   "repeat": 0,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg13-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-full-256.signed"
+   ],
+   "wall_seconds": 0.150973,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.099942,
+   "sys_seconds": 0.003958,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-full",
+   "count": 256,
+   "repeat": 1,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-full-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-256.signed"
+   ],
+   "wall_seconds": 0.067825,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.021793,
+   "sys_seconds": 0.002075,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-dedup",
+   "count": 256,
+   "repeat": 1,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-dedup-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg13-256.signed"
+   ],
+   "wall_seconds": 0.058534,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.014966,
+   "sys_seconds": 0.00187,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg13",
+   "count": 256,
+   "repeat": 1,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg13-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg18-256.signed"
+   ],
+   "wall_seconds": 0.139866,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.090907,
+   "sys_seconds": 0.002996,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg18",
+   "count": 256,
+   "repeat": 1,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg18-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-256.signed"
+   ],
+   "wall_seconds": 0.0448,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.018241,
+   "sys_seconds": 0.004053,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-dedup",
+   "count": 256,
+   "repeat": 2,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-dedup-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg13-256.signed"
+   ],
+   "wall_seconds": 0.059006,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.017531,
+   "sys_seconds": 0.0,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg13",
+   "count": 256,
+   "repeat": 2,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg13-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg18-256.signed"
+   ],
+   "wall_seconds": 0.145739,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.08779,
+   "sys_seconds": 0.007891,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg18",
+   "count": 256,
+   "repeat": 2,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg18-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-full-256.signed"
+   ],
+   "wall_seconds": 0.153767,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.101487,
+   "sys_seconds": 0.003941,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-full",
+   "count": 256,
+   "repeat": 2,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-full-256.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg18-512.signed"
+   ],
+   "wall_seconds": 0.237046,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.172949,
+   "sys_seconds": 0.010871,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg18",
+   "count": 512,
+   "repeat": 0,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg18-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-full-512.signed"
+   ],
+   "wall_seconds": 0.240483,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.192966,
+   "sys_seconds": 0.010829,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-full",
+   "count": 512,
+   "repeat": 0,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-full-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-512.signed"
+   ],
+   "wall_seconds": 0.081809,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.037403,
+   "sys_seconds": 0.001038,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-dedup",
+   "count": 512,
+   "repeat": 0,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-dedup-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg13-512.signed"
+   ],
+   "wall_seconds": 0.071511,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.02339,
+   "sys_seconds": 0.005084,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg13",
+   "count": 512,
+   "repeat": 0,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg18",
+    "alg19-full",
+    "alg19-dedup",
+    "alg13"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg13-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-full-512.signed"
+   ],
+   "wall_seconds": 0.247957,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.199405,
+   "sys_seconds": 0.002991,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-full",
+   "count": 512,
+   "repeat": 1,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-full-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-512.signed"
+   ],
+   "wall_seconds": 0.083556,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.039142,
+   "sys_seconds": 0.0,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-dedup",
+   "count": 512,
+   "repeat": 1,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-dedup-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg13-512.signed"
+   ],
+   "wall_seconds": 0.072127,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.02543,
+   "sys_seconds": 0.002034,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg13",
+   "count": 512,
+   "repeat": 1,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg13-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg18-512.signed"
+   ],
+   "wall_seconds": 0.225317,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.173679,
+   "sys_seconds": 0.006947,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg18",
+   "count": 512,
+   "repeat": 1,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-full",
+    "alg19-dedup",
+    "alg13",
+    "alg18"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg18-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-dedup-512.signed"
+   ],
+   "wall_seconds": 0.080748,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.033429,
+   "sys_seconds": 0.004916,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-dedup",
+   "count": 512,
+   "repeat": 2,
+   "position_in_repeat": 0,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-dedup-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg13-512.signed"
+   ],
+   "wall_seconds": 0.069668,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.022615,
+   "sys_seconds": 0.005899,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg13",
+   "count": 512,
+   "repeat": 2,
+   "position_in_repeat": 1,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg13-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg18-512.signed"
+   ],
+   "wall_seconds": 0.302878,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.178552,
+   "sys_seconds": 0.006156,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg18",
+   "count": 512,
+   "repeat": 2,
+   "position_in_repeat": 2,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg18-512.signed"
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/alg19-full-512.signed"
+   ],
+   "wall_seconds": 0.391366,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.198719,
+   "sys_seconds": 0.009373,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001 (DNSSEC signed)\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "variant": "alg19-full",
+   "count": 512,
+   "repeat": 2,
+   "position_in_repeat": 3,
+   "order_for_repeat": [
+    "alg19-dedup",
+    "alg13",
+    "alg18",
+    "alg19-full"
+   ],
+   "phase": "named-checkzone",
+   "zone_path": "zones/alg19-full-512.signed"
+  }
+ ],
+ "unsigned_baseline": [
+  {
+   "command": [
+    "/opt/bind-9.21/bin/dnssec-verify",
+    "-o",
+    "bench.mtl.test.",
+    "zones/bench-1.zone"
+   ],
+   "wall_seconds": 0.040814,
+   "returncode": 1,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.003296,
+   "sys_seconds": 0.002472,
+   "stdout": "Loading zone 'bench.mtl.test.' from file 'zones/bench-1.zone'\n\n",
+   "stderr": "Zone contains no DNSSEC keys\n",
+   "ok": false,
+   "zone_fully_signed": false,
+   "phase": "dnssec-verify-unsigned",
+   "zone_path": "zones/bench-1.zone",
+   "variant": "unsigned",
+   "count": 1
+  },
+  {
+   "command": [
+    "/opt/bind-9.21/bin/named-checkzone",
+    "bench.mtl.test.",
+    "zones/bench-1.zone"
+   ],
+   "wall_seconds": 0.051587,
+   "returncode": 0,
+   "signal": 0,
+   "maxrss_kib": 22564,
+   "user_seconds": 0.003625,
+   "sys_seconds": 0.001812,
+   "stdout": "zone bench.mtl.test/IN: loaded serial 2026122001\nOK\n",
+   "stderr": "",
+   "ok": true,
+   "zone_fully_signed": false,
+   "phase": "named-checkzone-unsigned",
+   "zone_path": "zones/bench-1.zone",
+   "variant": "unsigned",
+   "count": 1
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+  "generated_utc": "2026-12-20T11:32:16Z",
+  "merged_record_count": 345,
+  "merged_records": "<workdir>/instrumented-all5/raw/records.jsonl",
+  "merged_records_sha256": "4b5cd1a59959d80643f53df61fb53f2e3e0cee29f8553e12babd278d5eadbc48",
+  "sources": [
+    {
+      "master_seed": 20261220,
+      "records": 69,
+      "source_records": "<workdir>/instrumented/raw/records.jsonl",
+      "source_sha256": "775d9cbd7815de69d1270328d05b635fe65aa498497cdffdb5dc69749db89145",
+      "sweep": "run1"
+    },
+    {
+      "master_seed": 2026122002,
+      "records": 69,
+      "source_records": "<workdir>/instrumented-run2/raw/records.jsonl",
+      "source_sha256": "08494616611479bb43d687b89fda33bdf389e5620e46257c1e4b61963fede85c",
+      "sweep": "run2"
+    },
+    {
+      "master_seed": 2026122003,
+      "records": 69,
+      "source_records": "<workdir>/instrumented-run3/raw/records.jsonl",
+      "source_sha256": "a13a911a5f9f90b3ec2d674c9d7742fe4ee1c0808761ef85d55675bc683aaf65",
+      "sweep": "run3"
+    },
+    {
+      "master_seed": 2026122004,
+      "records": 69,
+      "source_records": "<workdir>/instrumented-run4/raw/records.jsonl",
+      "source_sha256": "d8c3944e5afda188c099663ea27c80e58aeb0bb131b4979c81551163bca423d6",
+      "sweep": "run4"
+    },
+    {
+      "master_seed": 2026122005,
+      "records": 69,
+      "source_records": "<workdir>/instrumented-run5/raw/records.jsonl",
+      "source_sha256": "9f8230f5b626554f54ea662b8e0aa72c6ad64c29f59a65e86ad2181f7e6d3d1f",
+      "sweep": "run5"
+    }
+  ],
+  "tagged_with": [
+    "sweep",
+    "sweep_dir"
+  ]
+}

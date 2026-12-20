@@ -5,7 +5,12 @@ Archived public capture bundles. Lab host paths and credentials in historical ca
 | Directory | Contents |
 |---|---|
 | `evidence/alg17-rfc9563-20261216/` | Algorithm 17 (RFC 9563) evidence — 2026-12-16 |
-| `evidence/alg18-19-mtl-measurements-20261220/` | Algorithm 18/19 MTL measurements — 2026-12-20 |
+| `evidence/alg18-19-bind-verify-20261220/` | Native BIND `dnssec-verify` algorithm 18/19 draft 07 timing — 2026-12-20 |
+| `evidence/alg18-19-cshake-c-20261220/` | cSHAKE128 C helper local diagnostic for algorithm 19 — 2026-12-20 |
+| `evidence/alg18-19-live-wire-20261220/` | Live DNS wire and RRSIG observations, algorithms 18/19 — 2026-12-20 |
+| `evidence/alg18-19-mtl-instrumentation-20261220/` | Instrumented algorithm 18/19 MTL toolkit counters and timers — 2026-12-20 |
+| `evidence/alg18-19-mtl-measurements-20261220/` | First-run local algorithm 18/19 MTL toolkit measurements — 2026-12-20 |
+| `evidence/alg18-19-mtl-sweeps-20261220/` | Five independent instrumented algorithm 18/19 MTL sweeps, combined statistics and raw records — 2026-12-20 |
 | `evidence/alg19-20261214/` | Algorithm-19 public test-zone snapshot — 2026-12-14 |
 | `evidence/alg19-audit-20261214/` | Algorithm-13/18/19 audit and chain evidence — 2026-12-14 |
 | `evidence/alg19-bind-live-20261220/` | Live `9teen-bind.outbackup.love` trial — serial `2026122004` |

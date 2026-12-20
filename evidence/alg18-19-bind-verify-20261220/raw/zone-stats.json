@@ -1,0 +1,322 @@
+[
+ {
+  "variant": "alg18",
+  "count": 1,
+  "algorithm": 18,
+  "signed_zone_bytes": 37634,
+  "rrsig_count": 10,
+  "full_rrsig_count": 10,
+  "condensed_rrsig_count": 0,
+  "min_rrsig_bytes": 2420,
+  "max_rrsig_bytes": 2420,
+  "total_rrsig_payload_bytes": 24200,
+  "signing_key_tags": [
+   53128,
+   59829
+  ]
+ },
+ {
+  "variant": "alg18",
+  "count": 16,
+  "algorithm": 18,
+  "signed_zone_bytes": 139221,
+  "rrsig_count": 40,
+  "full_rrsig_count": 40,
+  "condensed_rrsig_count": 0,
+  "min_rrsig_bytes": 2420,
+  "max_rrsig_bytes": 2420,
+  "total_rrsig_payload_bytes": 96800,
+  "signing_key_tags": [
+   53128,
+   59829
+  ]
+ },
+ {
+  "variant": "alg18",
+  "count": 64,
+  "algorithm": 18,
+  "signed_zone_bytes": 464325,
+  "rrsig_count": 136,
+  "full_rrsig_count": 136,
+  "condensed_rrsig_count": 0,
+  "min_rrsig_bytes": 2420,
+  "max_rrsig_bytes": 2420,
+  "total_rrsig_payload_bytes": 329120,
+  "signing_key_tags": [
+   53128,
+   59829
+  ]
+ },
+ {
+  "variant": "alg18",
+  "count": 256,
+  "algorithm": 18,
+  "signed_zone_bytes": 1764894,
+  "rrsig_count": 520,
+  "full_rrsig_count": 520,
+  "condensed_rrsig_count": 0,
+  "min_rrsig_bytes": 2420,
+  "max_rrsig_bytes": 2420,
+  "total_rrsig_payload_bytes": 1258400,
+  "signing_key_tags": [
+   53128,
+   59829
+  ]
+ },
+ {
+  "variant": "alg19-full",
+  "count": 1,
+  "algorithm": 19,
+  "signed_zone_bytes": 40106,
+  "rrsig_count": 10,
+  "full_rrsig_count": 10,
+  "condensed_rrsig_count": 0,
+  "min_rrsig_bytes": 2568,
+  "max_rrsig_bytes": 2616,
+  "total_rrsig_payload_bytes": 26064,
+  "signing_key_tags": [
+   53129,
+   59830
+  ]
+ },
+ {
+  "variant": "alg19-full",
+  "count": 16,
+  "algorithm": 19,
+  "signed_zone_bytes": 153933,
+  "rrsig_count": 40,
+  "full_rrsig_count": 40,
+  "condensed_rrsig_count": 0,
+  "min_rrsig_bytes": 2568,
+  "max_rrsig_bytes": 2712,
+  "total_rrsig_payload_bytes": 107872,
+  "signing_key_tags": [
+   53129,
+   59830
+  ]
+ },
+ {
+  "variant": "alg19-full",
+  "count": 64,
+  "algorithm": 19,
+  "signed_zone_bytes": 521917,
+  "rrsig_count": 136,
+  "full_rrsig_count": 136,
+  "condensed_rrsig_count": 0,
+  "min_rrsig_bytes": 2568,
+  "max_rrsig_bytes": 2744,
+  "total_rrsig_payload_bytes": 372320,
+  "signing_key_tags": [
+   53129,
+   59830
+  ]
+ },
+ {
+  "variant": "alg19-full",
+  "count": 256,
+  "algorithm": 19,
+  "signed_zone_bytes": 2010902,
+  "rrsig_count": 520,
+  "full_rrsig_count": 520,
+  "condensed_rrsig_count": 0,
+  "min_rrsig_bytes": 2568,
+  "max_rrsig_bytes": 2776,
+  "total_rrsig_payload_bytes": 1442400,
+  "signing_key_tags": [
+   53129,
+   59830
+  ]
+ },
+ {
+  "variant": "alg19-dedup",
+  "count": 1,
+  "algorithm": 19,
+  "signed_zone_bytes": 16866,
+  "rrsig_count": 10,
+  "full_rrsig_count": 3,
+  "condensed_rrsig_count": 7,
+  "min_rrsig_bytes": 124,
+  "max_rrsig_bytes": 2616,
+  "total_rrsig_payload_bytes": 8620,
+  "signing_key_tags": [
+   53129,
+   59830
+  ]
+ },
+ {
+  "variant": "alg19-dedup",
+  "count": 16,
+  "algorithm": 19,
+  "signed_zone_bytes": 27837,
+  "rrsig_count": 40,
+  "full_rrsig_count": 3,
+  "condensed_rrsig_count": 37,
+  "min_rrsig_bytes": 92,
+  "max_rrsig_bytes": 2712,
+  "total_rrsig_payload_bytes": 13300,
+  "signing_key_tags": [
+   53129,
+   59830
+  ]
+ },
+ {
+  "variant": "alg19-dedup",
+  "count": 64,
+  "algorithm": 19,
+  "signed_zone_bytes": 68653,
+  "rrsig_count": 136,
+  "full_rrsig_count": 3,
+  "condensed_rrsig_count": 133,
+  "min_rrsig_bytes": 92,
+  "max_rrsig_bytes": 2744,
+  "total_rrsig_payload_bytes": 32372,
+  "signing_key_tags": [
+   53129,
+   59830
+  ]
+ },
+ {
+  "variant": "alg19-dedup",
+  "count": 256,
+  "algorithm": 19,
+  "signed_zone_bytes": 248966,
+  "rrsig_count": 520,
+  "full_rrsig_count": 3,
+  "condensed_rrsig_count": 517,
+  "min_rrsig_bytes": 92,
+  "max_rrsig_bytes": 2776,
+  "total_rrsig_payload_bytes": 120948,
+  "signing_key_tags": [
+   53129,
+   59830
+  ]
+ },
+ {
+  "variant": "alg13",
+  "count": 1,
+  "algorithm": 13,
+  "signed_zone_bytes": 2906,
+  "rrsig_count": 10,
+  "full_rrsig_count": 10,
+  "condensed_rrsig_count": 0,
+  "min_rrsig_bytes": 64,
+  "max_rrsig_bytes": 64,
+  "total_rrsig_payload_bytes": 640,
+  "signing_key_tags": [
+   19039,
+   41507
+  ]
+ },
+ {
+  "variant": "alg13",
+  "count": 16,
+  "algorithm": 13,
+  "signed_zone_bytes": 10293,
+  "rrsig_count": 40,
+  "full_rrsig_count": 40,
+  "condensed_rrsig_count": 0,
+  "min_rrsig_bytes": 64,
+  "max_rrsig_bytes": 64,
+  "total_rrsig_payload_bytes": 2560,
+  "signing_key_tags": [
+   19039,
+   41507
+  ]
+ },
+ {
+  "variant": "alg13",
+  "count": 64,
+  "algorithm": 13,
+  "signed_zone_bytes": 33957,
+  "rrsig_count": 136,
+  "full_rrsig_count": 136,
+  "condensed_rrsig_count": 0,
+  "min_rrsig_bytes": 64,
+  "max_rrsig_bytes": 64,
+  "total_rrsig_payload_bytes": 8704,
+  "signing_key_tags": [
+   19039,
+   41507
+  ]
+ },
+ {
+  "variant": "alg13",
+  "count": 256,
+  "algorithm": 13,
+  "signed_zone_bytes": 128766,
+  "rrsig_count": 520,
+  "full_rrsig_count": 520,
+  "condensed_rrsig_count": 0,
+  "min_rrsig_bytes": 64,
+  "max_rrsig_bytes": 64,
+  "total_rrsig_payload_bytes": 33280,
+  "signing_key_tags": [
+   19039,
+   41507
+  ]
+ },
+ {
+  "variant": "alg13",
+  "count": 512,
+  "algorithm": 13,
+  "signed_zone_bytes": 255118,
+  "rrsig_count": 1032,
+  "full_rrsig_count": 1032,
+  "condensed_rrsig_count": 0,
+  "min_rrsig_bytes": 64,
+  "max_rrsig_bytes": 64,
+  "total_rrsig_payload_bytes": 66048,
+  "signing_key_tags": [
+   19039,
+   41507
+  ]
+ },
+ {
+  "variant": "alg18",
+  "count": 512,
+  "algorithm": 18,
+  "signed_zone_bytes": 3498926,
+  "rrsig_count": 1032,
+  "full_rrsig_count": 1032,
+  "condensed_rrsig_count": 0,
+  "min_rrsig_bytes": 2420,
+  "max_rrsig_bytes": 2420,
+  "total_rrsig_payload_bytes": 2497440,
+  "signing_key_tags": [
+   53128,
+   59829
+  ]
+ },
+ {
+  "variant": "alg19-full",
+  "count": 512,
+  "algorithm": 19,
+  "signed_zone_bytes": 4009126,
+  "rrsig_count": 1032,
+  "full_rrsig_count": 1032,
+  "condensed_rrsig_count": 0,
+  "min_rrsig_bytes": 2568,
+  "max_rrsig_bytes": 2792,
+  "total_rrsig_payload_bytes": 2880096,
+  "signing_key_tags": [
+   53129,
+   59830
+  ]
+ },
+ {
+  "variant": "alg19-dedup",
+  "count": 512,
+  "algorithm": 19,
+  "signed_zone_bytes": 502294,
+  "rrsig_count": 1032,
+  "full_rrsig_count": 3,
+  "condensed_rrsig_count": 1029,
+  "min_rrsig_bytes": 92,
+  "max_rrsig_bytes": 2792,
+  "total_rrsig_payload_bytes": 249972,
+  "signing_key_tags": [
+   53129,
+   59830
+  ]
+ }
+]

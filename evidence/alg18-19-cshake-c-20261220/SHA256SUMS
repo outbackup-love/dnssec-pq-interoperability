@@ -1,0 +1,11 @@
+bccf607665e57c147a2ecb2f91e0de58c71714ed51c22faa196dfa66f09f91d7  ./mtlcshake.c
+ff5ec5f753e5aa9c426e4efd65b6ade443a603d58addbddc1d6cefe205af75ed  ./patch-mldsa44-cshake-c.diff
+162e335c22cb13201854998aaf4a3e45274679145daca4fb0affb91752cfa896  ./raw/cshake_differential.json
+c93e1474f7a637ed5fca2b20935b6f4ed76ed6e2f47549f69086a244c5f31057  ./raw/records-256.jsonl
+e5af6563f861a0ab5629b2acbe2979f6eb9bb31891718b0421dc0c5e70a56eca  ./raw/records-512.jsonl
+e1402793d6f7911277e9ff83b343ebe37c7ab61574eff62edfcd2804e2dc5c65  ./README.md
+e42f14f694c9d4b51773f2daf15eb009820c7c19e18dd23b82dcb54c6c99b0ed  ./scripts/build_summary.py
+0d0a5eacc0d1d90501ea7303549206a537f220b831fc0eeb40ba12e44fca5217  ./scripts/diff_cshake.py
+325dda5218ee79464088e24ba7fa8449ea69865bbd8cb8c799fdb9b3676b4460  ./scripts/timing_proof.py
+c5a38f5029f38e4b434e858ae67bfca622e4e3034633c37ce871b53fbbc0a207  ./summary.json
+14ff422d553e05a2d900df07a80002d5c9e656c91a3af6d43baf27d29ebfa7b2  ./summary.md

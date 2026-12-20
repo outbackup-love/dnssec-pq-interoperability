@@ -107,9 +107,15 @@ and ISC permission to fork/MR; that access step remains with the owner.
 - A crafted deduplicated response with the condensed RRSIG before the ladder
   carrier validates with AD on the fixed BIND build; the pre-fix build
   returned SERVFAIL.
-- Local algorithm 18/19 toolkit measurements (signing, verification, signature
-  payload, ZONEMD, peak RSS) are recorded in `docs/MTL-MEASUREMENTS.md`; they
-  do not benchmark BIND.
+- Algorithm 18/19 toolkit measurements (signing, verification, signature
+  payload, ZONEMD, peak RSS, measured counters, repeated sweeps and a C
+  cSHAKE128 diagnostic) are recorded in `docs/MTL-MEASUREMENTS.md`. Native
+  patched BIND `dnssec-verify` timings on the same zone template are recorded
+  there and in `evidence/alg18-19-bind-verify-20261220/`: at 256 RRsets the
+  medians are 0.2016 s (alg 18), 0.2484 s (algorithm 19 full) and 0.1564 s
+  (algorithm 19 dedup), and the dedup zone is accepted as `MTLMLDSA44`.
+  Live DNS wire observations from the public algorithm 18 and 19 zones are in
+  `evidence/alg18-19-live-wire-20261220/`.
 
 ## Live public trial zone
 

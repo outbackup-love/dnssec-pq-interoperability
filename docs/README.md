@@ -5,11 +5,11 @@ Start with [`../README.md`](../README.md) for the tools and quick start.
 | Guide | Contents |
 |---|---|
 | [`TOOLS.md`](TOOLS.md) | Command reference for Mint, Assay, Chain-ganger, ZonedUp, Zone-Codecs, Operator-Report and helpers. |
-| [`WORKFLOWS.md`](WORKFLOWS.md) | Task recipes for signing, verification, fixtures, rollover and live tests. |
+| [`WORKFLOWS.md`](WORKFLOWS.md) | Task recipes for signing, verification, fixtures, rollover, CDS/CDNSKEY, compact denial, operator reports and measurement/counter runs. |
 | [`ALGORITHMS.md`](ALGORITHMS.md) | Supported algorithms, key formats, vectors and fixtures. |
 | [`RELEASING.md`](RELEASING.md) | Version, tag and GitHub Release convention and checklist. |
 | [`MTL-DRAFT-07.md`](MTL-DRAFT-07.md) | Draft 07 migration plan, release steps and zone/server rules. |
-| [`MTL-MEASUREMENTS.md`](MTL-MEASUREMENTS.md) | Algorithm 18/19 local signing, verification, size, memory and theoretical payload measurements. |
+| [`MTL-MEASUREMENTS.md`](MTL-MEASUREMENTS.md) | Algorithm 18/19 signing, verification, size, memory, measured counters, repeated sweeps, C cSHAKE diagnostic, BIND verification and live wire observations. |
 | [`RECORD-COVERAGE.md`](RECORD-COVERAGE.md) | Record types, wire formats and validation scope. |
 | [`NEW-STANDARDS.md`](NEW-STANDARDS.md) | RFC 9824 compact denial, CSYNC/DSYNC, DELEG/DELEGPARAM and RFC 9980. |
 | [`TESTING.md`](TESTING.md) | Test suites, commands, count summary and evidence layout. |
@@ -20,3 +20,4 @@ Start with [`../README.md`](../README.md) for the tools and quick start.
 | [`BIND-ALG19.md`](BIND-ALG19.md) | Native BIND algorithm-19 draft 07 implementation, upstream MR/package, limits and cross-implementation evidence. |
 | [`../BUILD.md`](../BUILD.md) | Requirements, build steps and patched-stack commands. |
 | [`../CLAIMS.md`](../CLAIMS.md) | Demonstrated capabilities and explicit non-claims. |
+| [`../evidence/README.md`](../evidence/README.md) | Evidence directory index. |

@@ -129,4 +129,4 @@ Observed resolver classes:
 | Patched BIND 9.21.30-dev (experimental draft 07) | 13, 18, 19 | Local patched builds sign and validate algorithm-19 draft 07; `dnssec-verify` accepts Mint draft 07 full/multi-leaf and dedup zones and rejects draft 05. Upstream review only; not an ISC-accepted or production release. See `docs/BIND-ALG19.md`. |
 | Stock Unbound 1.21.0 | 13 | Validates algorithm-13 path; treats algorithms 18 and 19 as unsupported. |
 
-Resolver matrix captures: `evidence/alg19-resolver-matrix-20261215-refresh/`. Live application and compact-denial checks: `evidence/showme-applications-20261216/`.
+Resolver matrix captures: `evidence/alg19-resolver-matrix-20261215-refresh/`. Live application and compact-denial checks: `evidence/showme-applications-20261216/`. Live DNS wire, RRSIG payload and resolver AD/EDE observations for the six `postquantum.love` and `9teen-bind.outbackup.love` zones on 2026-12-20: `evidence/alg18-19-live-wire-20261220/`.

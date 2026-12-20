@@ -1,0 +1,75 @@
+--- a/mldsa44.py
++++ b/mldsa44.py
+@@ -12,6 +12,7 @@
+ authenticated tail.  Rung proofs use offsets relative to rung_left, so an
+ unaligned perfect-binary rung such as (1, 2) is accepted.
+ """
++import ctypes
+ import hashlib
+ import os
+ import struct
+@@ -25,6 +26,42 @@
+     sys.path.insert(0, _HERE)
+ import mtl_counters as _mc
+ 
++# Diagnostic cSHAKE128 primitive swap (local proof only).
++# MTL_CSHAKE_C unset: unchanged pure-Python path.
++# MTL_CSHAKE_C=1 or a path to the shared library: use the C helper.
++_CSHAKE_C_ENV = os.environ.get('MTL_CSHAKE_C', '')
++_CSHAKE_C_LIB = None
++
++
++def _cshake_c_load():
++    global _CSHAKE_C_LIB
++    if _CSHAKE_C_LIB is not None:
++        return _CSHAKE_C_LIB
++    path = _CSHAKE_C_ENV
++    if path.lower() in ('1', 'yes', 'true', 'on'):
++        path = os.path.join(_HERE, 'libmtlcshake.so')
++    lib = ctypes.CDLL(path)
++    lib.mtl_cshake128.argtypes = [
++        ctypes.c_char_p, ctypes.c_size_t,
++        ctypes.c_char_p, ctypes.c_size_t,
++        ctypes.c_char_p, ctypes.c_size_t,
++        ctypes.c_size_t, ctypes.c_void_p,
++    ]
++    lib.mtl_cshake128.restype = None
++    lib.mtl_keccak_f_count.argtypes = []
++    lib.mtl_keccak_f_count.restype = ctypes.c_uint64
++    _CSHAKE_C_LIB = lib
++    return lib
++
++
++def _cshake128_c(data, outlen, n, s):
++    lib = _cshake_c_load()
++    before = lib.mtl_keccak_f_count()
++    out = ctypes.create_string_buffer(outlen) if outlen else None
++    lib.mtl_cshake128(data, len(data), n, len(n), s, len(s), outlen, out)
++    after = lib.mtl_keccak_f_count()
++    return (out.raw if out is not None else b''), after - before
++
+ MLDSA44_PUBLIC_KEY_SIZE = 1312
+ MLDSA44_SIGNATURE_SIZE = 2420
+ MTL_CONDENSED_BASE_SIZE = 76
+@@ -107,6 +144,12 @@
+         _t0 = time.perf_counter()
+         _mc.inc('cshake128_calls_total')
+         try:
++            if _CSHAKE_C_ENV:
++                _mc.inc('cshake128_calls_c')
++                out, kf = _cshake128_c(data, outlen, n, s)
++                _mc.inc('keccak_f_calls', kf)
++                _mc.inc('keccak_f_c_calls', kf)
++                return out
+             if not n and not s:
+                 _mc.inc('cshake128_calls_hashlib_fast')
+                 return hashlib.shake_128(data).digest(outlen)
+@@ -114,6 +157,8 @@
+             return keccak(bytepad(encode_string(n) + encode_string(s), 168) + data, outlen)
+         finally:
+             _mc.add_timer('cshake128_seconds', time.perf_counter() - _t0)
++    if _CSHAKE_C_ENV:
++        return _cshake128_c(data, outlen, n, s)[0]
+     if not n and not s:
+         return hashlib.shake_128(data).digest(outlen)
+     return keccak(bytepad(encode_string(n) + encode_string(s), 168) + data, outlen)

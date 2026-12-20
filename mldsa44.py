@@ -16,7 +16,14 @@ import hashlib
 import os
 import struct
 import subprocess
+import sys
 import tempfile
+import time
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+import mtl_counters as _mc
 
 MLDSA44_PUBLIC_KEY_SIZE = 1312
 MLDSA44_SIGNATURE_SIZE = 2420
@@ -42,6 +49,8 @@ def rol(x, n):
 
 
 def keccak_f(a):
+    if _mc.ENABLED:
+        _mc.inc('keccak_f_calls')
     for rnd in range(24):
         c = [a[x] ^ a[x + 5] ^ a[x + 10] ^ a[x + 15] ^ a[x + 20] for x in range(5)]
         d = [c[(x - 1) % 5] ^ rol(c[(x + 1) % 5], 1) for x in range(5)]
@@ -94,6 +103,17 @@ def bytepad(x, w):
 
 
 def cshake128(data, outlen, n=b'', s=b''):
+    if _mc.ENABLED:
+        _t0 = time.perf_counter()
+        _mc.inc('cshake128_calls_total')
+        try:
+            if not n and not s:
+                _mc.inc('cshake128_calls_hashlib_fast')
+                return hashlib.shake_128(data).digest(outlen)
+            _mc.inc('cshake128_calls_keccak_pure')
+            return keccak(bytepad(encode_string(n) + encode_string(s), 168) + data, outlen)
+        finally:
+            _mc.add_timer('cshake128_seconds', time.perf_counter() - _t0)
     if not n and not s:
         return hashlib.shake_128(data).digest(outlen)
     return keccak(bytepad(encode_string(n) + encode_string(s), 168) + data, outlen)
@@ -107,6 +127,17 @@ def der_len(n):
 
 
 def mldsa_verify(msg, pub, sig, workdir):
+    if not _mc.ENABLED:
+        return _mldsa_verify_impl(msg, pub, sig, workdir)
+    _mc.inc('mldsa_verify_calls')
+    _t0 = time.perf_counter()
+    try:
+        return _mldsa_verify_impl(msg, pub, sig, workdir)
+    finally:
+        _mc.add_timer('mldsa_verify_seconds', time.perf_counter() - _t0)
+
+
+def _mldsa_verify_impl(msg, pub, sig, workdir):
     if len(pub) != MLDSA44_PUBLIC_KEY_SIZE:
         return False, (f'ML-DSA-44 public key length {len(pub)} '
                        f'(must be {MLDSA44_PUBLIC_KEY_SIZE})')
@@ -126,15 +157,37 @@ def mldsa_verify(msg, pub, sig, workdir):
         open(pub_der, 'wb').write(spki)
         open(msg_bin, 'wb').write(msg)
         open(sig_bin, 'wb').write(sig)
+        _t_pk = time.perf_counter() if _mc.ENABLED else 0.0
         subprocess.run(['openssl', 'pkey', '-pubin', '-inform', 'DER', '-in', pub_der,
                         '-out', pub_pem], check=True, capture_output=True)
+        if _mc.ENABLED:
+            _mc.inc('mldsa_pkey_convert_calls')
+            _mc.add_timer('mldsa_pkey_convert_seconds', time.perf_counter() - _t_pk)
+        _t_vf = time.perf_counter() if _mc.ENABLED else 0.0
         p = subprocess.run(['openssl', 'pkeyutl', '-verify', '-pubin', '-inkey', pub_pem,
                             '-rawin', '-in', msg_bin, '-sigfile', sig_bin],
                            capture_output=True, text=True)
+        if _mc.ENABLED:
+            _mc.inc('mldsa_pkeyutl_verify_calls')
+            _mc.add_timer('mldsa_pkeyutl_verify_seconds', time.perf_counter() - _t_vf)
     return p.returncode == 0, p.stdout.strip() + p.stderr.strip()
 
 
 def _parse_signature(sig, draft):
+    if not _mc.ENABLED:
+        return _parse_signature_impl(sig, draft)
+    _mc.inc('parse_signature_calls')
+    parsed, err = _parse_signature_impl(sig, draft)
+    if parsed is None:
+        _mc.inc('parse_signature_error_calls')
+    elif parsed['tail']:
+        _mc.inc('parse_signature_full_calls')
+    else:
+        _mc.inc('parse_signature_condensed_calls')
+    return parsed, err
+
+
+def _parse_signature_impl(sig, draft):
     if draft not in ('05', '07'):
         return None, f'unsupported MTL draft {draft}'
     if draft == '05':
@@ -179,6 +232,17 @@ def _parse_signature(sig, draft):
 
 
 def _parse_signed_ladder(data, expected_sid):
+    if not _mc.ENABLED:
+        return _parse_signed_ladder_impl(data, expected_sid)
+    _mc.inc('parse_signed_ladder_calls')
+    _t0 = time.perf_counter()
+    try:
+        return _parse_signed_ladder_impl(data, expected_sid)
+    finally:
+        _mc.add_timer('parse_signed_ladder_seconds', time.perf_counter() - _t0)
+
+
+def _parse_signed_ladder_impl(data, expected_sid):
     if len(data) < MTL_LADDER_BASE_SIZE + 4:
         return None, 'signature too short for ladder'
     lflags = struct.unpack('>H', data[0:2])[0]
@@ -229,10 +293,26 @@ def _cache_bucket(ladder_cache, sid, pubkey, create=False):
 def _store_ladder(ladder_cache, sid, pubkey, ladder):
     bucket = _cache_bucket(ladder_cache, sid, pubkey, create=True)
     if bucket is not None:
+        _new = ladder['tailhash'] not in bucket
         bucket[ladder['tailhash']] = ladder
+        if _mc.ENABLED:
+            _mc.inc('ladder_cache_store_calls')
+            if _new:
+                _mc.inc('ladder_cache_entries_retained')
 
 
 def _proof_root(parsed, msg, rung_left, rung_right):
+    if not _mc.ENABLED:
+        return _proof_root_impl(parsed, msg, rung_left, rung_right)
+    _mc.inc('proof_root_calls')
+    _t0 = time.perf_counter()
+    try:
+        return _proof_root_impl(parsed, msg, rung_left, rung_right)
+    finally:
+        _mc.add_timer('proof_root_seconds', time.perf_counter() - _t0)
+
+
+def _proof_root_impl(parsed, msg, rung_left, rung_right):
     leaf = parsed['leaf']
     if not (rung_left <= leaf <= rung_right):
         return None
@@ -268,6 +348,8 @@ def mtl_preverify(sig, pubkey, workdir, draft='07', ladder_cache=None):
     signatures are independent of RRSIG order.  The cache is keyed by SID and
     public key and every authenticated tail is retained.
     """
+    if _mc.ENABLED:
+        _mc.inc('mtl_preverify_calls')
     parsed, err = _parse_signature(sig, draft)
     if err:
         return False, err
@@ -277,7 +359,11 @@ def mtl_preverify(sig, pubkey, workdir, draft='07', ladder_cache=None):
     if err:
         return False, err
     bucket = _cache_bucket(ladder_cache, parsed['sid'], pubkey)
-    if bucket is not None and ladder['tailhash'] in bucket:
+    _hit = bucket is not None and ladder['tailhash'] in bucket
+    if _mc.ENABLED and ladder_cache is not None:
+        _mc.inc('ladder_cache_lookups')
+        _mc.inc('ladder_cache_hits' if _hit else 'ladder_cache_misses')
+    if _hit:
         return True, 'cached signed ladder for SID ' + parsed['sid'].hex()
     ok, out = mldsa_verify(ladder['signed_ladder'], pubkey, ladder['inner_sig'], workdir)
     if ok:
@@ -286,9 +372,25 @@ def mtl_preverify(sig, pubkey, workdir, draft='07', ladder_cache=None):
 
 
 def mtl_verify(msg, sig, pubkey, workdir, draft='05', ladder_cache=None):
+    if not _mc.ENABLED:
+        return _mtl_verify_impl(msg, sig, pubkey, workdir, draft=draft,
+                                ladder_cache=ladder_cache)
+    _mc.inc('mtl_verify_calls')
+    _t0 = time.perf_counter()
+    try:
+        return _mtl_verify_impl(msg, sig, pubkey, workdir, draft=draft,
+                                ladder_cache=ladder_cache)
+    finally:
+        _mc.add_timer('mtl_verify_seconds', time.perf_counter() - _t0)
+
+
+def _mtl_verify_impl(msg, sig, pubkey, workdir, draft='05', ladder_cache=None):
     parsed, err = _parse_signature(sig, draft)
     if err:
         return False, False, err
+    if _mc.ENABLED:
+        _mc.inc('rrsig_full_verifications' if parsed['tail']
+                else 'rrsig_condensed_verifications')
     sid = parsed['sid']
     rung_left = parsed['rung_left']
     rung_right = parsed['rung_right']
@@ -301,7 +403,11 @@ def mtl_verify(msg, sig, pubkey, workdir, draft='05', ladder_cache=None):
         if root is None or root != ladder['rungs'].get(rung):
             return False, False, 'Merkle path mismatch'
         bucket = _cache_bucket(ladder_cache, sid, pubkey)
-        if bucket is not None and ladder['tailhash'] in bucket:
+        _hit = bucket is not None and ladder['tailhash'] in bucket
+        if _mc.ENABLED and ladder_cache is not None:
+            _mc.inc('ladder_cache_lookups')
+            _mc.inc('ladder_cache_hits' if _hit else 'ladder_cache_misses')
+        if _hit:
             return True, True, 'signed ladder reused for SID ' + sid.hex()
         ok, out = mldsa_verify(ladder['signed_ladder'], pubkey, ladder['inner_sig'], workdir)
         if ok:
@@ -310,11 +416,15 @@ def mtl_verify(msg, sig, pubkey, workdir, draft='05', ladder_cache=None):
     if draft == '05':
         return False, False, 'signature too short for ladder'
     bucket = _cache_bucket(ladder_cache, sid, pubkey)
+    if _mc.ENABLED:
+        _mc.inc('ladder_cache_condensed_bucket_lookups')
     if not bucket:
         return False, False, 'condensed signature has no signed ladder'
     root = _proof_root(parsed, msg, rung_left, rung_right)
     if root is not None:
         for ladder in bucket.values():
+            if _mc.ENABLED:
+                _mc.inc('condensed_candidate_ladders_examined')
             if rung in ladder['rungs'] and root == ladder['rungs'][rung]:
                 return True, True, 'signed ladder reused for SID ' + sid.hex()
     return False, False, 'no signed ladder matches condensed signature'

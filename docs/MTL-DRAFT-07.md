@@ -1,10 +1,11 @@
 # MTL-ML-DSA draft 07 migration plan
 
-Status: 2026-12-20 at toolkit 0.3.25. Draft 05 remains the tool default and
+Status: 2026-12-20 at toolkit 0.4.0. Draft 05 remains the tool default and
 the frozen vector/evidence baseline. Draft 07 is the live framing for
 `draft07.postquantum.love`, `nineteen.postquantum.love` and
-`9teen-bind.outbackup.love`. Each completed code change increments the version
-by 0.0.1 and keeps the draft 05 vectors and evidence frozen.
+`9teen-bind.outbackup.love`. Draft 07 migration rows through 0.3.25 increment the version
+by 0.0.1 and keep the draft 05 vectors and evidence frozen; 0.4.0 is the
+measurement and instrumentation release.
 
 ## References
 
@@ -56,8 +57,9 @@ by 0.0.1 and keeps the draft 05 vectors and evidence frozen.
 
 ## Release steps
 
-One row is one small change and one 0.0.1 version increment. Draft 05 remains
-the default until the cutover row.
+Draft 07 migration rows through 0.3.25 are one small change and one 0.0.1
+version increment; 0.4.0 groups the measurement and instrumentation work.
+Draft 05 remains the default until the cutover row.
 
 | Version | Change | Status |
 | --- | --- | --- |
@@ -79,7 +81,8 @@ the default until the cutover row.
 | 0.3.22 | Operator-Report v0.3: SMIMEA service-auth checks with RFC 8162 email owner hash, TLSA/SMIMEA/SSHFP all-nameserver checks, IPv6 resolver endpoint parsing; `tools/dhcid.py` RFC 4701 helper and `tests/test-dhcid.py` RFC examples plus dual-stack lease values; Operator-Report regression extended to 27 checks. No live zone or server changes. | Done in 0.3.22 |
 | 0.3.23 | Draft 07 BIND-parity hardening: relative rung proof offsets (unaligned perfect-binary rungs), strict ascending non-overlapping ladder rungs, per-SID/key exact-tail cache retaining every authenticated ladder, key-bound condensed expansion, order-independent Assay/Chain-ganger verification, duplicate-RR canonicalization, 1312-byte ML-DSA-44 DNSKEY check, draft 07 deterministic SID key binding, ZONEMD node-set summary metadata, any-DS-signer binding and multi-DS skip of nonmatching records. Adds `tests/test-mldsa44.py`, optional `tests/test-bind-crosscheck.py`, BIND algorithm-19 docs/evidence, and the Mint-signed `9teen-bind.outbackup.love` trial record (serial `2026122004`, ZONEMD, SIP discovery, web redirect). No toolkit live zone cutover or server redeploy in this release. | Done in 0.3.23 |
 | 0.3.24 | Review follow-through: condensed proof computed once per signature; concurrent-safe per-call ML-DSA OpenSSL workspaces; shared `dsdigest.py` DS digest types 1/2/4/5/6 and exact-key matching; Assay `--ds-file` complete DS authentication; Operator-Report exact key identity and `--expect-resolver` explicit assessments; RFC 3597 opaque `TYPE<code>` records in Zone-Codecs, Mint, Assay, ZonedUp and Operator-Report; algorithm 18/19 local measurements and theoretical payload model; BIND trial-zone wording narrowed. No live zone or server changes. | Done in 0.3.24 |
-| 0.3.25 | Codec correctness review: split `is_type_name`, `is_zone_rr_type` and `is_bitmap_type`; reject query/pseudo-RR and reserved codes (OPT/TKEY/TSIG/IXFR/AXFR/MAILB/MAILA/ANY, 0/65535) as zone records and bitmap members while preserving unknown/private-use zone types; validate known-type RFC 3597 generic wire against native wire structure with explicit `validate=False` mutation-only escape; make `dsdigest.py` use Zone-Codecs canonical escaped-name encoding; broaden tests. No live zone or server changes. | Done in this release |
+| 0.3.25 | Codec correctness review: split `is_type_name`, `is_zone_rr_type` and `is_bitmap_type`; reject query/pseudo-RR and reserved codes (OPT/TKEY/TSIG/IXFR/AXFR/MAILB/MAILA/ANY, 0/65535) as zone records and bitmap members while preserving unknown/private-use zone types; validate known-type RFC 3597 generic wire against native wire structure with explicit `validate=False` mutation-only escape; make `dsdigest.py` use Zone-Codecs canonical escaped-name encoding; broaden tests. No live zone or server changes. | Done in 0.3.25 |
+| 0.4.0 | Measurement and instrumentation release: optional `mtl_counters.py` counters and timers in Mint, Assay, ZonedUp and `mldsa44.py`; `tools/measure-mtl.py` warm-up, repeated shuffled rounds, 512-RRset runs, measured counters and summary statistics; five independent sweeps combined; cSHAKE128 C-helper diagnostic proof; native patched BIND `dnssec-verify` benchmark; live DNS wire observations; documentation and evidence tidy-up. No live zone or server changes. | Done in 0.4.0 |
 
 ## Zone and server rules for the steps
 

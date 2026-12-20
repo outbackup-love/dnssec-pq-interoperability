@@ -1,0 +1,12 @@
+=== zones/alg18-512.signed ===
+Algorithm: MLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked
+                    ZSKs: 1 active, 0 stand-by, 0 revoked
+TIME 0.36 RSS_KB 16240
+=== zones/alg19-full-512.signed ===
+Algorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked
+                       ZSKs: 1 active, 0 stand-by, 0 revoked
+TIME 0.47 RSS_KB 16916
+=== zones/alg19-dedup-512.signed ===
+Algorithm: MTLMLDSA44: KSKs: 1 active, 0 stand-by, 0 revoked
+                       ZSKs: 1 active, 0 stand-by, 0 revoked
+TIME 0.28 RSS_KB 13912

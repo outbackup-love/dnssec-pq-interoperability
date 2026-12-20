@@ -1,0 +1,41 @@
+== local stock BIND ==
+dnssec-verify 9.20.30
+ls: cannot access '/usr/bin/named-checkzone': No such file or directory
+-rwxr-xr-x 1 root root 35096 Nov 12 23:25 /usr/bin/dnssec-verify
+c52987f8b513fdd56fe2c80781ed492c0b41d3a38ea654b3e9dba57395b49401  /usr/bin/dnssec-verify
+=== stock dnssec-verify -o bench.mtl.test. zones/alg18-1.signed ===
+No self-signed KSK DNSKEY found
+Loading zone 'bench.mtl.test.' from file 'zones/alg18-1.signed'
+
+RC=1
+=== stock named-checkzone bench.mtl.test. zones/alg18-1.signed ===
+/usr/bin/bash: line 1: /usr/bin/named-checkzone: No such file or directory
+RC=127
+=== stock dnssec-verify -o bench.mtl.test. zones/alg19-full-1.signed ===
+No self-signed KSK DNSKEY found
+Loading zone 'bench.mtl.test.' from file 'zones/alg19-full-1.signed'
+
+RC=1
+=== stock named-checkzone bench.mtl.test. zones/alg19-full-1.signed ===
+/usr/bin/bash: line 1: /usr/bin/named-checkzone: No such file or directory
+RC=127
+=== stock dnssec-verify -o bench.mtl.test. zones/alg19-dedup-1.signed ===
+No self-signed KSK DNSKEY found
+Loading zone 'bench.mtl.test.' from file 'zones/alg19-dedup-1.signed'
+
+RC=1
+=== stock named-checkzone bench.mtl.test. zones/alg19-dedup-1.signed ===
+/usr/bin/bash: line 1: /usr/bin/named-checkzone: No such file or directory
+RC=127
+=== stock dnssec-verify -o bench.mtl.test. bind/zones-extra/alg13-1.signed ===
+Loading zone 'bench.mtl.test.' from file 'bind/zones-extra/alg13-1.signed'
+
+Verifying the zone using the following algorithms:
+- ECDSAP256SHA256
+Zone fully signed:
+Algorithm: ECDSAP256SHA256: KSKs: 1 active, 0 stand-by, 0 revoked
+                            ZSKs: 1 active, 0 stand-by, 0 revoked
+RC=0
+=== stock named-checkzone bench.mtl.test. bind/zones-extra/alg13-1.signed ===
+/usr/bin/bash: line 1: /usr/bin/named-checkzone: No such file or directory
+RC=127

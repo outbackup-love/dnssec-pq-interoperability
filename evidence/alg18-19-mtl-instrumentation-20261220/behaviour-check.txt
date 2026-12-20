@@ -1,0 +1,3 @@
+Behavior check: instrumented toolkit with MTL_COUNTERS_OUT unset vs toolkit HEAD 2a4c617.
+Input: bench.mtl.test. count=16, alg 19 draft 07 dedup, dual ZONEMD, fixed seeds, --deterministic.
+Result: SIGNED_IDENTICAL, DS_IDENTICAL, ASSAY_STDOUT_IDENTICAL, ZONEDUP_STDOUT_IDENTICAL; no counter JSON written when env unset.

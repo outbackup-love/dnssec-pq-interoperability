@@ -1,0 +1,4448 @@
+{
+ "captured_utc_start": "2026-12-20T09:54:48.512930+00:00",
+ "captured_utc_done": "2026-12-20T09:55:06.422212+00:00",
+ "repeats": 5,
+ "zones": {
+  "thirteen.postquantum.love": {
+   "A": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "191": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "191": 5
+     },
+     "udp_probe_tc": 0,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "191": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "191": 5
+     },
+     "udp_probe_tc": 0,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "191": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "191": 5
+     },
+     "udp_probe_tc": 0,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "191": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "191": 5
+     },
+     "udp_probe_tc": 0,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "191": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "191": 5
+     },
+     "udp_probe_tc": 0,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "AAAA": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "203": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "203": 5
+     },
+     "udp_probe_tc": 0,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "203": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "203": 5
+     },
+     "udp_probe_tc": 0,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "203": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "203": 4
+     },
+     "udp_probe_tc": 0,
+     "udp_probe_ok": 4,
+     "udp_probe_no_response": 1
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "203": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "203": 5
+     },
+     "udp_probe_tc": 0,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "203": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "203": 5
+     },
+     "udp_probe_tc": 0,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "DNSKEY": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "335": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "335": 5
+     },
+     "udp_probe_tc": 0,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "335": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "335": 5
+     },
+     "udp_probe_tc": 0,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "335": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "335": 5
+     },
+     "udp_probe_tc": 0,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "335": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "335": 5
+     },
+     "udp_probe_tc": 0,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "335": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "335": 5
+     },
+     "udp_probe_tc": 0,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "NXDOMAIN_A": {
+    "auth_primary": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "431": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "431": 5
+     },
+     "udp_probe_tc": 0,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "451": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "451": 5
+     },
+     "udp_probe_tc": 0,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "431": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "431": 5
+     },
+     "udp_probe_tc": 0,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "431": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "431": 5
+     },
+     "udp_probe_tc": 0,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "431": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "431": 5
+     },
+     "udp_probe_tc": 0,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "SOA": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "232": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {}
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "236": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {}
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "232": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {}
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "232": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {}
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "232": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ]
+     ],
+     "ede": {}
+    }
+   }
+  },
+  "eighteen.postquantum.love": {
+   "A": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2547": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2547": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2547": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2547": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2547": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "AAAA": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2559": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2559": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2559": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2559": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2559": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "DNSKEY": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5187": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5187": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5187": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5187": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5187": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "NXDOMAIN_A": {
+    "auth_primary": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "5143": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "80": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "5163": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "80": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "5143": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "80": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "5143": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "80": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "5143": 3,
+      "5191": 2
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {
+      "29": 2
+     },
+     "udp_probe_msg_sizes": {
+      "128": 4,
+      "80": 1
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "SOA": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2588": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {}
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2592": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {}
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2588": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {}
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2588": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {}
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2588": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       18,
+       2420
+      ]
+     ],
+     "ede": {}
+    }
+   }
+  },
+  "nineteen.postquantum.love": {
+   "A": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2743": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2616
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2743": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2616
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2809": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2616
+      ]
+     ],
+     "ede": {
+      "1": 5
+     },
+     "udp_probe_msg_sizes": {
+      "120": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2743": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2616
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2743": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2616
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "AAAA": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2755": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2616
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2755": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2616
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2821": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2616
+      ]
+     ],
+     "ede": {
+      "1": 5
+     },
+     "udp_probe_msg_sizes": {
+      "120": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2755": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2616
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2755": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2616
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "DNSKEY": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5335": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2568
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5335": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2568
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5401": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2568
+      ]
+     ],
+     "ede": {
+      "1": 5
+     },
+     "udp_probe_msg_sizes": {
+      "120": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5335": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2568
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5335": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2568
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "NXDOMAIN_A": {
+    "auth_primary": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "5535": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121703"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2616
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "80": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "5555": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121703"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2616
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "80": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "5601": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121703"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2616
+      ]
+     ],
+     "ede": {
+      "1": 5
+     },
+     "udp_probe_msg_sizes": {
+      "146": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "5535": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121703"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2616
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "80": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "5535": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121703"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2616
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "80": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "SOA": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2784": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121703"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2616
+      ]
+     ],
+     "ede": {}
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2788": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121703"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2616
+      ]
+     ],
+     "ede": {}
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2850": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121703"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2616
+      ]
+     ],
+     "ede": {
+      "1": 5
+     }
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2784": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121703"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2616
+      ]
+     ],
+     "ede": {}
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2784": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121703"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2616
+      ]
+     ],
+     "ede": {}
+    }
+   }
+  },
+  "draft07.postquantum.love": {
+   "A": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2821": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2696
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "53": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2821": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2696
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "53": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2886": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2696
+      ]
+     ],
+     "ede": {
+      "1": 5
+     },
+     "udp_probe_msg_sizes": {
+      "118": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2821": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2696
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "53": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2821": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2696
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "53": 4
+     },
+     "udp_probe_tc": 4,
+     "udp_probe_ok": 4,
+     "udp_probe_no_response": 1
+    }
+   },
+   "AAAA": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2833": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2696
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "53": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2833": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2696
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "53": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2898": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2696
+      ]
+     ],
+     "ede": {
+      "1": 5
+     },
+     "udp_probe_msg_sizes": {
+      "118": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2833": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2696
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "53": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2833": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2696
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "53": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "DNSKEY": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5333": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2568
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "53": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5333": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2568
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "53": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5398": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2568
+      ]
+     ],
+     "ede": {
+      "1": 5
+     },
+     "udp_probe_msg_sizes": {
+      "118": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5333": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2568
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "53": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5333": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2568
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "53": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "NXDOMAIN_A": {
+    "auth_primary": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "8515": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2696
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "79": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "8559": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2696
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "79": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "8580": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2696
+      ]
+     ],
+     "ede": {
+      "1": 5
+     },
+     "udp_probe_msg_sizes": {
+      "144": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "8515": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2696
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "79": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "8515": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2696
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "79": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "SOA": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2862": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2696
+      ]
+     ],
+     "ede": {}
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2866": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2696
+      ]
+     ],
+     "ede": {}
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2927": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2696
+      ]
+     ],
+     "ede": {
+      "1": 5
+     }
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2862": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2696
+      ]
+     ],
+     "ede": {}
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2862": 5
+     },
+     "ad": 0,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121702"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       19,
+       2696
+      ]
+     ],
+     "ede": {}
+    }
+   }
+  },
+  "quantum-pentagon.postquantum.love": {
+   "A": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5712": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2697
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "62": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5712": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2697
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "62": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5712": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2697
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "62": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5712": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2697
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "62": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5712": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2697
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "62": 4
+     },
+     "udp_probe_tc": 4,
+     "udp_probe_ok": 4,
+     "udp_probe_no_response": 1
+    }
+   },
+   "AAAA": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5724": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2697
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "62": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5724": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2697
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "62": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5724": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2697
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "62": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5724": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2697
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "62": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5724": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2697
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "62": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "DNSKEY": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "11360": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2569
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "62": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "11360": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2569
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "62": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "11360": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2569
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "62": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "11360": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2569
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "62": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "11360": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2569
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "62": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "NXDOMAIN_A": {
+    "auth_primary": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "17189": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121703"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2697
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "88": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "17242": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121703"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2697
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "88": 4
+     },
+     "udp_probe_tc": 4,
+     "udp_probe_ok": 4,
+     "udp_probe_no_response": 1
+    },
+    "cloudflare": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "17189": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121703"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2697
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "88": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "17189": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121703"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2697
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "88": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "17189": 4,
+      "17250": 1
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121703"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2697
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {
+      "29": 1
+     },
+     "udp_probe_msg_sizes": {
+      "88": 4,
+      "149": 1
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "SOA": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5753": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121703"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2697
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {}
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5757": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121703"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2697
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {}
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5753": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121703"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2697
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {}
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5753": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121703"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2697
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {}
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5753": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026121703"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       17,
+       64
+      ],
+      [
+       18,
+       2420
+      ],
+      [
+       19,
+       2697
+      ],
+      [
+       23,
+       64
+      ]
+     ],
+     "ede": {}
+    }
+   }
+  },
+  "9teen-bind.outbackup.love": {
+   "A": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2928": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2680
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2928": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2680
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2928": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2680
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2928": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2680
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2928": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2680
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "AAAA": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2940": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2680
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2940": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2680
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2940": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2680
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2940": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2680
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2940": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2680
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "DNSKEY": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5616": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2568
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5616": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2568
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5616": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2568
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5616": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2568
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "5616": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2568
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "54": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "NXDOMAIN_A": {
+    "auth_primary": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "8822": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026122004"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2680
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "80": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "ns_global": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "8836": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026122004"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2680
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "80": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "cloudflare": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "8822": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026122004"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2680
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "80": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "google": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "8822": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026122004"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2680
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "80": 5
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    },
+    "quad9": {
+     "status": {
+      "NXDOMAIN": 5
+     },
+     "msg_sizes": {
+      "8822": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026122004"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2680
+      ]
+     ],
+     "ede": {},
+     "udp_probe_msg_sizes": {
+      "80": 4,
+      "141": 1
+     },
+     "udp_probe_tc": 5,
+     "udp_probe_ok": 5,
+     "udp_probe_no_response": 0
+    }
+   },
+   "SOA": {
+    "auth_primary": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2963": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026122004"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2680
+      ]
+     ],
+     "ede": {}
+    },
+    "ns_global": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2963": 5
+     },
+     "ad": 0,
+     "aa": 5,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026122004"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2680
+      ]
+     ],
+     "ede": {}
+    },
+    "cloudflare": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2963": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026122004"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2680
+      ]
+     ],
+     "ede": {}
+    },
+    "google": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2963": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026122004"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2680
+      ]
+     ],
+     "ede": {}
+    },
+    "quad9": {
+     "status": {
+      "NOERROR": 5
+     },
+     "msg_sizes": {
+      "2963": 5
+     },
+     "ad": 5,
+     "aa": 0,
+     "ok": 5,
+     "no_response": 0,
+     "serial": [
+      "2026122004"
+     ],
+     "rrsig_alg_bytes": [
+      [
+       13,
+       64
+      ],
+      [
+       19,
+       2680
+      ]
+     ],
+     "ede": {}
+    }
+   }
+  }
+ }
+}

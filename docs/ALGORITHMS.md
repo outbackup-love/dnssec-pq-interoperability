@@ -62,7 +62,7 @@ Mint and Assay support algorithms **7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23*
 | `alg19-draft07-vectors.json` | 87 | Algorithms 18 and 19 under draft 07: algorithm-19 signatures omit the MTL-Type octet and start with Flags `0x0000`; separate from draft 05. |
 | `alg23-vectors.json` | 67 | Algorithm 23: RFC 6986 Streebog, RFC 7091 test curve, RFC 9558 DNSKEY/key tags/DS type 5/MX signature/deterministic nonce, DNSKEY/DS and every RRSIG. |
 
-Algorithm 7, 8, 10, 15, 16, 17, 18, 19 and 23 outputs regenerate byte for byte. Algorithm 17 and 23 vector signing uses the documented test-only deterministic nonce. ECDSA 13 and 14 signatures are randomised and verified. Details: `fixtures/vectors/README.md`. Algorithm 18/19 size and timing measurements are in `docs/MTL-MEASUREMENTS.md`.
+Algorithm 7, 8, 10, 15, 16, 17, 18, 19 and 23 outputs regenerate byte for byte. Algorithm 17 and 23 vector signing uses the documented test-only deterministic nonce. ECDSA 13 and 14 signatures are randomised and verified. Details: `fixtures/vectors/README.md`. Algorithm 18/19 size, timing, counter, BIND verification and live wire measurements are in `docs/MTL-MEASUREMENTS.md`.
 
 ## Fixtures
 

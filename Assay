@@ -27,6 +27,10 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import mtl_counters as _mc
+_mc.set_process('Assay')
 _spec = importlib.util.spec_from_loader('zone_codecs', importlib.machinery.SourceFileLoader('zone_codecs', os.path.join(HERE, 'Zone-Codecs')))
 _rdata = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_rdata)
@@ -206,6 +210,17 @@ RDATA_TYPES = set(_rdata.RDATA_TYPES) | {'RRSIG'}
 
 
 def parse_zone(path):
+    if not _mc.ENABLED:
+        return _parse_zone_impl(path)
+    _mc.inc('assay_parse_zone_calls')
+    _t0 = time.perf_counter()
+    try:
+        return _parse_zone_impl(path)
+    finally:
+        _mc.add_timer('assay_parse_zone_seconds', time.perf_counter() - _t0)
+
+
+def _parse_zone_impl(path):
     """Parse canonical signed-zone presentation emitted by Mint.
 
     One RR per line: absolute owner, explicit TTL, class IN, supported type,
@@ -487,6 +502,17 @@ def rrsig_rdata_wo_sig(rr, sig_override=None):
 
 
 def signed_message(rrset, rrsig):
+    if not _mc.ENABLED:
+        return _signed_message_impl(rrset, rrsig)
+    _mc.inc('signed_message_calls')
+    _t0 = time.perf_counter()
+    try:
+        return _signed_message_impl(rrset, rrsig)
+    finally:
+        _mc.add_timer('signed_message_seconds', time.perf_counter() - _t0)
+
+
+def _signed_message_impl(rrset, rrsig):
     data = rrsig_rdata_wo_sig(rrsig)
     seen = set()
     for rr in sorted(rrset, key=rdata_wire):

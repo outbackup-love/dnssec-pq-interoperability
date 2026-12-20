@@ -19,8 +19,13 @@ import os
 import shlex
 import struct
 import sys
+import time
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
+if _HERE not in sys.path:
+    sys.path.insert(0, _HERE)
+import mtl_counters as _mc
+_mc.set_process('ZonedUp')
 _spec = importlib.util.spec_from_loader('zone_codecs', importlib.machinery.SourceFileLoader('zone_codecs', os.path.join(_HERE, 'Zone-Codecs')))
 _rdata = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_rdata)
@@ -156,6 +161,17 @@ def lex_record(line):
 
 
 def parse_zone(path):
+    if not _mc.ENABLED:
+        return _parse_zone_impl(path)
+    _mc.inc('zonedup_parse_zone_calls')
+    _t0 = time.perf_counter()
+    try:
+        return _parse_zone_impl(path)
+    finally:
+        _mc.add_timer('zonedup_parse_zone_seconds', time.perf_counter() - _t0)
+
+
+def _parse_zone_impl(path):
     lines = strip_paren_join(open(path).read())
     default_origin = None
     for line in lines:
