@@ -39,6 +39,9 @@ _sm2_spec.loader.exec_module(_sm2)
 _pq_spec = importlib.util.spec_from_loader('mldsa44', importlib.machinery.SourceFileLoader('mldsa44', os.path.join(HERE, 'mldsa44.py')))
 _pq = importlib.util.module_from_spec(_pq_spec)
 _pq_spec.loader.exec_module(_pq)
+_ds_spec = importlib.util.spec_from_loader('dsdigest', importlib.machinery.SourceFileLoader('dsdigest', os.path.join(HERE, 'dsdigest.py')))
+_ds = importlib.util.module_from_spec(_ds_spec)
+_ds_spec.loader.exec_module(_ds)
 
 ap = argparse.ArgumentParser(description='Independent DNSSEC verifier for algorithms 7/8/10/13/14/15/16/17/18/19/23')
 SUPPORTED_ALGORITHMS = (7, 8, 10, 13, 14, 15, 16, 17, 18, 19, 23)
@@ -48,6 +51,9 @@ EDDSA_VERIFY = {15: 32, 16: 57}
 ap.add_argument('zone', nargs='?', default=os.path.join(
     HERE, 'fixtures', 'vectors', 'vector.test.alg19.signed'))
 ap.add_argument('expected_ds', nargs='?')
+ap.add_argument('--ds-file', action='append', default=[],
+                help='DS file with complete DS records (owner/TTL/IN/DS or bare RDATA); '
+                     'repeatable; selects authenticated and rejects crypto/complete')
 ap.add_argument('--profile', choices=('crypto', 'complete', 'authenticated'), default=None,
                 help='verification profile: crypto (signatures), complete (coverage and denial), '
                      'authenticated (complete plus expected DS bound to a DNSKEY signer); '
@@ -70,11 +76,18 @@ ap.add_argument('--mtl-draft', choices=('05', '07'), default='05',
 ap.add_argument('--json', action='store_true',
                 help='append a JSON result object as the final stdout line')
 args = ap.parse_args()
-if args.expected_ds is not None:
+ds_file_records = []
+for ds_path in args.ds_file:
+    try:
+        ds_file_records.extend(_ds.load_ds_file(ds_path))
+    except (OSError, ValueError) as exc:
+        print(f'FAIL: {exc}')
+        sys.exit(1)
+if args.expected_ds is not None or args.ds_file:
     if args.profile is None:
         args.profile = 'authenticated'
     elif args.profile != 'authenticated':
-        ap.error('--profile %s is incompatible with an expected DS digest; omit --profile or use '
+        ap.error('--profile %s is incompatible with expected DS authentication; omit --profile or use '
                  '--profile authenticated' % args.profile)
 elif args.profile is None:
     args.profile = 'complete'
@@ -182,7 +195,7 @@ def wire_name(name):
 TYPE_CODES = dict(_rdata.TYPE_CODES)
 
 def type_code(t):
-    return TYPE_CODES[t]
+    return _rdata.type_code_from_name(t)
 
 
 class ZoneFormatError(Exception):
@@ -237,10 +250,14 @@ def parse_zone(path):
             rtype = _rdata.type_name_from_token(p[3])
         except Exception as exc:
             fail(lineno, f'unsupported RR type {p[3]}: {exc}')
-        if rtype not in TYPE_CODES:
+        generic_rdata = bool(len(p) > 4 and p[4] in ('\\#', '#'))
+        if rtype in _rdata.META_TYPES:
             fail(lineno, f'unsupported RR type {rtype}')
-        if rtype not in RDATA_TYPES:
-            fail(lineno, f'unsupported RDATA type {rtype}')
+        if rtype in TYPE_CODES:
+            if rtype not in RDATA_TYPES:
+                fail(lineno, f'unsupported RDATA type {rtype}')
+        elif not generic_rdata:
+            fail(lineno, f'opaque RR type {rtype} requires RFC 3597 generic RDATA')
         try:
             if rtype == 'RRSIG':
                 if len(p) != 13:
@@ -249,7 +266,7 @@ def parse_zone(path):
                     covered = _rdata.type_name_from_token(p[4])
                 except Exception:
                     covered = p[4].upper()
-                if covered not in TYPE_CODES or covered == 'RRSIG':
+                if covered == 'RRSIG' or not _rdata.is_type_name(covered):
                     fail(lineno, f'unsupported RRSIG covered type {covered}')
                 alg, labels, ottl = int(p[5]), int(p[6]), int(p[7])
                 exp = int(datetime.datetime.strptime(p[8], '%Y%m%d%H%M%S')
@@ -422,7 +439,7 @@ def parse_zone(path):
 
 
 def type_bitmap(type_names):
-    types = sorted(TYPE_CODES[x] for x in type_names)
+    types = sorted(_rdata.type_code_from_name(x) for x in type_names)
     windows = {}
     for c in types:
         windows.setdefault(c >> 8, set()).add(c & 0xff)
@@ -686,7 +703,7 @@ for rr in dnskey_rrset:
     if flags & 0x0080:
         usable = False
     entry = {'flags': flags, 'proto': proto, 'alg': alg, 'key': key,
-             'rdata': rdata, 'tag': tag, 'keyid': keyid,
+             'rdata': rdata, 'tag': tag, 'keyid': keyid, 'key_id': keyid,
              'usable': usable, 'revoked': bool(flags & 0x0080)}
     dnskey_by_tag.setdefault(tag, []).append(entry)
     dnskey_keyids.add(keyid)
@@ -762,7 +779,7 @@ for rsig in rrsigs:
               f'covers non-authoritative delegation or glue data')
         crypto_ok = False
         continue
-    if rsig['covered'] not in TYPE_CODES or rsig['covered'] == 'RRSIG':
+    if rsig['covered'] == 'RRSIG' or not _rdata.is_type_name(rsig['covered']):
         print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: invalid covered type')
         crypto_ok = False
         continue
@@ -888,43 +905,74 @@ if required_dnskey_signers_any:
 dnskey_signers_ok = dnskey_signers_all_ok and dnskey_signers_any_ok
 
 # DS digests for every usable zone key (SEP is not required to match a DS),
-# and optional expected DS digest check.
+# and optional expected DS authentication from a digest or complete DS files.
 ksks = []
 for tag, entries in dnskey_by_tag.items():
     for k in entries:
         if k['usable']:
             ksks.append((tag, k))
 expected_ds = args.expected_ds.upper() if args.expected_ds is not None else None
-expected_ds_keyids = set()
+ds_auth_keyids = set()
 ds_ok = True
 for tag, ksk in sorted(ksks, key=lambda x: (x[1]['alg'], x[0])):
-    ds = hashlib.sha256(wire_name(apex) + ksk['rdata']).hexdigest().upper()
+    ds = _ds.ds_digest(apex, ksk['rdata'], 2)
     if ksk['alg'] == 19:
         print(f'DS sha256 (tag {tag}): {ds}')
     else:
         print(f'DS sha256 (tag {tag}, alg {ksk["alg"]}): {ds}')
-    matched_expected = expected_ds is not None and ds == expected_ds
     if ksk['alg'] == 17:
-        sm3_ds = _sm2.sm3(wire_name(apex) + ksk['rdata']).hex().upper()
+        sm3_ds = _ds.ds_digest(apex, ksk['rdata'], 6)
         print(f'DS sm3 (tag {tag}, alg 17): {sm3_ds}')
-        matched_expected = matched_expected or (expected_ds is not None and sm3_ds == expected_ds)
     if ksk['alg'] == 23:
-        gost_ds = _gost.streebog(wire_name(apex) + ksk['rdata'], 32).hex().upper()
+        gost_ds = _ds.ds_digest(apex, ksk['rdata'], 5)
         print(f'DS gost12-256 (tag {tag}, alg 23): {gost_ds}')
-        matched_expected = matched_expected or (expected_ds is not None and gost_ds == expected_ds)
-    if matched_expected:
-        expected_ds_keyids.add((ksk['alg'], tag, ksk['keyid']))
-if expected_ds is not None and not expected_ds_keyids:
-    print('FAIL: expected DS digest did not match any KSK')
-    ds_ok = False
+if expected_ds is not None:
+    matched_digest = set()
+    for tag, ksk in ksks:
+        for dtype in _ds.SUPPORTED_DS_DIGEST_TYPES:
+            if _ds.ds_digest(apex, ksk['rdata'], dtype) == expected_ds:
+                matched_digest.add((ksk['alg'], tag, ksk['keyid']))
+    if not matched_digest:
+        print('FAIL: expected DS digest did not match any KSK')
+        ds_ok = False
+    ds_auth_keyids |= matched_digest
+if ds_file_records:
+    ds_file_keyids = set()
+    usable_keys = [ksk for _tag, ksk in ksks]
+    for rec in ds_file_records:
+        owner = rec.get('owner')
+        if owner and _rdata.canonical_name(owner) != apex:
+            print(f'FAIL: DS file owner {owner} does not match zone apex {apex}')
+            ds_ok = False
+            continue
+        result = _ds.match_ds(apex, rec, usable_keys, usable=lambda k: k['usable'])
+        if not result['supported']:
+            print(f'DS file tag={rec["key_tag"]} alg={rec["algorithm"]} '
+                  f'type={rec["digest_type"]}: unsupported digest type, skipped')
+            continue
+        if not result['matches']:
+            print(f'DS file tag={rec["key_tag"]} alg={rec["algorithm"]} '
+                  f'type={rec["digest_type"]}: does not match any served zone key, skipped')
+            continue
+        for hit in result['matches']:
+            ds_file_keyids.add((hit['alg'], hit['tag'], hit['keyid']))
+            print(f'DS file tag={rec["key_tag"]} alg={rec["algorithm"]} '
+                  f'type={rec["digest_type"]}: matches keyid={hit["keyid"][:16]}')
+    if not ds_file_keyids:
+        print('FAIL: expected DS file did not match any served zone key')
+        ds_ok = False
+    ds_auth_keyids |= ds_file_keyids
+ds_requested = expected_ds is not None or bool(ds_file_records)
 ds_signers_ok = True
-for alg, tag, keyid in sorted(expected_ds_keyids):
-    if (alg, tag, keyid) not in valid_dnskey_signers:
-        print(f'FAIL: exact DS-matched DNSKEY alg={alg} tag={tag} keyid={keyid} '
-              f'did not sign the DNSKEY RRset')
-        ds_signers_ok = False
-dnskey_signers_ok = dnskey_signers_ok and ds_signers_ok
-auth_ok = bool(expected_ds is not None and ds_ok and expected_ds_keyids
+if ds_requested:
+    ds_signers_ok = bool(ds_auth_keyids) and any(
+        item in valid_dnskey_signers for item in ds_auth_keyids)
+    if not ds_signers_ok:
+        for alg, tag, keyid in sorted(ds_auth_keyids):
+            print(f'FAIL: exact DS-matched DNSKEY alg={alg} tag={tag} keyid={keyid} '
+                  f'did not sign the DNSKEY RRset')
+    dnskey_signers_ok = dnskey_signers_ok and ds_signers_ok
+auth_ok = bool(ds_requested and ds_ok and ds_auth_keyids
                and ds_signers_ok and dnskey_signers_ok)
 def _denial_key(name):
     return _rdata.canonical_owner_key(name)
@@ -1119,7 +1167,7 @@ def verify_denial(by_type, valid_rrsets_by_alg, apex):
             if ('NSEC', owner) not in signed_rrsets:
                 errors.append(f'NSEC at {owner}: no valid RRSIG')
             types = {x.upper() for x in r[1:]}
-            unknown = sorted(types - set(TYPE_CODES))
+            unknown = sorted(t for t in types if not _rdata.is_type_name(t))
             if unknown:
                 errors.append(f'NSEC at {owner}: unknown bitmap types {unknown}')
             if owner in occluded_owners:
@@ -1192,7 +1240,7 @@ def verify_denial(by_type, valid_rrsets_by_alg, apex):
         if len(next_hash) != 20:
             errors.append(f'NSEC3 at {owner}: next hash length {len(next_hash)} != 20')
         types = {x.upper() for x in r[5:]}
-        unknown = sorted(types - set(TYPE_CODES))
+        unknown = sorted(t for t in types if not _rdata.is_type_name(t))
         if unknown:
             errors.append(f'NSEC3 at {owner}: unknown bitmap types {unknown}')
         entries[owner_hash] = {'owner': owner, 'next': next_hash, 'types': types}
@@ -1260,11 +1308,11 @@ else:
 print(f'PROFILE {args.profile}')
 print(f"CRYPTO {'PASS' if crypto_ok else 'FAIL'}")
 print(f"COVERAGE {'PASS' if coverage_ok else 'FAIL'}")
-if expected_ds is None:
+if expected_ds is None and not ds_file_records:
     print('DS NOT_CHECKED')
 else:
     print(f"DS {'PASS' if ds_ok else 'FAIL'}")
-if args.profile == 'authenticated' or expected_ds is not None:
+if args.profile == 'authenticated' or expected_ds is not None or ds_file_records:
     print(f"AUTH {'PASS' if auth_ok else 'FAIL'}")
 else:
     print('AUTH NOT_CHECKED')

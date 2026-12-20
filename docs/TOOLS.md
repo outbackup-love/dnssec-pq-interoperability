@@ -63,7 +63,7 @@ Checks:
 
 - Every RRSIG for algorithms 7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23.
 - RSA/SHA-1/256/512, ECDSA P-256/P-384, Ed25519/Ed448, algorithm-17 SM2/SM3, ML-DSA-44, full algorithm-19 MTL and algorithm-23 GOST R 34.10-2012 signatures.
-- DS SHA-256 digest for every usable zone key, DS SM3 digest type 6 for algorithm 17 keys and DS GOST R 34.11-2012 digest type 5 for algorithm 23 keys, when an expected digest is supplied.
+- DS authentication from an expected digest or complete DS files (`--ds-file`) using shared DS digest types 1 (SHA-1), 2 (SHA-256), 4 (SHA-384), 5 (GOST R 34.11-2012) and 6 (SM3), matching tag, algorithm, digest type and exact DNSKEY identity.
 - DNSKEY protocol 3, Zone Key flag, revoked-key exclusion, 1312-octet ML-DSA-44 key length for algorithms 18/19, key tag and RDATA identity.
 - RRSIG signer apex, wildcard-aware label count, covered type and validity window.
 - NSEC circular owner order and type bitmaps; NSEC3PARAM, hash, iteration, salt, coverage, chain order, empty non-terminals and bitmaps, including empty bitmaps; non-apex NS delegation cuts and glue exclusion.
@@ -72,6 +72,7 @@ Checks:
 
 ```sh
 python3 Assay zone.signed [expected-ds-digest] \
+  [--ds-file complete-ds-file ...] \
   [--profile crypto|complete|authenticated] \
   [--require-algorithms 13,19] \
   [--require-dnskey-signers 19:65115:<sha256-of-dnskey-rdata>] \
@@ -83,7 +84,9 @@ python3 Assay zone.signed [expected-ds-digest] \
 
 `--mtl-draft` selects the algorithm 19 signature framing: `05` (default) expects the leading `0x01` MTL-Type octet; `07` expects the condensed signature first with Flags `0x0000` and no type octet. For draft 07, Assay pre-authenticates every full signed ladder before verifying RRSIGs in file order, keys its cache by SID and public key, retains every authenticated exact tail, reuses exact tails, re-verifies altered tails, and accepts condensed signatures that resolve against any compatible retained ladder (including before their carrier in file order). Rung proofs use offsets relative to `rung_left`, accepting unaligned perfect-binary rungs; ladder rungs must be strictly ascending, non-overlapping and unique. Assay rejects nonzero Flags, wrong SID, reversed/overlapping/duplicate rungs, rung-size/leaf mismatches, inner signature lengths other than 2420, malformed trailing octets or a condensed signature with no matching ladder. Duplicate RRs are excluded from the canonical RRset. Full and condensed-signature steps are recorded in `docs/MTL-DRAFT-07.md`.
 
-`--profile crypto` requires every examined signature to verify. `--profile complete` (the default when no expected DS is supplied) adds full authoritative RRset coverage and valid NSEC/NSEC3 denial; without `--require-algorithms`, every usable DNSKEY algorithm must cover every authoritative RRset. `--profile authenticated` adds an expected DS digest bound to an exact DNSKEY that signed the DNSKEY RRset; a DS for key A with only key B signing DNSKEY fails this profile. Supplying an expected DS digest selects `authenticated` automatically. An explicit `--profile crypto` or `--profile complete` with an expected DS is rejected with exit status 2. A supplied DS that matches no usable zone key, or matches a key that did not sign DNSKEY, fails authentication and exits 1. `--require-dnskey-signers` uses an ALL policy: every listed `ALG:TAG[:RDATA_SHA256]` identity must sign the DNSKEY RRset. `--require-dnskey-signers-any` uses an ANY policy: at least one listed identity must sign the DNSKEY RRset. `--require-algorithms` requires every listed algorithm to cover every RRset. `expected-ds-digest` matches a SHA-256 digest for any usable zone key, an SM3 digest type 6 for an algorithm 17 key and a GOST R 34.11-2012 digest type 5 for an algorithm 23 key.
+`--ds-file` accepts one or more DS presentation files (full `owner [TTL] IN DS ...` lines or bare `tag algorithm digest-type digest` lines) and authenticates with the complete DS record: tag, algorithm, digest type, digest value and exact DNSKEY identity. Unsupported or non-matching DS records are reported and skipped when another DS record yields a valid authentication path; a file with no matching DS fails. The positional `expected-ds-digest` form remains supported for compatibility and matches any supported DS digest type against usable zone keys. Supplying either form selects `authenticated` and rejects explicit `crypto`/`complete` profiles with exit 2. `--ds-file` plus `--require-dnskey-signers` can enforce a strict all-signer policy.
+
+`--profile crypto` requires every examined signature to verify. `--profile complete` (the default when no expected DS is supplied) adds full authoritative RRset coverage and valid NSEC/NSEC3 denial; without `--require-algorithms`, every usable DNSKEY algorithm must cover every authoritative RRset. `--profile authenticated` adds an expected DS authentication path bound to an exact DNSKEY that signed the DNSKEY RRset; a DS for key A with only key B signing DNSKEY fails this profile. Supplying an expected DS digest or DS file selects `authenticated` automatically. An explicit `--profile crypto` or `--profile complete` with an expected DS is rejected with exit status 2. A supplied DS set that matches no usable zone key, or matches no key that signed DNSKEY, fails authentication and exits 1. `--require-dnskey-signers` uses an ALL policy: every listed `ALG:TAG[:RDATA_SHA256]` identity must sign the DNSKEY RRset. `--require-dnskey-signers-any` uses an ANY policy: at least one listed identity must sign the DNSKEY RRset. `--require-algorithms` requires every listed algorithm to cover every RRset. `expected-ds-digest` matches any supported DS digest type against usable zone keys. Assay also accepts RFC 3597 opaque `TYPE<code> \# <len> <hex>` records for unknown types and generic RDATA for any type; unknown types require generic RDATA.
 
 Status lines report `PROFILE`, `CRYPTO`, `COVERAGE`, `DS`, `AUTH`, `DENIAL`, `CHAIN NOT_CHECKED`, `ZONEMD NOT_CHECKED` and final `PASS` or `FAIL`. `--json` appends:
 
@@ -97,7 +100,7 @@ Exit status is 0 for pass, 1 for fail and 2 for usage errors such as an incompat
 
 ## Chain-ganger
 
-`Chain-ganger` walks DNS from `root-anchors.txt` or an optional root-anchor path to a local signed child zone. It discovers each delegation from the DS records present at the parent, so multi-label cuts are followed without assuming every DNS suffix is a zone. Parent and intermediate DNSKEY/DS signatures are verified for algorithms 7/8/10/13/14/15/16/17/18/19/23, including ML-DSA-44 and MTL. `--mtl-draft` selects algorithm 19 framing for both intermediate and child verification: `05` (default, leading `0x01` MTL-Type octet) or `07` (no type octet; condensed signature starts with Flags `0x0000`). It binds each matching DS record to exact child DNSKEY RDATA, requires the Zone Key flag on the matched key (SEP is not required), skips non-matching or unsupported DS records when another DS in the parent-signed RRset matches, passes `--mtl-draft`, `--require-algorithms`, `--require-dnskey-signers-any` for DS-matched keys and `--json` to Assay, and consumes the child JSON result. A per-traversal ladder cache and per-response ladder pre-scan make draft 07 condensed signatures order-independent. `--strict-chain` requires a DS-matched key to sign the child DNSKEY RRset (ANY across matched keys).
+`Chain-ganger` walks DNS from `root-anchors.txt` or an optional root-anchor path to a local signed child zone. It discovers each delegation from the DS records present at the parent, so multi-label cuts are followed without assuming every DNS suffix is a zone. Parent and intermediate DNSKEY/DS signatures are verified for algorithms 7/8/10/13/14/15/16/17/18/19/23, including ML-DSA-44 and MTL. `--mtl-draft` selects algorithm 19 framing for both intermediate and child verification: `05` (default, leading `0x01` MTL-Type octet) or `07` (no type octet; condensed signature starts with Flags `0x0000`). It uses the shared `dsdigest.py` helper to bind each matching DS record to exact child DNSKEY identity, requires the Zone Key flag on the matched key (SEP is not required), skips non-matching or unsupported DS records when another DS in the parent-signed RRset matches, passes `--mtl-draft`, `--require-algorithms`, `--require-dnskey-signers-any` for DS-matched keys and `--json` to Assay, and consumes the child JSON result. A per-traversal ladder cache and per-response ladder pre-scan make draft 07 condensed signatures order-independent. `--strict-chain` requires a DS-matched key to sign the child DNSKEY RRset (ANY across matched keys).
 
 ```sh
 python3 Chain-ganger child.signed --json
@@ -121,7 +124,7 @@ Output reports each record as `VALID` or `INVALID` with reasons, then record and
 
 ## Zone-Codecs
 
-`Zone-Codecs` is the canonical wire codec shared by Mint, Assay, ZonedUp, Chain-ganger, tools and tests. Run `python3 Zone-Codecs` for the type count. Load it from Python when the file name contains a hyphen:
+`Zone-Codecs` is the canonical wire codec shared by Mint, Assay, ZonedUp, Chain-ganger, tools and tests. It supports 45 native types plus RFC 3597 opaque `TYPE<code>` records with generic `\# <len> <hex>` RDATA, including zero-length RDATA; `type_name_from_token`, `type_code_from_name`, `is_type_name`, `parse_generic_rdata` and `generic_rdata_text` are exported. Run `python3 Zone-Codecs` for the native type count. Load it from Python when the file name contains a hyphen:
 
 ```python
 import importlib.machinery
@@ -150,6 +153,7 @@ python3 Operator-Report zone.example --zone-file zone.signed \
   [--smimea-email user@zone.example] [--smimea-owner HASH._smimecert.zone.example] \
   [--sshfp-owner host.zone.example] \
   [--query www] [--dig dig] [--work-dir ./work/report] \
+  [--expect-resolver cloudflare=NOERROR,ad ...] \
   [--out-json report.json] [--out-md report.md] \
   [--at-time YYYYMMDDHHMMSS] [--require-algorithms 13,19] [--mtl-draft 05|07]
 ```
@@ -168,6 +172,8 @@ Report sections:
 - Record inventory: every non-RRSIG record in the zone file and/or `--inventory` JSON is queried at every delegated nameserver. Each record reports `served_by`, `missing_from`, `unanswered_by`, `served_count` and `nameserver_count`. Missing records and nameservers that do not answer are issues. `--inventory` accepts the ClouDNS/Porkbun-style records list or an object with a `records` list (`name`, `type`, `content`).
 - TLSA, SMIMEA and SSHFP records from the zone file and/or explicit `--tlsa-owner`, `--smimea-owner`, `--smimea-email` and `--sshfp-owner` requests, queried at every delegated nameserver. `--smimea-email` applies RFC 8162: SHA-256 of the lowercased local-part truncated to 28 octets in hex, then `_smimecert.<domain>`. An explicit owner with no record is an issue; partial service and RDATA differences are reported with counts. DNSSEC validation for explicit live owners comes from the resolver query; target certificate or SSH host-key matching is marked `not_checked` in v0.3.
 - Per-resolver status, AD, RRSIG algorithms, EDE and policy class differences for one query name.
+- Explicit resolver expectations: `--expect-resolver NAME=STATUS[,ad|no-ad]` (NAME may be `all`; repeatable). Supported statuses include `NOERROR`, `SERVFAIL`, `NXDOMAIN`, `REFUSED`, `NO-RESPONSE` or `ANY`; `ad` requires the AD flag, `no-ad` requires its absence, and omitting both ignores AD. A mismatch is an issue and exits 1 while the observation remains recorded. Matching is NOT required for success; agreed failure is reported as consistent observation and fails an expectation of success. Without expectations, consistency is informational.
+- Parent DS matching and DNSKEY comparison use exact DNSKEY identity (SHA-256 of DNSKEY RDATA) rather than key tag alone, so same-tag keys are reported separately. The report prints DS digest matches and `matched_key_ids` in JSON.
 
 Limits in v0.3: root-to-child chain verification is left to Chain-ganger and is listed under `Not checked`; ZONEMD needs a complete signed zone file; target matching for TLSA/SMIMEA/SSHFP is not performed; RRSIG records are excluded from inventory comparison because Assay verifies signatures. Exit status is 0 when the summary has no issues and 1 otherwise.
 
@@ -183,9 +189,11 @@ Limits in v0.3: root-to-child chain verification is left to Chain-ganger and is 
 | `tools/to-nsd-generic.py` | Convert non-structural RRsets to RFC 3597 generic presentation for NSD 4.10.1, preserving signed wire RDATA. |
 | `tools/compact-auth-server.py` | Authoritative RFC 9824 NSEC compact-denial responder with on-demand ZSK signing; explicit NXNAME queries return FORMERR. |
 | `tools/resolver-matrix.py` | Query the public zone list through configured resolvers (public defaults, `--resolvers-file` for lab endpoints) and write JSON and Markdown. |
+| `tools/measure-mtl.py` | Measure algorithm 18/19 signing, verification, ZONEMD, signature payload sizes, unique ladders and peak RSS; write JSON and Markdown. |
 | `tools/dhcid.py` | Compute RFC 4701 DHCID RDATA from a DHCP client-id/DUID, read a dnsmasq IPv4/IPv6 lease file, and print base64 or JSON. |
 | `tools/monitor-draft07-zone.py` | Check `draft07.postquantum.love` primary/NS-Global serial parity, algorithm-19 RRSIG lifetime, parent DS and optional draft 07 resolver AD. |
 | `tools/rollover-lab/`, `tools/rollover/` | Rollover fixture generator/validator and lab/live controllers. |
 | `tools/ldns-ladder-cache-test.py` | Reproduce the mtl-mode-ldns ladder-cache ordering behaviour. |
 | `tools/test_ec_keys.py`, `tools/test_rsa_keys.py`, `tools/test_sm2_keys.py`, `tools/test_gost_keys.py` | Public test-only key material for vectors and fixtures. |
-| `mldsa44.py` | Shared ML-DSA-44 and MTL draft 05/07 verification, per-key exact-tail ladder cache and key-bound condensed expansion (`mtl_verify`, `mtl_preverify`, `mtl_expand`). |
+| `mldsa44.py` | Shared ML-DSA-44 and MTL draft 05/07 verification, per-key exact-tail ladder cache, concurrent-safe OpenSSL workspaces and key-bound condensed expansion (`mtl_verify`, `mtl_preverify`, `mtl_expand`). |
+| `dsdigest.py` | Shared DS digest types 1/2/4/5/6, DS file parser and exact DNSKEY matching helper used by Assay, Chain-ganger and Operator-Report. |

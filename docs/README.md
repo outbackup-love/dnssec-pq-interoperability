@@ -9,6 +9,7 @@ Start with [`../README.md`](../README.md) for the tools and quick start.
 | [`ALGORITHMS.md`](ALGORITHMS.md) | Supported algorithms, key formats, vectors and fixtures. |
 | [`RELEASING.md`](RELEASING.md) | Version, tag and GitHub Release convention and checklist. |
 | [`MTL-DRAFT-07.md`](MTL-DRAFT-07.md) | Draft 07 migration plan, release steps and zone/server rules. |
+| [`MTL-MEASUREMENTS.md`](MTL-MEASUREMENTS.md) | Algorithm 18/19 local signing, verification, size, memory and theoretical payload measurements. |
 | [`RECORD-COVERAGE.md`](RECORD-COVERAGE.md) | Record types, wire formats and validation scope. |
 | [`NEW-STANDARDS.md`](NEW-STANDARDS.md) | RFC 9824 compact denial, CSYNC/DSYNC, DELEG/DELEGPARAM and RFC 9980. |
 | [`TESTING.md`](TESTING.md) | Test suites, commands, count summary and evidence layout. |

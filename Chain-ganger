@@ -42,6 +42,9 @@ _sm2_spec.loader.exec_module(_sm2)
 _pq_spec = importlib.util.spec_from_loader('mldsa44', importlib.machinery.SourceFileLoader('mldsa44', os.path.join(HERE, 'mldsa44.py')))
 _pq = importlib.util.module_from_spec(_pq_spec)
 _pq_spec.loader.exec_module(_pq)
+_ds_spec = importlib.util.spec_from_loader('dsdigest', importlib.machinery.SourceFileLoader('dsdigest', os.path.join(HERE, 'dsdigest.py')))
+_ds = importlib.util.module_from_spec(_ds_spec)
+_ds_spec.loader.exec_module(_ds)
 
 ap = argparse.ArgumentParser(description='Independent DNSSEC chain verifier')
 ap.add_argument('zone', nargs='?', default=os.path.join(
@@ -478,42 +481,23 @@ def matching_ds(child_apex, child_keys, ds_rrset):
     for ds in ds_rrset:
         kt, alg, dt = int(ds["rdata"][0]), int(ds["rdata"][1]), int(ds["rdata"][2])
         digest = ds["rdata"][3].upper()
-        hit = None
-        unsupported = False
-        for k in child_keys:
-            if not key_is_usable(k):
-                continue
-            if not (k["flags"] & 0x0100):
-                continue
-            if k["tag"] != kt or k["alg"] != alg:
-                continue
-            if dt == 2:
-                exp = hashlib.sha256(wire_name(child_apex) + k["rdata"]).hexdigest().upper()
-            elif dt == 1:
-                exp = hashlib.sha1(wire_name(child_apex) + k["rdata"]).hexdigest().upper()
-            elif dt == 4:
-                exp = hashlib.sha384(wire_name(child_apex) + k["rdata"]).hexdigest().upper()
-            elif dt == 5:
-                exp = _gost.streebog(wire_name(child_apex) + k["rdata"], 32).hex().upper()
-            elif dt == 6:
-                exp = _sm2.sm3(wire_name(child_apex) + k["rdata"]).hex().upper()
-            else:
-                exp = None
-                unsupported = True
-            if exp is not None and exp == digest:
-                hit = k
-                break
-        if hit is None:
-            if unsupported:
-                print(f"  DS {kt} {alg} {dt}: unsupported digest type, skipped")
-            else:
-                print(f"  DS {kt} {alg} {dt}: does not match any child zone key, skipped")
+        result = _ds.match_ds(
+            child_apex,
+            {'key_tag': kt, 'algorithm': alg, 'digest_type': dt, 'digest': digest},
+            child_keys,
+            usable=lambda k: key_is_usable(k) and bool(k["flags"] & 0x0100))
+        if not result["supported"]:
+            print(f"  DS {kt} {alg} {dt}: unsupported digest type, skipped")
             continue
-        if hit["keyid"] not in seen:
-            seen.add(hit["keyid"])
-            matched.append(hit)
-        print(f"  DS {kt} {alg} {dt}: matches child DNSKEY tag {hit['tag']} "
-              f"keyid={hit['keyid'][:16]}")
+        if not result["matches"]:
+            print(f"  DS {kt} {alg} {dt}: does not match any child zone key, skipped")
+            continue
+        for hit in result["matches"]:
+            if hit["keyid"] not in seen:
+                seen.add(hit["keyid"])
+                matched.append(hit)
+            print(f"  DS {kt} {alg} {dt}: matches child DNSKEY tag {hit['tag']} "
+                  f"keyid={hit['keyid'][:16]}")
     if not matched:
         print("  DS RRset matched no child zone key")
         return None

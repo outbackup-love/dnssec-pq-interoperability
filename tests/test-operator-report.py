@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Offline checks for Operator-Report v0.1 using the committed algorithm-19 vector.
+"""Offline checks for Operator-Report using the committed algorithm-19 vector.
 
 A fake `dig` serves DS, NS, SOA, DNSKEY, A and RRSIG answers from the fixture
-through PATH. The report runs Assay and ZonedUp against the signed zone file.
+through PATH. The report runs Assay and ZonedUp against the signed zone file,
+checks exact DS/DNSKEY identity, resolver expectations and service-auth checks.
 """
 import argparse
+import base64
 import hashlib
 import json
 import os
+import struct
 import subprocess
 import sys
 import tempfile
@@ -104,6 +107,31 @@ def build_map(signed_path, ds_path):
                             'flags': ['qr', 'rd', 'ra', 'ad'],
                             'answers': [ds_line]}
     return m
+
+
+def dnskey_tag(rdata):
+    ac = 0
+    for i, b in enumerate(rdata):
+        ac += b << 8 if (i % 2) == 0 else b
+    return (ac + (ac >> 16)) & 0xFFFF
+
+
+def decoy_same_tag_dnskey(line):
+    parts = line.split()
+    owner = parts[0]
+    flags, proto, alg = int(parts[4]), int(parts[5]), int(parts[6])
+    real = base64.b64decode(''.join(parts[7:]))
+    prefix = struct.pack('>HBB', flags, proto, alg)
+    target = dnskey_tag(prefix + real)
+    raw = bytearray((i * 37 + 11) & 0xFF for i in range(1312))
+    for x in range(65536):
+        raw[-2:] = struct.pack('>H', x)
+        if dnskey_tag(prefix + bytes(raw)) == target:
+            break
+    else:
+        raise AssertionError('could not construct same-tag decoy DNSKEY')
+    return (f'{owner}\t300\tIN\tDNSKEY {flags} {proto} {alg} '
+            f'{base64.b64encode(bytes(raw)).decode("ascii")}')
 
 
 def run_report(bin_dir, map_path, work_dir, *extra):
@@ -295,6 +323,101 @@ def main():
         if not any('requested SMIMEA owner' in x and 'not served by any nameserver' in x
                    for x in d7['summary']['issues']):
             fail('missing SMIMEA issue absent: %s' % d7['summary']['issues'])
+        checks += 2
+
+        # Exact key identity: a same-tag decoy DNSKEY must not inherit the
+        # real key's DS match.
+        dnskey_lines = good_map['vector.test.|DNSKEY']['answers']
+        real_ksk_line = next(line for line in dnskey_lines
+                             if line.split()[4] == '257')
+        kp = real_ksk_line.split()
+        real_key = base64.b64decode(''.join(kp[7:]))
+        real_rdata = struct.pack('>HBB', int(kp[4]), int(kp[5]), int(kp[6])) + real_key
+        real_tag = dnskey_tag(real_rdata)
+        real_key_id = hashlib.sha256(real_rdata).hexdigest()
+        decoy_line = decoy_same_tag_dnskey(real_ksk_line)
+        if dnskey_tag(struct.pack('>HBB', int(kp[4]), int(kp[5]), int(kp[6])) +
+                      base64.b64decode(''.join(decoy_line.split()[7:]))) != real_tag:
+            fail('decoy DNSKEY tag construction failed')
+        same_tag_map = json.loads(json.dumps(good_map))
+        same_tag_map['vector.test.|DNSKEY']['answers'] = [decoy_line] + dnskey_lines
+        same_tag_path = os.path.join(td, 'same-tag.json')
+        open(same_tag_path, 'w').write(json.dumps(same_tag_map))
+        work8 = os.path.join(td, 'same-tag')
+        os.makedirs(work8)
+        p8, j8, _ = run_report(bin_dir, same_tag_path, work8)
+        if p8.returncode != 0:
+            fail('same-tag report failed:\n%s\n%s' % (p8.stdout, p8.stderr))
+        d8 = json.load(open(j8))
+        same_tag_keys = d8['dnskeys']['records']
+        real_dnskey_count = sum(1 for line in dnskey_lines
+                                if len(line.split()) >= 4
+                                and line.split()[3].upper() == 'DNSKEY')
+        if len(same_tag_keys) != real_dnskey_count + 1:
+            fail('same-tag key count wrong: %s' % same_tag_keys)
+        matched_keys = [k for k in same_tag_keys if k.get('matched_by_ds')]
+        if len(matched_keys) != 1 or matched_keys[0].get('key_id') != real_key_id:
+            fail('same-tag decoy marked matched: %s' % matched_keys)
+        if not any(d.get('matched_key_ids') == [real_key_id]
+                   for d in d8['parent']['ds_records']):
+            fail('DS matched_key_ids wrong: %s' % d8['parent']['ds_records'])
+        checks += 3
+
+        # Explicit resolver expectations: agreement is not success, and an
+        # expected failure is reported as a pass.
+        work9 = os.path.join(td, 'expect-good')
+        os.makedirs(work9)
+        p9, j9, _ = run_report(bin_dir, map_path, work9,
+                               '--expect-resolver', 'all=NOERROR,ad')
+        if p9.returncode != 0:
+            fail('resolver expectation pass should exit 0:\n%s\n%s' % (p9.stdout, p9.stderr))
+        d9 = json.load(open(j9))
+        if (d9['resolvers']['expectation_summary']['checked'] != 3
+                or d9['resolvers']['expectation_summary']['passed'] != 3
+                or d9['resolvers']['expectation_summary']['failed'] != 0
+                or not all(r['assessment'] == 'pass'
+                           for r in d9['resolvers']['results'].values())):
+            fail('resolver expectation pass summary bad: %s' % d9['resolvers'])
+        checks += 2
+        work10 = os.path.join(td, 'expect-no-ad-fail')
+        os.makedirs(work10)
+        p10, j10, _ = run_report(bin_dir, map_path, work10,
+                                 '--expect-resolver', 'all=NOERROR,no-ad')
+        if p10.returncode != 1:
+            fail('resolver expectation mismatch should exit 1, got %s' % p10.returncode)
+        d10 = json.load(open(j10))
+        if (d10['resolvers']['expectation_summary']['failed'] != 3
+                or not any('expectation failed' in x for x in d10['summary']['issues'])):
+            fail('resolver expectation failure missing: %s' % d10['summary'])
+        checks += 2
+        fail_map = json.loads(json.dumps(good_map))
+        for key in ('www.vector.test.|A', 'vector.test.|A'):
+            fail_map[key] = {'status': 'SERVFAIL', 'flags': ['qr', 'rd'],
+                             'answers': []}
+        fail_path = os.path.join(td, 'all-servfail.json')
+        open(fail_path, 'w').write(json.dumps(fail_map))
+        work11 = os.path.join(td, 'expect-fail-expected')
+        os.makedirs(work11)
+        p11, j11, _ = run_report(bin_dir, fail_path, work11,
+                                 '--expect-resolver', 'all=SERVFAIL')
+        if p11.returncode != 0:
+            fail('expected SERVFAIL should pass:\n%s\n%s' % (p11.stdout, p11.stderr))
+        d11 = json.load(open(j11))
+        if (not d11['resolvers']['consistent']
+                or d11['resolvers']['expectation_summary']['passed'] != 3):
+            fail('expected SERVFAIL assessment bad: %s' % d11['resolvers'])
+        checks += 2
+        work12 = os.path.join(td, 'same-failure-not-success')
+        os.makedirs(work12)
+        p12, j12, _ = run_report(bin_dir, fail_path, work12,
+                                 '--expect-resolver', 'all=NOERROR,ad')
+        if p12.returncode != 1:
+            fail('consistent failure with NOERROR expectation should exit 1')
+        d12 = json.load(open(j12))
+        if (not d12['resolvers']['consistent']
+                or d12['resolvers']['expectation_summary']['failed'] != 3
+                or not any('expectation failed' in x for x in d12['summary']['issues'])):
+            fail('consistent failure confusion: %s' % d12['summary'])
         checks += 2
 
     print(f'PASS {checks} checks')

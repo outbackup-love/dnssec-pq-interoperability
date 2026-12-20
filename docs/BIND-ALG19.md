@@ -107,11 +107,14 @@ and ISC permission to fork/MR; that access step remains with the owner.
 - A crafted deduplicated response with the condensed RRSIG before the ladder
   carrier validates with AD on the fixed BIND build; the pre-fix build
   returned SERVFAIL.
+- Local algorithm 18/19 toolkit measurements (signing, verification, signature
+  payload, ZONEMD, peak RSS) are recorded in `docs/MTL-MEASUREMENTS.md`; they
+  do not benchmark BIND.
 
 ## Live public trial zone
 
-`9teen-bind.outbackup.love` is the first public algorithm-19 draft 07 trial
-zone. Current serial `2026122004` is Mint-signed with algorithms 13 and 19
+`9teen-bind.outbackup.love` is the public trial zone for the native BIND
+algorithm-19 implementation. Current serial `2026122004` is Mint-signed with algorithms 13 and 19
 draft 07, multi-leaf node sets, separate ZONEMD node sets, dual SHA-384 and
 SHA-512 ZONEMD, SIP NAPTR/SRV discovery and the `seal` proof TXT. Apex and
 `www` redirect with HTTP 308 to the public research page.

@@ -24,6 +24,8 @@ python3 Mint ./work/example.zone \
 ds=$(awk '$5==19 {print $7}' ./work/example.ds)
 python3 Assay ./work/example.signed "$ds" \
   --require-algorithms 19 --json
+python3 Assay ./work/example.signed --ds-file ./work/example.ds \
+  --require-algorithms 19 --json
 python3 ZonedUp --require-all ./work/example.signed
 ```
 
@@ -253,7 +255,14 @@ python3 Operator-Report example.love \
   --out-json ./work/report/report.json --out-md ./work/report/report.md
 ```
 
-Each inventory record shows `served_count/nameserver_count`; a record missing from any nameserver or an explicit owner with no record exits 1.
+Each inventory record shows `served_count/nameserver_count`; a record missing from any nameserver or an explicit owner with no record exits 1. Add explicit resolver expectations with `--expect-resolver NAME=STATUS[,ad|no-ad]`; use `all` to apply a policy to every resolver. Consistency alone is informational; an unexpected result or an agreed failure against a success expectation exits 1.
+
+Measure algorithm 18/19 signing, verification and sizes:
+
+```sh
+python3 tools/measure-mtl.py --work-dir ./work/measure --counts 1,16,64,256 \
+  --out-json ./work/measure.json --out-md ./work/measure.md
+```
 
 Check SMIMEA for an email address and use an IPv6 resolver:
 

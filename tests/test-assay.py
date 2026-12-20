@@ -122,6 +122,8 @@ def main():
             'nxname.zone': 'vector.test. 300 IN NXNAME 1\n',
             'loc-bad.zone': 'vector.test. 300 IN LOC 91 N 0 E 0m\n',
             'deleg-bad.zone': 'vector.test. 300 IN DELEG mandatory=server-ipv4 server-ipv6=2001:db8::1\n',
+            'opaque-no-generic.zone': 'vector.test. 300 IN TYPE65280 00\n',
+            'opaque-bad-len.zone': 'vector.test. 300 IN TYPE65280 \\# 2 00\n',
         }
         for name, add in malformed.items():
             path = os.path.join(td, name)
@@ -1092,6 +1094,65 @@ www IN A 192.0.2.80
                          f'8:{tag_a}', '--at-time', '20261220000000')
         expect_fail(res, ['COVERAGE FAIL', 'MISSING any required DNSKEY signer'],
                     'ANY DNSKEY signer check failure')
+        checks += 1
+
+        # Complete DS-file authentication and all supported DS digest types.
+        z19_ds = os.path.join(VECTORS, 'vector.test.alg19.ds')
+        res = run_verify(z19, os.path.join(td, 'v-dsfile'), '--ds-file', z19_ds,
+                         '--at-time', '20261220000000', '--require-algorithms', '19')
+        if res.returncode != 0 or 'AUTH PASS' not in res.stdout:
+            raise AssertionError(f'DS file authentication failed\n{res.stdout}')
+        checks += 1
+        ksk_line = next(line for line in open(z19)
+                        if len(line.split('\t')) >= 5 and line.split('\t')[3] == 'DNSKEY'
+                        and line.split('\t')[4].startswith('257 3 19 '))
+        kf = ksk_line.rstrip('\n').split('\t')[4].split()
+        ksk_key = base64.b64decode(''.join(kf[3:]))
+        ksk_rdata = struct.pack('>HBB', int(kf[0]), int(kf[1]), int(kf[2])) + ksk_key
+        ds_fields = next(line.split() for line in open(z19_ds)
+                         if len(line.split()) >= 7 and line.split()[4] == '19')
+        ds_tag = ds_fields[3]
+        owner_wire = b'\x06vector\x04test\x00'
+        for dtype, fn in ((1, hashlib.sha1), (4, hashlib.sha384)):
+            digest = fn(owner_wire + ksk_rdata).hexdigest().upper()
+            path = os.path.join(td, f'z19-ds-{dtype}.ds')
+            open(path, 'w').write(f'vector.test.\tIN\tDS\t{ds_tag} 19 {dtype} {digest}\n')
+            res = run_verify(z19, os.path.join(td, f'v-dsfile-{dtype}'), '--ds-file', path,
+                             '--at-time', '20261220000000', '--require-algorithms', '19')
+            if res.returncode != 0 or 'AUTH PASS' not in res.stdout:
+                raise AssertionError(f'DS file type {dtype} failed\n{res.stdout}')
+            checks += 1
+        unsupported = os.path.join(td, 'z19-ds-unsupported.ds')
+        open(unsupported, 'w').write(
+            f'vector.test.\tIN\tDS\t{ds_tag} 19 3 {"AB" * 20}\n')
+        res = run_verify(z19, os.path.join(td, 'v-dsfile-unsupported'),
+                         '--ds-file', unsupported, '--at-time', '20261220000000',
+                         '--require-algorithms', '19')
+        expect_fail(res, ['DS FAIL', 'AUTH FAIL',
+                          'expected DS file did not match any served zone key'],
+                    'unsupported DS digest type')
+        checks += 1
+        wrong_tag = os.path.join(td, 'z19-ds-wrong-tag.ds')
+        valid_ds_line = open(z19_ds).read().strip()
+        parts = valid_ds_line.split()
+        parts[3] = str((int(parts[3]) + 1) & 0xffff)
+        open(wrong_tag, 'w').write(' '.join(parts) + '\n')
+        res = run_verify(z19, os.path.join(td, 'v-dsfile-wrong-tag'),
+                         '--ds-file', wrong_tag, '--at-time', '20261220000000',
+                         '--require-algorithms', '19')
+        expect_fail(res, ['DS FAIL', 'AUTH FAIL'], 'DS file wrong key tag')
+        checks += 1
+        multi = os.path.join(td, 'z19-ds-multi.ds')
+        open(multi, 'w').write(valid_ds_line + '\n' + ' '.join(parts) + '\n')
+        res = run_verify(z19, os.path.join(td, 'v-dsfile-multi'), '--ds-file', multi,
+                         '--at-time', '20261220000000', '--require-algorithms', '19')
+        if res.returncode != 0 or 'AUTH PASS' not in res.stdout:
+            raise AssertionError(f'DS file valid plus non-matching DS failed\n{res.stdout}')
+        checks += 1
+        res = run_verify(z19, os.path.join(td, 'v-dsfile-profile'), '--ds-file', z19_ds,
+                         '--profile', 'complete', '--at-time', '20261220000000')
+        if res.returncode != 2 or 'incompatible' not in res.stderr:
+            raise AssertionError(f'--ds-file with complete profile not rejected\n{res.stderr}')
         checks += 1
 
         # profile separation: omitted RRSIG fails coverage/complete, not crypto.

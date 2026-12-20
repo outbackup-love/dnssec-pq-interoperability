@@ -16,6 +16,7 @@ import hashlib
 import os
 import struct
 import subprocess
+import tempfile
 
 MLDSA44_PUBLIC_KEY_SIZE = 1312
 MLDSA44_SIGNATURE_SIZE = 2420
@@ -117,18 +118,19 @@ def mldsa_verify(msg, pub, sig, workdir):
     bitstr = b'\x03' + der_len(len(pub) + 1) + b'\x00' + pub
     spki = b'\x30' + der_len(len(algid) + len(bitstr)) + algid + bitstr
     os.makedirs(workdir, exist_ok=True)
-    pub_der = os.path.join(workdir, 'pq-pub.der')
-    msg_bin = os.path.join(workdir, 'pq-msg.bin')
-    sig_bin = os.path.join(workdir, 'pq-sig.bin')
-    pub_pem = os.path.join(workdir, 'pq-pub.pem')
-    open(pub_der, 'wb').write(spki)
-    open(msg_bin, 'wb').write(msg)
-    open(sig_bin, 'wb').write(sig)
-    subprocess.run(['openssl', 'pkey', '-pubin', '-inform', 'DER', '-in', pub_der,
-                    '-out', pub_pem], check=True, capture_output=True)
-    p = subprocess.run(['openssl', 'pkeyutl', '-verify', '-pubin', '-inkey', pub_pem,
-                        '-rawin', '-in', msg_bin, '-sigfile', sig_bin],
-                       capture_output=True, text=True)
+    with tempfile.TemporaryDirectory(prefix='mldsa44-', dir=workdir) as td:
+        pub_der = os.path.join(td, 'pq-pub.der')
+        msg_bin = os.path.join(td, 'pq-msg.bin')
+        sig_bin = os.path.join(td, 'pq-sig.bin')
+        pub_pem = os.path.join(td, 'pq-pub.pem')
+        open(pub_der, 'wb').write(spki)
+        open(msg_bin, 'wb').write(msg)
+        open(sig_bin, 'wb').write(sig)
+        subprocess.run(['openssl', 'pkey', '-pubin', '-inform', 'DER', '-in', pub_der,
+                        '-out', pub_pem], check=True, capture_output=True)
+        p = subprocess.run(['openssl', 'pkeyutl', '-verify', '-pubin', '-inkey', pub_pem,
+                            '-rawin', '-in', msg_bin, '-sigfile', sig_bin],
+                           capture_output=True, text=True)
     return p.returncode == 0, p.stdout.strip() + p.stderr.strip()
 
 
@@ -310,12 +312,11 @@ def mtl_verify(msg, sig, pubkey, workdir, draft='05', ladder_cache=None):
     bucket = _cache_bucket(ladder_cache, sid, pubkey)
     if not bucket:
         return False, False, 'condensed signature has no signed ladder'
-    for ladder in bucket.values():
-        if rung not in ladder['rungs']:
-            continue
-        root = _proof_root(parsed, msg, rung_left, rung_right)
-        if root is not None and root == ladder['rungs'][rung]:
-            return True, True, 'signed ladder reused for SID ' + sid.hex()
+    root = _proof_root(parsed, msg, rung_left, rung_right)
+    if root is not None:
+        for ladder in bucket.values():
+            if rung in ladder['rungs'] and root == ladder['rungs'][rung]:
+                return True, True, 'signed ladder reused for SID ' + sid.hex()
     return False, False, 'no signed ladder matches condensed signature'
 
 
@@ -339,11 +340,10 @@ def mtl_expand(sig, msg, pubkey, workdir, draft='07', ladder_cache=None):
     if not bucket:
         return None, 'condensed signature has no signed ladder'
     rung = (parsed['rung_left'], parsed['rung_right'])
-    for ladder in bucket.values():
-        if rung not in ladder['rungs']:
-            continue
-        root = _proof_root(parsed, msg, rung[0], rung[1])
-        if root is not None and root == ladder['rungs'][rung]:
-            return parsed['condensed'] + ladder['tail'], (
-                'signed ladder reused for SID ' + parsed['sid'].hex())
+    root = _proof_root(parsed, msg, rung[0], rung[1])
+    if root is not None:
+        for ladder in bucket.values():
+            if rung in ladder['rungs'] and root == ladder['rungs'][rung]:
+                return parsed['condensed'] + ladder['tail'], (
+                    'signed ladder reused for SID ' + parsed['sid'].hex())
     return None, 'no signed ladder matches condensed signature'

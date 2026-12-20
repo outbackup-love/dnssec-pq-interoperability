@@ -77,6 +77,9 @@ def expected_wires():
                       dn('amtrelays.example.com.')),
         'EUI48': bytes.fromhex('00005e00532a'),
         'EUI64': bytes.fromhex('00005eef1000002a'),
+        'OPAQUE0': b'',
+        'OPAQUE1': bytes.fromhex('deadbeef'),
+        'OPAQUEKNOWN': bytes.fromhex('03616263'),
     }, dhcid, hip_key
 
 
@@ -110,6 +113,9 @@ relay2 IN AMTRELAY 10 0 2 2001:db8::15
 relay3 IN AMTRELAY 128 1 3 amtrelays.example.com.
 eui48 IN EUI48 00-00-5e-00-53-2a
 eui64 IN EUI64 00-00-5e-ef-10-00-00-2a
+opaque0 IN TYPE65280 \\# 0
+opaque1 IN TYPE65281 \\# 4 DE AD BE EF
+opaqueknown IN TYPE16 \\# 4 03616263
 '''
 
 
@@ -131,7 +137,8 @@ def main():
         signed = os.path.join(td, 'new.test.signed')
         ds = os.path.join(td, 'new.test.ds')
         p = run([sys.executable, SIGNER, zone_path, '--algorithm', '15',
-                 '--ksk', ksk, '--zsk', zsk, '--inception', '20261215000000',
+                 '--ksk', ksk, '--zsk', zsk, '--zonemd', 'sha384',
+                 '--inception', '20261215000000',
                  '--expiration', '20270114000000', '--out', signed, '--ds-out', ds,
                  '--work-dir', os.path.join(td, 'sign'), '--quiet'])
         if p.returncode != 0:
@@ -143,6 +150,10 @@ def main():
                  '--require-algorithms', '15', '--json'], env=env)
         if p.returncode != 0:
             raise AssertionError(f'Assay failed on new-record zone\n{p.stdout}\n{p.stderr}')
+        checks += 1
+        p = run([sys.executable, os.path.join(REPO, 'ZonedUp'), '--require-all', signed])
+        if p.returncode != 0 or 'valid=1' not in p.stdout:
+            raise AssertionError(f'ZonedUp failed with opaque records\n{p.stdout}\n{p.stderr}')
         checks += 1
 
         # Compare selected signed-zone lines against exact wire bytes.
@@ -167,6 +178,9 @@ def main():
             ('relay3.new.test.', 'AMTRELAY'): exp['AMTRELAY3'],
             ('eui48.new.test.', 'EUI48'): exp['EUI48'],
             ('eui64.new.test.', 'EUI64'): exp['EUI64'],
+            ('opaque0.new.test.', 'TYPE65280'): exp['OPAQUE0'],
+            ('opaque1.new.test.', 'TYPE65281'): exp['OPAQUE1'],
+            ('opaqueknown.new.test.', 'TXT'): exp['OPAQUEKNOWN'],
         }
         seen = set()
         for line in open(signed):
@@ -205,6 +219,10 @@ def main():
             'bad IN EUI64 00:00:5e:ef:10:00:00:2a',
             'bad IN HIP 3 2001 rvs.example.',
             'bad IN NXNAME 1',
+            'bad IN TYPE65280 \\# 2 00',
+            'bad IN TYPE65280 \\# 1 0',
+            'bad IN TYPE65280 00',
+            'bad IN TYPE0 \\# 0',
         ]
         for idx, rec in enumerate(bad_records):
             bad_zone = os.path.join(td, f'bad{idx}.zone')

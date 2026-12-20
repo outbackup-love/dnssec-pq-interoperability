@@ -64,7 +64,7 @@ Evidence: `evidence/postquantum-love-20261216/`, `evidence/quantum-pentagon-2026
 
 ## BIND algorithm-19 public trial
 
-`9teen-bind.outbackup.love` is the first public algorithm-19 draft 07 trial zone. It is signed with algorithms 13 and 19 by Mint `--mtl-draft 07`, with multi-leaf node sets and separate ZONEMD node sets, and served by patched BIND 9.21.30-dev as primary with a public secondary. Earlier serials used patched BIND `dnssec-signzone -W single` signatures; the current zone is Mint-signed. Serial `2026122004`:
+`9teen-bind.outbackup.love` is the public trial zone for the native BIND algorithm-19 implementation. It is signed with algorithms 13 and 19 by Mint `--mtl-draft 07`, with multi-leaf node sets and separate ZONEMD node sets, and served by patched BIND 9.21.30-dev as primary with a public secondary. Earlier serials used patched BIND `dnssec-signzone -W single` signatures; the current zone is Mint-signed. Serial `2026122004`:
 
 - 35 algorithm-13 and 35 algorithm-19 RRSIGs; DNSKEY tags `35700`/`55357` (alg 13 KSK/ZSK) and `53237`/`62978` (alg 19 KSK/ZSK).
 - Parent publishes DS13 `35700 13 2 CE65C6F7…1F7D5E` only; the parent API refused DS19 (`Invalid field: Algorithm`), so the public chain validates through algorithm 13 while algorithm 19 signatures travel in-zone.

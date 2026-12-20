@@ -58,7 +58,7 @@ def abs_name(name, origin):
 
 
 def type_bitmap(type_names):
-    codes = sorted(TYPE_CODES[x.upper()] for x in type_names)
+    codes = sorted(_rdata.type_code_from_name(x) for x in type_names)
     windows = {}
     for c in codes:
         windows.setdefault(c >> 8, set()).add(c & 0xff)
@@ -225,12 +225,14 @@ def parse_zone(path):
             rtype = _rdata.type_name_from_token(tokens.pop(0))
         except Exception as exc:
             raise ValueError(f'unsupported RR type: {line} ({exc})')
-        if rtype not in TYPE_CODES:
+        if rtype in _rdata.META_TYPES:
             raise ValueError(f'unsupported RR type {rtype}: {line}')
         wire = None
         if tokens and tokens[0] in ('\\#', '#'):
             wire = _rdata.parse_generic_rdata(tokens)
             tokens = []
+        if rtype not in TYPE_CODES and wire is None:
+            raise ValueError(f'opaque RR type {rtype} requires RFC 3597 generic RDATA: {line}')
         if rtype == 'RRSIG' and len(tokens) >= 9:
             tokens[0] = _rdata.type_name_from_token(tokens[0])
             tokens[7] = abs_name(tokens[7], origin)
@@ -259,7 +261,7 @@ def is_in_zone(owner, apex):
 def canonical_wire(rr, apex_origin):
     rd = rdata_wire(rr, rr.get('origin', apex_origin))
     owner = wire_name(rr['owner'])
-    t = TYPE_CODES[rr['type']]
+    t = _rdata.type_code_from_name(rr['type'])
     return (owner + struct.pack('>HHIH', t, 1, rr['ttl'], len(rd)) + rd,
             (canonical_owner_key(rr['owner']), t, rd))
 

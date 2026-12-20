@@ -2,7 +2,7 @@
 
 `Zone-Codecs` is the canonical wire codec shared by Mint, Assay, ZonedUp, Chain-ganger, tools and tests. Mint parses input records and emits canonical wire RDATA. Assay validates presentation, wire structure and signature coverage. ZonedUp hashes the same canonical records.
 
-The toolkit covers **45 record types**: 38 accepted as zone input, six DNSSEC records generated and verified by the tools, and `NXNAME`, a bitmap-only meta-type for RFC 9824 compact denial.
+The toolkit covers **45 native record types**: 38 accepted as zone input, six DNSSEC records generated and verified by the tools, and `NXNAME`, a bitmap-only meta-type for RFC 9824 compact denial. It also carries any RFC 3597 opaque `TYPE<code>` record with generic `\# <len> <hex>` RDATA through Mint, Assay, ZonedUp and Operator-Report.
 
 ## Supported record types
 
@@ -56,11 +56,17 @@ The toolkit covers **45 record types**: 38 accepted as zone input, six DNSSEC re
 
 `DELEG` and `DELEGPARAM` use temporary IANA code points from `draft-ietf-deleg-12`. `NXNAME` is excluded from Mint zone input and appears only in NSEC or NSEC3 type bitmaps.
 
+## RFC 3597 opaque records
+
+- **Presentation:** `TYPE<code> \# <length> [<hex> ...]` accepts any type code 1 to 65535 not mapped to a native mnemonic, including zero-length RDATA written as `TYPE65280 \# 0`. `TYPE<code>` tokens for known codes map to the known mnemonic; generic RDATA is also accepted for known types. Unknown types without generic RDATA are rejected.
+- **Wire and signing:** Mint and Assay canonicalize generic RDATA to the declared wire bytes, include the numeric type in RRSIG canonical data, NSEC/NSEC3 type bitmaps and ZONEMD digest payloads, and exclude duplicate RRs. ZonedUp hashes the generic wire bytes. Operator-Report normalizes generic RDATA by wire bytes for inventory comparison.
+- **Limits:** Unknown opaque types have no native RDATA semantic validation beyond declared length/hex and no application-layer interpretation. `NXNAME` remains a meta-type and is rejected as ordinary RDATA.
+
 ## Validation scope
 
-- **Mint** parses and validates presentation records, resolves relative names for name-bearing types, emits canonical wire RDATA and builds NSEC/NSEC3 bitmaps from all types present. `--compact-denial QNAME` signs an RFC 9824 compact response fixture (NSEC, or NSEC3 with `--nsec3`) instead of a zone NSEC chain.
-- **Assay** strictly parses one canonical RR per line, rejects malformed or unsupported input with file and line, verifies every RRSIG and DS digest, validates DNSKEY/RRSIG fields and verifies NSEC/NSEC3 denial chains and bitmaps. It accepts RFC 3597 generic presentation (`TYPE<code> \# <len> <hex>`) for supported type codes, maps `TYPE<code>` tokens in RRSIG covered types and NSEC/NSEC3 bitmaps, and does not require an RRSIG for unsigned delegation NS records at any non-apex NS zone cut, rejects signatures covering delegation NS or glue, and excludes glue-only names from denial chains.
-- **ZonedUp** computes RFC 8976 SIMPLE SHA-384 and SHA-512 digests over the same canonical wire records, excluding apex ZONEMD and its RRSIG, and tracks the SOA apex across `$ORIGIN` changes.
+- **Mint** parses and validates presentation records, resolves relative names for name-bearing types, emits canonical wire RDATA and builds NSEC/NSEC3 bitmaps from all types present, including opaque `TYPE<code>` values. `--compact-denial QNAME` signs an RFC 9824 compact response fixture (NSEC, or NSEC3 with `--nsec3`) instead of a zone NSEC chain.
+- **Assay** strictly parses one canonical RR per line, rejects malformed or unsupported input with file and line, verifies every RRSIG and DS authentication path (including complete DS files), validates DNSKEY/RRSIG fields and verifies NSEC/NSEC3 denial chains and bitmaps. It accepts RFC 3597 generic presentation (`TYPE<code> \# <len> <hex>`) for any valid type code, including zero-length opaque RDATA, maps `TYPE<code>` tokens in RRSIG covered types and NSEC/NSEC3 bitmaps, and does not require an RRSIG for unsigned delegation NS records at any non-apex NS zone cut, rejects signatures covering delegation NS or glue, and excludes glue-only names from denial chains.
+- **ZonedUp** computes RFC 8976 SIMPLE SHA-384 and SHA-512 digests over the same canonical wire records, including opaque generic RDATA, excluding apex ZONEMD and its RRSIG, and tracks the SOA apex across `$ORIGIN` changes.
 - **Compact denial:** `Assay --compact-denial QNAME` checks the RFC 9824 NSEC bitmap (`RRSIG NSEC NXNAME`), the `\000.qname` successor, the NSEC3 sole `NXNAME` bitmap, hash coverage, hash + 1 next hash and `NSEC3PARAM` consistency. `NXNAME` is rejected as ordinary zone RDATA.
 - **Denial proofs:** NSEC checks circular canonical owner order, next-name pointers, one NSEC per owner, exact type bitmaps and valid NSEC RRSIGs. NSEC3 checks NSEC3PARAM, hash, iteration and salt consistency, name-to-hash coverage, circular hash order, next-hash pointers, type bitmaps and valid NSEC3 RRSIGs. `DENIAL` reports `PASS`, `FAIL` or `NOT_CHECKED`; JSON adds `denial_ok`.
 
@@ -93,6 +99,6 @@ The toolkit covers **45 record types**: 38 accepted as zone input, six DNSSEC re
 - **AMTRELAY:** RFC 8777 precedence, D-bit and type byte, and none, IPv4, IPv6 or name relay.
 - **EUI48 / EUI64:** RFC 7043 fixed 6- or 8-octet addresses in hyphen-separated hex.
 
-`tests/test-new-records.py` signs and verifies these types, checks wire bytes and rejects malformed presentations. RFC 9980 OpenPGP v6 and PQC packet checks are in `tests/test-openpgp-rfc9980.py`; standards status is in `docs/NEW-STANDARDS.md`.
+`tests/test-new-records.py` signs and verifies these types plus RFC 3597 opaque zero-length/non-empty records and generic known-type RDATA, checks wire bytes, ZonedUp and rejects malformed presentations. RFC 9980 OpenPGP v6 and PQC packet checks are in `tests/test-openpgp-rfc9980.py`; standards status is in `docs/NEW-STANDARDS.md`.
 
 Application-layer checks such as TLSA certificate matching, SSHFP host-key matching and OpenPGP packet parsing are separate from DNSSEC verification.

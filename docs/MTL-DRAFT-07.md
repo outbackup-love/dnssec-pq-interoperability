@@ -1,6 +1,6 @@
 # MTL-ML-DSA draft 07 migration plan
 
-Status: 2026-12-20 at toolkit 0.3.23. Draft 05 remains the tool default and
+Status: 2026-12-20 at toolkit 0.3.24. Draft 05 remains the tool default and
 the frozen vector/evidence baseline. Draft 07 is the live framing for
 `draft07.postquantum.love`, `nineteen.postquantum.love` and
 `9teen-bind.outbackup.love`. Each completed code change increments the version
@@ -42,7 +42,9 @@ by 0.0.1 and keeps the draft 05 vectors and evidence frozen.
   Draft 07 deterministic test seeds bind SID and randomizer derivation to the
   public key so colliding key tags cannot share a SID; draft 05 deterministic
   output stays frozen. Algorithm 19 ZONEMD is signed in a second node set with
-  a distinct SID.
+  a distinct SID. Condensed proof roots are computed once per signature before
+  compatible-ladder lookup; ML-DSA verification uses per-call temporary
+  workspaces so concurrent callers can share a working directory.
 - Draft 07 responses and transfers may deduplicate a shared signed ladder.
   Servers that do not deduplicate still send full signatures. A secondary
   without deduplication support must not receive a deduplicated transfer.
@@ -75,7 +77,8 @@ the default until the cutover row.
 | 0.3.20 | Release documentation: adds `docs/RELEASING.md`, documents the version, tag and GitHub Release convention, and aligns the GitHub Release objects for tags `v0.3.3` through `v0.3.19`. No tool code or live zone changes. | Done in 0.3.20 |
 | 0.3.21 | Operator-Report v0.2: full non-RRSIG record inventory from zone file or `--inventory` JSON against every delegated nameserver with served-by/missing-from/unanswered counts; all-nameserver TLSA/SSHFP owner queries that fail missing explicit owners; retry on silent queries; regression suite extended to 21 checks. No live zone or server changes. | Done in 0.3.21 |
 | 0.3.22 | Operator-Report v0.3: SMIMEA service-auth checks with RFC 8162 email owner hash, TLSA/SMIMEA/SSHFP all-nameserver checks, IPv6 resolver endpoint parsing; `tools/dhcid.py` RFC 4701 helper and `tests/test-dhcid.py` RFC examples plus dual-stack lease values; Operator-Report regression extended to 27 checks. No live zone or server changes. | Done in 0.3.22 |
-| 0.3.23 | Draft 07 BIND-parity hardening: relative rung proof offsets (unaligned perfect-binary rungs), strict ascending non-overlapping ladder rungs, per-SID/key exact-tail cache retaining every authenticated ladder, key-bound condensed expansion, order-independent Assay/Chain-ganger verification, duplicate-RR canonicalization, 1312-byte ML-DSA-44 DNSKEY check, draft 07 deterministic SID key binding, ZONEMD node-set summary metadata, any-DS-signer binding and multi-DS skip of nonmatching records. Adds `tests/test-mldsa44.py`, optional `tests/test-bind-crosscheck.py`, BIND algorithm-19 docs/evidence, and the Mint-signed `9teen-bind.outbackup.love` trial record (serial `2026122004`, ZONEMD, SIP discovery, web redirect). No toolkit live zone cutover or server redeploy in this release. | Done in this release |
+| 0.3.23 | Draft 07 BIND-parity hardening: relative rung proof offsets (unaligned perfect-binary rungs), strict ascending non-overlapping ladder rungs, per-SID/key exact-tail cache retaining every authenticated ladder, key-bound condensed expansion, order-independent Assay/Chain-ganger verification, duplicate-RR canonicalization, 1312-byte ML-DSA-44 DNSKEY check, draft 07 deterministic SID key binding, ZONEMD node-set summary metadata, any-DS-signer binding and multi-DS skip of nonmatching records. Adds `tests/test-mldsa44.py`, optional `tests/test-bind-crosscheck.py`, BIND algorithm-19 docs/evidence, and the Mint-signed `9teen-bind.outbackup.love` trial record (serial `2026122004`, ZONEMD, SIP discovery, web redirect). No toolkit live zone cutover or server redeploy in this release. | Done in 0.3.23 |
+| 0.3.24 | Review follow-through: condensed proof computed once per signature; concurrent-safe per-call ML-DSA OpenSSL workspaces; shared `dsdigest.py` DS digest types 1/2/4/5/6 and exact-key matching; Assay `--ds-file` complete DS authentication; Operator-Report exact key identity and `--expect-resolver` explicit assessments; RFC 3597 opaque `TYPE<code>` records in Zone-Codecs, Mint, Assay, ZonedUp and Operator-Report; algorithm 18/19 local measurements and theoretical payload model; BIND trial-zone wording narrowed. No live zone or server changes. | Done in this release |
 
 ## Zone and server rules for the steps
 

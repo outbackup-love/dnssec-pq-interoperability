@@ -17,6 +17,7 @@ import struct
 import subprocess
 import sys
 import tempfile
+import threading
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -467,6 +468,32 @@ def main():
                 mmsg, mc, key1.pub, td, draft='07', ladder_cache=many_cache)
             if not (path_ok and sig_ok):
                 raise AssertionError(f'many ladder {i} condensed failed: {out}')
+        checks += 1
+
+        # Concurrent verification callers sharing one workspace must not
+        # overwrite each other's OpenSSL intermediate files.
+        parsed = pq._parse_signature(single, '07')[0]
+        tail_off = 76 + 16 * parsed['sibs']
+        lcount = struct.unpack('>H', single[tail_off + 34:tail_off + 36])[0]
+        roff = tail_off + 36 + 32 * lcount
+        inner_msg = bytes(single[tail_off:roff])
+        inner_sig = bytes(single[roff + 4:roff + 4 + 2420])
+        results = []
+        errors = []
+
+        def worker():
+            try:
+                results.append(pq.mldsa_verify(inner_msg, key1.pub, inner_sig, td)[0])
+            except Exception as exc:
+                errors.append(exc)
+
+        threads = [threading.Thread(target=worker) for _ in range(8)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join()
+        if errors or len(results) != 8 or not all(results):
+            raise AssertionError(f'concurrent verification failed: errors={errors} results={results}')
         checks += 1
 
     print(f'PASS {checks} checks')

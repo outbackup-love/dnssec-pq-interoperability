@@ -126,6 +126,10 @@ NAME_BY_TYPE = {v: k for k, v in TYPE_BY_NAME.items()}
 SUPPORTED_INPUT = set(_rdata.RDATA_TYPES)
 
 
+def type_code_for(name):
+    return _rdata.type_code_from_name(name)
+
+
 def wire_name(name):
     return _rdata.wire_name(name)
 
@@ -155,7 +159,7 @@ def rdata_wire(rr):
     return _rdata.rdata_wire(rr['type'], rr['rdata'])
 
 def type_bitmap(type_names):
-    types = sorted(TYPE_BY_NAME[x] for x in type_names)
+    types = sorted(_rdata.type_code_from_name(x) for x in type_names)
     windows = {}
     for c in types:
         windows.setdefault(c >> 8, set()).add(c & 0xff)
@@ -197,7 +201,7 @@ def key_tag(dnskey_rdata):
 
 
 def make_rrsig_rdata_wo_sig(rrsig):
-    return (struct.pack('>HBBIIIH', TYPE_BY_NAME[rrsig['covered']], rrsig['alg'],
+    return (struct.pack('>HBBIIIH', type_code_for(rrsig['covered']), rrsig['alg'],
                         rrsig['labels'], rrsig['ottl'], rrsig['exp'],
                         rrsig['inc'], rrsig['tag']) +
             wire_name(rrsig['signer']))
@@ -208,11 +212,11 @@ def signed_message(rrset, rrsig):
     seen = set()
     for rr in sorted(rrset, key=rdata_wire):
         rd = rdata_wire(rr)
-        dedupe = (rr['owner'].lower(), TYPE_BY_NAME[rr['type']], rd)
+        dedupe = (rr['owner'].lower(), type_code_for(rr['type']), rd)
         if dedupe in seen:
             continue
         seen.add(dedupe)
-        data += (wire_name(rr['owner']) + struct.pack('>HHIH', TYPE_BY_NAME[rr['type']],
+        data += (wire_name(rr['owner']) + struct.pack('>HHIH', type_code_for(rr['type']),
                                                       1, rrsig['ottl'], len(rd)) + rd)
     return data
 
@@ -269,8 +273,20 @@ def parse_zone(path):
                 tokens.pop(0)
             if not tokens:
                 raise ValueError(f'{path}:{lineno}: missing type')
-            rtype = tokens.pop(0).upper()
+            try:
+                rtype = _rdata.type_name_from_token(tokens.pop(0))
+            except Exception as exc:
+                raise ValueError(f'{path}:{lineno}: {exc}')
             if rtype in ('DNSKEY', 'RRSIG', 'NSEC'):
+                continue
+            if rtype in _rdata.META_TYPES:
+                raise ValueError(f'{path}:{lineno}: unsupported type {rtype}')
+            if tokens and tokens[0] in ('\\#', '#'):
+                try:
+                    rdata_wire({'type': rtype, 'rdata': tokens})
+                except Exception as exc:
+                    raise ValueError(f'{path}:{lineno}: bad {rtype} RDATA: {exc}')
+                records.append({'owner': owner, 'ttl': ttl, 'type': rtype, 'rdata': tokens})
                 continue
             if rtype not in SUPPORTED_INPUT:
                 raise ValueError(f'{path}:{lineno}: unsupported type {rtype}')
@@ -776,7 +792,7 @@ def build_nsec(records, apex, ttl):
     nsecs = []
     for idx, owner in enumerate(order):
         next_owner = order[(idx + 1) % len(order)]
-        types = sorted(owners[owner] | {'NSEC', 'RRSIG'}, key=lambda x: TYPE_BY_NAME[x])
+        types = sorted(owners[owner] | {'NSEC', 'RRSIG'}, key=type_code_for)
         nsecs.append({'owner': owner, 'ttl': ttl, 'type': 'NSEC',
                       'rdata': [next_owner] + types})
     return nsecs
@@ -845,7 +861,7 @@ def build_nsec3(records, apex, ttl, iterations=0, salt=b''):
         next_hash = entries[(idx + 1) % len(entries)][0]
         rdata = ['1', '0', str(iterations), salt_token, b32hex_encode(next_hash)]
         if types:
-            rdata += sorted(types, key=lambda x: TYPE_BY_NAME[x])
+            rdata += sorted(types, key=type_code_for)
         nsec3s.append({'owner': b32hex_encode(h) + '.' + apex, 'ttl': ttl,
                        'type': 'NSEC3', 'rdata': rdata})
     nsec3param = {'owner': apex, 'ttl': ttl, 'type': 'NSEC3PARAM',
@@ -1076,7 +1092,7 @@ def main():
             continue
         groups.setdefault((r['owner'], r['type']), []).append(r)
     ordered_groups = sorted(groups.items(),
-                            key=lambda kv: (canonical_owner_key(kv[0][0]), TYPE_BY_NAME[kv[0][1]]))
+                            key=lambda kv: (canonical_owner_key(kv[0][0]), type_code_for(kv[0][1])))
     cuts = zone_cuts(records, apex)
 
     pending = []
@@ -1208,7 +1224,7 @@ def main():
             if r['type'] == 'ZONEMD':
                 continue
             rd = rdata_wire(r)
-            code = TYPE_BY_NAME[r['type']]
+            code = type_code_for(r['type'])
             dedupe = (r['owner'].lower(), code, rd)
             if dedupe in seen_digest:
                 continue
@@ -1221,7 +1237,7 @@ def main():
             if rr['owner'] == apex and rr['covered'] == 'ZONEMD':
                 continue
             rd = rrsig_rdata_wire(rr)
-            code = TYPE_BY_NAME['RRSIG']
+            code = type_code_for('RRSIG')
             dedupe = (rr['owner'].lower(), code, rd)
             if dedupe in seen_digest:
                 continue

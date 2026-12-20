@@ -12,7 +12,9 @@ requests when the record is missing.
 
 v0.3 adds SMIMEA checks (zone file and --smimea-owner/--smimea-email, RFC 8162
 owner hash), service-auth coverage for SMIMEA, and bracketed or raw IPv6
-resolver endpoints.
+resolver endpoints. 0.3.24 adds exact DNSKEY identity DS matching, RFC 3597
+opaque RDATA normalization and explicit --expect-resolver PASS/FAIL
+assessments that distinguish agreed failure from success.
 
 Full root-to-child chain verification remains in Chain-ganger. TLSA/SMIMEA/
 SSHFP checks cover DNS records and DNSSEC validity; target certificate or SSH
@@ -49,6 +51,10 @@ _zc_spec = importlib.util.spec_from_loader(
     'zone_codecs', importlib.machinery.SourceFileLoader('zone_codecs', os.path.join(HERE, 'Zone-Codecs')))
 _zone_codecs = importlib.util.module_from_spec(_zc_spec)
 _zc_spec.loader.exec_module(_zone_codecs)
+_ds_spec = importlib.util.spec_from_loader(
+    'dsdigest', importlib.machinery.SourceFileLoader('dsdigest', os.path.join(HERE, 'dsdigest.py')))
+_ds = importlib.util.module_from_spec(_ds_spec)
+_ds_spec.loader.exec_module(_ds)
 TYPE_BY_CODE = _zone_codecs.CODE_TYPES
 TYPE_CODES = _zone_codecs.TYPE_CODES
 
@@ -58,10 +64,7 @@ ALG_NAMES = {
     18: 'MLDSA44', 19: 'MTL-MLDSA44', 23: 'ECC-GOST12',
 }
 CERT_ALG_NAMES = {v.upper(): k for k, v in ALG_NAMES.items()}
-DS_DIGEST_NAMES = {
-    1: 'SHA-1', 2: 'SHA-256', 4: 'SHA-384',
-    5: 'GOST-R-34.11-2012', 6: 'SM3',
-}
+DS_DIGEST_NAMES = _ds.DS_DIGEST_NAMES
 DEFAULT_RESOLVERS = ['cloudflare=1.1.1.1', 'google=8.8.8.8', 'quad9=9.9.9.9']
 
 
@@ -114,10 +117,10 @@ def fqdn(name, apex):
 
 
 def canonical_type(name):
-    t = name.strip().upper()
-    if t.startswith('TYPE') and t[4:].isdigit():
-        return TYPE_BY_CODE.get(int(t[4:]), t)
-    return t
+    try:
+        return _zone_codecs.type_name_from_token(name)
+    except Exception:
+        return name.strip().upper()
 
 
 def strip_zone_comment(line):
@@ -169,36 +172,23 @@ def parse_dnskey(rdata):
     return {
         'flags': flags, 'protocol': proto, 'algorithm': alg,
         'algorithm_name': ALG_NAMES.get(alg, 'alg%d' % alg),
-        'key_tag': key_tag(rdata_bytes), 'rdata_bytes': rdata_bytes,
+        'key_tag': key_tag(rdata_bytes),
+        'key_id': hashlib.sha256(rdata_bytes).hexdigest(),
+        'rdata_bytes': rdata_bytes,
         'role': 'KSK' if flags & 0x0001 else 'ZSK',
         'zone_key': bool(flags & 0x0100) and proto == 3,
     }
 
 
 def parse_ds(rdata):
-    tag, alg, dtype = int(rdata[0]), int(rdata[1]), int(rdata[2])
-    return {
-        'key_tag': tag, 'algorithm': alg,
-        'algorithm_name': ALG_NAMES.get(alg, 'alg%d' % alg),
-        'digest_type': dtype,
-        'digest_type_name': DS_DIGEST_NAMES.get(dtype, 'type%d' % dtype),
-        'digest': ''.join(rdata[3:]).upper(),
-    }
+    parsed = _ds.parse_ds_tokens(rdata)
+    parsed['algorithm_name'] = ALG_NAMES.get(parsed['algorithm'],
+                                             'alg%d' % parsed['algorithm'])
+    return parsed
 
 
 def ds_digest(apex, rdata_bytes, dtype):
-    data = wire_name(apex) + rdata_bytes
-    if dtype == 1:
-        return hashlib.sha1(data).hexdigest().upper()
-    if dtype == 2:
-        return hashlib.sha256(data).hexdigest().upper()
-    if dtype == 4:
-        return hashlib.sha384(data).hexdigest().upper()
-    if dtype == 5:
-        return _gost.streebog(data, 32).hex().upper()
-    if dtype == 6:
-        return _sm2.sm3(data).hex().upper()
-    return None
+    return _ds.ds_digest(apex, rdata_bytes, dtype)
 
 
 def dig_meta(text):
@@ -339,8 +329,11 @@ def canonical_rdata(rtype, tokens, origin=None):
     rtype = canonical_type(rtype)
     tokens = list(tokens)
     if tokens and tokens[0].lstrip('\\') == '#':
-        hexdata = ''.join(tokens[2:]).lower() if len(tokens) >= 3 else ''
-        return 'wire:' + hexdata
+        try:
+            wire = _zone_codecs.parse_generic_rdata(tokens)
+        except Exception:
+            return 'text:' + normalise_rdata(rtype, ' '.join(tokens))
+        return 'wire:' + wire.hex().lower()
     try:
         if rtype in ('DS', 'CDS', 'DNSKEY', 'CDNSKEY', 'TLSA', 'SMIMEA'):
             if len(tokens) > 3:
@@ -560,6 +553,37 @@ def parse_resolver(spec):
     return {'name': name, 'server': host, 'port': port}
 
 
+def parse_resolver_expectations(specs):
+    """Parse NAME=STATUS[,ad|no-ad] expectations; NAME may be 'all'."""
+    out = {}
+    for spec in specs or []:
+        if '=' not in spec:
+            raise SystemExit('bad --expect-resolver %r (use NAME=STATUS[,ad|no-ad])' % spec)
+        target, value = spec.split('=', 1)
+        target = target.strip().lower()
+        if not target:
+            raise SystemExit('bad --expect-resolver %r: empty resolver name' % spec)
+        bits = [b.strip() for b in value.replace(':', ',').split(',') if b.strip()]
+        if not bits:
+            raise SystemExit('bad --expect-resolver %r: missing status' % spec)
+        status = bits[0].upper()
+        ad = None
+        for bit in bits[1:]:
+            low = bit.lower().replace('_', '-')
+            if low in ('ad', 'secure'):
+                if ad is False:
+                    raise SystemExit('bad --expect-resolver %r: conflicting AD' % spec)
+                ad = True
+            elif low in ('no-ad', 'noad', 'insecure'):
+                if ad is True:
+                    raise SystemExit('bad --expect-resolver %r: conflicting AD' % spec)
+                ad = False
+            else:
+                raise SystemExit('bad --expect-resolver %r: unknown flag %r' % (spec, bit))
+        out[target] = {'status': status, 'ad': ad, 'raw': spec}
+    return out
+
+
 def smimea_owner(email):
     """RFC 8162 hashed owner for an SMIMEA email address."""
     if '@' not in email:
@@ -680,26 +704,19 @@ def check_ds_matches(apex, ds_records, keys):
     key_list = [k for k in keys if k.get('zone_key')]
     issues = []
     for d in ds_records:
-        matches = []
-        for k in key_list:
-            if k['key_tag'] != d['key_tag'] or k['algorithm'] != d['algorithm']:
-                continue
-            got = ds_digest(apex, k['rdata_bytes'], d['digest_type'])
-            if got is None:
-                continue
-            if got == d['digest']:
-                matches.append(k['key_tag'])
-        d['matches_served_key'] = bool(matches)
-        d['matched_key_tags'] = matches
-        if d['digest_type'] not in DS_DIGEST_NAMES:
+        result = _ds.match_ds(apex, d, key_list, usable=lambda k: k.get('zone_key'))
+        d['matches_served_key'] = bool(result['matches'])
+        d['matched_key_tags'] = result['matched_key_tags']
+        d['matched_key_ids'] = result['matched_key_ids']
+        if not result['supported']:
             issues.append('DS %d alg %d uses unsupported digest type %d'
                           % (d['key_tag'], d['algorithm'], d['digest_type']))
-        elif not matches:
+        elif not result['matches']:
             issues.append('DS %d alg %d digest type %d does not match any served zone key'
                           % (d['key_tag'], d['algorithm'], d['digest_type']))
-    matched_tags = {t for d in ds_records for t in d.get('matched_key_tags', [])}
+    matched_ids = {kid for d in ds_records for kid in d.get('matched_key_ids', [])}
     for k in keys:
-        k['matched_by_ds'] = k['key_tag'] in matched_tags
+        k['matched_by_ds'] = k.get('key_id') in matched_ids
     return issues
 
 
@@ -1104,11 +1121,21 @@ def build_markdown(doc):
     r = doc['resolvers']
     lines.append('Query: %s; consistent: %s; classes: %s' % (
         r.get('query_name'), r.get('consistent'), len(r.get('classes', {}))))
+    es = r.get('expectation_summary') or {}
+    if es.get('configured'):
+        lines.append('Expectations: %d checked, %d passed, %d failed' % (
+            es.get('checked', 0), es.get('passed', 0), es.get('failed', 0)))
+    else:
+        lines.append('Expectations: not configured (consistency is informational; use --expect-resolver)')
+    for target, exp in (r.get('expectations') or {}).items():
+        ad_text = '' if exp.get('ad') is None else (',ad' if exp.get('ad') else ',no-ad')
+        lines.append('- Expect %s: %s%s' % (target, exp.get('status'), ad_text))
     lines.append('')
-    lines.append('| Resolver | Result |')
-    lines.append('|---|---|')
+    lines.append('| Resolver | Result | Assessment |')
+    lines.append('|---|---|---|')
     for name, res in r.get('results', {}).items():
-        lines.append('| %s | %s |' % (name, label_resolver_result(res)))
+        lines.append('| %s | %s | %s |' % (
+            name, label_resolver_result(res), res.get('assessment', 'unverified')))
     if r.get('differences'):
         lines.append('')
         lines.append('Differences: ' + '; '.join(
@@ -1147,6 +1174,8 @@ def main():
     ap.add_argument('--at-time', default=None, help='evaluation time for Assay/expiry (default now)')
     ap.add_argument('--require-algorithms', default='')
     ap.add_argument('--mtl-draft', choices=('05', '07'), default='05')
+    ap.add_argument('--expect-resolver', action='append', default=[],
+                    help='NAME=STATUS[,ad|no-ad] expectation; NAME may be all; repeatable')
     args = ap.parse_args()
 
     zone = args.zone.rstrip('.').lower()
@@ -1277,12 +1306,12 @@ def main():
     if live_keys_by_server:
         first_ns = sorted(live_keys_by_server)[0]
         live_keys = live_keys_by_server[first_ns]
-        if len({tuple(sorted((k['key_tag'], k['algorithm'], k['flags']) for k in ks))
+        if len({tuple(sorted(k['key_id'] for k in ks))
                 for ks in live_keys_by_server.values()}) > 1:
             warnings.append('live DNSKEY RRsets differ across nameservers')
         if zone_keys:
-            zset = sorted((k['key_tag'], k['algorithm'], k['flags']) for k in zone_keys)
-            lset = sorted((k['key_tag'], k['algorithm'], k['flags']) for k in live_keys)
+            zset = sorted(k['key_id'] for k in zone_keys)
+            lset = sorted(k['key_id'] for k in live_keys)
             if zset != lset:
                 issues.append('live DNSKEY RRset differs from the supplied zone file')
     keys = zone_keys or live_keys
@@ -1383,6 +1412,12 @@ def main():
         if probe['status'] != 'NOERROR' or probe['answer_count'] == 0:
             qname = apex
             warnings.append('www.%s had no A answer; resolver checks used the apex' % zone)
+    expectations = parse_resolver_expectations(args.expect_resolver)
+    resolver_names = {ep['name'] for ep in resolvers}
+    unknown_targets = sorted(set(expectations) - resolver_names - {'all'})
+    if unknown_targets:
+        raise SystemExit('--expect-resolver names unknown resolver(s): %s'
+                         % ', '.join(unknown_targets))
     resolver_results = {}
     raws = {}
     for ep in resolvers:
@@ -1395,15 +1430,44 @@ def main():
             res['status'], ' ad' if res['ad'] else ' no-ad',
             ' alg:' + '+'.join(str(a) for a in res['rrsig_algs']) if res['rrsig_algs'] else '')
         classes.setdefault(key, []).append(name)
+        exp = expectations.get(name) or expectations.get('all')
+        if exp is None:
+            res['expectation'] = None
+            res['assessment'] = 'unverified'
+            res['expectation_ok'] = None
+            continue
+        observed_status = res['status'] or 'NO-RESPONSE'
+        status_ok = exp['status'] == 'ANY' or observed_status == exp['status']
+        ad_ok = exp['ad'] is None or bool(res['ad']) == exp['ad']
+        ok = status_ok and ad_ok
+        res['expectation'] = {'status': exp['status'], 'ad': exp['ad']}
+        res['assessment'] = 'pass' if ok else 'fail'
+        res['expectation_ok'] = ok
+        if not ok:
+            expected_text = exp['status'] + (
+                '' if exp['ad'] is None else (',ad' if exp['ad'] else ',no-ad'))
+            observed_text = '%s,%s' % (observed_status, 'ad' if res['ad'] else 'no-ad')
+            issues.append('resolver %s expectation failed: expected %s observed %s'
+                          % (name, expected_text, observed_text))
     differences = {k: v for k, v in classes.items() if len(classes) > 1}
+    assessed = [r for r in resolver_results.values() if r.get('expectation') is not None]
+    expectation_summary = {
+        'configured': bool(expectations),
+        'checked': len(assessed),
+        'passed': sum(1 for r in assessed if r.get('expectation_ok')),
+        'failed': sum(1 for r in assessed if r.get('expectation_ok') is False),
+        'unverified': len(resolver_results) - len(assessed),
+    }
     resolver_doc = {
         'query_name': qname,
         'results': resolver_results,
         'classes': classes,
         'consistent': len(classes) <= 1,
         'differences': differences,
+        'expectations': expectations,
+        'expectation_summary': expectation_summary,
     }
-    if len(classes) > 1:
+    if len(classes) > 1 and not expectations:
         warnings.append('resolver observations differ for %s' % qname)
     if signatures.get('checked'):
         pass

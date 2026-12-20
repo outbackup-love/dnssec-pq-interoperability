@@ -5,6 +5,7 @@ Archived public capture bundles. Lab host paths and credentials in historical ca
 | Directory | Contents |
 |---|---|
 | `evidence/alg17-rfc9563-20261216/` | Algorithm 17 (RFC 9563) evidence — 2026-12-16 |
+| `evidence/alg18-19-mtl-measurements-20261220/` | Algorithm 18/19 MTL measurements — 2026-12-20 |
 | `evidence/alg19-20261214/` | Algorithm-19 public test-zone snapshot — 2026-12-14 |
 | `evidence/alg19-audit-20261214/` | Algorithm-13/18/19 audit and chain evidence — 2026-12-14 |
 | `evidence/alg19-bind-live-20261220/` | Live `9teen-bind.outbackup.love` trial — serial `2026122004` |
@@ -17,7 +18,7 @@ Archived public capture bundles. Lab host paths and credentials in historical ca
 | `evidence/alg19-draft07-server-20261217/` | Algorithm 19 draft 07 isolated server check — 2026-12-17 |
 | `evidence/alg19-draft07-server-strict-20261217/` | Algorithm 19 draft 07 strict server check — 2026-12-17 |
 | `evidence/alg19-draft07-zone-20261217/` | draft07.postquantum.love public lab zone — 2026-12-17 |
-| `evidence/alg19-independent-signer-20261215/` | Independent signer vectors and capture files |
+| `evidence/alg19-independent-signer-20261215/` | Independent algorithm-19 signer evidence — 2026-12-15 |
 | `evidence/alg19-independent-wire-20261215/` | Independent signer on the wire with stock NSD — 2026-12-15 |
 | `evidence/alg19-polkadot-rollover-20261215/` | Live `.polkadot` algorithm-19 KSK rollover — 2026-12-15 |
 | `evidence/alg19-public-fixtures-zonemd-20261215/` | Public algorithm 18/19 fixtures with ZONEMD — 2026-12-15 |

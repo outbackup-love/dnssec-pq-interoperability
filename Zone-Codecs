@@ -225,26 +225,52 @@ def tokenize_zone_line(line):
 
 
 def type_name_from_token(token):
-    """Return the canonical mnemonic for a name or RFC 3597 TYPE<code> token."""
+    """Return the canonical mnemonic or TYPE<code> for a type token."""
     up = str(token).upper()
     if up in TYPE_CODES:
         return up
     m = re.fullmatch(r'TYPE([0-9]+)', up)
     if m:
         code = int(m.group(1))
-        if code in CODE_TYPES:
-            return CODE_TYPES[code]
+        if 1 <= code <= 65535:
+            return CODE_TYPES.get(code, f'TYPE{code}')
     raise RdataError(f'unsupported type token {token!r}')
 
 
+def type_code_from_name(token):
+    """Return the numeric RR type for a mnemonic or RFC 3597 TYPE<code>."""
+    up = str(token).upper()
+    if up in TYPE_CODES:
+        return TYPE_CODES[up]
+    m = re.fullmatch(r'TYPE([0-9]+)', up)
+    if m:
+        code = int(m.group(1))
+        if 1 <= code <= 65535:
+            return code
+    raise RdataError(f'unsupported type token {token!r}')
+
+
+def is_type_name(token):
+    try:
+        type_code_from_name(token)
+        return True
+    except RdataError:
+        return False
+
+
 def parse_generic_rdata(tokens):
-    """Parse RFC 3597 generic RDATA tokens into wire bytes."""
-    if len(tokens) < 3 or tokens[0] not in ('\\#', '#'):
+    """Parse RFC 3597 generic RDATA tokens into wire bytes.
+
+    A zero-length opaque record is written as '\\# 0' (no hex field).
+    """
+    if len(tokens) < 2 or tokens[0] not in ('\\#', '#'):
         raise RdataError('generic RDATA must be \\# length hex')
     try:
         length = int(tokens[1])
     except ValueError as exc:
         raise RdataError(f'bad generic RDATA length: {exc}')
+    if length < 0 or length > 65535:
+        raise RdataError(f'generic RDATA length out of range: {length}')
     hx = ''.join(tokens[2:])
     if len(hx) % 2 or not re.fullmatch(r'[0-9A-Fa-f]*', hx):
         raise RdataError('generic RDATA hex is malformed')
@@ -254,13 +280,17 @@ def parse_generic_rdata(tokens):
     return data
 
 
+def generic_rdata_text(wire):
+    """Format wire bytes as canonical RFC 3597 generic RDATA."""
+    if not wire:
+        return '\\# 0'
+    return '\\# ' + str(len(wire)) + ' ' + wire.hex().upper()
+
+
 def type_bitmap(type_names):
     types = []
     for name in type_names:
-        key = name.upper()
-        if key not in TYPE_CODES:
-            raise RdataError(f'unknown type in type bitmap: {name}')
-        types.append(TYPE_CODES[key])
+        types.append(type_code_from_name(name))
     types = sorted(types)
     windows = {}
     for c in types:
@@ -734,10 +764,8 @@ def csync_wire(r):
         raise RdataError('CSYNC requires serial, flags and at least one type')
     serial = _parse_int(r[0], 0, 0xffffffff, 'CSYNC SOA serial')
     flags = _parse_int(r[1], 0, 3, 'CSYNC flags')
-    types = [x.upper() for x in r[2:]]
+    types = [type_name_from_token(x) for x in r[2:]]
     for t in types:
-        if t not in TYPE_CODES:
-            raise RdataError(f'unknown CSYNC type {t}')
         if t in META_TYPES or t == 'RRSIG':
             raise RdataError(f'CSYNC cannot include type {t}')
     return struct.pack('>IH', serial, flags) + type_bitmap(types)
@@ -895,6 +923,8 @@ def eui_wire(r, length):
 
 def rdata_wire(t, r, origin=None):
     """Encode presentation tokens for RR type t into canonical RDATA."""
+    if r and r[0] in ('\\#', '#'):
+        return parse_generic_rdata(r)
     if t == 'A':
         return ipaddress.IPv4Address(r[0]).packed
     if t == 'AAAA':
@@ -1001,7 +1031,7 @@ def rdata_wire(t, r, origin=None):
                   .replace(tzinfo=datetime.timezone.utc).timestamp())
         signer = abs_name(r[7], origin) if origin else r[7]
         sig = base64.b64decode(r[8], validate=True)
-        return (struct.pack('>HBBIIIH', TYPE_CODES[r[0].upper()], int(r[1]),
+        return (struct.pack('>HBBIIIH', type_code_from_name(r[0]), int(r[1]),
                             int(r[2]), int(r[3]), exp, inc, int(r[6])) +
                 wire_name(signer) + sig)
     raise RdataError(f'unsupported RDATA type {t}')
@@ -1009,6 +1039,8 @@ def rdata_wire(t, r, origin=None):
 
 def rdata_to_text(t, r):
     """Format RDATA tokens for canonical master-file output."""
+    if r and r[0] in ('\\#', '#'):
+        return generic_rdata_text(parse_generic_rdata(r))
     if t == 'TXT':
         return ' '.join(quote_dns(x) for x in r)
     if t == 'CAA':
