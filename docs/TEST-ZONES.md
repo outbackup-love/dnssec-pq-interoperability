@@ -2,6 +2,8 @@
 
 The `sk8scott.love` test family is served by patched NSD on a public lab authoritative server (IPv4 and IPv6) and delegated through Porkbun to `ns-mtl.sk8scott.love.` with TTL 300. Every zone publishes RFC 8976 ZONEMD SIMPLE SHA-384 and SHA-512 records signed by its ZSKs. Baseline zones carry the full showme record suite and application profile, and are re-signed by the weekly signer. Feature and failure zones are static fixtures. `rollover19.sk8scott.love` was retired on 2026-12-16.
 
+The public estate spans 38 live zones: 25 `sk8scott.love` zones, 12 `postquantum.love` children and `9teen-bind.outbackup.love`. The resolver-matrix fixture `fixtures/public-matrix-config.json` carries the 25-zone live set (`thirteen.sk8scott.love` replaces retired `rollover19.sk8scott.love`). Live DNS wire, RRSIG payload and resolver AD/EDE observations for six zones across `postquantum.love` and `9teen-bind.outbackup.love` are in `evidence/alg18-19-live-wire-20261220/`.
+
 ## Baseline zones
 
 | Zone | Algorithms | Role | Keys and notes |

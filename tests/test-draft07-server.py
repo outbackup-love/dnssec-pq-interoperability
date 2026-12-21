@@ -24,6 +24,10 @@ MINT = os.path.join(REPO, 'Mint')
 KSK_SEED = bytes(range(0x00, 0x20)).hex()
 ZSK_SEED = bytes(range(0x20, 0x40)).hex()
 SIGN_SEED = bytes(range(0xa0, 0xe0)).hex()
+SIGNER_A_KSK_SEED = bytes(range(0x40, 0x60)).hex()
+SIGNER_A_ZSK_SEED = bytes(range(0x60, 0x80)).hex()
+SIGNER_B_KSK_SEED = bytes(range(0x80, 0xa0)).hex()
+SIGNER_B_ZSK_SEED = bytes(range(0xe0, 0x100)).hex()
 INCEPTION = '20261217000000'
 EXPIRATION = '20270116000000'
 SUITE = 'suite.sk8scott.love.'
@@ -41,8 +45,20 @@ def gen_key(path, seed):
          '-pkeyopt', f'hexseed:{seed}', '-out', path])
 
 
-def zone_text(apex, reuse=False):
+def zone_text(apex, reuse=False, multi=False):
     extra = ''.join(f'r{i} IN A 192.0.2.{i}\n' for i in range(1, 11)) if reuse else ''
+    if multi:
+        extra += f'''multi IN A 192.0.2.81
+multi IN AAAA 2001:db8::81
+multi IN TXT "one"
+multi IN MX 10 www.{apex}
+multi IN CAA 0 issue "letsencrypt.org"
+multi IN HINFO "cpu" "os"
+multi IN RP hostmaster.{apex} txt.{apex}
+multi IN LOC 42 21 54 N 71 06 18 W -24m 30m
+multi IN NAPTR 100 10 "S" "SIP+D2U" "" _sip._udp.example.
+multi IN SRV 0 1 443 www.{apex}
+'''
     return f'''$ORIGIN {apex}
 $TTL 300
 @ IN SOA ns1.{apex} hostmaster.{apex} 2026121701 300 60 86400 300
@@ -52,11 +68,11 @@ www IN A 192.0.2.80
 {extra}'''
 
 
-def sign_zone(work, apex, draft, ksk, zsk, dedup=False, reuse=False):
+def sign_zone(work, apex, draft, ksk, zsk, dedup=False, reuse=False, multi=False):
     zone = os.path.join(work, f'{apex}zone')
     signed = os.path.join(work, f'{apex}signed')
     ds = os.path.join(work, f'{apex}ds')
-    open(zone, 'w').write(zone_text(apex, reuse))
+    open(zone, 'w').write(zone_text(apex, reuse, multi))
     cmd = [sys.executable, MINT, zone, '--algorithm', '19',
            '--ksk', ksk, '--zsk', zsk, '--mtl-draft', draft,
            '--inception', INCEPTION, '--expiration', EXPIRATION,
@@ -68,6 +84,111 @@ def sign_zone(work, apex, draft, ksk, zsk, dedup=False, reuse=False):
         cmd.append('--mtl-dedup')
     run(cmd)
     return zone, signed, ds
+
+
+def sign_zone_text(work, apex, draft, ksk, zsk, text, dedup=False, suffix=''):
+    base = f'{apex}{suffix}'
+    zone = os.path.join(work, base + 'zone')
+    signed = os.path.join(work, base + 'signed')
+    ds = os.path.join(work, base + 'ds')
+    open(zone, 'w').write(text)
+    cmd = [sys.executable, MINT, zone, '--algorithm', '19',
+           '--ksk', ksk, '--zsk', zsk, '--mtl-draft', draft,
+           '--inception', INCEPTION, '--expiration', EXPIRATION,
+           '--deterministic', '--seed-hex', SIGN_SEED,
+           '--out', signed, '--ds-out', ds,
+           '--work-dir', os.path.join(work, 'mint-' + suffix),
+           '--quiet']
+    if dedup:
+        cmd.append('--mtl-dedup')
+    run(cmd)
+    return zone, signed, ds
+
+
+def cname_chain_text(apex, count=20):
+    lines = [f'$ORIGIN {apex}', '$TTL 300',
+             f'@ IN SOA ns1.{apex} hostmaster.{apex} 2026121701 300 60 86400 300',
+             f'@ IN NS ns1.{apex}',
+             'ns1 IN A 127.0.0.1',
+             'target IN A 192.0.2.90']
+    for i in range(1, count + 1):
+        target = f'c{i + 1}.{apex}' if i < count else f'target.{apex}'
+        lines.append(f'c{i} IN CNAME {target}')
+    return '\n'.join(lines) + '\n'
+
+
+def multi_signer_a_text(apex_a, apex_b):
+    return f'''$ORIGIN {apex_a}
+$TTL 300
+@ IN SOA ns1.{apex_a} hostmaster.{apex_a} 2026121701 300 60 86400 300
+@ IN NS ns1.{apex_a}
+ns1 IN A 127.0.0.1
+www IN A 192.0.2.10
+c1 IN CNAME c1b.{apex_a}
+c1b IN CNAME mid.{apex_b}
+'''
+
+
+def multi_signer_b_text(apex_b):
+    return f'''$ORIGIN {apex_b}
+$TTL 300
+@ IN SOA ns1.{apex_b} hostmaster.{apex_b} 2026121701 300 60 86400 300
+@ IN NS ns1.{apex_b}
+ns1 IN A 127.0.0.1
+www IN A 192.0.2.20
+mid IN CNAME www.{apex_b}
+'''
+
+
+def budget_text(apex):
+    return f'''$ORIGIN {apex}
+$TTL 300
+@ IN SOA ns1.{apex} hostmaster.{apex} 2026121701 300 60 86400 300
+@ IN NS ns1.{apex}
+ns1 IN A 127.0.0.1
+www IN A 192.0.2.30
+'''
+
+
+def rewrite_dedup_carrier(src, dst, apex, carrier_owner, carrier_covered):
+    """Condense every ZSK RRSIG except one full carrier on the named RRset."""
+    lines = open(src).readlines()
+    zsk_tag = None
+    tail = None
+    for line in lines:
+        p = line.split()
+        if (len(p) >= 13 and p[3] == 'RRSIG' and p[5] == '19'
+                and p[11].lower() == apex.lower()
+                and p[4].upper() != 'DNSKEY'):
+            raw = base64.b64decode(p[-1])
+            c = condensed_len(raw)
+            if len(raw) > c:
+                zsk_tag = int(p[10])
+                tail = raw[c:]
+                break
+    if tail is None:
+        raise RuntimeError('dedup zone has no full ZSK ladder carrier')
+    out = []
+    carrier = 0
+    for line in lines:
+        p = line.rstrip('\n').split()
+        if (len(p) >= 13 and p[3] == 'RRSIG' and p[5] == '19'
+                and p[11].lower() == apex.lower()
+                and int(p[10]) == zsk_tag):
+            raw = base64.b64decode(p[-1])
+            prefix = raw[:condensed_len(raw)]
+            if (p[0].lower() == carrier_owner.lower()
+                    and p[4].upper() == carrier_covered.upper()):
+                new = prefix + tail
+                carrier += 1
+            else:
+                new = prefix
+            p[-1] = base64.b64encode(new).decode('ascii')
+            line = '\t'.join(p[:4] + [' '.join(p[4:])]) + '\n'
+        out.append(line)
+    if carrier != 1:
+        raise RuntimeError(f'expected one dedup carrier, got {carrier}')
+    open(dst, 'w').writelines(out)
 
 
 def decode_sig(lines, covered, owner):
@@ -329,6 +450,10 @@ def main():
     apex_dedupbad = 'dedupbad.' + SUITE
     apex_deduprev = 'deduprev.' + SUITE
     apex_reuse = 'reuse.' + SUITE
+    apex_suspend = 'suspend.' + SUITE
+    apex_budget = 'budget.' + SUITE
+    apex_signer_a = 'signera.' + SUITE
+    apex_signer_b = 'signerb.' + SUITE
     z07, signed07, ds07 = sign_zone(w, apex07, '07', ksk, zsk)
     z05, signed05, ds05 = sign_zone(w, apex05, '05', ksk, zsk)
     ztr, signed_tr, ds_tr = sign_zone(w, apex_trail, '07', ksk, zsk)
@@ -340,6 +465,36 @@ def main():
     zdb, signed_db, ds_db = sign_zone(w, apex_dedupbad, '07', ksk, zsk, dedup=True)
     zdr, signed_dr, ds_dr = sign_zone(w, apex_deduprev, '07', ksk, zsk, dedup=True)
     zreuse, signed_reuse, ds_reuse = sign_zone(w, apex_reuse, '07', ksk, zsk, reuse=True)
+    ksk_a = os.path.join(w, 'signera-ksk.pem')
+    zsk_a = os.path.join(w, 'signera-zsk.pem')
+    ksk_b = os.path.join(w, 'signerb-ksk.pem')
+    zsk_b = os.path.join(w, 'signerb-zsk.pem')
+    gen_key(ksk_a, SIGNER_A_KSK_SEED)
+    gen_key(zsk_a, SIGNER_A_ZSK_SEED)
+    gen_key(ksk_b, SIGNER_B_KSK_SEED)
+    gen_key(zsk_b, SIGNER_B_ZSK_SEED)
+    z_sus, signed_sus, ds_suspend = sign_zone_text(w, apex_suspend, '07', ksk, zsk,
+                                                   cname_chain_text(apex_suspend, 20),
+                                                   dedup=True, suffix='suspend')
+    suspend_zone = os.path.join(w, 'suspend-response.signed')
+    rewrite_dedup_carrier(signed_sus, suspend_zone, apex_suspend,
+                          f'target.{apex_suspend}', 'A')
+    z_bud, signed_bud, ds_budget = sign_zone_text(w, apex_budget, '07', ksk, zsk,
+                                                  budget_text(apex_budget),
+                                                  suffix='budget')
+    z_multi_a, signed_multi_a, ds_multi_a = sign_zone_text(
+        w, apex_signer_a, '07', ksk_a, zsk_a,
+        multi_signer_a_text(apex_signer_a, apex_signer_b),
+        dedup=True, suffix='signera')
+    signera_zone = os.path.join(w, 'signera-response.signed')
+    rewrite_dedup_carrier(signed_multi_a, signera_zone, apex_signer_a,
+                          f'c1b.{apex_signer_a}', 'CNAME')
+    z_multi_b, signed_multi_b, ds_multi_b = sign_zone_text(
+        w, apex_signer_b, '07', ksk_b, zsk_b,
+        multi_signer_b_text(apex_signer_b), dedup=True, suffix='signerb')
+    signerb_zone = os.path.join(w, 'signerb-response.signed')
+    rewrite_dedup_carrier(signed_multi_b, signerb_zone, apex_signer_b,
+                          f'www.{apex_signer_b}', 'A')
     trailing_zone = os.path.join(w, 'trailing.signed')
     flags_zone = os.path.join(w, 'flags.signed')
     truncated_zone = os.path.join(w, 'truncated.signed')
@@ -388,6 +543,10 @@ def main():
         (apex_dedupbad, dedupbad_zone),
         (apex_deduprev, deduprev_zone),
         (apex_reuse, signed_reuse),
+        (apex_suspend, suspend_zone),
+        (apex_budget, signed_bud),
+        (apex_signer_a, signera_zone),
+        (apex_signer_b, signerb_zone),
     )
     zone_conf = '\n'.join(f'''zone:
     name: "{apex.rstrip('.')}"
@@ -417,6 +576,10 @@ def main():
     ds_db_line = open(ds_db).read().strip()
     ds_dr_line = open(ds_dr).read().strip()
     ds_reuse_line = open(ds_reuse).read().strip()
+    ds_suspend_line = open(ds_suspend).read().strip()
+    ds_budget_line = open(ds_budget).read().strip()
+    ds_signer_a_line = open(ds_multi_a).read().strip()
+    ds_signer_b_line = open(ds_multi_b).read().strip()
     if args.unbound_control is None:
         args.unbound_control = os.path.join(os.path.dirname(args.unbound), 'unbound-control')
     if args.control_port is None:
@@ -448,6 +611,8 @@ def main():
     trust-anchor: "{ds_db_line}"
     trust-anchor: "{ds_dr_line}"
     trust-anchor: "{ds_ru_line}"
+    trust-anchor: "{ds_signer_a_line}"
+    trust-anchor: "{ds_signer_b_line}"
 forward-zone:
     name: "{SUITE}"
     forward-addr: 127.0.0.1@{args.nsd_port}
@@ -463,6 +628,7 @@ remote-control:
     ub_log = open(os.path.join(w, 'unbound.stdout'), 'w')
     nsd = None
     ub = None
+    extra_procs = []
     checks = []
     log_path = os.path.join(w, 'unbound.log')
     log_pos = 0
@@ -502,6 +668,69 @@ remote-control:
                     return
                 time.sleep(0.25)
             raise RuntimeError('unbound-control did not become ready')
+
+        def extra_control(conf, cmd):
+            p = subprocess.run([args.unbound_control, '-c', conf, cmd],
+                               capture_output=True, text=True)
+            if p.returncode != 0:
+                raise RuntimeError(f'unbound-control {cmd} failed: {p.stdout}{p.stderr}')
+            return p.stdout
+
+        def extra_stats(conf):
+            out = extra_control(conf, 'stats_noreset')
+            vals = {}
+            for line in out.splitlines():
+                if '=' not in line:
+                    continue
+                k, v = line.split('=', 1)
+                try:
+                    vals[k] = int(v)
+                except ValueError:
+                    pass
+            return vals, out
+
+        def start_extra_unbound(name, port, ctrl_port, trust_anchor, extra_opts=''):
+            conf = os.path.join(w, f'{name}-unbound.conf')
+            logf = os.path.join(w, f'{name}-unbound.log')
+            stdout = open(os.path.join(w, f'{name}-unbound.stdout'), 'w')
+            open(conf, 'w').write(f'''server:
+    interface: 127.0.0.1
+    port: {port}
+    do-daemonize: no
+    username: ""
+    chroot: ""
+    directory: "{w}"
+    pidfile: "{w}/{name}-unbound.pid"
+    logfile: "{logf}"
+    verbosity: 4
+    extended-statistics: yes
+    do-not-query-localhost: no
+    module-config: "validator iterator"
+    harden-algo-downgrade: yes
+{extra_opts}    access-control: 127.0.0.1/32 allow
+    trust-anchor: "{trust_anchor}"
+forward-zone:
+    name: "{SUITE}"
+    forward-addr: 127.0.0.1@{args.nsd_port}
+    forward-tcp-upstream: yes
+remote-control:
+    control-enable: yes
+    control-interface: 127.0.0.1
+    control-port: {ctrl_port}
+    control-use-cert: no
+''')
+            proc = subprocess.Popen([args.unbound, '-d', '-c', conf],
+                                    stdout=stdout, stderr=subprocess.STDOUT)
+            extra_procs.append((name, proc, port, stdout))
+            for _ in range(80):
+                p = subprocess.run([args.unbound_control, '-c', conf, 'stats_noreset'],
+                                   capture_output=True, text=True)
+                if p.returncode == 0:
+                    return conf, logf, proc
+                if proc.poll() is not None:
+                    raise RuntimeError(f'{name} unbound exited early with {proc.returncode}')
+                time.sleep(0.25)
+            raise RuntimeError(f'{name} unbound-control did not become ready')
 
         def record(name, out, check_fn, log_markers=()):
             nonlocal log_pos
@@ -561,6 +790,42 @@ remote-control:
         db_log = open(os.path.join(e, 'dedupbad-log.txt')).read()
         if 'Condensed Signature needs full ladder' in db_log:
             raise AssertionError('cached-ladder proof failure requested another ladder')
+
+        # A validated condensed RRSIG remains verifiable after the ladder
+        # cache is flushed, and a retained unrelated ladder cannot substitute
+        # for the authenticated tail in the cached response.
+        original_dedup_sigs = (
+            rrsig_sigs(qd, 'NSEC', apex_dedup),
+            rrsig_sigs(qd, 'SOA', apex_dedup),
+        )
+        control('flush_ladder')
+        qec = query(args.unbound_port, 'nothere.' + apex_dedup, 'SOA')
+        def check_evicted_condensed(out):
+            if 'status: NXDOMAIN' not in out or not has_ad(out):
+                raise AssertionError('condensed cached reply failed after flush_ladder')
+            require_full_rrsigs(out, 'NSEC', apex_dedup)
+            require_full_rrsigs(out, 'SOA', apex_dedup)
+            if (rrsig_sigs(out, 'NSEC', apex_dedup),
+                    rrsig_sigs(out, 'SOA', apex_dedup)) != original_dedup_sigs:
+                raise AssertionError('condensed cached reply signature changed')
+        record('evicted-condensed', qec, check_evicted_condensed)
+        # Populate the global ladder cache from another zone with the same
+        # key/signer/SID, then query the cached condensed response again.
+        control('flush_ladder')
+        qother = query(args.unbound_port, 'ns1.' + apex07, 'A')
+        if 'status: NOERROR' not in qother or not has_ad(qother):
+            raise AssertionError('unrelated ladder prime failed')
+        require_full_rrsigs(qother, 'A', 'ns1.' + apex07)
+        qsub = query(args.unbound_port, 'nothere.' + apex_dedup, 'SOA')
+        def check_no_substitution(out):
+            if 'status: NXDOMAIN' not in out or not has_ad(out):
+                raise AssertionError('cached reply failed with unrelated ladder retained')
+            require_full_rrsigs(out, 'NSEC', apex_dedup)
+            require_full_rrsigs(out, 'SOA', apex_dedup)
+            if (rrsig_sigs(out, 'NSEC', apex_dedup),
+                    rrsig_sigs(out, 'SOA', apex_dedup)) != original_dedup_sigs:
+                raise AssertionError('unrelated ladder substituted in cached response')
+        record('no-ladder-substitution', qsub, check_no_substitution)
 
         # Repeated independent queries sharing one authenticated ladder: after
         # the first full signature, later full signatures reuse the exact tail
@@ -629,6 +894,134 @@ remote-control:
         if ddr.get('mtl.preverify.scan', 0) < 1 or ddr.get('mtl.preverify.carriers', 0) < 1:
             raise AssertionError(f'pre-scan counters missing: {ddr}')
 
+        # Candidate inspections and inner crypto attempts are distinct: reuse a
+        # cached ladder to inspect the full carrier without an inner ladder
+        # signature verification. Deadline/zone flush clears RRsets and keys
+        # while retaining the authenticated ladder cache.
+        control('flush_zone ' + apex_deduprev.rstrip('.'))
+        before_vals, _ = stats()
+        qci = query(args.unbound_port, 'nothere.' + apex_deduprev, 'SOA')
+        def check_candidate_cache(out):
+            if 'status: NXDOMAIN' not in out or not has_ad(out):
+                raise AssertionError('candidate-inspection cache warm reply failed')
+            require_full_rrsigs(out, 'NSEC', apex_deduprev)
+            require_full_rrsigs(out, 'SOA', apex_deduprev)
+        record('candidate-inspection-cache', qci, check_candidate_cache)
+        after_vals, after_text = stats()
+        open(os.path.join(e, 'candidate-inspection-cache-stats.txt'), 'w').write(after_text)
+        dci = {k: after_vals.get(k, 0) - before_vals.get(k, 0)
+               for k in set(before_vals) | set(after_vals)}
+        open(os.path.join(e, 'candidate-inspection-cache-delta.txt'), 'w').write(
+            ''.join(f'{k} {v}\n' for k, v in sorted(dci.items()) if v))
+        if dci.get('mtl.preverify.scan', 0) < 1:
+            raise AssertionError(f'candidate check did not pre-scan: {dci}')
+        if dci.get('mtl.preverify.carriers', 0) < 1 or dci.get('mtl.preverify.candidates', 0) < 1:
+            raise AssertionError(f'candidate inspection counters missing: {dci}')
+        if dci.get('mtl.ladder.inner', 0) != 0:
+            raise AssertionError(f'cached ladder candidate ran inner crypto: {dci}')
+        if dci.get('mtl.ladder.cached', 0) < 1 or dci.get('mtl.proof.verify', 0) < 1:
+            raise AssertionError(f'cached ladder reuse counters missing: {dci}')
+
+        # Multi-signer CNAME chain: both signer A and signer B stages carry a
+        # condensed signature before their own full-ladder carrier. Each stage
+        # must receive its own message pre-scan; reusing the first stage's
+        # completion flag would skip signer B's carrier and fail.
+        control('flush_ladder')
+        before_vals, _ = stats()
+        qms = query(args.unbound_port, 'c1.' + apex_signer_a, 'A')
+        def check_multi_signer(out):
+            if 'status: NOERROR' not in out or not has_ad(out):
+                raise AssertionError('multi-signer CNAME chain failed')
+            require_full_rrsigs(out, 'CNAME', 'c1.' + apex_signer_a)
+            require_full_rrsigs(out, 'CNAME', 'c1b.' + apex_signer_a)
+            require_full_rrsigs(out, 'CNAME', 'mid.' + apex_signer_b)
+            require_full_rrsigs(out, 'A', 'www.' + apex_signer_b)
+        record('multi-signer-cname', qms, check_multi_signer)
+        after_vals, after_text = stats()
+        open(os.path.join(e, 'multi-signer-cname-stats.txt'), 'w').write(after_text)
+        dms = {k: after_vals.get(k, 0) - before_vals.get(k, 0)
+               for k in set(before_vals) | set(after_vals)}
+        open(os.path.join(e, 'multi-signer-cname-delta.txt'), 'w').write(
+            ''.join(f'{k} {v}\n' for k, v in sorted(dms.items()) if v))
+        if dms.get('mtl.preverify.scan', 0) != 2:
+            raise AssertionError(f'expected one pre-scan per signer stage: {dms}')
+        if dms.get('mtl.preverify.carriers', 0) != 2 or dms.get('mtl.preverify.candidates', 0) != 2:
+            raise AssertionError(f'expected two signer-stage carriers and candidates: {dms}')
+        ms_log = open(os.path.join(e, 'multi-signer-cname-log.txt')).read()
+        if 'Condensed Signature needs full ladder' in ms_log:
+            raise AssertionError('multi-signer stage reused stale pre-scan state')
+
+        # Force two real validation suspends on the same stage with a 20-step
+        # CNAME chain whose only full carrier follows the condensed signatures.
+        # The MTL pre-scan must run once for that stage and survive resumes.
+        suspend_port = args.unbound_port + 200
+        suspend_ctrl = suspend_port + 1000
+        su_conf, su_log, su_proc = start_extra_unbound(
+            'suspend', suspend_port, suspend_ctrl, ds_suspend_line,
+            '    harden-cname-follow: no\n')
+        su_before, _ = extra_stats(su_conf)
+        qsu = query(suspend_port, 'c1.' + apex_suspend, 'A')
+        time.sleep(0.4)
+        su_after, su_after_text = extra_stats(su_conf)
+        open(os.path.join(e, 'suspended-validation-query.txt'), 'w').write(qsu)
+        open(os.path.join(e, 'suspended-validation-stats.txt'), 'w').write(su_after_text)
+        su_delta = {k: su_after.get(k, 0) - su_before.get(k, 0)
+                    for k in set(su_before) | set(su_after)}
+        open(os.path.join(e, 'suspended-validation-delta.txt'), 'w').write(
+            ''.join(f'{k} {v}\n' for k, v in sorted(su_delta.items()) if v))
+        su_text = open(su_log, errors='replace').read()
+        open(os.path.join(e, 'suspended-validation-log.txt'), 'w').write(su_text)
+        if 'status: NOERROR' not in qsu or not has_ad(qsu):
+            raise AssertionError('suspended validation query failed')
+        for owner, covered in ([(f'c{i}.{apex_suspend}', 'CNAME') for i in range(1, 21)]
+                               + [(f'target.{apex_suspend}', 'A')]):
+            require_full_rrsigs(qsu, covered, owner)
+        suspends = su_text.count('msg signature validation suspended')
+        resumes = su_text.count('validate_suspend timer, continue')
+        if suspends < 2 or resumes < 2:
+            raise AssertionError(f'expected real suspension/resume, got suspends={suspends} resumes={resumes}')
+        if su_delta.get('mtl.preverify.scan', 0) != 1:
+            raise AssertionError(f'pre-scan did not stay per-stage across suspension: {su_delta}')
+        if su_delta.get('mtl.preverify.carriers', 0) < 1 or su_delta.get('mtl.preverify.candidates', 0) < 1:
+            raise AssertionError(f'suspension pre-scan counters missing: {su_delta}')
+        if su_delta.get('mtl.condensed.verify', 0) < 20 or su_delta.get('mtl.ladder.inner', 0) < 1:
+            raise AssertionError(f'suspension verification counters missing: {su_delta}')
+        checks.append(f'PASS suspended-validation ({suspends} suspends, 1 pre-scan)')
+
+        # Cold key cache with restricted budget: actual algorithm-19 DNSKEY
+        # authentication charges the validator query context, so the query
+        # exhausts a budget of 1 and fails rather than validating the answer.
+        budget_port = args.unbound_port + 300
+        budget_ctrl = budget_port + 1000
+        bu_conf, bu_log, bu_proc = start_extra_unbound(
+            'budget', budget_port, budget_ctrl, ds_budget_line,
+            '    val-validation-attempts: 1\n')
+        bu_before, _ = extra_stats(bu_conf)
+        qbu = query(budget_port, 'www.' + apex_budget, 'A')
+        time.sleep(0.4)
+        bu_after, bu_after_text = extra_stats(bu_conf)
+        open(os.path.join(e, 'cold-dnskey-budget-query.txt'), 'w').write(qbu)
+        open(os.path.join(e, 'cold-dnskey-budget-stats.txt'), 'w').write(bu_after_text)
+        bu_delta = {k: bu_after.get(k, 0) - bu_before.get(k, 0)
+                    for k in set(bu_before) | set(bu_after)}
+        open(os.path.join(e, 'cold-dnskey-budget-delta.txt'), 'w').write(
+            ''.join(f'{k} {v}\n' for k, v in sorted(bu_delta.items()) if v))
+        bu_text = open(bu_log, errors='replace').read()
+        open(os.path.join(e, 'cold-dnskey-budget-log.txt'), 'w').write(bu_text)
+        if 'status: SERVFAIL' not in qbu or has_ad(qbu):
+            raise AssertionError('restricted cold-key-cache DNSKEY budget was not enforced')
+        for marker in ('DS matched DNSKEY.',
+                       'Successfully primed trust anchor ' + apex_budget.rstrip('.'),
+                       'MTL signature (19) - Full Signature Verification SUCCESS!',
+                       'MTL signature (19) - Full Signature Verification FAILED!'):
+            if marker not in bu_text:
+                raise AssertionError(f'cold DNSKEY budget log missing {marker!r}')
+        if bu_delta.get('mtl.ladder.inner', 0) < 1 or bu_delta.get('mtl.proof.verify', 0) < 1:
+            raise AssertionError(f'cold DNSKEY authentication did not run MTL crypto: {bu_delta}')
+        if bu_delta.get('num.answer.rcode.SERVFAIL', 0) < 1:
+            raise AssertionError(f'cold DNSKEY budget outcome missing: {bu_delta}')
+        checks.append('PASS cold-dnskey-budget (alg-19 DNSKEY auth charged budget)')
+
         qn = query(args.nsd_port, 'www.' + apex07, 'A')
         open(os.path.join(e, 'nsd-draft07-query.txt'), 'w').write(qn)
 
@@ -683,6 +1076,17 @@ unbound_sha256: {sha(args.unbound)}
             ('reuse.suite.sk8scott.love.zone', zreuse),
             ('reuse.suite.sk8scott.love.signed', signed_reuse),
             ('reuse.suite.sk8scott.love.ds', ds_reuse),
+            ('suspend-zone.signed', signed_sus),
+            ('suspend-response.signed', suspend_zone),
+            ('suspend.ds', ds_suspend),
+            ('budget-zone.signed', signed_bud),
+            ('budget.ds', ds_budget),
+            ('signera-zone.signed', signed_multi_a),
+            ('signera-response.signed', signera_zone),
+            ('signera.ds', ds_multi_a),
+            ('signerb-zone.signed', signed_multi_b),
+            ('signerb-response.signed', signerb_zone),
+            ('signerb.ds', ds_multi_b),
             ('nsd.conf', nsd_conf),
             ('unbound.conf', ub_conf),
             ('nsd.log', os.path.join(w, 'nsd.log')),
@@ -691,6 +1095,20 @@ unbound_sha256: {sha(args.unbound)}
                 shutil.copyfile(src, os.path.join(e, name))
     finally:
         rollback = []
+        for label, proc, port, stdout in extra_procs:
+            if proc is not None:
+                proc.terminate()
+                try:
+                    proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+                    proc.wait(timeout=5)
+                rollback.append(f'{label} pid={proc.pid} stopped rc={proc.returncode}')
+            else:
+                rollback.append(f'{label} was not started')
+            rollback.append(f'{label} port {port} open after stop: {port_open(port)}')
+            if stdout is not None:
+                stdout.close()
         for label, proc, port in (('unbound', ub, args.unbound_port),
                                   ('nsd', nsd, args.nsd_port)):
             if proc is not None:
@@ -708,6 +1126,9 @@ unbound_sha256: {sha(args.unbound)}
         ub_log.close()
         open(os.path.join(e, 'rollback.txt'), 'w').write('\n'.join(rollback) + '\n')
         for label, proc in (('nsd', nsd), ('unbound', ub)):
+            if proc is not None and proc.poll() is None:
+                proc.kill()
+        for label, proc, port, stdout in extra_procs:
             if proc is not None and proc.poll() is None:
                 proc.kill()
 

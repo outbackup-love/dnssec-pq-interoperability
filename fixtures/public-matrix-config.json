@@ -4,7 +4,7 @@
   {"zone": "nineteen.sk8scott.love", "category": "valid", "algorithms": [19], "query": "www", "expected_ub": "secure"},
   {"zone": "eighteen.sk8scott.love", "category": "valid", "algorithms": [18], "query": "www", "expected_ub": "secure"},
   {"zone": "3teen-9teen.sk8scott.love", "category": "valid", "algorithms": [13, 19], "query": "www", "expected_ub": "secure"},
-  {"zone": "rollover19.sk8scott.love", "category": "valid", "algorithms": [19], "query": "www", "expected_ub": "secure"},
+  {"zone": "thirteen.sk8scott.love", "category": "valid", "algorithms": [13], "query": "www", "expected_ub": "secure"},
   {"zone": "nsec3-18.sk8scott.love", "category": "valid", "algorithms": [18], "query": "www", "expected_ub": "secure"},
   {"zone": "nsec3-19.sk8scott.love", "category": "valid", "algorithms": [19], "query": "www", "expected_ub": "secure"},
   {"zone": "wildcard18.sk8scott.love", "category": "valid", "algorithms": [18], "query": "anything", "expected_ub": "secure"},

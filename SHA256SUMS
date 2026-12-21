@@ -5,16 +5,17 @@ c71282de90f883edc8a70c4c9980efb8f91f4e996d9fa0aa83c6d7b9c7b27be3  ./BUILD.md
 f479454439ab3ce36a5ff31dcdbb0425717c5cb42e45c8002fde29b3dc8b018c  ./csrc/mtlcshake.c
 11cf2b4038d2fcf4a1e60fe8f8f202775db4b684176d2ab3788c4d77c82b26d1  ./docs/ALGORITHMS.md
 ba13ece1d79d39921067d4db40a403a9906ea1bf54638bd7c3db770fde53529e  ./docs/BIND-ALG19.md
-4902741650c504055f986805bf5999b564b81f53522d53a7a854977c4e4be191  ./docs/MTL-DRAFT-07.md
+63f8ea2811f99f43956d6ed71650f87db3a4ead87f64acc91a14377eeef37747  ./docs/MTL-DRAFT-07.md
 1f5af36a7716dc37ce222d81d071e5184dc461458f06445acf0a372430ac971e  ./docs/MTL-MEASUREMENTS.md
 372c7ebb30d68c6bca2143d8537edc357693805aa6b01aafff8c78150f9fc415  ./docs/NEW-STANDARDS.md
-b46c31d67a2f25d24f9548c9c95c70c80cb72c3a296072f202a19689061fa54b  ./docs/PATCHES.md
-fc87816fc7cbdffee388f92cd9a31b465a37dd4748943c21403489cdd67e02b4  ./docs/README.md
+3d0fb37d5b52efe89c7c831d318e88eb8cc482437f9f0e9f03e1b53f59e261af  ./docs/PATCHES.md
+efc6cad301a4208f6e35dd70020d089949757189d5eef75d43112621129f59e1  ./docs/README.md
 d365a16f04e5738b94ee646b29cf6f00421bfd2e70d3bfd71ae57a0dc05c08c6  ./docs/RECORD-COVERAGE.md
+2463427f98de933d9a38c323a62619a3e4b62585a74e63898caa36d6117fbb67  ./docs/RELEASES.md
 72278ffa58e74548c819d2c376d2743052d2123178d16f7572550193894acc9d  ./docs/RELEASING.md
 40f9534e23c75f35de64e756338a47089832c755ed5e2cf79e17c00a81b09d09  ./docs/ROLLOVER.md
-e453ddb23e4406a0708abfc716ef3ca85deae3ec73c4277e7e556c60daa0e047  ./docs/TESTING.md
-cb2f26392c45ffc3aad9d02bddc5b503be9935b2834ac2866e288bc6f1b228c0  ./docs/TEST-ZONES.md
+d624e5e9224618310d61c6832b33277cf4db3606028f52a1f781b0b868bf0e45  ./docs/TESTING.md
+0e2c7601a4162d17cc128e1ec686860df3fdb8d793eeb8f9e56fe7e103a575a1  ./docs/TEST-ZONES.md
 340bd9b8bc2022bdce94bd103545c558235a38ee3e1e49397ceb638180604246  ./docs/TOOLS.md
 47f321b75014ffc6d2b03e343fc4e2a4c2236f8b969383db4d3ad5a604455f1d  ./docs/WORKFLOWS.md
 5fe501362514104864b9b766c59a1a53c9bfe744b0423a7fa7c22bb07fcc6105  ./docs/ZONEMD.md
@@ -1466,7 +1467,7 @@ ed1e6938178cf78f2402eab71b35b1a4bce04b01502ef83c394defbe2f969e95  ./fixtures/pol
 b0bad14dfe51ac19410acfe18b3d48d34be1e54e0d4205f1ee323d380a2553fe  ./fixtures/policy/valid-18-19.ds
 29783820c0dd7e49568632a844b094210adf9fdf3345d0f70812296ebc48b519  ./fixtures/policy/valid-18-19.zone
 7eeda09808926e2a23c896d11ed620d645bcb44faca93dd5d2fe6960058f4b79  ./fixtures/policy/validation-report.json
-7991d9b67bd3dc50d2a5d5e12d688347392bca736d29ccf47537044a303787dd  ./fixtures/public-matrix-config.json
+566e751b89478d3e6175d0fc4320117c33cbb72aa97714e7cd1fc6f9b4dba2b4  ./fixtures/public-matrix-config.json
 5f5c39e5af490498e028064fe587ab07e239113f4765b4e045636da2a37b4109  ./fixtures/rollover-lab/stages/manifest.json
 a22c31cb08020e2a18465e96bbd292cd2899c5c19b894f8c46a2cd0676ab5514  ./fixtures/rollover-lab/stages/s0-baseline/child-all.ds
 e4bdbf439c04ad548e1fcd94026f4656eb66420c9d292e15c5b6d3a8cba2a2dc  ./fixtures/rollover-lab/stages/s0-baseline/child.zone
@@ -1558,7 +1559,7 @@ f0d32dbebe3b8047c4dd51ca2ade4cb8e9b00efa0bddc97d6439eea2187d87ae  ./patches/draf
 85814e0f70b0667db510803fc23ce3390c8e59087fe1d4605f5819a19db451a9  ./patches/draft07/alg19-unbound-19.patch
 560c697edf90cee2e0de61d3030d16430390bdcf93880ff3fd7c9ffa1ae2664d  ./patches/draft07/opendnssec-mldsa.patch
 54d99281664af41d07c7315434cfa6c555aed748d5427989fb68818ea9794d80  ./patches/opendnssec-mldsa.patch
-bd9758631e5f3c52552a5b032af264ef9348343fdd306980f4dc7c34c703ac32  ./README.md
+25b9c8f53bd021dd5f5d85100cec576baf710afd5885528ca263ae18b0ab67ab  ./README.md
 da099b67863c326effaa2f137a6a4dfd35de3f3ef12a8ce93134a4bbc3104264  ./root-anchors.txt
 cdb49948e0cfe40fa7ff04cc0ebd6fddd8c84ffe24723a53c816ef7339e61e7b  ./sm2.py
 61794c87fff3459da49e7c540b3c51aeee095799033e31d078d26250b6519680  ./tests/differential.py
@@ -1570,7 +1571,7 @@ a3d3ac9fe74e947bd3a74183b63f59c785a3a53f0d2b69dfea75f80565dc2178  ./tests/test-b
 d13400c692f4afa5af21c07c99e09fdcfc6bc9d92bdacaa641553cdc1b3491f4  ./tests/test-chain-ganger.py
 ccbcc13ce2747ef9c8cb8e2f045d1af9d24a08fe79264e29049f95d72bec86fe  ./tests/test-dhcid.py
 783b0b9652f0b5569bfd5e06a49bce472770ea05f4f71a76bbe99fd31fbba0f8  ./tests/test-draft07-ldns.py
-dccd8ad9abd268e086d4c79021f48d1d832f77af38db1a6cb841235142c576aa  ./tests/test-draft07-server.py
+4a3e36fbf16ad66132fe432899ee1a1a6471c9fba037d8ab5d777ed30d5bac7e  ./tests/test-draft07-server.py
 199998a12f9b10b585c0c19d89636bf4560757f397099901393059981d2a78a1  ./tests/test-dsdigest.py
 5d4cbb8122e207a4621ee6a500b51f45aa01a1815727df7df701cb71e06a88b2  ./tests/test-generic-canonical.py
 3fabda6ad8d8f4adc4c9431e84d2b22ce93676fdb0bdf33ae24c2efebdffdf22  ./tests/test-mldsa44.py
@@ -1607,6 +1608,6 @@ d30edebe888d75237401f70367ef3e47d5cce2a43a42b6fe6d20e2f7b28b2de3  ./tools/to-nsd
 e7a79f3d3b3fc36261eaadf00fb105e5b236b6febfe2f00c129d4e5cba5c52cc  ./tools/validate-fixtures.py
 61858ec6f30063572a05db04da9928ad1562d4422de912693cf3c6132021ad56  ./tools/validate-policy-fixtures.py
 48e9c94182f325f89f5be0fcfbb646d8cc96f0f2c48c4c19c9ab01b129ef99cf  ./tools/verify-vectors.py
-175307e07ac7f0bdc0f3dba371ba3a202aaf3c0117368a93d2331e1bea4af4f3  ./VERSION
+345a551b61a5dc33388b9bf40df339c9a0d9446ced7eeaeb576e3dbf4321918e  ./VERSION
 2810a645eec81140a759980214fdad1c6393e2f5c9004a13f2e0a41235657722  ./Zone-Codecs
 73c1a94708a7ed5b26632701ba515302fca9b239db473372d8ea030597ab58ba  ./ZonedUp
