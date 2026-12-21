@@ -3,7 +3,7 @@
 Baseline S0 capture for the public algorithm-19 rollover zone. Later S1–S5
 completion and final state are in
 `evidence/alg19-rollover19-cycle-20261215/` and
-`docs/ALG19-ROLLOVER19-PUBLIC.md`.
+`docs/ROLLOVER.md`.
 
 ## State at S0 capture
 

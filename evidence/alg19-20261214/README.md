@@ -1,7 +1,7 @@
 # Algorithm-19 public test-zone snapshot — 2026-12-14
 
 Initial `nineteen.sk8scott.love` snapshot on lab host; public data only.
-Current zone inventory and state are in `docs/ALG19-TEST-ZONES.md`.
+Current zone inventory and state are in `docs/TEST-ZONES.md`.
 
 - `zone/` — unsigned and signed `nineteen.sk8scott.love` (13+18+19,
   serial `2026121503`).

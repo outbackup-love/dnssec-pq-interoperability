@@ -1,7 +1,7 @@
 # Algorithm-19 test-zone snapshot — 2026-12-14
 
 Initial public test-zone snapshot on lab host. Current zone inventory and
-state are in `docs/ALG19-TEST-ZONES.md`.
+state are in `docs/TEST-ZONES.md`.
 
 | Zone | Signing | Result |
 |---|---|---|

@@ -4,6 +4,13 @@ Version, tag and GitHub Release conventions are in `docs/RELEASING.md`.
 
 ## Current release
 
+### 0.4.6
+
+- Public-zone documentation corrections: exact signer provenance (Mint static fixtures and postquantum children; `ldns-signzone` baseline suites; Porkbun-signed parents), current delegation and secondary nameservers, live observation dates for compact-denial resolver behaviour, archived-versus-live postquantum serial mapping, and resolver-matrix snapshot/version/composition caveats.
+- `docs/TEST-ZONES.md` scopes ZONEMD, clarifies the `smtp` MX owner, records `9teen-bind.outbackup.love` primary/secondary and `seal` TXT details, and adds evidence links.
+- `CLAIMS.md` and four evidence READMEs point to current documentation paths for zone and compact-denial scope.
+- No code, tool, patch, fixture or live zone changes.
+
 ### 0.4.5
 
 - README rewritten around the independent Python toolkit: Mint, Assay, Chain-ganger, ZonedUp, Zone-Codecs and Operator-Report; algorithms 7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23; no Verisign MTL, ldns, NSD or Unbound code in the core Python tools.
@@ -16,6 +23,7 @@ Version, tag and GitHub Release conventions are in `docs/RELEASING.md`.
 
 | Version | Date | Summary |
 |---|---|---|
+| 0.4.5 | 2026-12-21 | Independent toolkit scope, public zone estate and live proof in README; version history moved to `docs/RELEASES.md`; optional lab-stack patches reduced to a short pointer; 18-check draft 07 server harness; live matrix fixture updated to `thirteen` in place of retired `rollover19`. |
 | 0.4.4 | 2026-12-21 | MTL 1.3.3 and Unbound 1.26.3 (`c2ba247`) base upgrade; in-tree cSHAKE128/256, four lazy atomic prefix states and counters in MTL; query-local ladder pre-authentication, cache-eviction independence, condensed-before-carrier verification, downstream cached-ladder append with full-signature fallback, removal of destructive cache compaction, SID-filtered bounded pre-scan and `mtl.*` counters in the optional Unbound patches; 12-check draft 07 server run and 88-check draft 05 operational suite. |
 | 0.4.3 | 2026-12-21 | Patched-stack validator audit: strict MTL parser/proof bounds and relative-offset rung proofs; strict draft 05 and draft 07 Unbound framing, key/signer/tail-bound ladder cache retaining every authenticated tail, all-candidate condensed verification, cached-candidate proof failure bogus, bounded response handling and ladder restarts; 9-check draft 07 server run and 88-check draft 05 operational suite. |
 | 0.4.2 | 2026-12-21 | Lossless native/generic name handling for additional name-bearing types, shared Zone-Codecs tokenizer and name encoding in ZonedUp and other tools, escaped-name ZONEMD fix, TLSA/SMIMEA unsupported-parameter error class; Assay parsing caches and fast paths; optional native prefix-cached cSHAKE128 backend with `--hash-backend python\|native\|auto`. |

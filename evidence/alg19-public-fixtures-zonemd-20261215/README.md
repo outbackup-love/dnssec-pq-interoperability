@@ -13,4 +13,4 @@ before ZONEMD digest calculation; `bad-key`/`omit-key` mutate DNSKEY RRSIG;
 
 Files: `unsigned/`, `signed/`, `ds/`, `manifest.json` (including
 `"zonemd": ["sha384","sha512"]`), `porkbun-records.tsv`, `SHA256SUMS`.
-Expected resolver behavior: `docs/ALG19-FAILURE-ZONES-20261215.md`.
+Expected resolver behavior: `docs/TEST-ZONES.md`.
