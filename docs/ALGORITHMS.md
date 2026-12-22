@@ -1,11 +1,12 @@
 # Algorithms
 
-Mint and Assay support algorithms **7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23**.
+Mint and Assay support algorithms **5, 7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23**. `GoJoe` covers the full draft-jabley-regext-allowable-dnssec-parameters-03 allowlist, including private algorithms **253** (`PRIVATEDNS`) and **254** (`PRIVATEOID`).
 
 ## Supported algorithms
 
 | Alg | Mnemonic | Algorithm | Reference | Public key | Signature | Signing notes |
 |---:|---|---|---|---:|---:|---|
+| 5 | `RSASHA1` | RSA/SHA-1 | RFC 3110, RFC 4034 | RFC 3110 | RSA modulus | Test-only signing; RFC 9904 Use Sign is MUST NOT. |
 | 7 | `RSASHA1-NSEC3-SHA1` | RSA/SHA-1 with NSEC3 | RFC 5155, RFC 3110 | RFC 3110 | RSA modulus | Test-only signing; RFC 9904 Use Sign is MUST NOT. |
 | 8 | `RSASHA256` | RSA/SHA-256 | RFC 5702, RFC 3110 | RFC 3110 | RSA modulus | RSASSA-PKCS1-v1_5 with SHA-256. |
 | 10 | `RSASHA512` | RSA/SHA-512 | RFC 5702, RFC 3110 | RFC 3110 | RSA modulus | Same RSA key format as algorithm 8; SHA-512. |
@@ -20,14 +21,14 @@ Mint and Assay support algorithms **7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23*
 
 ## Key and DS encoding
 
-- RSA algorithms 7, 8 and 10 use RFC 3110 exponent-length, exponent and modulus encoding.
+- RSA algorithms 5, 7, 8 and 10 use RFC 3110 exponent-length, exponent and modulus encoding.
 - ECDSA public keys are raw `x||y`; signatures are raw `r||s` converted from DER with fixed-width big-endian coordinates.
 - Ed25519 and Ed448 use raw RFC 8032 public keys and signatures.
 - Algorithm 17 publishes the RFC 9563 64-octet public key `x||y` (32-octet big-endian coordinates). RRSIG signatures are 64 octets `r||s` (each 32 octets big-endian). Private key files use PKCS#8, SEC1 or OpenSSL `SM2 PRIVATE KEY` PEM/DER encoding with the SM2 curve OID `1.2.156.10197.1.301`. Signing and verification use the GM/T default distinguishing ID `1234567812345678`, the value used by the RFC 9563 example. Mint deterministic test signing uses a seeded nonce; normal signing uses `secrets`.
 - Algorithm 18 publishes the raw 1,312-octet ML-DSA-44 public key and 2,420-octet signature.
 - Algorithm 19 publishes the same raw ML-DSA-44 key; ZONEMD uses a separate MTL node set with a distinct SID per the selected draft. Mint, Assay and Chain-ganger default to draft 05 with the leading `0x01` MTL-Type octet. `--mtl-draft 07` selects `draft-kaizer-dnsop-ml-dsa-mtl-dnssec-07` framing: the type octet is omitted and the signature starts with the condensed Flags field (`0x0000`). Draft 07 full signatures are supported by all three tools; `Mint --mtl-dedup` emits a verifier fixture with one full signature and later condensed signatures for a node set. Assay pre-authenticates all full signed ladders, keys its cache by SID and public key, retains every authenticated exact tail, accepts condensed RRSIGs in any file order, reuses an exact authenticated tail, re-verifies altered tails, and expands condensed signatures with `mldsa44.mtl_expand`. Draft 07 ladder rungs must be strictly ascending, non-overlapping and unique; rung proof offsets are relative to `rung_left`, so unaligned perfect-binary rungs such as `(1,2)` are accepted, and 64 siblings cover the full index space. Mint and Assay exclude duplicate RRs from the canonical RRset. Draft 07 deterministic test seeds bind SID/randomizers to the key; draft 05 deterministic output remains frozen. Draft 07 patch copies are in `patches/draft07/`; the draft 07 Unbound and ldns patches validate Flags `0x0000`, signed-ladder structure and exact signature length. The native BIND draft 07 implementation and its interoperability limits are in `docs/BIND-ALG19.md`; server and zone steps are in `docs/MTL-DRAFT-07.md`.
 - Algorithm 23 publishes the RFC 9558 64-octet public key: 32-octet x followed by 32-octet y, both little-endian. RRSIG signatures are 64 octets: 32-octet s followed by 32-octet r, both big-endian. Private key PEM files use the RFC 9558 private-key layout with algorithm OID 1.2.643.7.1.1.1.1 and parameter set OID 1.2.643.7.1.2.1.1.1. Mint deterministic test signing uses a seeded nonce; normal signing uses `secrets`.
-- Mint emits DS records with digest type 2 (SHA-256) for algorithms 7 through 16, 18 and 19, digest type 6 (SM3) for algorithm 17 KSKs and digest type 5 (GOST R 34.11-2012) for algorithm 23 KSKs. `dsdigest.py` provides DS digest types 1 (SHA-1), 2 (SHA-256), 4 (SHA-384), 5 (GOST R 34.11-2012) and 6 (SM3) and exact DNSKEY matching for Assay, Chain-ganger and Operator-Report. Assay accepts either a digest-only expected value or complete DS records with `--ds-file`, checking tag, algorithm, digest type, digest and exact matching DNSKEY signer; Chain-ganger and Operator-Report skip non-matching or unsupported DS records when another DS in the RRset matches a child key.
+- Mint emits DS records with digest type 2 (SHA-256) by default for algorithms 5, 7 through 16, 18 and 19, digest type 6 (SM3) for algorithm 17 KSKs and digest type 5 (GOST R 34.11-2012) for algorithm 23 KSKs. `--ds-digest` selects one or more digest types from 1, 2, 4, 5 and 6; the draft-jabley allowlist is 2, 4, 5 and 6. `dsdigest.py` provides DS digest types 1 (SHA-1), 2 (SHA-256), 4 (SHA-384), 5 (GOST R 34.11-2012) and 6 (SM3) and exact DNSKEY matching for Assay, Chain-ganger and Operator-Report. Assay accepts either a digest-only expected value or complete DS records with `--ds-file`, checking tag, algorithm, digest type, digest and exact matching DNSKEY signer; Chain-ganger and Operator-Report skip non-matching or unsupported DS records when another DS in the RRset matches a child key.
 
 ## Algorithm 17 profile
 
@@ -44,12 +45,22 @@ Mint and Assay support algorithms **7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23*
 - Streebog vectors cover RFC 6986 Examples 1 and 2 for both 256-bit and 512-bit output. Signature vectors cover the RFC 7091 section 7 test curve and the RFC 9558 sections 2.2 and 3.1 ZSK, nonce, MX RRSIG and sections 4.1 KSK and DS digest type 5.
 - The optional `patches/alg23-unbound-gost.patch` adds algorithm 23 and DS digest type 5 to Unbound through the OpenSSL `gostprov` provider. It loads `default` and `gostprov` programmatically in a dedicated `OSSL_LIB_CTX`, probes Streebog digest, RFC 9215 SPKI decode and RFC 9558 signature verification before advertising support, and frees the provider, digest and library context at daemon shutdown. `OPENSSL_CONF` is not required; `gostprov` must be installed in the OpenSSL module directory. The raw DNSKEY is wrapped as an RFC 9215 SubjectPublicKeyInfo. OpenSSL 4 provider verification of the RFC 9558 signature and patched Unbound validation (initial 100-scenario run) are recorded under `evidence/alg23-rfc9558-20261216/`; the combined algorithm 17 and 23 run records 110 scenarios under `evidence/alg17-rfc9563-20261216/`.
 
+## Private algorithms 253 and 254
+
+RFC 4034 Appendix A.1 defines the private-use algorithm framing:
+
+- **253 (`PRIVATEDNS`)**: the DNSKEY public key area and RRSIG signature area begin with an uncompressed DNS wire name designating the private algorithm; the remainder is the private algorithm data.
+- **254 (`PRIVATEOID`)**: the DNSKEY public key area and RRSIG signature area begin with an unsigned length byte followed by a BER-encoded ISO OID of that length; the remainder is the private algorithm data.
+
+`GoJoe` validates those prefixes, computes generic RFC 4034 Appendix B key tags and DS digests for allowlist types 2/4/5/6, and checks the draft's algorithm/digest allowlists. Mint and Assay do not sign or verify 253/254: there is no private signing algorithm defined in the toolkit. A validator without a private implementation treats such signatures as unsupported, consistent with draft Section 7.1.
+
 ## Vectors
 
 `fixtures/vectors/` holds a deterministic signed zone and JSON known-answer vectors for each algorithm. Algorithm 19 has separate draft 05 and draft 07 vector sets: `alg19-vectors.json` and `vector.test.alg19.signed` stay frozen for draft 05, and `alg19-draft07-vectors.json` and `vector.test.alg19-draft07.signed` cover draft 07. `tools/verify-vectors.py` recomputes keys, DNSKEY RDATA, key tags, DS digests, cSHAKE and Merkle paths and every signature with OpenSSL for OpenSSL-backed algorithms, with `sm2.py` and the OpenSSL CLI for algorithm 17, and with `gost12.py` for algorithm 23. Patched BIND cross-check results and residual limits are in `docs/BIND-ALG19.md`.
 
 | File | Checks | Content |
 |---|---:|---|
+| `alg5-vectors.json` | 31 | RSA/SHA-1 signing, DNSKEY/DS and every RRSIG. |
 | `alg7-vectors.json` | 34 | RSA/SHA-1 NSEC3 signing, DNSKEY/DS and every RRSIG. |
 | `alg8-vectors.json` | 39 | RSA/SHA-256 and RFC 5702 section 6.1 example. |
 | `alg10-vectors.json` | 37 | RSA/SHA-512 and RFC 5702 section 6.2 example. |
@@ -62,7 +73,7 @@ Mint and Assay support algorithms **7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23*
 | `alg19-draft07-vectors.json` | 87 | Algorithms 18 and 19 under draft 07: algorithm-19 signatures omit the MTL-Type octet and start with Flags `0x0000`; separate from draft 05. |
 | `alg23-vectors.json` | 67 | Algorithm 23: RFC 6986 Streebog, RFC 7091 test curve, RFC 9558 DNSKEY/key tags/DS type 5/MX signature/deterministic nonce, DNSKEY/DS and every RRSIG. |
 
-Algorithm 7, 8, 10, 15, 16, 17, 18, 19 and 23 outputs regenerate byte for byte. Algorithm 17 and 23 vector signing uses the documented test-only deterministic nonce. ECDSA 13 and 14 signatures are randomised and verified. Details: `fixtures/vectors/README.md`. Algorithm 18/19 size, timing, counter, BIND verification and live wire measurements are in `docs/MTL-MEASUREMENTS.md`.
+Algorithm 5, 7, 8, 10, 15, 16, 17, 18, 19 and 23 outputs regenerate byte for byte. Algorithm 17 and 23 vector signing uses the documented test-only deterministic nonce. ECDSA 13 and 14 signatures are randomised and verified. Details: `fixtures/vectors/README.md`. Algorithm 18/19 size, timing, counter, BIND verification and live wire measurements are in `docs/MTL-MEASUREMENTS.md`.
 
 ## Fixtures
 

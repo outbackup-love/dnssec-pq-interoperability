@@ -4,6 +4,13 @@ Version, tag and GitHub Release conventions are in `docs/RELEASING.md`.
 
 ## Current release
 
+### 0.4.7
+
+- Added algorithm 5 (RSA/SHA-1) test-only signing and verification across Mint, Assay, Chain-ganger and Operator-Report, with independent `alg5` vectors and regression coverage.
+- Added `GoJoe`, a draft-jabley-regext-allowable-dnssec-parameters-03 policy helper: IANA XML allowlist generation, algorithm/digest decisions, RFC 4034 Appendix A PRIVATEOID/PRIVATEDNS prefix validation, and allowed DS digests 2/4/5/6. Private algorithms 253/254 are policy/codec support only, not signing implementations.
+- Added `Mint --ds-digest` for explicit DS digest types 1/2/4/5/6 (GoJoe allowlist 2/4/5/6), `fixtures/gojoe/` IANA XML snapshots, and `tests/test-gojoe.py` (92 checks).
+- Added algorithm 5 vectors (`alg5-vectors.json`, `vector.test.alg5.signed`, `.ds`) and updated CI, README and tool/algorithm documentation.
+
 ### 0.4.6
 
 - Public-zone documentation corrections: exact signer provenance (Mint static fixtures and postquantum children; `ldns-signzone` baseline suites; Porkbun-signed parents), current delegation and secondary nameservers, live observation dates for compact-denial resolver behaviour, archived-versus-live postquantum serial mapping, and resolver-matrix snapshot/version/composition caveats.
@@ -23,6 +30,7 @@ Version, tag and GitHub Release conventions are in `docs/RELEASING.md`.
 
 | Version | Date | Summary |
 |---|---|---|
+| 0.4.6 | 2026-12-22 | Public-zone documentation corrections, signer provenance and evidence path fixes; no code or fixture changes. |
 | 0.4.5 | 2026-12-21 | Independent toolkit scope, public zone estate and live proof in README; version history moved to `docs/RELEASES.md`; optional lab-stack patches reduced to a short pointer; 18-check draft 07 server harness; live matrix fixture updated to `thirteen` in place of retired `rollover19`. |
 | 0.4.4 | 2026-12-21 | MTL 1.3.3 and Unbound 1.26.3 (`c2ba247`) base upgrade; in-tree cSHAKE128/256, four lazy atomic prefix states and counters in MTL; query-local ladder pre-authentication, cache-eviction independence, condensed-before-carrier verification, downstream cached-ladder append with full-signature fallback, removal of destructive cache compaction, SID-filtered bounded pre-scan and `mtl.*` counters in the optional Unbound patches; 12-check draft 07 server run and 88-check draft 05 operational suite. |
 | 0.4.3 | 2026-12-21 | Patched-stack validator audit: strict MTL parser/proof bounds and relative-offset rung proofs; strict draft 05 and draft 07 Unbound framing, key/signer/tail-bound ladder cache retaining every authenticated tail, all-candidate condensed verification, cached-candidate proof failure bogus, bounded response handling and ladder restarts; 9-check draft 07 server run and 88-check draft 05 operational suite. |

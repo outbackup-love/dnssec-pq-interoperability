@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate known-answer vectors for algorithms 7, 8, 10, 13-19 and 23.
+"""Generate known-answer vectors for algorithms 5, 7, 8, 10, 13-19 and 23.
 
 Uses fixed test-only ML-DSA-44, SM2 and GOST key material, OpenSSL
 deterministic ML-DSA signing and seeded test nonces for algorithms 17 and 23.
@@ -602,6 +602,10 @@ def main():
                 f.write('\n')
             print(out_path)
 
+        write_vectors(5, 'alg5-vectors-v1',
+                      'DNSSEC algorithm 5 (RSA/SHA-1) test vectors',
+                      'Test-only RSA keys in tools/test_rsa_keys.py; not for production use. Algorithm 5 Use Sign is MUST NOT in RFC 9904; test-only signing.',
+                      ['RFC 3110', 'RFC 4034'], RSA_KSK_PEM, RSA_ZSK_PEM)
         write_vectors(7, 'alg7-vectors-v1',
                       'DNSSEC algorithm 7 (RSA/SHA-1 NSEC3-SHA1) test vectors',
                       'Test-only RSA keys in tools/test_rsa_keys.py; not for production use. Algorithm 7 Use Sign is MUST NOT in RFC 9904; test-only signing.',

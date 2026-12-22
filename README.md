@@ -1,10 +1,10 @@
-# DNSSEC toolkit 0.4.6
+# DNSSEC toolkit 0.4.7
 
 Independent DNSSEC signing, offline verification, chain verification, ZONEMD verification and record codecs for classical, post-quantum, SM2 and GOST algorithms.
 
-Six Python tools form the core toolkit: **Mint**, **Assay**, **Chain-ganger**, **ZonedUp**, **Zone-Codecs** and **Operator-Report**. Mint, Assay, Chain-ganger and ZonedUp use Python with OpenSSL for RSA, ECDSA, EdDSA and ML-DSA-44; algorithm 17 uses the pure-Python `sm2.py` module and algorithm 23 uses the pure-Python `gost12.py` module. The core Python tools contain no Verisign MTL, ldns, NSD or Unbound code.
+Seven Python tools form the core toolkit: **Mint**, **Assay**, **Chain-ganger**, **ZonedUp**, **Zone-Codecs**, **Operator-Report** and **GoJoe**. Mint, Assay, Chain-ganger and ZonedUp use Python with OpenSSL for RSA, ECDSA, EdDSA and ML-DSA-44; algorithm 17 uses the pure-Python `sm2.py` module and algorithm 23 uses the pure-Python `gost12.py` module. The core Python tools contain no Verisign MTL, ldns, NSD or Unbound code.
 
-Current release: `v0.4.6` (`VERSION` `0.4.6`). Each version has a Git tag and a GitHub Release; see `docs/RELEASING.md`. Version 0.4.6 refines the public-zone documentation with signer provenance, resolver-matrix snapshot caveats, live observation dates and evidence links. Version 0.4.5 documents the expanded public zone estate and live proof, presents the toolkit on its own scope, records the 18-check draft 07 server harness as optional consumer evidence, and moves Unbound-centric material to the optional lab-stack section. Release history is in `docs/RELEASES.md`.
+Current release: `v0.4.7` (`VERSION` `0.4.7`). Each version has a Git tag and a GitHub Release; see `docs/RELEASING.md`. Version 0.4.7 adds algorithm 5 test-only RSA/SHA-1 support, `GoJoe` draft-jabley policy/compliance helpers, RFC 4034 Appendix A private-algorithm 253/254 framing and `Mint --ds-digest` for digest types 2/4/5/6. Version 0.4.6 refined the public-zone documentation with signer provenance, resolver-matrix snapshot caveats, live observation dates and evidence links. Version 0.4.5 documents the expanded public zone estate and live proof, presents the toolkit on its own scope, records the 18-check draft 07 server harness as optional consumer evidence, and moves Unbound-centric material to the optional lab-stack section. Release history is in `docs/RELEASES.md`.
 
 No production keys, credentials or customer data are in this repository. Test keys and seeds in `fixtures/` and `tools/test_*_keys.py` are public test material.
 
@@ -12,14 +12,15 @@ No production keys, credentials or customer data are in this repository. Test ke
 
 | Tool | Entry point | Role |
 |---|---|---|
-| **Mint** | `Mint` | Sign zones for algorithms 7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23 with KSK/ZSK or CSK, mixed algorithms, NSEC or NSEC3, DS/CDS/CDNSKEY, ZONEMD, rollover key states and injected faults. |
-| **Assay** | `Assay` | Verify signatures for algorithms 7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23; expected DS authentication from a digest or complete DS file (`--ds-file`) using shared DS digest types 1/2/4/5/6 and exact DNSKEY identity; canonical input, DNSKEY and RRSIG fields, RFC 3597 opaque records, NSEC/NSEC3 denial chains and RFC 9824 compact-denial fixtures. Profiles: `crypto`, `complete` and `authenticated`. Draft 07 pre-authenticates full ladders, retains every authenticated ladder per SID/key and accepts condensed RRSIGs in any file order. |
+| **Mint** | `Mint` | Sign zones for algorithms 5, 7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23 with KSK/ZSK or CSK, mixed algorithms, NSEC or NSEC3, DS/CDS/CDNSKEY, ZONEMD, rollover key states and injected faults. |
+| **Assay** | `Assay` | Verify signatures for algorithms 5, 7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23; expected DS authentication from a digest or complete DS file (`--ds-file`) using shared DS digest types 1/2/4/5/6 and exact DNSKEY identity; canonical input, DNSKEY and RRSIG fields, RFC 3597 opaque records, NSEC/NSEC3 denial chains and RFC 9824 compact-denial fixtures. Profiles: `crypto`, `complete` and `authenticated`. Draft 07 pre-authenticates full ladders, retains every authenticated ladder per SID/key and accepts condensed RRSIGs in any file order. |
 | **Chain-ganger** | `Chain-ganger` | Walk live DNS from root trust anchors through parent zones to a child zone, bind DS records to exact DNSKEY identity and verify the child with Assay. |
 | **ZonedUp** | `ZonedUp` | Recompute RFC 8976 SIMPLE SHA-384 and SHA-512 ZONEMD digests, including RFC 3597 opaque records, and validate apex ZONEMD records. |
 | **Zone-Codecs** | `Zone-Codecs` | Canonical DNS wire codec for 45 native record types plus RFC 3597 opaque `TYPE<code>` records, shared by the tools and tests. |
 | **Operator-Report** | `Operator-Report` | Read-only operator diagnostic report: parent DS to exact DNSKEY identity matching, DNSKEY inventory, Assay validity, signature expiry, NS/SOA consistency, ZONEMD, record inventory with served-by counts across every delegated nameserver, TLSA/SMIMEA/SSHFP owner checks, resolver expectations and observations; JSON and Markdown. |
+| **GoJoe** | `GoJoe` | Draft-jabley-regext-allowable-dnssec-parameters-03 policy helper: computes the IANA allowlists, checks algorithm and DS digest values, validates RFC 4034 Appendix A private-algorithm prefixes for 253/254 and derives allowed DS digests. |
 
-All six entry points run directly (`./Mint --help`) or through Python (`python3 Mint --help`). `mldsa44.py` holds the shared ML-DSA-44 and algorithm-19 MTL implementation; `dsdigest.py` holds shared DS digest and exact-key helpers; `sm2.py` and `gost12.py` hold the shared pure-Python modules for algorithms 17 and 23.
+All seven entry points run directly (`./Mint --help`) or through Python (`python3 Mint --help`). `mldsa44.py` holds the shared ML-DSA-44 and algorithm-19 MTL implementation; `dsdigest.py` holds shared DS digest and exact-key helpers; `sm2.py` and `gost12.py` hold the shared pure-Python modules for algorithms 17 and 23.
 
 ## Quick start
 
@@ -83,7 +84,7 @@ Mint, Assay and Chain-ganger implement MTL-ML-DSA-44 independently in Python (`m
 
 ## Supported algorithms
 
-Algorithms **7** (RSA/SHA-1 NSEC3, test-only signing), **8** (RSA/SHA-256), **10** (RSA/SHA-512), **13** (ECDSA P-256/SHA-256), **14** (ECDSA P-384/SHA-384), **15** (Ed25519), **16** (Ed448), **17** (SM2 with SM3, RFC 9563), **18** (ML-DSA-44), **19** (MTL-ML-DSA-44) and **23** (GOST R 34.10-2012 with Streebog-256, RFC 9558) are implemented. Formats, vectors and algorithm-specific profiles are in `docs/ALGORITHMS.md`.
+Algorithms **5** (RSA/SHA-1, test-only signing), **7** (RSA/SHA-1 NSEC3, test-only signing), **8** (RSA/SHA-256), **10** (RSA/SHA-512), **13** (ECDSA P-256/SHA-256), **14** (ECDSA P-384/SHA-384), **15** (Ed25519), **16** (Ed448), **17** (SM2 with SM3, RFC 9563), **18** (ML-DSA-44), **19** (MTL-ML-DSA-44) and **23** (GOST R 34.10-2012 with Streebog-256, RFC 9558) are implemented. Private algorithms **253** (`PRIVATEDNS`) and **254** (`PRIVATEOID`) are supported by `GoJoe` for policy, RFC 4034 Appendix A framing and DS derivation; they have no defined private signing algorithm in this toolkit. Formats, vectors and algorithm-specific profiles are in `docs/ALGORITHMS.md`.
 
 ## Supported records
 
@@ -119,9 +120,9 @@ Zone-Codecs covers **45 native record types**: 38 accepted as zone input, six DN
 | `Mint`, `Assay`, `Chain-ganger`, `ZonedUp`, `Zone-Codecs`, `Operator-Report` | Core Python tools. |
 | `mldsa44.py`, `csrc/mtlcshake.c` | Shared ML-DSA-44 and MTL draft 05/07 implementation, ladder cache, condensed expansion and optional native cSHAKE128 helper. |
 | `mtl_counters.py` | Optional `MTL_COUNTERS_OUT` counters and timers used by Mint, Assay, ZonedUp and mldsa44.py. |
-| `dsdigest.py`, `sm2.py`, `gost12.py` | Shared DS digest helpers, pure-Python SM2/SM3 (algorithm 17) and GOST (algorithm 23) modules. |
+| `dsdigest.py`, `sm2.py`, `gost12.py`, `GoJoe` | Shared DS digest helpers, pure-Python SM2/SM3 (algorithm 17) and GOST (algorithm 23) modules, and the draft-jabley policy helper. |
 | `root-anchors.txt` | Root trust anchors for Chain-ganger. |
-| `fixtures/` | Vectors, algorithm failure fixtures, policy fixtures, compact-denial fixtures, RFC 9980 OpenPGP key, showme profile and rollover stages. |
+| `fixtures/` | Vectors, algorithm failure fixtures, policy fixtures, compact-denial fixtures, RFC 9980 OpenPGP key, showme profile, rollover stages and IANA XML snapshots for `GoJoe`. |
 | `tools/` | Generators, validators, showme helpers, resolver matrix, rollover controllers, measurement harness and test key modules. |
 | `tests/` | Offline regression, differential, operational, live and optional draft 07 server checks. |
 | `docs/` | Tool reference, workflows, algorithms, records, standards, testing, zones, rollover, ZONEMD, release history, patches, measurements and BIND/MTL notes. |

@@ -1,0 +1,317 @@
+#!/usr/bin/env python3
+"""GoJoe — draft-jabley-regext-allowable-dnssec-parameters-03 helper.
+
+Computes the draft's DNSSEC algorithm and DS digest allowlists from the
+IANA XML registries (Appendix A), checks individual EPP secDNS values,
+validates the RFC 4034 Appendix A prefixes for private algorithms 253
+(PRIVATEDNS) and 254 (PRIVATEOID), and derives DS records for the allowed
+digest types 2 (SHA-256), 4 (SHA-384), 5 (GOST R 34.11-2012) and 6 (SM3).
+
+Private algorithms are policy values only: GoJoe does not implement a
+private signing algorithm, and Assay treats private RRSIGs as unsupported
+in the absence of a private implementation.
+"""
+import argparse
+import base64
+import importlib.machinery
+import importlib.util
+import json
+import os
+import struct
+import sys
+import urllib.request
+import xml.etree.ElementTree as ET
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+IANA_ALG_URL = 'https://www.iana.org/assignments/dns-sec-alg-numbers/dns-sec-alg-numbers.xml'
+IANA_DS_URL = 'https://www.iana.org/assignments/ds-rr-types/ds-rr-types.xml'
+IANA_NS = {'i': 'http://www.iana.org/assignments'}
+
+# Current draft-jabley-regext-allowable-dnssec-parameters-03 Appendix A output.
+GOJOE_ALGORITHMS = (5, 7, 8, 10, 13, 14, 15, 16, 17, 18, 19, 23, 253, 254)
+GOJOE_DIGEST_TYPES = (2, 4, 5, 6)
+ALGORITHM_NAMES = {
+    5: 'RSASHA1',
+    7: 'RSASHA1-NSEC3-SHA1',
+    8: 'RSASHA256',
+    10: 'RSASHA512',
+    13: 'ECDSAP256SHA256',
+    14: 'ECDSAP384SHA384',
+    15: 'ED25519',
+    16: 'ED448',
+    17: 'SM2SM3',
+    18: 'MLDSA44',
+    19: 'MTLMLDSA44',
+    23: 'ECC-GOST12',
+    253: 'PRIVATEDNS',
+    254: 'PRIVATEOID',
+}
+DIGEST_NAMES = {2: 'SHA-256', 4: 'SHA-384', 5: 'GOST R 34.11-2012', 6: 'SM3'}
+
+_ds_spec = importlib.util.spec_from_loader(
+    'gojoe_dsdigest', importlib.machinery.SourceFileLoader('gojoe_dsdigest', os.path.join(HERE, 'dsdigest.py')))
+_ds = importlib.util.module_from_spec(_ds_spec)
+_ds_spec.loader.exec_module(_ds)
+
+
+def algorithm_allowed(alg):
+    try:
+        alg = int(alg)
+    except (TypeError, ValueError):
+        return False
+    return alg in GOJOE_ALGORITHMS
+
+
+def digest_type_allowed(digest_type):
+    try:
+        digest_type = int(digest_type)
+    except (TypeError, ValueError):
+        return False
+    return digest_type in GOJOE_DIGEST_TYPES
+
+
+def _read_xml(source):
+    if source.startswith(('http://', 'https://')):
+        with urllib.request.urlopen(source) as f:
+            return f.read()
+    with open(source, 'rb') as f:
+        return f.read()
+
+
+def _col(record, tag):
+    return record.findtext('i:' + tag, '', IANA_NS).strip()
+
+
+def _allowlist(xml_bytes, registry_id, number_tag, ok):
+    root = ET.fromstring(xml_bytes)
+    allow = []
+    for record in root.iterfind("i:registry[@id='%s']/i:record" % registry_id, IANA_NS):
+        if not ok(record):
+            continue
+        lo, _, hi = _col(record, number_tag).partition('-')
+        allow.extend(range(int(lo), int(hi or lo) + 1))
+    return {'updated': root.findtext('i:updated', '', IANA_NS), 'allow': sorted(allow)}
+
+
+def allowlist(alg_xml=IANA_ALG_URL, ds_xml=IANA_DS_URL):
+    """Return the Section 5.2 allowlists derived from IANA XML."""
+    def alg_ok(r):
+        return _col(r, 'signing') == 'Y' and _col(r, 'usevalid') != 'MUST NOT'
+
+    def digest_ok(r):
+        return all(_col(r, c) not in ('', 'MUST NOT') for c in ('usedeleg', 'usevalid'))
+
+    return {
+        'secDNS:alg': _allowlist(_read_xml(alg_xml), 'dns-sec-alg-numbers-1', 'number', alg_ok),
+        'secDNS:digestType': _allowlist(_read_xml(ds_xml), 'ds-rr-types-1', 'value', digest_ok),
+    }
+
+
+def _wire_name(data, off=0, label='private algorithm name'):
+    """Read an uncompressed DNS wire name; return (text, next_offset)."""
+    start = off
+    labels = []
+    while True:
+        if off >= len(data):
+            raise ValueError(label + ' is truncated')
+        length = data[off]
+        if length & 0xC0:
+            raise ValueError(label + ' must not use DNS compression or extended labels')
+        off += 1
+        if length == 0:
+            break
+        if length > 63 or off + length > len(data):
+            raise ValueError(label + ' has a truncated label')
+        raw = data[off:off + length]
+        off += length
+        labels.append(''.join(chr(b) if 32 < b < 127 and b not in (46, 92) else '\\%03d' % b for b in raw))
+    if off - start > 255:
+        raise ValueError(label + ' exceeds 255 octets')
+    return '.'.join(labels) + '.', off
+
+
+def _ber_oid(data, off=0):
+    """Read one BER-encoded OID TLV from data[off:]; return (text, next_offset)."""
+    if off >= len(data):
+        raise ValueError('OID tag is missing')
+    if data[off] != 0x06:
+        raise ValueError('OID does not start with OID tag 0x06')
+    off += 1
+    if off >= len(data):
+        raise ValueError('OID content length is missing')
+    olen = data[off]
+    off += 1
+    if olen & 0x80:
+        n = olen & 0x7F
+        if n == 0 or n > 4 or off + n > len(data):
+            raise ValueError('OID content length is invalid')
+        olen = int.from_bytes(data[off:off + n], 'big')
+        off += n
+    if olen == 0 or off + olen > len(data):
+        raise ValueError('OID content length exceeds the available bytes')
+    body = data[off:off + olen]
+    off += olen
+    first = body[0]
+    arcs = [first // 40 if first < 80 else 2, first % 40 if first < 80 else first - 80]
+    value = 0
+    in_arc = False
+    for b in body[1:]:
+        value = (value << 7) | (b & 0x7F)
+        in_arc = True
+        if not (b & 0x80):
+            arcs.append(value)
+            value = 0
+            in_arc = False
+    if in_arc:
+        raise ValueError('OID ends inside a subidentifier')
+    return '.'.join(str(x) for x in arcs), off
+
+def private_prefix(alg, data, area='public key'):
+    """Parse the RFC 4034 Appendix A prefix for algorithm 253 or 254.
+
+    Returns (kind, identifier, prefix_length, remainder_length).  The
+    remainder has no public format definition and is returned as opaque
+    bytes by the caller.
+    """
+    try:
+        alg = int(alg)
+    except (TypeError, ValueError):
+        raise ValueError('algorithm must be an integer')
+    if alg == 253:
+        name, end = _wire_name(data, 0, '%s PRIVATEDNS name' % area)
+        return {'kind': 'PRIVATEDNS', 'identifier': name,
+                'prefix_length': end, 'remainder_length': len(data) - end}
+    if alg == 254:
+        if not data:
+            raise ValueError('%s PRIVATEOID OID length byte is missing' % area)
+        length = data[0]
+        if length == 0:
+            raise ValueError('%s PRIVATEOID OID length is zero' % area)
+        if 1 + length > len(data):
+            raise ValueError('%s PRIVATEOID OID length %d exceeds data' % (area, length))
+        oid, end = _ber_oid(data[1:1 + length], 0)
+        if end != length:
+            raise ValueError('%s PRIVATEOID OID length byte does not match BER OID' % area)
+        return {'kind': 'PRIVATEOID', 'identifier': oid,
+                'prefix_length': 1 + length, 'remainder_length': len(data) - 1 - length}
+    raise ValueError('private prefix applies only to algorithms 253 and 254')
+
+
+def validate_dnskey_public_key(alg, pubkey):
+    """Validate the algorithm-specific DNSKEY public-key framing GoJoe knows."""
+    try:
+        alg = int(alg)
+    except (TypeError, ValueError):
+        raise ValueError('algorithm must be an integer')
+    if not isinstance(pubkey, (bytes, bytearray)):
+        raise ValueError('public key must be bytes')
+    if alg in (253, 254):
+        return private_prefix(alg, bytes(pubkey), 'DNSKEY public key')
+    return {'kind': 'opaque', 'prefix_length': 0, 'remainder_length': len(pubkey)}
+
+
+def key_tag(rdata):
+    ac = 0
+    for i, b in enumerate(rdata):
+        ac += (b if (i & 1) else (b << 8))
+    ac += (ac >> 16) & 0xFFFF
+    return ac & 0xFFFF
+
+
+def ds_for_dnskey(owner, flags, protocol, alg, pubkey, digest_type):
+    """Build a DS record for one DNSKEY and an allowed digest type.
+
+    `pubkey` may be bytes or base64 text.  The algorithm and digest type
+    must be in the GoJoe draft-03 allowlists.
+    """
+    if not algorithm_allowed(alg):
+        raise ValueError('algorithm %s is not in the draft allowlist' % (alg,))
+    if not digest_type_allowed(digest_type):
+        raise ValueError('digest type %s is not in the draft allowlist' % (digest_type,))
+    if int(protocol) != 3 or not (0 <= int(flags) <= 65535):
+        raise ValueError('invalid DNSKEY flags or protocol')
+    if isinstance(pubkey, str):
+        pubkey = base64.b64decode(''.join(pubkey.split()), validate=True)
+    else:
+        pubkey = bytes(pubkey)
+    validate_dnskey_public_key(alg, pubkey)
+    rdata = struct.pack('>HBB', int(flags), int(protocol), int(alg)) + pubkey
+    digest = _ds.ds_digest(owner, rdata, int(digest_type))
+    if digest is None:
+        raise ValueError('unsupported digest type %s' % (digest_type,))
+    return {
+        'owner': owner,
+        'key_tag': key_tag(rdata),
+        'algorithm': int(alg),
+        'digest_type': int(digest_type),
+        'digest_type_name': DIGEST_NAMES[int(digest_type)],
+        'digest': digest,
+    }
+
+
+def _json_default(obj):
+    raise TypeError('not JSON serializable: %r' % (obj,))
+
+
+def main():
+    ap = argparse.ArgumentParser(description='GoJoe draft-jabley DNSSEC EPP policy helper')
+    sub = ap.add_subparsers(dest='command')
+    p_allow = sub.add_parser('allowlist', help='compute Section 5.2 allowlists from IANA XML')
+    p_allow.add_argument('--alg-xml', default=IANA_ALG_URL)
+    p_allow.add_argument('--ds-xml', default=IANA_DS_URL)
+    p_check = sub.add_parser('check', help='check algorithm and/or digest values against the draft')
+    p_check.add_argument('--alg', type=int)
+    p_check.add_argument('--digest-type', type=int)
+    p_priv = sub.add_parser('private-prefix', help='parse RFC 4034 Appendix A private prefix')
+    p_priv.add_argument('--alg', type=int, required=True, choices=(253, 254))
+    p_priv.add_argument('--value-base64', required=True)
+    p_ds = sub.add_parser('ds', help='derive an allowed DS record for a DNSKEY')
+    p_ds.add_argument('--owner', required=True)
+    p_ds.add_argument('--flags', type=int, required=True)
+    p_ds.add_argument('--alg', type=int, required=True)
+    p_ds.add_argument('--pubkey-base64', required=True)
+    p_ds.add_argument('--digest-type', type=int, required=True)
+    args = ap.parse_args()
+    if args.command == 'allowlist':
+        print(json.dumps(allowlist(args.alg_xml, args.ds_xml), indent=2, sort_keys=True))
+        return 0
+    if args.command == 'check':
+        if args.alg is None and args.digest_type is None:
+            ap.error('check needs --alg and/or --digest-type')
+        result = {}
+        ok = True
+        if args.alg is not None:
+            result['algorithm'] = {'value': args.alg, 'allowed': algorithm_allowed(args.alg),
+                                   'name': ALGORITHM_NAMES.get(args.alg, 'unknown')}
+            ok &= algorithm_allowed(args.alg)
+        if args.digest_type is not None:
+            result['digest_type'] = {'value': args.digest_type,
+                                     'allowed': digest_type_allowed(args.digest_type),
+                                     'name': DIGEST_NAMES.get(args.digest_type, 'unknown')}
+            ok &= digest_type_allowed(args.digest_type)
+        print(json.dumps(result, sort_keys=True))
+        return 0 if ok else 1
+    if args.command == 'private-prefix':
+        try:
+            value = base64.b64decode(args.value_base64, validate=True)
+            result = private_prefix(args.alg, value, 'private algorithm value')
+            print(json.dumps(result, sort_keys=True))
+            return 0
+        except ValueError as exc:
+            print(json.dumps({'error': str(exc)}))
+            return 1
+    if args.command == 'ds':
+        try:
+            result = ds_for_dnskey(args.owner, args.flags, 3, args.alg,
+                                   args.pubkey_base64, args.digest_type)
+            print(json.dumps(result, sort_keys=True))
+            return 0
+        except (ValueError, base64.binascii.Error) as exc:
+            print(json.dumps({'error': str(exc)}))
+            return 1
+    ap.print_help()
+    return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main())

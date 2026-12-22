@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent DNSSEC algorithm 7/8/10/13/14/15/16/17/18/19/23 zone signer.
+"""Independent DNSSEC algorithm 5/7/8/10/13/14/15/16/17/18/19/23 zone signer.
 
 Does not use Verisign's MTL library, patched ldns, patched NSD or patched
 Unbound. Algorithm 19 implements the draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05
@@ -7,7 +7,7 @@ full-signature construction (leading MTL-Type 0x01) by default; --mtl-draft 07
 omits the MTL-Type octet and emits the draft-kaizer-dnsop-ml-dsa-mtl-dnssec-07
 condensed signature followed by the signed ladder, in Python, and uses
 OpenSSL's ML-DSA-44 implementation for the ladder signature.
-RSA algorithms 7/8/10 use RFC 3110 DNSKEY encoding with SHA-1/256/512;
+RSA algorithms 5/7/8/10 use RFC 3110 DNSKEY encoding with SHA-1/1/256/512;
 algorithm 13/14 are ECDSA P-256/P-384; 15/16 are Ed25519/Ed448;
 algorithm 17 is SM2/SM3 (RFC 9563), algorithm 18 is ML-DSA-44; algorithm 19
 is MTL-ML-DSA-44; algorithm 23 is GOST R 34.10-2012 / Streebog-256 (RFC 9558),
@@ -420,8 +420,9 @@ def der_tlv(data, off):
     return tag, data[off:off + l], off + l
 
 
-SUPPORTED_ALGORITHMS = (7, 8, 10, 13, 14, 15, 16, 17, 18, 19, 23)
+SUPPORTED_ALGORITHMS = (5, 7, 8, 10, 13, 14, 15, 16, 17, 18, 19, 23)
 ALGORITHM_NAMES = {
+    5: 'RSA/SHA-1',
     7: 'RSA/SHA-1 NSEC3-SHA1',
     8: 'RSA/SHA-256',
     10: 'RSA/SHA-512',
@@ -434,7 +435,7 @@ ALGORITHM_NAMES = {
     19: 'MTL-ML-DSA-44',
     23: 'GOST R 34.10-2012',
 }
-RSA_SIGN_HASH = {7: 'sha1', 8: 'sha256', 10: 'sha512'}
+RSA_SIGN_HASH = {5: 'sha1', 7: 'sha1', 8: 'sha256', 10: 'sha512'}
 ECDSA_SIGN = {13: ('sha256', 32), 14: ('sha384', 48)}
 EDDSA_SIZES = {15: 32, 16: 57}
 
@@ -537,7 +538,7 @@ def load_key(path, algorithm=19):
         raise ValueError('unexpected SPKI structure')
     if not bitstr or bitstr[0] != 0:
         raise ValueError('unexpected BIT STRING')
-    if algorithm in (7, 8, 10):
+    if algorithm in (5, 7, 8, 10):
         if bytes.fromhex('06092a864886f70d010101') not in algid:
             raise ValueError(f'{path}: not an RSA key')
         seq_der = bitstr[1:]
@@ -947,12 +948,12 @@ def fault_matches(faults, name, alg):
 
 def main():
     global _SIGN_STAGE
-    ap = argparse.ArgumentParser(description='Independent DNSSEC algorithms 7/8/10/13/14/15/16/17/18/19/23 signer')
+    ap = argparse.ArgumentParser(description='Independent DNSSEC algorithms 5/7/8/10/13/14/15/16/17/18/19/23 signer')
     ap.add_argument('zone', help='unsigned input zone file')
     ap.add_argument('--ksk', help='private key PEM for the KSK (single-algorithm mode)')
     ap.add_argument('--zsk', help='private key PEM for the ZSK (default: same as KSK)')
     ap.add_argument('--algorithm', type=int, choices=SUPPORTED_ALGORITHMS, default=19,
-                    help='7 = RSA/SHA-1 NSEC3, 8 = RSA/SHA-256, 10 = RSA/SHA-512, '
+                    help='5 = RSA/SHA-1, 7 = RSA/SHA-1 NSEC3, 8 = RSA/SHA-256, 10 = RSA/SHA-512, '
                          '13 = ECDSA P-256, 14 = ECDSA P-384, 15 = Ed25519, '
                          '16 = Ed448, 17 = SM2/SM3, 18 = ML-DSA-44, '
                          '19 = MTL-ML-DSA-44, 23 = GOST R 34.10-2012 (default: 19)')
@@ -964,6 +965,9 @@ def main():
                     help='additional ZSK published in DNSKEY for rollover states')
     ap.add_argument('-o', '--out', help='output signed zone file (default: stdout)')
     ap.add_argument('--ds-out', help='write DS record(s) here')
+    ap.add_argument('--ds-digest', action='append', type=int, choices=(1, 2, 4, 5, 6),
+                    help='DS digest type(s) to emit for KSKs; repeatable; default uses '
+                         'algorithm-specific 2/5/6 (GoJoe allowlist is 2,4,5,6)')
     ap.add_argument('--inception', help='RRSIG inception, Unix time or YYYYMMDDHHMMSS')
     ap.add_argument('--expiration', help='RRSIG expiration, Unix time or YYYYMMDDHHMMSS')
     ap.add_argument('--now', help='reference time for faults, Unix time or YYYYMMDDHHMMSS')
@@ -1381,18 +1385,34 @@ def main():
             f"{r['ottl']} {exp_s} {inc_s} {r['tag']} {r['signer']} {sig_b64}")
     out_text = '\n'.join(out_lines) + '\n'
 
+    def ds_digest_for(data, digest_type):
+        if digest_type == 1:
+            return hashlib.sha1(data).hexdigest().upper()
+        if digest_type == 2:
+            return hashlib.sha256(data).hexdigest().upper()
+        if digest_type == 4:
+            return hashlib.sha384(data).hexdigest().upper()
+        if digest_type == 5:
+            return _gost.streebog(data, 32).hex().upper()
+        if digest_type == 6:
+            return _sm2.sm3(data).hex().upper()
+        raise ValueError('unsupported DS digest type %s' % digest_type)
+
     ds_lines = []
+    requested_digests = sorted(set(args.ds_digest)) if args.ds_digest else None
     for key in keys:
         if key.flags == 257:
-            if key.algorithm == 17:
-                digest = _sm2.sm3(wire_name(apex) + key.rdata).hex().upper()
-                ds_lines.append(f"{apex}\tIN\tDS\t{key.tag} {key.algorithm} 6 {digest}")
+            if requested_digests is not None:
+                digest_types = requested_digests
+            elif key.algorithm == 17:
+                digest_types = [6]
             elif key.algorithm == 23:
-                digest = _gost.streebog(wire_name(apex) + key.rdata, 32).hex().upper()
-                ds_lines.append(f"{apex}\tIN\tDS\t{key.tag} {key.algorithm} 5 {digest}")
+                digest_types = [5]
             else:
-                digest = hashlib.sha256(wire_name(apex) + key.rdata).hexdigest().upper()
-                ds_lines.append(f"{apex}\tIN\tDS\t{key.tag} {key.algorithm} 2 {digest}")
+                digest_types = [2]
+            for digest_type in digest_types:
+                digest = ds_digest_for(wire_name(apex) + key.rdata, digest_type)
+                ds_lines.append(f"{apex}\tIN\tDS\t{key.tag} {key.algorithm} {digest_type} {digest}")
     ds_text = '\n'.join(ds_lines) + '\n'
 
     if args.out:

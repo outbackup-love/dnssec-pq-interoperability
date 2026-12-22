@@ -651,7 +651,7 @@ ns1 IN A 192.0.2.53
         checks += 1
 
         # New algorithm vectors: 7, 10, 14, 15, 16, 17, 23 verify and return JSON.
-        for alg in (7, 10, 14, 15, 16, 17, 23):
+        for alg in (5, 7, 10, 14, 15, 16, 17, 23):
             zpath = os.path.join(VECTORS, f'vector.test.alg{alg}.signed')
             dspath = os.path.join(VECTORS, f'vector.test.alg{alg}.ds')
             ds_val = next(line.split()[6] for line in open(dspath)

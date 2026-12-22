@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify known-answer vectors for algorithms 7, 8, 10, 13-19 and 23."""
+"""Verify known-answer vectors for algorithms 5, 7, 8, 10, 13-19 and 23."""
 import argparse
 import base64
 import hashlib
@@ -480,8 +480,11 @@ def verify_alg8(d, args, td):
 
 def verify_rsa_alg(d, args, td):
     fmt = d['format']
-    alg = 7 if fmt == 'alg7-vectors-v1' else 10
-    hash_name = 'sha1' if alg == 7 else 'sha512'
+    alg, hash_name = {
+        'alg5-vectors-v1': (5, 'sha1'),
+        'alg7-vectors-v1': (7, 'sha1'),
+        'alg10-vectors-v1': (10, 'sha512'),
+    }[fmt]
     checks = 0
     for role, k in d['keys'].items():
         pub = bytes.fromhex(k['public_key_hex'])
@@ -685,7 +688,7 @@ def main():
             return verify_alg17(d, args, td)
     if d.get('format') == 'alg23-vectors-v1':
         return verify_alg23(d, args, None)
-    if d.get('format') in ('alg7-vectors-v1', 'alg10-vectors-v1'):
+    if d.get('format') in ('alg5-vectors-v1', 'alg7-vectors-v1', 'alg10-vectors-v1'):
         td_obj = tempfile.TemporaryDirectory(prefix='alg-rsa-verify-', dir=args.work_dir)
         with td_obj as td:
             return verify_rsa_alg(d, args, td)

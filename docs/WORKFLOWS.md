@@ -176,7 +176,7 @@ Expected: 21 checks with every optional tool supplied.
 ## Vectors
 
 ```sh
-for alg in 7 8 10 13 14 15 16 17 19 23; do
+for alg in 5 7 8 10 13 14 15 16 17 19 23; do
   python3 tools/verify-vectors.py "fixtures/vectors/alg${alg}-vectors.json" --work-dir ./work
 done
 python3 tools/verify-vectors.py fixtures/vectors/alg19-draft07-vectors.json --work-dir ./work
@@ -184,7 +184,7 @@ python3 tools/gen-vectors.py --out-dir ./work/vectors-new --work-dir ./work
 python3 tools/verify-vectors.py ./work/vectors-new/alg19-vectors.json --work-dir ./work
 ```
 
-Algorithm 7, 8, 10, 15, 16, 17, 18, 19 and 23 outputs regenerate byte for byte. Algorithm 17 and 23 vector signing uses the deterministic test nonce. ECDSA 13 and 14 signatures are randomised and verified. `tools/verify-vectors.py` refuses Python `-O`.
+Algorithm 5, 7, 8, 10, 15, 16, 17, 18, 19 and 23 outputs regenerate byte for byte. Algorithm 17 and 23 vector signing uses the deterministic test nonce. ECDSA 13 and 14 signatures are randomised and verified. `tools/verify-vectors.py` refuses Python `-O`.
 
 External gmssl checks for algorithm 17:
 

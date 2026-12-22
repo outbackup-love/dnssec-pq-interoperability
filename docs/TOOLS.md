@@ -10,11 +10,12 @@ Input is a master-format zone with `$ORIGIN`, `$TTL`, `@`, relative or absolute 
 
 | Option | Effect |
 |---|---|
-| `--algorithm N` | Single-algorithm mode for `7`, `8`, `10`, `13`, `14`, `15`, `16`, `17`, `18`, `19` or `23`; default `19`. |
+| `--algorithm N` | Single-algorithm mode for `5`, `7`, `8`, `10`, `13`, `14`, `15`, `16`, `17`, `18`, `19` or `23`; default `19`. |
 | `--ksk PATH`, `--zsk PATH` | Private PEM keys for single-algorithm mode; omit `--zsk` for a single CSK. |
 | `--alg-key ALG:KSK[:ZSK]` | Add an algorithm key set; repeat for mixed-algorithm zones. |
 | `--extra-ksk ALG:PATH[:sign]`, `--extra-zsk ALG:PATH` | Publish rollover DNSKEYs; `:sign` makes an extra KSK sign DNSKEY. |
 | `--out PATH`, `--ds-out PATH` | Signed zone and DS output files. |
+| `--ds-digest N` | Emit DS records for digest type 1, 2, 4, 5 or 6; repeatable. Default uses algorithm-specific 2/5/6; draft allowlist is 2/4/5/6. |
 | `--inception`, `--expiration`, `--now`, `--validity-days` | Signature and fault reference times; accepts `YYYYMMDDHHMMSS` or Unix time. |
 | `--nsec3`, `--nsec3-iterations N`, `--nsec3-salt-hex HEX` | Emit NSEC3 and NSEC3PARAM instead of NSEC. |
 | `--compact-denial QNAME` | Sign an RFC 9824 compact-denial response fixture for a nonexistent name (NSEC, or NSEC3 with `--nsec3`) instead of a zone denial chain. |
@@ -61,7 +62,7 @@ python3 Mint zonefile --algorithm 15 --ksk ksk.pem --zsk zsk.pem --nsec3 \
 
 Checks:
 
-- Every RRSIG for algorithms 7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23.
+- Every RRSIG for algorithms 5, 7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23.
 - RSA/SHA-1/256/512, ECDSA P-256/P-384, Ed25519/Ed448, algorithm-17 SM2/SM3, ML-DSA-44, full algorithm-19 MTL and algorithm-23 GOST R 34.10-2012 signatures.
 - DS authentication from an expected digest or complete DS files (`--ds-file`) using shared DS digest types 1 (SHA-1), 2 (SHA-256), 4 (SHA-384), 5 (GOST R 34.11-2012) and 6 (SM3), matching tag, algorithm, digest type and exact DNSKEY identity.
 - DNSKEY protocol 3, Zone Key flag, revoked-key exclusion, 1312-octet ML-DSA-44 key length for algorithms 18/19, key tag and RDATA identity.
@@ -103,7 +104,7 @@ Exit status is 0 for pass, 1 for fail and 2 for usage errors such as an incompat
 
 ## Chain-ganger
 
-`Chain-ganger` walks DNS from `root-anchors.txt` or an optional root-anchor path to a local signed child zone. It discovers each delegation from the DS records present at the parent, so multi-label cuts are followed without assuming every DNS suffix is a zone. Parent and intermediate DNSKEY/DS signatures are verified for algorithms 7/8/10/13/14/15/16/17/18/19/23, including ML-DSA-44 and MTL. `--mtl-draft` selects algorithm 19 framing for both intermediate and child verification: `05` (default, leading `0x01` MTL-Type octet) or `07` (no type octet; condensed signature starts with Flags `0x0000`). `--hash-backend python|native|auto` selects the same cSHAKE128 backend for intermediate verification and is passed through to the child Assay call. It uses the shared `dsdigest.py` helper to bind each matching DS record to exact child DNSKEY identity, requires the Zone Key flag on the matched key (SEP is not required), skips non-matching or unsupported DS records when another DS in the parent-signed RRset matches, passes `--mtl-draft`, `--require-algorithms`, `--require-dnskey-signers-any` for DS-matched keys and `--json` to Assay, and consumes the child JSON result. A per-traversal ladder cache and per-response ladder pre-scan make draft 07 condensed signatures order-independent. `--strict-chain` requires a DS-matched key to sign the child DNSKEY RRset (ANY across matched keys).
+`Chain-ganger` walks DNS from `root-anchors.txt` or an optional root-anchor path to a local signed child zone. It discovers each delegation from the DS records present at the parent, so multi-label cuts are followed without assuming every DNS suffix is a zone. Parent and intermediate DNSKEY/DS signatures are verified for algorithms 5/7/8/10/13/14/15/16/17/18/19/23, including ML-DSA-44 and MTL. `--mtl-draft` selects algorithm 19 framing for both intermediate and child verification: `05` (default, leading `0x01` MTL-Type octet) or `07` (no type octet; condensed signature starts with Flags `0x0000`). `--hash-backend python|native|auto` selects the same cSHAKE128 backend for intermediate verification and is passed through to the child Assay call. It uses the shared `dsdigest.py` helper to bind each matching DS record to exact child DNSKEY identity, requires the Zone Key flag on the matched key (SEP is not required), skips non-matching or unsupported DS records when another DS in the parent-signed RRset matches, passes `--mtl-draft`, `--require-algorithms`, `--require-dnskey-signers-any` for DS-matched keys and `--json` to Assay, and consumes the child JSON result. A per-traversal ladder cache and per-response ladder pre-scan make draft 07 condensed signatures order-independent. `--strict-chain` requires a DS-matched key to sign the child DNSKEY RRset (ANY across matched keys).
 
 ```sh
 python3 Chain-ganger child.signed --json
@@ -113,6 +114,20 @@ python3 Chain-ganger child.signed /path/to/root-anchors.txt \
 ```
 
 Status lines: `CHAIN`, `CRYPTO`, `COVERAGE`, `DENIAL`, `ZONEMD NOT_CHECKED`, `PASS` or `FAIL`. `--json` appends `chain_ok`, `crypto_ok`, `coverage_ok`, `denial_ok` and `ok`.
+
+## GoJoe
+
+`GoJoe` implements the policy helper for `draft-jabley-regext-allowable-dnssec-parameters-03`. It can compute the Section 5.2 allowlists from IANA XML, check proposed algorithm and digest values, validate RFC 4034 Appendix A private-algorithm prefixes, and derive DS records for allowed digest types.
+
+```sh
+python3 GoJoe allowlist --alg-xml fixtures/gojoe/dns-sec-alg-numbers.xml --ds-xml fixtures/gojoe/ds-rr-types.xml
+python3 GoJoe check --alg 18 --digest-type 2
+python3 GoJoe check --alg 3 --digest-type 1   # exit 1: denied by Section 5.2
+python3 GoJoe private-prefix --alg 253 --value-base64 <base64>
+python3 GoJoe ds --owner example. --flags 257 --alg 5 --pubkey-base64 <base64> --digest-type 4
+```
+
+The current allowlists are algorithms `5,7,8,10,13,14,15,16,17,18,19,23,253,254` and digest types `2,4,5,6`. Private algorithms are policy values only; `GoJoe` does not implement a private signing algorithm.
 
 ## ZonedUp
 
