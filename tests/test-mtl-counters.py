@@ -268,13 +268,20 @@ def main():
                     checks += 1
 
         # measure-mtl.py repeated harness smoke test with warm-up and counters.
+        no_rss = not os.access('/usr/bin/time', os.X_OK)
         mdir = os.path.join(td, 'measure')
         out_json = os.path.join(td, 'measure.json')
         out_md = os.path.join(td, 'measure.md')
         run([sys.executable, os.path.join(REPO, 'tools', 'measure-mtl.py'),
              '--work-dir', mdir, '--counts', '1', '--warmup', '1', '--repeats', '2',
-             '--seed', '7', '--out-json', out_json, '--out-md', out_md])
+             '--seed', '7', '--out-json', out_json, '--out-md', out_md] + (['--no-rss'] if no_rss else []))
         doc = read_json(out_json)
+        if no_rss:
+            if (doc.get('rss_method') != 'disabled' or not doc['measurements']
+                    or any(m['verify_peak_rss_kib'] is not None for m in doc['measurements'])
+                    or any('verify_peak_rss_kib' in g for g in doc['summary'])):
+                raise AssertionError('unexpected RSS result when disabled')
+            print('GNU time unavailable. Peak RSS explicitly disabled in smoke test.')
         if len(doc.get('summary', [])) != 3:
             raise AssertionError(f'measure-mtl summary groups wrong: {len(doc.get("summary", []))}')
         checks += 1

@@ -281,9 +281,13 @@ def main():
                     help='master seed for shuffled variant order')
     ap.add_argument('--no-shuffle', action='store_true',
                     help='keep alg18, alg19-full, alg19-dedup order every round')
+    ap.add_argument('--no-rss', action='store_true',
+                    help='skip GNU time and report null peak RSS in individual measurements')
     ap.add_argument('--out-json')
     ap.add_argument('--out-md')
     args = ap.parse_args()
+    if not args.no_rss and not os.access('/usr/bin/time', os.X_OK):
+        ap.error('peak RSS requires GNU time at /usr/bin/time. Use --no-rss to omit it.')
     if args.repeats < 1 or args.warmup < 0:
         ap.error('--repeats must be at least 1 and --warmup must be 0 or more')
     counts = [int(x) for x in args.counts.split(',') if x.strip()]
@@ -346,7 +350,7 @@ def main():
                     assay_env = clean_env()
                     assay_env['ASSAY_WORK'] = os.path.join(run_dir, 'assay-work')
                     assay_env['MTL_COUNTERS_OUT'] = os.path.join(cdir, 'Assay.json')
-                    mem_file = os.path.join(run_dir, 'assay.rss')
+                    mem_file = None if args.no_rss else os.path.join(run_dir, 'assay.rss')
                     p_assay, verify_wall, rss = timed(assay_cmd, env=assay_env, memory_file=mem_file)
                     obj = assay_json(p_assay.stdout)
                     verify_ok = bool(obj and obj.get('ok') and p_assay.returncode == 0)
@@ -408,6 +412,7 @@ def main():
         summary = summarise(measurements)
         doc = {
             'tool': 'measure-mtl',
+            'rss_method': 'disabled' if args.no_rss else 'GNU time %M',
             'generated_utc': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
             'openssl': openssl_version,
             'zone_template': 'bench.mtl.test. with N distinct A RRsets and dual ZONEMD',
@@ -436,6 +441,8 @@ def main():
 
         md = [
             '# Algorithm 18/19 MTL measurements',
+            '',
+            'Peak RSS measurement was disabled.' if args.no_rss else 'Peak RSS uses GNU time.',
             '',
             f"Generated {doc['generated_utc']}; OpenSSL {openssl_version}; evaluation time {args.at_time}.",
             f"Warm-up rounds: {args.warmup}; recorded repeats: {args.repeats} (512 RRsets: {args.repeats_512 if args.repeats_512 is not None else args.repeats}); seed {args.seed}.",
