@@ -25,6 +25,7 @@ import hashlib
 import importlib.machinery
 import importlib.util
 import ipaddress
+import json
 import os
 import secrets
 import shlex
@@ -44,11 +45,176 @@ _gost_spec.loader.exec_module(_gost)
 _sm2_spec = importlib.util.spec_from_loader('sm2', importlib.machinery.SourceFileLoader('sm2', os.path.join(_HERE, 'sm2.py')))
 _sm2 = importlib.util.module_from_spec(_sm2_spec)
 _sm2_spec.loader.exec_module(_sm2)
+_prep_spec = importlib.util.spec_from_loader('prepared_rrset', importlib.machinery.SourceFileLoader('prepared_rrset', os.path.join(_HERE, 'prepared_rrset.py')))
+_prepared = importlib.util.module_from_spec(_prep_spec)
+_prep_spec.loader.exec_module(_prepared)
+_prepared.bind(_rdata)
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 import mtl_counters as _mc
 _mc.set_process('Mint')
 _SIGN_STAGE = 'main'
+_PLANNER_MOD = None
+
+
+def _load_nodeset_planner():
+    global _PLANNER_MOD
+    if _PLANNER_MOD is None:
+        path = os.path.join(_HERE, 'tools', 'nodeset_planner.py')
+        loader = importlib.machinery.SourceFileLoader('mint_nodeset_planner', path)
+        spec = importlib.util.spec_from_loader('mint_nodeset_planner', loader)
+        mod = importlib.util.module_from_spec(spec)
+        loader.exec_module(mod)
+        _PLANNER_MOD = mod
+    return _PLANNER_MOD
+
+# ---------- optional native cSHAKE128 backend (libmtlcshake.so) ----------
+import ctypes
+
+_HASH_BACKEND = 'python'
+_CSHAKE_C_LIB = None
+_CSHAKE_C_FUNCS = None
+_CSHAKE_C_PATH = None
+
+# Optional in-process ML-DSA-44 backend (mldsa_inproc.py) for algorithms 18/19.
+# Default remains the subprocess OpenSSL CLI reference path.
+_MLDSA_BACKEND = None
+_MLDSA_INPROC = None
+
+
+class _MtlCounts(ctypes.Structure):
+    _fields_ = [('keccak_f', ctypes.c_uint64), ('cshake128', ctypes.c_uint64)]
+
+
+def _load_native_cshake(path):
+    lib = ctypes.CDLL(path)
+    funcs = {}
+    for nm, argtypes in (
+            ('mtl_cshake128_counted',
+             [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_char_p, ctypes.c_size_t,
+              ctypes.c_char_p, ctypes.c_size_t, ctypes.c_size_t, ctypes.c_void_p,
+              ctypes.c_void_p]),
+            ('mtl_cshake128_mtlleaf_counted',
+             [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_size_t, ctypes.c_void_p,
+              ctypes.c_void_p]),
+            ('mtl_cshake128_mtlint_counted',
+             [ctypes.c_char_p, ctypes.c_size_t, ctypes.c_size_t, ctypes.c_void_p,
+              ctypes.c_void_p])):
+        fn = getattr(lib, nm)
+        fn.argtypes = argtypes
+        fn.restype = None
+        funcs[nm] = fn
+    for nm in ('mtl_keccak_f_count', 'mtl_cshake128_count', 'mtl_prefix_setup_keccak_f'):
+        fn = getattr(lib, nm)
+        fn.argtypes = []
+        fn.restype = ctypes.c_uint64
+        funcs[nm] = fn
+    fn = lib.mtl_instrumentation_enabled
+    fn.argtypes = []
+    fn.restype = ctypes.c_int
+    funcs['mtl_instrumentation_enabled'] = fn
+    fn = lib.mtl_counters_reset
+    fn.argtypes = []
+    fn.restype = None
+    funcs['mtl_counters_reset'] = fn
+    return lib, funcs
+
+
+def configure_hash_backend(name='python', lib_path=None):
+    """Select the cSHAKE128 backend: python (default), native or auto."""
+    global _HASH_BACKEND, _CSHAKE_C_LIB, _CSHAKE_C_FUNCS, _CSHAKE_C_PATH
+    if name not in ('python', 'native', 'auto'):
+        raise ValueError(f'unknown hash backend {name!r}')
+    if name == 'python':
+        _HASH_BACKEND = 'python'
+        if _mc.ENABLED:
+            _mc.set_meta('hash_backend', 'python')
+        return 'python'
+    path = lib_path or os.environ.get('MTL_CSHAKE_LIB') or os.path.join(_HERE, 'libmtlcshake.so')
+    if _CSHAKE_C_FUNCS is None or _CSHAKE_C_PATH != path:
+        try:
+            lib, funcs = _load_native_cshake(path)
+        except Exception as exc:
+            if name == 'auto':
+                _HASH_BACKEND = 'python'
+                if _mc.ENABLED:
+                    _mc.set_meta('hash_backend', 'python')
+                    _mc.set_meta('hash_backend_fallback', f'{path}: {exc}')
+                return 'python'
+            raise RuntimeError(f'native cSHAKE128 backend unavailable ({path}): {exc}') from exc
+        _CSHAKE_C_LIB, _CSHAKE_C_FUNCS, _CSHAKE_C_PATH = lib, funcs, path
+    _HASH_BACKEND = 'native'
+    if _mc.ENABLED:
+        _mc.set_meta('hash_backend', 'native')
+        _mc.set_meta('cshake_native_path', path)
+        _mc.set_meta('cshake_native_instrumentation_enabled',
+                     _CSHAKE_C_FUNCS['mtl_instrumentation_enabled']())
+        _mc.set_meta('cshake_native_prefix_setup_keccak_f',
+                     _CSHAKE_C_FUNCS['mtl_prefix_setup_keccak_f']())
+    return 'native'
+
+
+def configure_mldsa_backend(name=None):
+    """Select the ML-DSA-44 signing backend: subprocess, inproc or auto.
+
+    ``None`` resolves MTL_MLDSA_BACKEND, defaulting to the subprocess OpenSSL
+    reference path.  ``inproc`` imports mldsa_inproc.py and raises when it is
+    unavailable; ``auto`` falls back to subprocess.
+    """
+    global _MLDSA_BACKEND, _MLDSA_INPROC
+    if name is None:
+        name = os.environ.get('MTL_MLDSA_BACKEND') or 'subprocess'
+    if name not in ('subprocess', 'inproc', 'auto'):
+        raise ValueError(f'unknown ML-DSA backend {name!r}')
+    if name == 'subprocess':
+        _MLDSA_BACKEND = 'subprocess'
+        if _mc.ENABLED:
+            _mc.set_meta('mldsa_backend', 'subprocess')
+        return 'subprocess'
+    try:
+        import mldsa_inproc as mod
+    except Exception as exc:
+        if name == 'auto':
+            _MLDSA_BACKEND = 'subprocess'
+            if _mc.ENABLED:
+                _mc.set_meta('mldsa_backend', 'subprocess')
+                _mc.set_meta('mldsa_backend_fallback', str(exc))
+            return 'subprocess'
+        raise RuntimeError(f'in-process ML-DSA backend unavailable: {exc}') from exc
+    _MLDSA_INPROC = mod
+    _MLDSA_BACKEND = 'inproc'
+    if _mc.ENABLED:
+        _mc.set_meta('mldsa_backend', 'inproc')
+        _mc.set_meta('mldsa_inproc_libcrypto', mod.libcrypto_path())
+    return 'inproc'
+
+
+def _mldsa_backend_name():
+    global _MLDSA_BACKEND
+    if _MLDSA_BACKEND is None:
+        configure_mldsa_backend(None)
+    return _MLDSA_BACKEND
+
+
+def _cshake128_native(data, outlen, n=b'', s=b''):
+    funcs = _CSHAKE_C_FUNCS
+    if funcs is None:
+        raise RuntimeError('native cSHAKE128 backend is not configured')
+    if not n and s in (b'MTLLEAF', b'MTLINT'):
+        fn = funcs['mtl_cshake128_mtlleaf_counted' if s == b'MTLLEAF'
+                    else 'mtl_cshake128_mtlint_counted']
+        kind = 'prefix'
+    else:
+        fn = funcs['mtl_cshake128_counted']
+        kind = 'generic'
+    counts = _MtlCounts()
+    out = ctypes.create_string_buffer(outlen) if outlen else None
+    if kind == 'prefix':
+        fn(data, len(data), outlen, out, ctypes.byref(counts))
+    else:
+        fn(data, len(data), n, len(n), s, len(s), outlen, out, ctypes.byref(counts))
+    return (out.raw if out is not None else b''), counts.keccak_f, kind
+
 
 # ---------- Keccak / cSHAKE128 (SP 800-185) ----------
 MASK = (1 << 64) - 1
@@ -122,6 +288,22 @@ def bytepad(x, w):
 
 
 def cshake128(data, outlen, n=b'', s=b''):
+    if _HASH_BACKEND == 'native':
+        if _mc.ENABLED:
+            _t0 = time.perf_counter()
+            _mc.inc('cshake128_calls_total')
+            try:
+                out, kf, kind = _cshake128_native(data, outlen, n, s)
+                _mc.inc('cshake128_calls_native')
+                _mc.inc('cshake128_calls_native_prefix' if kind == 'prefix'
+                        else 'cshake128_calls_native_generic')
+                if kf:
+                    _mc.inc('keccak_f_calls', kf)
+                    _mc.inc('keccak_f_native_calls', kf)
+                return out
+            finally:
+                _mc.add_timer('cshake128_seconds', time.perf_counter() - _t0)
+        return _cshake128_native(data, outlen, n, s)[0]
     if _mc.ENABLED:
         _t0 = time.perf_counter()
         _mc.inc('cshake128_calls_total')
@@ -145,22 +327,27 @@ SUPPORTED_INPUT = set(_rdata.RDATA_TYPES)
 
 
 def type_code_for(name):
-    return _rdata.type_code_from_name(name)
+    return _prepared.cached_type_code(_rdata, name)
 
 
 def wire_name(name):
-    return _rdata.wire_name(name)
+    return _prepared.cached_wire_name(_rdata, name)
 
 
 def canonical_owner_key(name):
-    return _rdata.canonical_owner_key(name)
+    return _prepared.cached_owner_key(_rdata, name)
+
+
+def canonical_name(name):
+    return _prepared.cached_canonical_name(_rdata, name)
 
 
 def abs_name(name, origin):
-    return _rdata.abs_name(name, origin)
+    return _prepared.cached_abs_name(_rdata, name, origin)
+
 
 def abs_name_preserve(name, origin):
-    return _rdata.abs_name_preserve(name, origin)
+    return _prepared.cached_abs_name_preserve(_rdata, name, origin)
 
 
 def txt_wire(tokens):
@@ -177,6 +364,9 @@ def txt_wire(tokens):
 
 
 def rdata_wire(rr):
+    wire = rr.get('_prepared_wire')
+    if wire is not None:
+        return wire
     return _rdata.rdata_wire(rr['type'], rr['rdata'])
 
 def type_bitmap(type_names):
@@ -250,7 +440,7 @@ def rrsig_rdata_wire(rrsig):
 
 
 def name_labels(name):
-    return _rdata.name_labels_count(name)
+    return _prepared.cached_name_labels(_rdata, name)
 
 
 # ---------- zone parsing ----------
@@ -326,7 +516,10 @@ def parse_zone(path):
                         decoded = tokens
                 except Exception as exc:
                     raise ValueError(f'{path}:{lineno}: bad {rtype} RDATA: {exc}')
-                records.append({'owner': owner, 'ttl': ttl, 'type': rtype, 'rdata': decoded})
+                rec = {'owner': owner, 'ttl': ttl, 'type': rtype, 'rdata': decoded}
+                if rtype in _rdata.TYPE_CODES:
+                    rec['_prepared_wire'] = wire
+                records.append(rec)
                 continue
             if rtype not in SUPPORTED_INPUT:
                 raise ValueError(f'{path}:{lineno}: unsupported type {rtype}')
@@ -389,10 +582,11 @@ def parse_zone(path):
                         names = _rdata._split_commas(v)
                         tokens[idx] = k + '=' + ','.join(abs_name_preserve(x, origin_raw or origin) for x in names)
             try:
-                rdata_wire({'type': rtype, 'rdata': tokens})
+                wire = rdata_wire({'type': rtype, 'rdata': tokens})
             except Exception as exc:
                 raise ValueError(f'{path}:{lineno}: bad {rtype} RDATA: {exc}')
-            records.append({'owner': owner, 'ttl': ttl, 'type': rtype, 'rdata': tokens})
+            records.append({'owner': owner, 'ttl': ttl, 'type': rtype,
+                            'rdata': tokens, '_prepared_wire': wire})
     if not records:
         raise ValueError('empty zone')
     soa = [r for r in records if r['type'] == 'SOA']
@@ -524,6 +718,11 @@ def load_key(path, algorithm=19):
         return _sm2.sm2_public_key(load_sm2_private(path))
     if algorithm == 23:
         return _gost.gost_public_key(load_gost_private(path))
+    if algorithm in (18, 19) and _mldsa_backend_name() == 'inproc':
+        try:
+            return _MLDSA_INPROC.derive_public_key(path)
+        except Exception as exc:
+            raise ValueError(f'{path}: not an ML-DSA-44 key: {exc}') from exc
     p = subprocess.run(['openssl', 'pkey', '-in', path, '-pubout', '-outform', 'DER'],
                        capture_output=True)
     if p.returncode != 0:
@@ -602,10 +801,14 @@ class SignerKey:
         self.algorithm = algorithm
         self.gost_d = load_gost_private(path) if algorithm == 23 else None
         self.sm2_d = load_sm2_private(path) if algorithm == 17 else None
+        self.mldsa_inproc_key = None
         if algorithm == 23:
             self.pub = _gost.gost_public_key(self.gost_d)
         elif algorithm == 17:
             self.pub = _sm2.sm2_public_key(self.sm2_d)
+        elif algorithm in (18, 19) and _mldsa_backend_name() == 'inproc':
+            self.mldsa_inproc_key = _MLDSA_INPROC.load_private_key(path)
+            self.pub = self.mldsa_inproc_key.public_raw
         else:
             self.pub = load_key(path, algorithm)
         self.rdata = struct.pack('>HBB', flags, 3, algorithm) + self.pub
@@ -664,6 +867,13 @@ class SignerKey:
                 sig = _gost.gost_sign_digest(digest, self.gost_d, k)
                 if sig is not None:
                     return sig
+        if self.algorithm in (18, 19) and self.mldsa_inproc_key is not None:
+            if _mc.ENABLED:
+                _mc.inc('ml_dsa_sign_inproc_calls')
+            sig = self.mldsa_inproc_key.sign(msg, deterministic=deterministic)
+            if len(sig) != 2420:
+                raise RuntimeError(f'ML-DSA-44 signature length {len(sig)}')
+            return sig
         with tempfile.TemporaryDirectory(prefix='mtl19-sign-', dir=workdir) as td:
             mf = os.path.join(td, 'msg.bin')
             sf = os.path.join(td, 'sig.bin')
@@ -733,10 +943,13 @@ def full_mtl_signatures(messages, key, workdir, sid=None, randomizers=None, dete
         randomizers = [secrets.token_bytes(16) for _ in range(n)]
     if len(randomizers) != n:
         raise ValueError('randomizer count mismatch')
+    _t_leaves = time.perf_counter()
     leaves = []
     for i, msg in enumerate(messages):
         leaf_data = sid + randomizers[i] + struct.pack('>Q', i) + b'\x00' + msg
         leaves.append(cshake128(leaf_data, 16, s=b'MTLLEAF'))
+    if _mc.ENABLED:
+        _mc.add_timer('mint_mtl_leaves_seconds', time.perf_counter() - _t_leaves)
     memo = {}
 
     def node_hash(left, right):
@@ -754,6 +967,7 @@ def full_mtl_signatures(messages, key, workdir, sid=None, randomizers=None, dete
         memo[key_pair] = h
         return h
 
+    _t_tree = time.perf_counter()
     rungs = []
     left = 0
     for bit in range(n.bit_length() - 1, -1, -1):
@@ -763,12 +977,18 @@ def full_mtl_signatures(messages, key, workdir, sid=None, randomizers=None, dete
             left = right + 1
     if left != n:
         raise AssertionError('rung construction failed')
+    if _mc.ENABLED:
+        _mc.add_timer('mint_mtl_tree_seconds', time.perf_counter() - _t_tree)
     ladder_unsigned = struct.pack('>H', 0) + sid + struct.pack('>H', len(rungs))
     for l, r, h in rungs:
         ladder_unsigned += struct.pack('>QQ', l, r) + h
+    _t_inner = time.perf_counter()
     inner_sig = key.sign(ladder_unsigned, workdir, deterministic=deterministic)
+    if _mc.ENABLED:
+        _mc.add_timer('mint_mtl_inner_sign_seconds', time.perf_counter() - _t_inner)
     signed_ladder = ladder_unsigned + struct.pack('>I', len(inner_sig)) + inner_sig
 
+    _t_proof = time.perf_counter()
     results = []
     for i in range(n):
         target = next((l, r) for l, r, _ in rungs if l <= i <= r)
@@ -800,30 +1020,135 @@ def full_mtl_signatures(messages, key, workdir, sid=None, randomizers=None, dete
             full = condensed + signed_ladder
         results.append({'leaf': i, 'rung': (rl, rr), 'siblings': len(siblings),
                         'sid': sid, 'sig': full})
+    if _mc.ENABLED:
+        _mc.add_timer('mint_mtl_proof_serialize_seconds', time.perf_counter() - _t_proof)
+    return results, rungs, len(signed_ladder)
+
+
+def full_mtl_signatures_packed(messages, key, workdir, sid=None, randomizers=None,
+                               deterministic=False, draft='05', dedup=False):
+    """Packed flat-heap draft-05/07 MTL node-set builder (A5 reference builder).
+
+    Retains the complete node table in contiguous bytearrays (one heap per
+    canonical rung), uses direct heap sibling indexing and a sequential cursor
+    over rungs. Produces byte-identical signatures to full_mtl_signatures for
+    the same SID, randomizers, key and draft.
+    """
+    if draft not in ('05', '07'):
+        raise ValueError(f'unsupported MTL draft {draft}')
+    if dedup and draft != '07':
+        raise ValueError('dedup signatures require MTL draft 07')
+    n = len(messages)
+    if n < 1:
+        raise ValueError('empty node set')
+    sid = sid or secrets.token_bytes(32)
+    if len(sid) != 32:
+        raise ValueError('SID must be 32 octets')
+    if randomizers is None:
+        randomizers = [secrets.token_bytes(16) for _ in range(n)]
+    if len(randomizers) != n:
+        raise ValueError('randomizer count mismatch')
+    _t_leaves = time.perf_counter()
+    leaves = []
+    for i, msg in enumerate(messages):
+        leaves.append(cshake128(sid + randomizers[i] + struct.pack('>Q', i) + b'\x00' + msg,
+                                16, s=b'MTLLEAF'))
+    if _mc.ENABLED:
+        _mc.add_timer('mint_mtl_leaves_seconds', time.perf_counter() - _t_leaves)
+    _t_tree = time.perf_counter()
+    rungs = []
+    rung_ranges = []
+    buffers = []
+    left = 0
+    for bit in range(n.bit_length() - 1, -1, -1):
+        if not (n & (1 << bit)):
+            continue
+        right = left + (1 << bit) - 1
+        size = 1 << bit
+        depth = bit
+        buf = bytearray((2 * size - 1) * 16)
+        for j in range(size):
+            off = (size + j - 1) * 16
+            buf[off:off + 16] = leaves[left + j]
+        for hp in range(size - 1, 0, -1):
+            t = hp.bit_length() - 1
+            span = size >> t
+            j = hp - (1 << t)
+            l2 = left + j * span
+            r2 = l2 + span - 1
+            lo = (2 * hp - 1) * 16
+            ro = (2 * hp) * 16
+            h = cshake128(sid + struct.pack('>QQ', l2, r2) +
+                          bytes(buf[lo:lo + 16]) + bytes(buf[ro:ro + 16]),
+                          16, s=b'MTLINT')
+            off = (hp - 1) * 16
+            buf[off:off + 16] = h
+        rungs.append((left, right, bytes(buf[0:16])))
+        rung_ranges.append((left, right))
+        buffers.append((size, depth, buf))
+        left = right + 1
+    if _mc.ENABLED:
+        _mc.add_timer('mint_mtl_tree_seconds', time.perf_counter() - _t_tree)
+    del leaves
+    ladder_unsigned = struct.pack('>H', 0) + sid + struct.pack('>H', len(rungs))
+    for l, r, h in rungs:
+        ladder_unsigned += struct.pack('>QQ', l, r) + h
+    _t_inner = time.perf_counter()
+    inner_sig = key.sign(ladder_unsigned, workdir, deterministic=deterministic)
+    if _mc.ENABLED:
+        _mc.add_timer('mint_mtl_inner_sign_seconds', time.perf_counter() - _t_inner)
+    signed_ladder = ladder_unsigned + struct.pack('>I', len(inner_sig)) + inner_sig
+    _t_proof = time.perf_counter()
+    results = []
+    ri = 0
+    for i in range(n):
+        while i > rung_ranges[ri][1]:
+            ri += 1
+        rl, rr = rung_ranges[ri]
+        size, depth, buf = buffers[ri]
+        hp = size + (i - rl)
+        sibs = []
+        for _ in range(depth):
+            sp = hp ^ 1
+            off = (sp - 1) * 16
+            sibs.append(bytes(buf[off:off + 16]))
+            hp //= 2
+        condensed = (struct.pack('>H', 0) + sid + randomizers[i] +
+                     struct.pack('>QQQH', i, rl, rr, depth) + b''.join(sibs))
+        if draft == '05':
+            full = b'\x01' + condensed + signed_ladder
+        elif dedup and i > 0:
+            full = condensed
+        else:
+            full = condensed + signed_ladder
+        results.append({'leaf': i, 'rung': (rl, rr), 'siblings': depth,
+                        'sid': sid, 'sig': full})
+    if _mc.ENABLED:
+        _mc.add_timer('mint_mtl_proof_serialize_seconds', time.perf_counter() - _t_proof)
     return results, rungs, len(signed_ladder)
 
 
 # ---------- zone signing ----------
 def zone_cuts(records, apex):
-    apex = _rdata.canonical_name(apex)
-    return {_rdata.canonical_name(r['owner']) for r in records
-            if r['type'] == 'NS' and _rdata.canonical_name(r['owner']) != apex}
+    apex = canonical_name(apex)
+    return {canonical_name(r['owner']) for r in records
+            if r['type'] == 'NS' and canonical_name(r['owner']) != apex}
 
 
 def below_zone_cut(owner, cuts):
-    owner = _rdata.canonical_name(owner)
+    owner = canonical_name(owner)
     return any(owner != cut and owner.endswith('.' + cut) for cut in cuts)
 
 
 def authoritative_owner_types(records, apex):
     """Owner -> authoritative RR types; delegation NS and glue excluded."""
-    apex = _rdata.canonical_name(apex)
+    apex = canonical_name(apex)
     cuts = zone_cuts(records, apex)
     owners = {}
     for r in records:
         if r['type'] in ('RRSIG', 'NSEC', 'NSEC3', 'NSEC3PARAM'):
             continue
-        owner = _rdata.canonical_name(r['owner'])
+        owner = canonical_name(r['owner'])
         if below_zone_cut(owner, cuts):
             continue
         if owner in cuts:
@@ -867,8 +1192,8 @@ def nsec3_hash(name, salt, iterations):
 
 def nsec3_ent_ancestors(owner, apex):
     """Empty non-terminals between owner and apex (exclusive)."""
-    owner = _rdata.canonical_name(owner)
-    apex = _rdata.canonical_name(apex)
+    owner = canonical_name(owner)
+    apex = canonical_name(apex)
     out = []
     if apex == '.' or not owner.endswith('.' + apex):
         return out
@@ -876,7 +1201,7 @@ def nsec3_ent_ancestors(owner, apex):
     while node != apex:
         parent = node.split('.', 1)[1] if '.' in node else ''
         if parent:
-            parent = _rdata.canonical_name(parent + ('' if parent.endswith('.') else '.'))
+            parent = canonical_name(parent + ('' if parent.endswith('.') else '.'))
         if not parent or parent == apex:
             break
         out.append(parent)
@@ -995,13 +1320,73 @@ def main():
                     help='draft 07 only: put the signed ladder in the first RRSIG of each '
                          'node set and emit later RRSIGs as condensed signatures')
     ap.add_argument('--quiet', action='store_true')
+    ap.add_argument('--hash-backend', choices=('python', 'native', 'auto'), default='python',
+                    help='cSHAKE128 backend for algorithm 19 (default python; native uses libmtlcshake.so)')
+    ap.add_argument('--mldsa-backend', choices=('subprocess', 'inproc', 'auto'), default=None,
+                    help='ML-DSA-44 sign/verify backend for algorithms 18/19: subprocess OpenSSL CLI '
+                         '(default, or MTL_MLDSA_BACKEND), inproc mldsa_inproc.py, or auto')
+    ap.add_argument('--mtl-tree', choices=('legacy', 'packed'), default='legacy',
+                    help='algorithm 19 node-set builder (default legacy; packed uses flat heap arrays)')
+    ap.add_argument('--mtl-plan',
+                    choices=('dedup', 'deduplicated-payload', 'dedup-payload',
+                             'full', 'full-payload', 'compute', 'memory',
+                             'adaptive', 'update'),
+                    help='experimental draft-07 node-set planner objective for preflight '
+                         'reporting and optional batch signing')
+    ap.add_argument('--mtl-plan-mode', choices=('dp', 'fixed', 'equal', 'scan'),
+                    help='planner mode (default: fixed when --mtl-plan-batch-size is given, otherwise dp)')
+    ap.add_argument('--mtl-plan-batch-size', type=int,
+                    help='experimental fixed batch size for planner/signing')
+    ap.add_argument('--mtl-plan-allowed', default='all',
+                    help='planner allowed sizes: all|power|nonpower|boundary|csv')
+    ap.add_argument('--mtl-plan-max-batch', type=int,
+                    help='planner max batch size for allowed=all')
+    ap.add_argument('--mtl-plan-weights',
+                    help='adaptive planner weights, e.g. dedup=1,compute=1,full=1')
+    ap.add_argument('--mtl-plan-calibration', help='planner calibration JSON')
+    ap.add_argument('--mtl-plan-candidates-max', type=int,
+                    help='maximum fixed candidate batch size retained in preflight '
+                         '(default min(messages, 4096))')
+    ap.add_argument('--mtl-plan-include-dp-candidates', action='store_true',
+                    help='also evaluate DP optima for all objectives in preflight')
+    ap.add_argument('--mtl-batch-sizes',
+                    help='experimental explicit comma-separated batch sizes (must sum to data messages)')
+    ap.add_argument('--mtl-batch-sign', action='store_true',
+                    help='experimental draft-07 partitioned node-set signing using the selected plan')
+    ap.add_argument('--mtl-plan-out', help='write JSON preflight plan report to this file')
+    ap.add_argument('--mtl-plan-only', action='store_true',
+                    help='write/print preflight report and exit before signing')
     args = ap.parse_args()
+    configure_hash_backend(args.hash_backend)
+    configure_mldsa_backend(args.mldsa_backend)
+    if _mc.ENABLED:
+        _mc.set_meta('mtl_tree', args.mtl_tree)
     try:
         faults = parse_faults(args.fault)
     except ValueError as exc:
         ap.error(str(exc))
     if args.mtl_dedup and args.mtl_draft != '07':
         ap.error('--mtl-dedup requires --mtl-draft 07')
+    explicit_batch_sizes = None
+    if args.mtl_batch_sizes is not None:
+        try:
+            explicit_batch_sizes = [int(x) for x in args.mtl_batch_sizes.split(',') if x.strip()]
+        except ValueError:
+            ap.error('--mtl-batch-sizes must be comma-separated positive integers')
+        if not explicit_batch_sizes or any(b < 1 for b in explicit_batch_sizes):
+            ap.error('--mtl-batch-sizes must be comma-separated positive integers')
+    if (args.mtl_batch_sign or args.mtl_plan_only or args.mtl_plan or
+            explicit_batch_sizes is not None or args.mtl_plan_batch_size is not None):
+        if args.mtl_draft != '07':
+            ap.error('experimental node-set planner/batch signing requires --mtl-draft 07')
+    if args.mtl_batch_sign and not (args.mtl_plan or explicit_batch_sizes is not None
+                                    or args.mtl_plan_batch_size is not None):
+        ap.error('--mtl-batch-sign requires --mtl-plan, --mtl-batch-sizes, or --mtl-plan-batch-size')
+    if args.mtl_plan_only and not (args.mtl_plan or explicit_batch_sizes is not None
+                                   or args.mtl_plan_batch_size is not None):
+        ap.error('--mtl-plan-only requires a planner objective or explicit batch sizes')
+    if explicit_batch_sizes is not None and args.mtl_plan_batch_size is not None:
+        ap.error('use --mtl-batch-sizes or --mtl-plan-batch-size, not both')
 
     key_specs = []
     if args.alg_key:
@@ -1158,10 +1543,11 @@ def main():
                 continue
             if owner in cuts and rtype not in ('DS', 'NSEC'):
                 continue
-        rrset_sorted = sorted(rrset, key=rdata_wire)
         if rtype == 'ZONEMD':
-            zonemd_rrset = rrset_sorted
+            zonemd_rrset = sorted(rrset, key=rdata_wire)
             continue
+        prep = _prepared.PreparedRRset(rrset)
+        rrset_sorted = prep.ordered_rrs()
         ttl = rrset_sorted[0]['ttl']
         is_apex_a = owner == apex and rtype == 'A'
         is_dnskey = rtype == 'DNSKEY'
@@ -1183,7 +1569,7 @@ def main():
                     'alg': alg, 'labels': name_labels(owner), 'ottl': ttl,
                     'exp': group_exp, 'inc': group_inc, 'tag': key.tag, 'signer': apex,
                 }
-                msg = signed_message(rrset_sorted, rrsig)
+                msg = prep.signed_message(rrsig)
                 pending.append({'key': key, 'rrsig': rrsig, 'msg': msg,
                                 'rrset': rrset_sorted})
 
@@ -1210,6 +1596,65 @@ def main():
         os.makedirs(workdir, exist_ok=True)
     seed = bytes.fromhex(args.seed_hex) if args.seed_hex else None
     summary = []
+    use_plan_report = bool(args.mtl_plan or args.mtl_plan_only or args.mtl_batch_sign or
+                           explicit_batch_sizes is not None or args.mtl_plan_batch_size is not None or
+                           args.mtl_plan_out)
+    plans_by_key = {}
+    plan_report = None
+    if use_plan_report:
+        planner = _load_nodeset_planner()
+        key_reports = []
+        for key, items in sorted(by_key.values(), key=lambda kv: (kv[0].algorithm, kv[0].tag)):
+            if key.algorithm != 19:
+                continue
+            if all(x['rrsig']['covered'] == 'DNSKEY' for x in items):
+                key_reports.append({
+                    'algorithm': 19, 'tag': key.tag, 'messages': len(items),
+                    'role': 'dnskey_only', 'batch_plan_applied': False,
+                    'selected_plan': [len(items)] if items else [],
+                })
+                continue
+            nmsg = len(items)
+            mode = args.mtl_plan_mode
+            if mode is None:
+                mode = 'fixed' if args.mtl_plan_batch_size is not None else 'dp'
+            objective = args.mtl_plan or 'dedup'
+            if explicit_batch_sizes is not None:
+                objective = 'dedup'
+            cand_max = args.mtl_plan_candidates_max
+            if cand_max is None:
+                cand_max = min(nmsg, 4096)
+            try:
+                rep = planner.preflight_report(
+                    nmsg, objective=objective, mode=mode,
+                    batch_size=args.mtl_plan_batch_size, allowed=args.mtl_plan_allowed,
+                    max_batch=args.mtl_plan_max_batch, weights=args.mtl_plan_weights,
+                    calibration=args.mtl_plan_calibration,
+                    batch_sizes=explicit_batch_sizes,
+                    candidate_batch_max=cand_max,
+                    include_dp_candidates=args.mtl_plan_include_dp_candidates)
+            except ValueError as exc:
+                ap.error(str(exc))
+            key_reports.append({
+                'algorithm': 19, 'tag': key.tag, 'messages': nmsg,
+                'role': 'data_or_combined', 'batch_plan_applied': True,
+                'preflight': rep,
+            })
+            plans_by_key[id(key)] = list(rep['selected_plan']['batch_sizes'])
+        plan_report = {
+            'version': 1, 'experimental': True, 'tool': 'Mint',
+            'mtl_draft': args.mtl_draft, 'plan_only': bool(args.mtl_plan_only),
+            'hidden_dedup': bool(args.mtl_dedup),
+            'keys': key_reports,
+        }
+        if args.mtl_plan_out:
+            with open(args.mtl_plan_out, 'w') as f:
+                json.dump(plan_report, f, indent=2, sort_keys=True)
+                f.write('\n')
+        if args.mtl_plan_only:
+            if not args.mtl_plan_out:
+                sys.stdout.write(json.dumps(plan_report, indent=2, sort_keys=True) + '\n')
+            return
     for key, items in sorted(by_key.values(), key=lambda kv: (kv[0].algorithm, kv[0].tag)):
         tag = key.tag
         if key.algorithm == 19:
@@ -1235,19 +1680,75 @@ def main():
                         hashlib.shake_128(seed + b'RND' + struct.pack('>HI', tag, i)).digest(16)
                         for i in range(len(messages))
                     ]
-            results, rungs, ladder_len = full_mtl_signatures(
-                messages, key, workdir, sid=sid, randomizers=randomizers,
-                deterministic=args.deterministic, draft=args.mtl_draft,
-                dedup=args.mtl_dedup)
-            for item, result in zip(items, results):
-                item['rrsig']['sig'] = result['sig']
-                item['result'] = result
-            summary.append({'algorithm': 19, 'tag': tag, 'flags': key.flags,
-                            'messages': len(items),
-                            'sid': results[0]['sid'].hex(),
-                            'rungs': [(l, r, h.hex()) for l, r, h in rungs],
-                            'ladder_len': ladder_len,
-                            'full_sig_len': len(results[0]['sig'])})
+            builder = full_mtl_signatures_packed if args.mtl_tree == 'packed' else full_mtl_signatures
+            if args.mtl_batch_sign and id(key) in plans_by_key:
+                plan_sizes = plans_by_key[id(key)]
+                if plan_sizes is None:
+                    raise RuntimeError('batch signing requested but no planner report for key')
+                if sum(plan_sizes) != len(messages):
+                    raise RuntimeError(
+                        f'batch plan sum {sum(plan_sizes)} does not match message count {len(messages)}')
+                if randomizers is None:
+                    randomizers = [secrets.token_bytes(16) for _ in range(len(messages))]
+                key_id = hashlib.sha256(key.rdata).digest() if seed is not None else None
+                results = []
+                batch_summaries = []
+                pos = 0
+                for bi, bsize in enumerate(plan_sizes):
+                    bmsgs = messages[pos:pos + bsize]
+                    brnds = randomizers[pos:pos + bsize]
+                    pos += bsize
+                    if seed is not None and args.mtl_draft == '07':
+                        bsid = hashlib.shake_128(
+                            seed + b'SID-BATCH' + struct.pack('>H', tag) +
+                            key_id + struct.pack('>I', bi)).digest(32)
+                    else:
+                        bsid = secrets.token_bytes(32)
+                    bresults, brungs, blen = builder(
+                        bmsgs, key, workdir, sid=bsid, randomizers=brnds,
+                        deterministic=args.deterministic, draft=args.mtl_draft,
+                        dedup=args.mtl_dedup)
+                    if len(bresults) != bsize:
+                        raise RuntimeError('batch builder result count mismatch')
+                    results.extend(bresults)
+                    batch_summaries.append({
+                        'batch_index': bi, 'batch_size': bsize,
+                        'sid': bresults[0]['sid'].hex(),
+                        'rungs': [(l, r, h.hex()) for l, r, h in brungs],
+                        'ladder_len': blen,
+                        'full_sig_len': len(bresults[0]['sig']),
+                        'signature_bytes_total': sum(len(x['sig']) for x in bresults),
+                    })
+                rungs = [(int(x[0]), int(x[1]), bytes.fromhex(x[2]))
+                         for x in batch_summaries[0]['rungs']]
+                ladder_len = batch_summaries[0]['ladder_len']
+                for item, result in zip(items, results):
+                    item['rrsig']['sig'] = result['sig']
+                    item['result'] = result
+                summary.append({'algorithm': 19, 'tag': tag, 'flags': key.flags,
+                                'messages': len(items),
+                                'sid': batch_summaries[0]['sid'],
+                                'rungs': batch_summaries[0]['rungs'],
+                                'ladder_len': ladder_len,
+                                'full_sig_len': len(results[0]['sig']),
+                                'node_sets': len(plan_sizes),
+                                'batch_sizes': plan_sizes,
+                                'batches': batch_summaries,
+                                'signature_bytes_total': sum(len(x['sig']) for x in results)})
+            else:
+                results, rungs, ladder_len = builder(
+                    messages, key, workdir, sid=sid, randomizers=randomizers,
+                    deterministic=args.deterministic, draft=args.mtl_draft,
+                    dedup=args.mtl_dedup)
+                for item, result in zip(items, results):
+                    item['rrsig']['sig'] = result['sig']
+                    item['result'] = result
+                summary.append({'algorithm': 19, 'tag': tag, 'flags': key.flags,
+                                'messages': len(items),
+                                'sid': results[0]['sid'].hex(),
+                                'rungs': [(l, r, h.hex()) for l, r, h in rungs],
+                                'ladder_len': ladder_len,
+                                'full_sig_len': len(results[0]['sig'])})
         else:
             for item in items:
                 item['rrsig']['sig'] = key.sign(
@@ -1278,14 +1779,15 @@ def main():
         for r in records:
             if r['type'] == 'ZONEMD':
                 continue
-            rd = rdata_wire(r)
-            code = type_code_for(r['type'])
-            dedupe = (r['owner'].lower(), code, rd)
+            pr = _prepared.prepare_record(r)
+            rd = pr.rdata_wire
+            code = pr.type_code
+            dedupe = (pr.owner_lower, code, rd)
             if dedupe in seen_digest:
                 continue
             seen_digest.add(dedupe)
-            key = (canonical_owner_key(r['owner']), code, rd)
-            wire = (wire_name(r['owner']) + struct.pack('>HHIH', code, 1, r['ttl'], len(rd)) + rd)
+            key = (pr.owner_key, code, rd)
+            wire = pr.canonical_rr_wire(r['ttl'])
             digest_items.append((key, wire))
         for item in pending:
             rr = item['rrsig']
@@ -1308,7 +1810,10 @@ def main():
             halg = int(r['rdata'][2])
             digest = hashlib.sha384(payload).hexdigest() if halg == 1 else hashlib.sha512(payload).hexdigest()
             r['rdata'] = [str(soa_serial), '1', str(halg), digest]
+            r.pop('_prepared_wire', None)
+            r.pop('_canon_wire', None)
 
+        zonemd_prep = _prepared.PreparedRRset(zonemd_rrset)
         zonemd_pending = []
         for alg in sorted(alg_keys):
             _, zsk = alg_keys[alg]
@@ -1318,7 +1823,7 @@ def main():
                 'ottl': zonemd_rrset[0]['ttl'], 'exp': exp, 'inc': inc,
                 'tag': zsk.tag, 'signer': apex,
             }
-            msg = signed_message(zonemd_rrset, rrsig)
+            msg = zonemd_prep.signed_message(rrsig)
             zonemd_pending.append({'key': zsk, 'rrsig': rrsig, 'msg': msg,
                                    'rrset': zonemd_rrset})
         _SIGN_STAGE = 'zonemd'
@@ -1344,7 +1849,8 @@ def main():
                             seed + b'SID-ZONEMD' + struct.pack('>H', key.tag)).digest(32)
                         randomizers = [hashlib.shake_128(
                             seed + b'RND-ZONEMD' + struct.pack('>H', key.tag)).digest(16)]
-                results, zonemd_rungs, zonemd_ladder_len = full_mtl_signatures(
+                zonemd_builder = full_mtl_signatures_packed if args.mtl_tree == 'packed' else full_mtl_signatures
+                results, zonemd_rungs, zonemd_ladder_len = zonemd_builder(
                     [item['msg']], key, workdir, sid=sid, randomizers=randomizers,
                     deterministic=args.deterministic, draft=args.mtl_draft,
                     dedup=args.mtl_dedup)
@@ -1429,7 +1935,9 @@ def main():
         for s in summary:
             print(f"alg {s['algorithm']} key tag {s['tag']} flags {s['flags']} "
                   f"messages {s['messages']} SID {s['sid']} rungs {len(s['rungs'])} "
-                  f"ladder {s['ladder_len']} full_sig {s['full_sig_len']}", file=sys.stderr)
+                  f"ladder {s['ladder_len']} full_sig {s['full_sig_len']}"
+                  + (f" node_sets {s['node_sets']} batch_sizes {s['batch_sizes']}"
+                     if s.get('node_sets') else ''), file=sys.stderr)
             if s.get('zonemd'):
                 z = s['zonemd']
                 print(f"alg {s['algorithm']} key tag {s['tag']} flags {s['flags']} "

@@ -129,9 +129,17 @@ def main():
         if open(signed_off, 'rb').read() != open(signed_on, 'rb').read():
             raise AssertionError('enabled counters changed deterministic Mint output')
         checks += 1
-        mc = read_json(mint_c)['counters']
+        mint_doc = read_json(mint_c)
+        mc = mint_doc['counters']
+        mbackend = mint_doc.get('meta', {}).get('mldsa_backend', 'subprocess')
         r18, _p18, f18, c18 = count_rrsigs(signed_on, 18)
-        if mc.get('ml_dsa_sign_calls_total') != r18 or mc.get('openssl_sign_subprocess_launches') != r18:
+        if mc.get('ml_dsa_sign_calls_total') != r18:
+            raise AssertionError(f'alg18 Mint counters wrong: {mc} rrsigs={r18}')
+        if mbackend == 'inproc':
+            if (mc.get('ml_dsa_sign_inproc_calls') != r18
+                    or mc.get('openssl_sign_subprocess_launches', 0) != 0):
+                raise AssertionError(f'alg18 Mint inproc counters wrong: {mc} rrsigs={r18}')
+        elif mc.get('openssl_sign_subprocess_launches') != r18:
             raise AssertionError(f'alg18 Mint counters wrong: {mc} rrsigs={r18}')
         checks += 1
         if mc.get('cshake128_calls_total', 0) != 0 or mc.get('keccak_f_calls', 0) != 0:
@@ -146,9 +154,17 @@ def main():
         run([sys.executable, os.path.join(REPO, 'Assay'), signed_on,
              '--profile', 'complete', '--require-algorithms', '18',
              '--at-time', '20261220000000', '--json'], env=env)
-        ac = read_json(assay_c)['counters']
-        if (ac.get('mldsa_verify_calls') != r18
-                or ac.get('mldsa_pkey_convert_calls') != r18
+        assay_doc = read_json(assay_c)
+        ac = assay_doc['counters']
+        abackend = assay_doc.get('meta', {}).get('mldsa_backend', 'subprocess')
+        if ac.get('mldsa_verify_calls') != r18:
+            raise AssertionError(f'alg18 Assay verify counters wrong: {ac} rrsigs={r18}')
+        if abackend == 'inproc':
+            if (ac.get('mldsa_verify_inproc_calls') != r18
+                    or ac.get('mldsa_pkey_convert_calls', 0) != 0
+                    or ac.get('mldsa_pkeyutl_verify_calls', 0) != 0):
+                raise AssertionError(f'alg18 Assay inproc counters wrong: {ac} rrsigs={r18}')
+        elif (ac.get('mldsa_pkey_convert_calls') != r18
                 or ac.get('mldsa_pkeyutl_verify_calls') != r18):
             raise AssertionError(f'alg18 Assay verify counters wrong: {ac} rrsigs={r18}')
         checks += 1
@@ -166,10 +182,17 @@ def main():
             env['MTL_COUNTERS_OUT'] = mint_c
             run(base + ['--algorithm', '19', '--out', signed, '--ds-out', ds,
                         '--work-dir', os.path.join(td, 'sign-' + variant)] + extra, env=env)
-            mcount = read_json(mint_c)['counters']
+            mint_doc = read_json(mint_c)
+            mcount = mint_doc['counters']
+            mbackend = mint_doc.get('meta', {}).get('mldsa_backend', 'subprocess')
             r19, proof_expected, full, cond = count_rrsigs(signed)
-            if (mcount.get('ml_dsa_sign_calls_total') != 3
-                    or mcount.get('openssl_sign_subprocess_launches') != 3):
+            if mcount.get('ml_dsa_sign_calls_total') != 3:
+                raise AssertionError(f'{variant} Mint sign calls wrong: {mcount}')
+            if mbackend == 'inproc':
+                if (mcount.get('ml_dsa_sign_inproc_calls') != 3
+                        or mcount.get('openssl_sign_subprocess_launches', 0) != 0):
+                    raise AssertionError(f'{variant} Mint inproc sign calls wrong: {mcount}')
+            elif mcount.get('openssl_sign_subprocess_launches') != 3:
                 raise AssertionError(f'{variant} Mint sign calls wrong: {mcount}')
             checks += 1
             if (mcount.get('cshake128_calls_total', 0) <= 0
@@ -183,9 +206,17 @@ def main():
             run([sys.executable, os.path.join(REPO, 'Assay'), signed,
                  '--profile', 'complete', '--require-algorithms', '19',
                  '--at-time', '20261220000000', '--json', '--mtl-draft', '07'], env=env)
-            ac = read_json(assay_c)['counters']
-            if (ac.get('mldsa_verify_calls') != 3
-                    or ac.get('mldsa_pkey_convert_calls') != 3
+            assay_doc = read_json(assay_c)
+            ac = assay_doc['counters']
+            abackend = assay_doc.get('meta', {}).get('mldsa_backend', 'subprocess')
+            if ac.get('mldsa_verify_calls') != 3:
+                raise AssertionError(f'{variant} Assay verify calls wrong: {ac}')
+            if abackend == 'inproc':
+                if (ac.get('mldsa_verify_inproc_calls') != 3
+                        or ac.get('mldsa_pkey_convert_calls', 0) != 0
+                        or ac.get('mldsa_pkeyutl_verify_calls', 0) != 0):
+                    raise AssertionError(f'{variant} Assay inproc calls wrong: {ac}')
+            elif (ac.get('mldsa_pkey_convert_calls') != 3
                     or ac.get('mldsa_pkeyutl_verify_calls') != 3):
                 raise AssertionError(f'{variant} Assay verify calls wrong: {ac}')
             checks += 1

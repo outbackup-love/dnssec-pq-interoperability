@@ -46,6 +46,17 @@ _pq_spec.loader.exec_module(_pq)
 _ds_spec = importlib.util.spec_from_loader('dsdigest', importlib.machinery.SourceFileLoader('dsdigest', os.path.join(HERE, 'dsdigest.py')))
 _ds = importlib.util.module_from_spec(_ds_spec)
 _ds_spec.loader.exec_module(_ds)
+_prep_spec = importlib.util.spec_from_loader('prepared_rrset', importlib.machinery.SourceFileLoader('prepared_rrset', os.path.join(HERE, 'prepared_rrset.py')))
+_prepared = importlib.util.module_from_spec(_prep_spec)
+_prep_spec.loader.exec_module(_prepared)
+_prepared.bind(_rdata)
+# Share this configured mldsa44 instance with mtl_operation/mtl_strict (both
+# import mldsa44 as a normal module when imported directly).
+sys.modules['mldsa44'] = _pq
+_op_spec = importlib.util.spec_from_loader('mtl_operation', importlib.machinery.SourceFileLoader('mtl_operation', os.path.join(HERE, 'mtl_operation.py')))
+_operation = importlib.util.module_from_spec(_op_spec)
+_op_spec.loader.exec_module(_operation)
+sys.modules.setdefault('mtl_operation', _operation)
 
 ap = argparse.ArgumentParser(description='Independent DNSSEC verifier for algorithms 5/7/8/10/13/14/15/16/17/18/19/23')
 SUPPORTED_ALGORITHMS = (5, 7, 8, 10, 13, 14, 15, 16, 17, 18, 19, 23)
@@ -81,11 +92,30 @@ ap.add_argument('--hash-backend', choices=('python', 'native', 'auto'), default=
                 help='cSHAKE128 backend for algorithms 18/19: python reference (default), '
                      'native libmtlcshake.so (csrc/mtlcshake.c), or auto (native when built, '
                      'else python); MTL_CSHAKE_LIB selects an explicit native library path')
+ap.add_argument('--mldsa-backend', choices=('subprocess', 'inproc', 'auto'), default=None,
+                help='ML-DSA-44 verification backend for algorithms 18/19: subprocess OpenSSL CLI '
+                     '(default, or MTL_MLDSA_BACKEND), inproc mldsa_inproc.py, or auto')
+ap.add_argument('--mtl-root-batch', action='store_true',
+                help='draft 07 experimental: precompute all algorithm 19 proof roots with the '
+                     'native batch API; every precomputed root is bound to its exact signed '
+                     'message and proof inputs (SHA-256 input key)')
+ap.add_argument('--mtl-engine', choices=('ordinary', 'strict'), default='ordinary',
+                help='algorithm 19 MTL verification engine: ordinary (default; independent '
+                     'proof verification per RRSIG using operation-prepared records) or '
+                     'strict (mtl_strict shared-tree dense node table with sparse '
+                     'independent-proof fallback; policy=strict)')
+ap.add_argument('--operation-global-parse-cache', action='store_true',
+                help='experimental: route operation signature parsing through the module-global '
+                     'MTL parse LRU instead of bypassing it (operation clears the LRU on close)')
+ap.add_argument('--operation-stats', action='store_true',
+                help='print one operation_stats JSON line after verification (operation records '
+                     'prepared counts and cache bytes)')
 ap.add_argument('--json', action='store_true',
                 help='append a JSON result object as the final stdout line')
 args = ap.parse_args()
 try:
     _pq.configure_hash_backend(args.hash_backend)
+    _pq.configure_mldsa_backend(args.mldsa_backend)
 except Exception as exc:
     print(f'FAIL: {exc}')
     sys.exit(1)
@@ -689,19 +719,22 @@ def signed_message(rrset, rrsig):
         _mc.add_timer('signed_message_seconds', time.perf_counter() - _t0)
 
 
+_PREPARED_RRSETS = {}
+
+
+def _prepared_rrset(rrset):
+    key = id(rrset)
+    hit = _PREPARED_RRSETS.get(key)
+    if hit is not None and hit[0] is rrset:
+        return hit[1]
+    prep = _prepared.PreparedRRset(rrset, _rdata, wire_name_fn=wire_name,
+                                   type_code_fn=type_code)
+    _PREPARED_RRSETS[key] = (rrset, prep)
+    return prep
+
+
 def _signed_message_impl(rrset, rrsig):
-    data = rrsig_rdata_wo_sig(rrsig)
-    seen = set()
-    items = [(rdata_wire(rr), rr) for rr in rrset]
-    items.sort(key=lambda item: item[0])
-    for rd, rr in items:
-        dedupe = (rr['owner'].lower(), type_code(rr['type']), rd)
-        if dedupe in seen:
-            continue
-        seen.add(dedupe)
-        data += (wire_name(rr['owner']) + struct.pack('>HHIH', type_code(rr['type']), 1,
-                                                      rrsig['ottl'], len(rd)) + rd)
-    return data
+    return _prepared_rrset(rrset).signed_message(rrsig)
 
 
 # ---------- MTL verification per draft 05 / draft 07 framing with ladder reuse ----------
@@ -836,7 +869,7 @@ def owner_label_count(owner):
     cached = _LABEL_COUNT_CACHE.get(owner)
     if cached is not None:
         return cached
-    value = _rdata.name_labels_count(owner)
+    value = _prepared.name_labels_from_wire(wire_name(owner))
     _LABEL_COUNT_CACHE[owner] = value
     return value
 
@@ -964,83 +997,191 @@ valid_rrsets_by_alg = {alg: set() for alg in SUPPORTED_ALGORITHMS}
 valid_dnskey_signers = set()
 crypto_ok = not key_errors
 coverage_ok = True
-mtl_ladders = {}
+op = _operation.Operation(
+    WORK, draft=args.mtl_draft, pq_module=_pq,
+    prepared_module=_prepared, rdata_module=_rdata,
+    wire_name_fn=wire_name, type_code_fn=type_code,
+    use_global_parse_cache=args.operation_global_parse_cache)
+op.prepare_dnskeys(dnskey_by_tag)
+import atexit as _atexit
+_atexit.register(op.close)
 
-# Draft 07 response/transfer scope: authenticate every full signed ladder for
-# every candidate key before verifying RRSIGs in file order.  A condensed RRSIG
-# can therefore reference a ladder carried by an earlier or later RRSIG, and
-# key-tag collisions are resolved by trying each matching candidate key.
-if args.mtl_draft == '07':
-    for rsig in rrsigs:
-        if rsig['alg'] != 19:
-            continue
-        for candidate in dnskey_by_tag.get(rsig['tag'], []):
-            if candidate['alg'] != 19 or not candidate['usable']:
-                continue
-            try:
-                _pq.mtl_preverify(rsig['sig'], candidate['key'], WORK,
-                                  draft='07', ladder_cache=mtl_ladders)
-            except Exception:
-                pass
 
-for rsig in rrsigs:
+def precheck_rsig(rsig):
+    """Run the baseline per-RRSIG Assay prechecks without printing."""
     alg = rsig['alg']
     key_ident = (rsig['covered'], rsig['owner'].lower())
     rrset = by_type.get(key_ident)
     label = f'ALG{alg}'
     if alg not in SUPPORTED_ALGORITHMS:
-        print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: unsupported algorithm')
-        crypto_ok = False
-        continue
+        return (False,
+                f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: '
+                f'unsupported algorithm', label, key_ident, rrset, None)
     if not rrset:
-        print(f'MISSING RRset for {label} {rsig["covered"]} {rsig["owner"]} tag={rsig["tag"]}')
-        crypto_ok = False
-        continue
+        return (False,
+                f'MISSING RRset for {label} {rsig["covered"]} {rsig["owner"]} '
+                f'tag={rsig["tag"]}', label, key_ident, rrset, None)
     if key_ident in non_authoritative_rrsets:
-        print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: '
-              f'covers non-authoritative delegation or glue data')
-        crypto_ok = False
-        continue
+        return (False,
+                f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: '
+                f'covers non-authoritative delegation or glue data',
+                label, key_ident, rrset, None)
     if rsig['covered'] == 'RRSIG' or not _rdata.is_zone_rr_type(rsig['covered']):
-        print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: invalid covered type')
-        crypto_ok = False
-        continue
+        return (False,
+                f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: '
+                f'invalid covered type', label, key_ident, rrset, None)
     if rsig['signer'].lower() != apex:
-        print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: '
-              f'signer {rsig["signer"]} does not match zone {apex}')
-        crypto_ok = False
-        continue
+        return (False,
+                f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: '
+                f'signer {rsig["signer"]} does not match zone {apex}',
+                label, key_ident, rrset, None)
     owner_l = rsig['owner'].lower()
     if not (owner_l == apex or owner_l.endswith('.' + apex) or apex == '.'):
-        print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: owner outside zone')
-        crypto_ok = False
-        continue
+        return (False,
+                f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: '
+                f'owner outside zone', label, key_ident, rrset, None)
     expected_labels = owner_label_count(rsig['owner'])
     if rsig['labels'] != expected_labels:
-        print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: '
-              f'labels {rsig["labels"]} != expected {expected_labels}')
-        crypto_ok = False
-        continue
+        return (False,
+                f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: '
+                f'labels {rsig["labels"]} != expected {expected_labels}',
+                label, key_ident, rrset, None)
     if not (rsig['inc'] <= EVAL_TIME <= rsig['exp']):
         state = 'not yet valid' if EVAL_TIME < rsig['inc'] else 'expired'
-        print(f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: {state} at evaluation time')
-        crypto_ok = False
-        continue
-    candidates = [k for k in dnskey_by_tag.get(rsig['tag'], [])
-                  if k['alg'] == alg and k['usable']]
+        return (False,
+                f'{label} {rsig["covered"]} {rsig["owner"]} RRSIG tag={rsig["tag"]}: '
+                f'{state} at evaluation time', label, key_ident, rrset, None)
+    candidates = op.candidates_for(rsig['tag'], alg)
     if not candidates:
-        print(f'MISSING usable key for {label} {rsig["covered"]} {rsig["owner"]} '
-              f'tag={rsig["tag"]} alg={alg}')
+        return (False,
+                f'MISSING usable key for {label} {rsig["covered"]} {rsig["owner"]} '
+                f'tag={rsig["tag"]} alg={alg}', label, key_ident, rrset, None)
+    return (True, None, label, key_ident, rrset, candidates)
+
+
+# Draft 07 response/transfer scope: authenticate every full signed ladder for
+# every candidate key before verifying RRSIGs in file order.  A condensed RRSIG
+# can therefore reference a ladder carried by an earlier or later RRSIG, and
+# key-tag collisions are resolved by trying each matching candidate key.
+# Parsing is operation-prepared: the same PreparedSignature is reused by this
+# pass, the batch pre-pass, the strict engine and the main loop.
+if args.mtl_draft == '07':
+    for idx, rsig in enumerate(rrsigs):
+        if rsig['alg'] != 19:
+            continue
+        cands = op.candidates_for(rsig['tag'], 19)
+        if not cands:
+            continue
+        prep = op.prepare_signature(idx, rsig['sig'])
+        for candidate in cands:
+            try:
+                op.preverify(prep, candidate['key'])
+            except Exception:
+                pass
+
+if args.mtl_root_batch and args.mtl_draft == '07':
+    reqs = []
+    for idx, rsig in enumerate(rrsigs):
+        if rsig['alg'] != 19:
+            continue
+        rrset = by_type.get((rsig['covered'], rsig['owner'].lower()))
+        if not rrset:
+            continue
+        prep = op.prepare_signature(idx, rsig['sig'])
+        if prep.error or prep.parsed is None:
+            continue
+        msg = op.prepare_message(idx, rrset, rsig)
+        reqs.append((prep.parsed, msg, prep.parsed['rung_left'],
+                     prep.parsed['rung_right']))
+    total_reqs, ok = op.precompute_batch_roots(reqs)
+    print(f'mtl_root_batch: {total_reqs} proofs precomputed, {ok} valid')
+
+strict_enabled = args.mtl_engine == 'strict'
+strict_mod = None
+strict_entries = []
+strict_entry_order = []
+strict_results_by_key = {}
+strict_error = None
+if strict_enabled:
+    try:
+        if args.hash_backend == 'python':
+            # Respect an explicitly selected pure-Python cSHAKE backend; keep
+            # the env marker so lazy _native_tree_fn lookups also respect it.
+            os.environ['MTL_STRICT_AUTO_NATIVE'] = '0'
+        _st_spec = importlib.util.spec_from_loader(
+            'mtl_strict', importlib.machinery.SourceFileLoader(
+                'mtl_strict', os.path.join(HERE, 'mtl_strict.py')))
+        strict_mod = importlib.util.module_from_spec(_st_spec)
+        sys.modules['mtl_strict'] = strict_mod
+        _st_spec.loader.exec_module(strict_mod)
+    except Exception as exc:
+        strict_error = f'strict engine unavailable: {exc}'
+        strict_mod = None
+    if strict_mod is not None:
+        for idx, rsig in enumerate(rrsigs):
+            if rsig['alg'] != 19:
+                continue
+            ok_pre, _reason, _label, _ki, rrset, candidates = precheck_rsig(rsig)
+            if not ok_pre or not candidates:
+                continue
+            try:
+                msg = op.prepare_message(idx, rrset, rsig)
+            except Exception:
+                # Main loop re-attempts inside its try/except and reports the
+                # same per-candidate error output as the ordinary path.
+                continue
+            prep = op.prepare_signature(idx, rsig['sig'])
+            for ci, cand in enumerate(candidates):
+                eid = len(strict_entries)
+                strict_entries.append(
+                    op.strict_entry(eid, prep, cand['key'], msg))
+                strict_entry_order.append((idx, ci))
+        try:
+            strict_detailed = op.verify_strict(
+                strict_entries, strict_mod, allow_sparse=True,
+                native_table=True, policy='strict')
+            results = (strict_detailed.get('results')
+                       if isinstance(strict_detailed, dict) else None)
+            if strict_entries and (
+                    not isinstance(strict_detailed, dict)
+                    or not strict_detailed.get('applicable')
+                    or results is None
+                    or len(results) != len(strict_entries)):
+                strict_error = 'strict engine returned empty or misaligned results'
+                strict_detailed = None
+        except Exception as exc:
+            strict_error = f'strict engine error: {exc}'
+            strict_detailed = None
+        if strict_detailed is not None:
+            for key, res in zip(strict_entry_order, strict_detailed['results']):
+                strict_results_by_key[key] = res
+
+for idx, rsig in enumerate(rrsigs):
+    ok_pre, reason, label, key_ident, rrset, candidates = precheck_rsig(rsig)
+    if not ok_pre:
+        print(reason)
         crypto_ok = False
         continue
+    alg = rsig['alg']
     matched_keyids = set()
     last_out = ''
-    for candidate in candidates:
+    prep = op.prepare_signature(idx, rsig['sig']) if alg == 19 else None
+    for ci, candidate in enumerate(candidates):
         try:
-            msg = signed_message(rrset, rsig)
+            msg = op.prepare_message(idx, rrset, rsig)
             if alg == 19:
-                path_ok, sig_ok, out = mtl_verify(
-                    msg, rsig['sig'], candidate['key'], ladder_cache=mtl_ladders)
+                if strict_enabled:
+                    sres = strict_results_by_key.get((idx, ci))
+                    if sres is None:
+                        path_ok, sig_ok, out = (
+                            False, False,
+                            strict_error or 'strict engine did not evaluate entry')
+                    else:
+                        path_ok = sres['path_ok']
+                        sig_ok = sres['sig_ok']
+                        out = sres['out']
+                else:
+                    path_ok, sig_ok, out = op.verify(prep, msg, candidate['key'])
             elif alg == 18:
                 sig_ok, out = mldsa_verify(msg, candidate['key'], rsig['sig'])
                 path_ok = True
@@ -1079,6 +1220,10 @@ for rsig in rrsigs:
                 valid_dnskey_signers.add((alg, rsig['tag'], kid))
     else:
         crypto_ok = False
+
+op.close()
+if args.operation_stats:
+    print('operation_stats: ' + json.dumps(op.stats(), sort_keys=True))
 
 if not any(rsig['alg'] in SUPPORTED_ALGORITHMS for rsig in rrsigs):
     print('no supported RRSIGs found')
@@ -1200,7 +1345,7 @@ def _denial_key(name):
     cached = _OWNER_KEY_CACHE.get(name)
     if cached is not None:
         return cached
-    value = _rdata.canonical_owner_key(name)
+    value = _prepared.owner_key_from_wire(wire_name(name))
     _OWNER_KEY_CACHE[name] = value
     return value
 
@@ -1379,6 +1524,9 @@ def verify_denial(by_type, valid_rrsets_by_alg, apex):
             if extra:
                 errors.append(f'NSEC chain has unknown owners {extra[:5]}')
         ordered = sorted(nsec_owners, key=_denial_key)
+        by_owner = {}
+        for (t, o) in by_type:
+            by_owner.setdefault(o, set()).add(t)
         for idx, owner in enumerate(ordered):
             expected_next = ordered[(idx + 1) % len(ordered)] if ordered else owner
             rrset = by_type.get(('NSEC', owner), [])
@@ -1400,10 +1548,10 @@ def verify_denial(by_type, valid_rrsets_by_alg, apex):
             if owner in occluded_owners:
                 expected = set()
             elif owner in zone_cuts:
-                expected = {t for (t, o) in by_type
-                            if o == owner and t in ('NS', 'DS', 'NSEC')} | {'RRSIG'}
+                expected = (by_owner.get(owner, set())
+                            & {'NS', 'DS', 'NSEC'}) | {'RRSIG'}
             else:
-                expected = {t for (t, o) in by_type if o == owner} | {'RRSIG'}
+                expected = by_owner.get(owner, set()) | {'RRSIG'}
             if types != expected:
                 errors.append(f'NSEC at {owner}: bitmap mismatch missing={sorted(expected - types)} '
                               f'extra={sorted(types - expected)}')

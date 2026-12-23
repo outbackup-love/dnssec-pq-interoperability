@@ -28,6 +28,10 @@ _mc.set_process('ZonedUp')
 _spec = importlib.util.spec_from_loader('zone_codecs', importlib.machinery.SourceFileLoader('zone_codecs', os.path.join(_HERE, 'Zone-Codecs')))
 _rdata = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_rdata)
+_prep_spec = importlib.util.spec_from_loader('prepared_rrset', importlib.machinery.SourceFileLoader('prepared_rrset', os.path.join(_HERE, 'prepared_rrset.py')))
+_prepared = importlib.util.module_from_spec(_prep_spec)
+_prep_spec.loader.exec_module(_prepared)
+_prepared.bind(_rdata)
 
 
 TYPE_CODES = dict(_rdata.TYPE_CODES)
@@ -291,11 +295,9 @@ def is_in_zone(owner, apex):
 
 
 def canonical_wire(rr, apex_origin):
-    rd = rdata_wire(rr, rr.get('origin', apex_origin))
-    owner = wire_name(rr['owner'])
-    t = _rdata.type_code_from_name(rr['type'])
-    return (owner + struct.pack('>HHIH', t, 1, rr['ttl'], len(rd)) + rd,
-            (canonical_owner_key(rr['owner']), t, rd))
+    pr = _prepared.prepare_record(rr, _rdata, origin=rr.get('origin', apex_origin))
+    return (pr.canonical_rr_wire(rr['ttl']),
+            (pr.owner_key, pr.type_code, pr.rdata_wire))
 
 
 def main():
