@@ -66,7 +66,11 @@ def load_toolkit(a5_root=A5_DEFAULT):
         pq.configure_hash_backend('python')
     mint.configure_mldsa_backend('inproc')
     pq.configure_mldsa_backend('inproc')
-    return {'a5_root': a5_root, 'toolkit': tk, 'lib': lib,
+    mode = os.environ.get('LADDER_TEST_TREE', 'packed')
+    if mode not in ('packed', 'native-packed'):
+        raise ValueError('invalid lab builder')
+    builder = mint.full_mtl_signatures_packed if mode == 'packed' else mint._select_tree(mode)
+    return {'tree': mode, 'builder': builder, 'a5_root': a5_root, 'toolkit': tk, 'lib': lib,
             'mint': mint, 'pq': pq, 'planner': planner}
 
 
@@ -560,7 +564,7 @@ def skeleton_for_zone(tk, zone_path, ksk_path, zsk_path, workdir, seed_hex=SIGN_
                '--inception', INCEPTION, '--expiration', EXPIRATION,
                '--deterministic', '--seed-hex', seed_hex,
                '--hash-backend', 'native' if os.path.exists(tk['lib']) else 'python',
-               '--mldsa-backend', 'inproc', '--mtl-tree', 'packed',
+               '--mldsa-backend', 'inproc', '--mtl-tree', tk['tree'],
                '--out', packed, '--ds-out', ds, '--work-dir', workdir, '--quiet']
         p = subprocess.run(cmd, capture_output=True, text=True, env=env)
         if p.returncode != 0:
@@ -670,7 +674,7 @@ def sign_assignment(tk, skeleton, batches, dedup, out_signed, workdir,
             for idx in batch]
         batch_messages.append(bmsgs)
         batch_meta.append((bsid, brnds))
-        res, rungs, ladder_len = mint.full_mtl_signatures_packed(
+        res, rungs, ladder_len = tk['builder'](
             bmsgs, zsk, workdir, sid=bsid, randomizers=brnds,
             deterministic=True, draft='07', dedup=dedup)
         for idx, r in zip(batch, res):
@@ -712,7 +716,7 @@ def sign_assignment(tk, skeleton, batches, dedup, out_signed, workdir,
             for bi in touched:
                 bsid, brnds = batch_meta[bi]
                 # re-sign touched batch from its exact messages
-                mint.full_mtl_signatures_packed(
+                tk['builder'](
                     batch_messages[bi], zsk, workdir, sid=bsid,
                     randomizers=brnds, deterministic=True, draft='07',
                     dedup=dedup)

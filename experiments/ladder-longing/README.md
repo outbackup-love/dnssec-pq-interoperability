@@ -53,3 +53,5 @@ Read [the table dictionary](data/README.md) for units, sampling and source ident
 * B9/B10 predictions are conditional on their host and fit. Signed error here means prediction minus observation. C10 external campaigns include incomplete runs, excluded from complete paired ratios. The 225 longitudinal rows comprise five sequences, five blocks and nine measured phases each, including event zero after warmup.
 
 Do not multiply results across different experiments. No default signing, serving or cache policy follows from these observations. These are development tools and experimental draft profiles.
+
+See [Phase 11](phase11/README.md) for paired Mint measurements, optional native rung construction and offline A10 signature checks.

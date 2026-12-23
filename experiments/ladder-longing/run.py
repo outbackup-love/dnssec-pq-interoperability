@@ -31,12 +31,15 @@ def check_sweep(new, label):
                     or s["actual_signature_payload_bytes"] != int(saved[mode+"_payload_bytes"])
                     or s["assay"]["ok"] is not True or not s["payload_model_matches"]):
                 raise ValueError((key(r),mode))
-            if s.get("assay_strict") and not s["assay_strict"]["ok"]:
+            strict = s.get("assay_strict")
+            if mode == "full" and saved.get("assay_strict_ok")=="True" and not strict:
+                raise ValueError(("missing required strict result",key(r),mode))
+            if strict is not None and strict.get("ok") is not True:
                 raise ValueError(("strict",key(r),mode))
             unique.add(s["signed_sha256"])
     print(f"PASS {label} {len(rows)} rows and {len(unique)} distinct signed zones",flush=True)
 
-def run(source, temp, extended):
+def run(source, temp, extended, tree):
     a,b,c = [temp / name for name in ("a5","b5","a6")]
     for d in (a,b,c):
         shutil.copytree(HERE/"harness"/d.name,d,ignore=shutil.ignore_patterns("__pycache__","*.so","work"))
@@ -54,7 +57,7 @@ def run(source, temp, extended):
     (c/"fixtures").mkdir()
     sparse = a/"experiments/sparse"
     env = {k:v for k,v in os.environ.items() if not k.startswith(("MTL_", "B5_", "PYTHON", "ASSAY_"))}
-    env.update(TMPDIR=str(temp),PYTHONDONTWRITEBYTECODE="1", MTL_TOOLKIT=str(tk),
+    env.update(LADDER_TEST_TREE=tree,TMPDIR=str(temp),PYTHONDONTWRITEBYTECODE="1", MTL_TOOLKIT=str(tk),
                MTL_CSHAKE_LIB=str(tk/"libmtlcshake.so"), MTL_SPARSE_DIR=str(sparse),
                B5_ZSK=str(a/"fixtures/zsk.pem"),B5_FIXTURE=str(a/"fixtures/a19full-1024.signed"),
                PYTHONPATH=str(tk)+os.pathsep+str(sparse))
@@ -98,8 +101,11 @@ if __name__=="__main__":
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--toolkit",type=Path,default=ROOT)
     ap.add_argument("--extended",action="store_true",help="repeat the two sweeps and the 16k pair and tie controls")
+    ap.add_argument("--native-rungs",action="store_true",help="use native-packed in A6 signing, paired and tie experiments")
     args = ap.parse_args()
+    tree = "native-packed" if args.native_rungs else "packed"
+    print("A6 builder", tree, flush=True)
     if not (args.toolkit/"tools/nodeset_planner.py").is_file():
         ap.error("supply a toolkit with the research port or the frozen A5 r2 toolkit")
     with tempfile.TemporaryDirectory(prefix="ladder-") as tmp:
-        run(args.toolkit.resolve(),Path(tmp),args.extended)
+        run(args.toolkit.resolve(),Path(tmp),args.extended,tree)

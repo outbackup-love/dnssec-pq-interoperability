@@ -51,6 +51,7 @@ jobs:
           set -euo pipefail
           python3 tests/test-ladder-longing.py --toolkit .
           python3 tools/check-ladder-maps.py
+          python3 experiments/ladder-longing/phase11/check.py
 
       - name: Install gmssl for external SM2 validation
         run: |
