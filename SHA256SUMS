@@ -1244,7 +1244,7 @@ b688ca0e347ae445b1969014e4d36fc2a663364c2ddf4a1b7da12b4e9e951221  ./experiments/
 84daf4037009d91af20f1f6841f009de8cec06e85a756311482867586886faeb  ./experiments/ladder-longing/harness/a5/tests/tests_p4.py
 330739eca6f93b42b31944b954048e8a5ec0d6585f2b3bad9babe78346612e56  ./experiments/ladder-longing/harness/a5/tests/tests_strict.py
 e066e2b18a4c488d3ea40cbc994afacbe9a40aa9d921a562e24f604b1fd32e78  ./experiments/ladder-longing/harness/a6/results/plans.json
-86a8a01f346221078d547fff6b1ff9b0ca9e70727334455e541101100b76f715  ./experiments/ladder-longing/harness/a6/scripts/a6lib.py
+6dfcd7a53f37994843af6ca815bc2d5c76cd19526c03aa9913932070d6e21452  ./experiments/ladder-longing/harness/a6/scripts/a6lib.py
 66c14995e1fd3f74212de25657e16e6528e4a20935e4b0c6910a0e20a9a25c66  ./experiments/ladder-longing/harness/a6/scripts/a6_run.py
 a4b7bbe77e91c9f302bfe2e3c8f453b2f91df9801908591886347f6b0e0528c3  ./experiments/ladder-longing/harness/a6/tests/tests_a6.py
 d23a1e5b74bcf099194e5c0bc3b17e662d1e1687c53be833d4ec46a0bbcaae35  ./experiments/ladder-longing/harness/b5/native/build.sh
@@ -1253,8 +1253,8 @@ d23a1e5b74bcf099194e5c0bc3b17e662d1e1687c53be833d4ec46a0bbcaae35  ./experiments/
 419be37c9a5aa4f8d3c5d08977966162d103e8601ff23a3f9f38db280ec3abc0  ./experiments/ladder-longing/harness/b5/native/mtl_native_reuse.h
 19bc95f0188d9d0e033033478bfe937e1fa11424781a0d48b878d31dd57744ca  ./experiments/ladder-longing/harness/b5/native/mtl_native_reuse.py
 459a5c43f33258fe31bce567338e141c5dbe36838041d1ddfc42697667660de0  ./experiments/ladder-longing/harness/b5/native/tests_native_reuse.py
-c01e06a9d3ebde21e8d807770212923a5756621f3a1a055e461d3f1e90ea0ac2  ./experiments/ladder-longing/README.md
-fcf0d5800e62b85601b29785f23e4df7f65b948ee6d40f0d34c839237cce0da1  ./experiments/ladder-longing/run.py
+b320787b259c315cca0ad23b0ae52e27accb20c0122e520d5c5abda51d9c22f4  ./experiments/ladder-longing/README.md
+dc1727c842fe1d623ee607d87c3b2cc9ef6159b58a50911296a183f0c06c915e  ./experiments/ladder-longing/run.py
 756a907f06a00a3a0ce26094f2865e68a0e167b17f40b2f249183c2b6b072b95  ./fixtures/algorithms/alg10/bad-a.ds
 2d8d2ce2631ff7bb6fa3bc6c008ca8dbb613c7b494c67ba52b3eadbaf7bb05ca  ./fixtures/algorithms/alg10/bad-a.zone
 7d1e3eed06215f07095581e516101db9fa4a24bc4dddc0859f11826e279d646f  ./fixtures/algorithms/alg10/bad-dnskey.ds
@@ -1605,7 +1605,7 @@ fcee71fb98d4843204b519dd3f347ba7c5dcde93993920fe0cad11d3ac39adda  ./fixtures/vec
 3fcac5fc9088344fee638a19e35e82f8525e7002699ddb9b3f614f3abbb45f2d  ./fixtures/vectors/vector.test.alg8.ds
 296f126be29dc8fe069a6ae0aa63fd267af74dd71f3e1be9368a0cd66820b246  ./fixtures/vectors/vector.test.alg8.signed
 0c35931deb7465b6fb13130fe68c1cd187323902f4823c830424eb24ee33f5f0  ./fixtures/vectors/vector.test.zone
-a49162cdec5a99637ec1981941a108c1d975253b755138a953bf33b4fb622891  ./.github/workflows/ci.yml
+ee4ede18bef7d70b6db7a48e52903c4dd3aeda04cd55a0ae726690dca1b19acf  ./.github/workflows/ci.yml
 b10a05590295f029874e731662ef3e6fe6d8370cb1e99f4d0ced1748ba595c3d  ./.gitignore
 8fd8cabadb3f9ce7f83b0ebddf3b850facc0c9ad0b837038e6a6c9341e98b234  ./GoJoe
 2c7235582f913d06311ebb6dcbb60edebf083824931dcae754cbc579faf2936d  ./gost12.py
@@ -1615,7 +1615,7 @@ a693f3165dc38733b84bf1e94c9d3b51fbd2fd082db5afff9bf327cb40f77419  ./LICENSES/ldn
 4dae7701f5fccd4dd5004ec596447f0e715c446c0c93b5e4fca6085d849291e1  ./LICENSES/NSD-LICENSE.txt
 48853f031348e15a332acf56b47fec8261254bb156a80b228fd5c4f3dad6104d  ./LICENSES/README.md
 6822e451f7256963e4f9957b6fbdf0e70c76c65ede4d5ce04374c955ba71f37f  ./LICENSES/Unbound-LICENSE.txt
-ec1b6370637bef38e5546206348b1c84db4f88ec7cf6309418ac0132950e333c  ./Mint
+192d8087ff102a53c3dc6ffae11a80bd6bd4e1ae11b209dc3aef004b8486c9e1  ./Mint
 54dc6d891bf8096c5ce8f9d973ab4be7041e7ba23b2d48caad6c00cfd805d258  ./mldsa44.py
 5526a804046b670d749f37ca286834b26053b822250904b9fd9a9795bf1f7424  ./mldsa_inproc.py
 96b8fe6af9a8fe38969af0d42907acce99634adba4f242ddff505e29ca22fc90  ./mtl_counters.py
@@ -1695,3 +1695,9 @@ e8f8326bf21fb8a200cb7358fdb4b89d5974d6e2a0d60306e033c077eaa7fb0b  ./tools/verify
 b908034df92dbedd142741ee10b5da8ac50837c4994e15c0840b47b022e8e263  ./VERSION
 2810a645eec81140a759980214fdad1c6393e2f5c9004a13f2e0a41235657722  ./Zone-Codecs
 71fb1f22af917eec301a230ba7badd0a9c4f45f49d064d9f6d88b59d94c1d7c1  ./ZonedUp
+5b8a6989c7e0be29eb561e88659ea17ba81fea7878d5eb6d6b97a5ec33fc4965  ./experiments/ladder-longing/phase11/README.md
+1c18f32896433f4b53afb114b128510b99f0184b071eece8c0cabfe905f44703  ./experiments/ladder-longing/phase11/analyse.py
+4290c5a4444786eb0a3181b7b161d72059e909f34b2dcea8dc87b1e4d9927161  ./experiments/ladder-longing/phase11/check.py
+5352424602ce6fc0b0c031eb7e168934e0c63b248ece9fdc365769de43870824  ./experiments/ladder-longing/phase11/lab.py
+1a243914c3a41f50945131a543054fb6471db731fcb65071a2edc04bf1fda5cb  ./experiments/ladder-longing/phase11/speed.py
+1116af2288dec031a3fbc35f48b013fd6f37123d21eb6ec22a0b512d8dceffee  ./experiments/ladder-longing/phase11/verify_archive.py
