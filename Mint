@@ -117,6 +117,12 @@ def _load_native_cshake(path):
     fn.argtypes = []
     fn.restype = None
     funcs['mtl_counters_reset'] = fn
+    fn = getattr(lib, 'mtl_tree_build_pow2_at_counted', None)
+    if fn is not None:
+        fn.argtypes = [ctypes.c_char_p, ctypes.c_uint64, ctypes.c_char_p,
+                       ctypes.c_size_t, ctypes.c_void_p, ctypes.POINTER(_MtlCounts)]
+        fn.restype = ctypes.c_int
+        funcs['tree_at'] = fn
     return lib, funcs
 
 
@@ -1025,8 +1031,41 @@ def full_mtl_signatures(messages, key, workdir, sid=None, randomizers=None, dete
     return results, rungs, len(signed_ladder)
 
 
+def _native_rung(sid, left, leaves, size):
+    """Reuse the existing counted C heap builder with absolute leaf indices."""
+    fn = _CSHAKE_C_FUNCS['tree_at']
+    blob = b''.join(leaves[left:left + size])
+    if len(blob) != 16 * size:
+        raise ValueError('expected one 16-byte hash per leaf')
+    out = ctypes.create_string_buffer((2 * size - 1) * 16)
+    counts = _MtlCounts()
+    if _mc.ENABLED:
+        t0 = time.perf_counter()
+    rc = fn(bytes(sid), left, blob, size, out, ctypes.byref(counts))
+    if rc != 0 or counts.cshake128 != size - 1:
+        raise RuntimeError(f'native rung failed (rc={rc}, size={size}, calls={counts.cshake128})')
+    if _mc.ENABLED:
+        _mc.add_timer('mint_native_rung_seconds', time.perf_counter() - t0)
+        _mc.inc('mint_native_rungs')
+        for name in ('cshake128_calls_total', 'cshake128_calls_native',
+                     'cshake128_calls_native_prefix'):
+            _mc.inc(name, counts.cshake128)
+        for name in ('keccak_f_calls', 'keccak_f_native_calls'):
+            _mc.inc(name, counts.keccak_f)
+    return out.raw
+
+
+def _select_tree(mode):
+    if mode == 'native-packed':
+        if _HASH_BACKEND != 'native' or 'tree_at' not in _CSHAKE_C_FUNCS:
+            raise ValueError('native-packed requires the native backend with absolute rung support')
+        from functools import partial
+        return partial(full_mtl_signatures_packed, native_rungs=True)
+    return full_mtl_signatures_packed if mode == 'packed' else full_mtl_signatures
+
+
 def full_mtl_signatures_packed(messages, key, workdir, sid=None, randomizers=None,
-                               deterministic=False, draft='05', dedup=False):
+                               deterministic=False, draft='05', dedup=False, *, native_rungs=False):
     """Packed flat-heap draft-05/07 MTL node-set builder (A5 reference builder).
 
     Retains the complete node table in contiguous bytearrays (one heap per
@@ -1038,6 +1077,8 @@ def full_mtl_signatures_packed(messages, key, workdir, sid=None, randomizers=Non
         raise ValueError(f'unsupported MTL draft {draft}')
     if dedup and draft != '07':
         raise ValueError('dedup signatures require MTL draft 07')
+    if native_rungs and (_HASH_BACKEND != 'native' or 'tree_at' not in _CSHAKE_C_FUNCS):
+        raise ValueError('native rung builder unavailable')
     n = len(messages)
     if n < 1:
         raise ValueError('empty node set')
@@ -1066,23 +1107,26 @@ def full_mtl_signatures_packed(messages, key, workdir, sid=None, randomizers=Non
         right = left + (1 << bit) - 1
         size = 1 << bit
         depth = bit
-        buf = bytearray((2 * size - 1) * 16)
-        for j in range(size):
-            off = (size + j - 1) * 16
-            buf[off:off + 16] = leaves[left + j]
-        for hp in range(size - 1, 0, -1):
-            t = hp.bit_length() - 1
-            span = size >> t
-            j = hp - (1 << t)
-            l2 = left + j * span
-            r2 = l2 + span - 1
-            lo = (2 * hp - 1) * 16
-            ro = (2 * hp) * 16
-            h = cshake128(sid + struct.pack('>QQ', l2, r2) +
-                          bytes(buf[lo:lo + 16]) + bytes(buf[ro:ro + 16]),
-                          16, s=b'MTLINT')
-            off = (hp - 1) * 16
-            buf[off:off + 16] = h
+        if native_rungs:
+            buf = leaves[left] if size == 1 else _native_rung(sid, left, leaves, size)
+        else:
+            buf = bytearray((2 * size - 1) * 16)
+            for j in range(size):
+                off = (size + j - 1) * 16
+                buf[off:off + 16] = leaves[left + j]
+            for hp in range(size - 1, 0, -1):
+                t = hp.bit_length() - 1
+                span = size >> t
+                j = hp - (1 << t)
+                l2 = left + j * span
+                r2 = l2 + span - 1
+                lo = (2 * hp - 1) * 16
+                ro = (2 * hp) * 16
+                h = cshake128(sid + struct.pack('>QQ', l2, r2) +
+                              bytes(buf[lo:lo + 16]) + bytes(buf[ro:ro + 16]),
+                              16, s=b'MTLINT')
+                off = (hp - 1) * 16
+                buf[off:off + 16] = h
         rungs.append((left, right, bytes(buf[0:16])))
         rung_ranges.append((left, right))
         buffers.append((size, depth, buf))
@@ -1325,8 +1369,8 @@ def main():
     ap.add_argument('--mldsa-backend', choices=('subprocess', 'inproc', 'auto'), default=None,
                     help='ML-DSA-44 sign/verify backend for algorithms 18/19: subprocess OpenSSL CLI '
                          '(default, or MTL_MLDSA_BACKEND), inproc mldsa_inproc.py, or auto')
-    ap.add_argument('--mtl-tree', choices=('legacy', 'packed'), default='legacy',
-                    help='algorithm 19 node-set builder (default legacy; packed uses flat heap arrays)')
+    ap.add_argument('--mtl-tree', choices=('legacy', 'packed', 'native-packed'), default='legacy',
+                    help='algorithm 19 node-set builder (default legacy; native-packed uses native C heaps)')
     ap.add_argument('--mtl-plan',
                     choices=('dedup', 'deduplicated-payload', 'dedup-payload',
                              'full', 'full-payload', 'compute', 'memory',
@@ -1358,6 +1402,10 @@ def main():
                     help='write/print preflight report and exit before signing')
     args = ap.parse_args()
     configure_hash_backend(args.hash_backend)
+    try:
+        tree_builder = _select_tree(args.mtl_tree)
+    except ValueError as exc:
+        ap.error(str(exc))
     configure_mldsa_backend(args.mldsa_backend)
     if _mc.ENABLED:
         _mc.set_meta('mtl_tree', args.mtl_tree)
@@ -1623,7 +1671,11 @@ def main():
                 objective = 'dedup'
             cand_max = args.mtl_plan_candidates_max
             if cand_max is None:
-                cand_max = min(nmsg, 4096)
+                # The selected plan is computed independently of the optional
+                # comparison rows. Preserve the complete reports when requested.
+                report_requested = (args.mtl_plan_only or args.mtl_plan_out or
+                                    args.mtl_plan_include_dp_candidates)
+                cand_max = min(nmsg, 4096) if report_requested else 0
             try:
                 rep = planner.preflight_report(
                     nmsg, objective=objective, mode=mode,
@@ -1680,7 +1732,7 @@ def main():
                         hashlib.shake_128(seed + b'RND' + struct.pack('>HI', tag, i)).digest(16)
                         for i in range(len(messages))
                     ]
-            builder = full_mtl_signatures_packed if args.mtl_tree == 'packed' else full_mtl_signatures
+            builder = tree_builder
             if args.mtl_batch_sign and id(key) in plans_by_key:
                 plan_sizes = plans_by_key[id(key)]
                 if plan_sizes is None:
@@ -1849,7 +1901,7 @@ def main():
                             seed + b'SID-ZONEMD' + struct.pack('>H', key.tag)).digest(32)
                         randomizers = [hashlib.shake_128(
                             seed + b'RND-ZONEMD' + struct.pack('>H', key.tag)).digest(16)]
-                zonemd_builder = full_mtl_signatures_packed if args.mtl_tree == 'packed' else full_mtl_signatures
+                zonemd_builder = tree_builder
                 results, zonemd_rungs, zonemd_ladder_len = zonemd_builder(
                     [item['msg']], key, workdir, sid=sid, randomizers=randomizers,
                     deterministic=args.deterministic, draft=args.mtl_draft,
