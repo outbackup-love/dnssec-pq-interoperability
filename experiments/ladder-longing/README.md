@@ -55,3 +55,11 @@ Read [the table dictionary](data/README.md) for units, sampling and source ident
 Do not multiply results across different experiments. No default signing, serving or cache policy follows from these observations. These are development tools and experimental draft profiles.
 
 See [Phase 11](phase11/README.md) for paired Mint measurements, optional native rung construction and offline A10 signature checks.
+
+## Phase 13 trustworthy reference controls
+
+`phase13/controls.py` stages clean source inventories, runs identical-baseline
+and stale-bytecode controls, compares candidate and original trees under
+symmetric cold and precompiled bytecode conditions on separate physical cores,
+and records interpreter startup, import, parsing and verification timings.
+See [phase13/README.md](phase13/README.md).
