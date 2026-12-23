@@ -1,0 +1,6 @@
+variant,resign_s,before_bytes,after_bytes,before_text,after_text,assay
+alg13,1.6539,36649,36649,62629,62631,True
+alg18,0.5285,645994,645994,872937,872939,True
+alg19-full-single,0.2211,717104,717104,967341,967343,True
+alg19-full-equal-2x128,0.2257,713005,713005,962221,962223,True
+alg19-full-adaptive,0.22,737424,737424,994413,994415,True

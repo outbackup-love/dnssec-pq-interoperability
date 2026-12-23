@@ -1,0 +1,189 @@
+{
+ "combined_file": {
+  "bytes": 3559636,
+  "content_sha256": "e409357e3f3a66511db582b8aa78c1d6b5c5c3d045c833d6d2c7ca4795e3771f",
+  "gzip_file_sha256": "7989f90c2d35316a0a5b07b64212f0c2847cb95c55e1e706b46805fd813b0906",
+  "path": "C7-MAPPING/a7-wave1-all-variants.jsonl.gz",
+  "rows": 262144
+ },
+ "generated_utc": "2026-12-22T13:00:11Z",
+ "schema": "a7-c7-message-map-index-v1",
+ "variants": {
+  "alg19-dedup-a6freq": {
+   "content_sha256": "403a1e96e8a8430c0b9737131434748e5c9d1c4fb0cd87c66ad378171182a2c4",
+   "gzip_bytes": 221182,
+   "gzip_file_sha256": "fdb693c2c87f0b7ec92eba169cbf2d1c021247aae73819489412e651eab03c8c",
+   "hot_set": "original",
+   "layout": "a6freq",
+   "mode": "dedup",
+   "path": "C7-MAPPING/messages/alg19-dedup-a6freq.jsonl.gz",
+   "rows": 16384,
+   "series_id": "A7-W1-20261222:original:alg19-dedup-a6freq:v1"
+  },
+  "alg19-dedup-a6freq-ahot": {
+   "content_sha256": "70de33bc2cb17a4eb5d6ad379ef13e806457130bc2fcdf59e343f53ccf9cc6d3",
+   "gzip_bytes": 220629,
+   "gzip_file_sha256": "f6c322e8b85e3e2b13d81818eddb0f172b375f6f69883e345b474db3939fed7e",
+   "hot_set": "ahot",
+   "layout": "a6freq",
+   "mode": "dedup",
+   "path": "C7-MAPPING/messages/alg19-dedup-a6freq-ahot.jsonl.gz",
+   "rows": 16384,
+   "series_id": "A7-W1-20261222:ahot:alg19-dedup-a6freq-ahot:v1"
+  },
+  "alg19-dedup-apart": {
+   "content_sha256": "d6905c0075bfba3857d82e306df165662bf97544398a6dc923bab8bbe1ef5303",
+   "gzip_bytes": 226503,
+   "gzip_file_sha256": "bfd7e9ba6e4d3546d66c1e6814ed2cb092c248a2dc3a7d85e7177fd59adcd6fb",
+   "hot_set": "original",
+   "layout": "apart",
+   "mode": "dedup",
+   "path": "C7-MAPPING/messages/alg19-dedup-apart.jsonl.gz",
+   "rows": 16384,
+   "series_id": "A7-W1-20261222:original:alg19-dedup-apart:v1"
+  },
+  "alg19-dedup-apart-ahot": {
+   "content_sha256": "9ed33a86d34f1f4c860d03148a7b3434c3b28777681dff8235e8598ab1c5e891",
+   "gzip_bytes": 226371,
+   "gzip_file_sha256": "38822b4192e7c8c698068dcaae3b23ddcec892fe77966ddf85b41e4e14db227d",
+   "hot_set": "ahot",
+   "layout": "apart",
+   "mode": "dedup",
+   "path": "C7-MAPPING/messages/alg19-dedup-apart-ahot.jsonl.gz",
+   "rows": 16384,
+   "series_id": "A7-W1-20261222:ahot:alg19-dedup-apart-ahot:v1"
+  },
+  "alg19-dedup-six": {
+   "content_sha256": "3f4cc1a9c2a10a91ba69ddca9e535f81ceba85b3d0c4a9acace36e2597e4f033",
+   "gzip_bytes": 222107,
+   "gzip_file_sha256": "3d60e095aba6a5d5bd095371ea8fc33011313289d8c259aa6851939dd9527188",
+   "hot_set": "original",
+   "layout": "six",
+   "mode": "dedup",
+   "path": "C7-MAPPING/messages/alg19-dedup-six.jsonl.gz",
+   "rows": 16384,
+   "series_id": "A7-W1-20261222:original:alg19-dedup-six:v1"
+  },
+  "alg19-dedup-six-ahot": {
+   "content_sha256": "d7d4104dc38cc35f1df34ad82569b146f03629d0b84a2a4ade146ffe8e8086f1",
+   "gzip_bytes": 221743,
+   "gzip_file_sha256": "fe7f7da5cd801e7496e42eed80af8c2855487f17d3c431f6e29c8b3e23b970fc",
+   "hot_set": "ahot",
+   "layout": "six",
+   "mode": "dedup",
+   "path": "C7-MAPPING/messages/alg19-dedup-six-ahot.jsonl.gz",
+   "rows": 16384,
+   "series_id": "A7-W1-20261222:ahot:alg19-dedup-six-ahot:v1"
+  },
+  "alg19-dedup-together": {
+   "content_sha256": "534179f1e03d943b262bb289de1f5e32dd6ff8f1bc835acb9a8370c365f5ae34",
+   "gzip_bytes": 220855,
+   "gzip_file_sha256": "2f516a33d397f5f5f6ff6735485e82866342acfa93e18750bcf77fc1a3104483",
+   "hot_set": "original",
+   "layout": "together",
+   "mode": "dedup",
+   "path": "C7-MAPPING/messages/alg19-dedup-together.jsonl.gz",
+   "rows": 16384,
+   "series_id": "A7-W1-20261222:original:alg19-dedup-together:v1"
+  },
+  "alg19-dedup-together-ahot": {
+   "content_sha256": "e1652ca5a4dd898879ae634542f6c0d0d899fa15df0a158297aa886106d889bb",
+   "gzip_bytes": 223360,
+   "gzip_file_sha256": "4f02464accd9c5a7150b4971e85368745566ab86c0b675c5e32314136f03beac",
+   "hot_set": "ahot",
+   "layout": "together",
+   "mode": "dedup",
+   "path": "C7-MAPPING/messages/alg19-dedup-together-ahot.jsonl.gz",
+   "rows": 16384,
+   "series_id": "A7-W1-20261222:ahot:alg19-dedup-together-ahot:v1"
+  },
+  "alg19-full-a6freq": {
+   "content_sha256": "7079e22ec05f51321d9478fd7a6986dd37072084f03d7f525747b3e071afbaa4",
+   "gzip_bytes": 220673,
+   "gzip_file_sha256": "5b2416f6271c937fea1374e9f8ebdba547d42e9b5ef667ade39b40edd14728c1",
+   "hot_set": "original",
+   "layout": "a6freq",
+   "mode": "full",
+   "path": "C7-MAPPING/messages/alg19-full-a6freq.jsonl.gz",
+   "rows": 16384,
+   "series_id": "A7-W1-20261222:original:alg19-full-a6freq:v1"
+  },
+  "alg19-full-a6freq-ahot": {
+   "content_sha256": "640b1e94aade1d6bab7873ad1e1c6bdf9585a7bb3832b87a29e31cf7856ccca6",
+   "gzip_bytes": 220321,
+   "gzip_file_sha256": "dfecb8e08592cc1eb1ae9c049a7bc4be92a45c0e54d476b9ac6779890ef4287b",
+   "hot_set": "ahot",
+   "layout": "a6freq",
+   "mode": "full",
+   "path": "C7-MAPPING/messages/alg19-full-a6freq-ahot.jsonl.gz",
+   "rows": 16384,
+   "series_id": "A7-W1-20261222:ahot:alg19-full-a6freq-ahot:v1"
+  },
+  "alg19-full-apart": {
+   "content_sha256": "abb3751a7e9a9137edde6bec99011dfa34fcff57c65ec611c5ef3120893c3023",
+   "gzip_bytes": 226071,
+   "gzip_file_sha256": "c60854188b055942ef5c8b64ac76c28dc02d66aedb99cb25ca186b952d0a6f9e",
+   "hot_set": "original",
+   "layout": "apart",
+   "mode": "full",
+   "path": "C7-MAPPING/messages/alg19-full-apart.jsonl.gz",
+   "rows": 16384,
+   "series_id": "A7-W1-20261222:original:alg19-full-apart:v1"
+  },
+  "alg19-full-apart-ahot": {
+   "content_sha256": "48c2272f5185d403510f0e34839c2f1cb470b733bfa466696756d43c57ce9b8a",
+   "gzip_bytes": 225752,
+   "gzip_file_sha256": "206d3dfa1bfdaa1ee76f8d3389eeb411e01ffeb61e85992ab0d7fca2b31e9c74",
+   "hot_set": "ahot",
+   "layout": "apart",
+   "mode": "full",
+   "path": "C7-MAPPING/messages/alg19-full-apart-ahot.jsonl.gz",
+   "rows": 16384,
+   "series_id": "A7-W1-20261222:ahot:alg19-full-apart-ahot:v1"
+  },
+  "alg19-full-six": {
+   "content_sha256": "cd5f3ba52a64b5402cd24826513720cce58de494c463fcb12a4eacd79c11e626",
+   "gzip_bytes": 221108,
+   "gzip_file_sha256": "529c1caaa58e63628c900a0dce66446458a6cdcc14b411284bd3a209bdaf5b82",
+   "hot_set": "original",
+   "layout": "six",
+   "mode": "full",
+   "path": "C7-MAPPING/messages/alg19-full-six.jsonl.gz",
+   "rows": 16384,
+   "series_id": "A7-W1-20261222:original:alg19-full-six:v1"
+  },
+  "alg19-full-six-ahot": {
+   "content_sha256": "3a739aa9f2831d597b686a5d914656f4deccfee934910d7f85792ce26a45685d",
+   "gzip_bytes": 222109,
+   "gzip_file_sha256": "3f036ccd00658ae2cca88cd9a91a86dbce695c3016cebca3b22bded9764f7105",
+   "hot_set": "ahot",
+   "layout": "six",
+   "mode": "full",
+   "path": "C7-MAPPING/messages/alg19-full-six-ahot.jsonl.gz",
+   "rows": 16384,
+   "series_id": "A7-W1-20261222:ahot:alg19-full-six-ahot:v1"
+  },
+  "alg19-full-together": {
+   "content_sha256": "4e610b8cf7e5dc8458673b821d9f2ba6d102774476261e3125ca31951e1b61be",
+   "gzip_bytes": 219778,
+   "gzip_file_sha256": "3c1a1c83c76545327e78b74146cf350fc7eda4a6aa76cdfae6b186ba1cd3a8d1",
+   "hot_set": "original",
+   "layout": "together",
+   "mode": "full",
+   "path": "C7-MAPPING/messages/alg19-full-together.jsonl.gz",
+   "rows": 16384,
+   "series_id": "A7-W1-20261222:original:alg19-full-together:v1"
+  },
+  "alg19-full-together-ahot": {
+   "content_sha256": "6d267043d4492623f9667854d129b8aeefc64f4e601e7c2832089304714f57dd",
+   "gzip_bytes": 220254,
+   "gzip_file_sha256": "c256adf519438c8960b1e238b7b890df9ccf1f242353311003f2954d3cde7bf6",
+   "hot_set": "ahot",
+   "layout": "together",
+   "mode": "full",
+   "path": "C7-MAPPING/messages/alg19-full-together-ahot.jsonl.gz",
+   "rows": 16384,
+   "series_id": "A7-W1-20261222:ahot:alg19-full-together-ahot:v1"
+  }
+ }
+}

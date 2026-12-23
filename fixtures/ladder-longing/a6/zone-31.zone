@@ -1,0 +1,19 @@
+$ORIGIN s3bench.mtl.lab.
+$TTL 300
+@ IN SOA ns1.s3bench.mtl.lab. hostmaster.s3bench.mtl.lab. 2026122201 300 60 86400 300
+@ IN NS ns1.s3bench.mtl.lab.
+@ IN A 192.0.2.10
+@ IN AAAA 2001:db8::a6
+ns1 IN A 192.0.2.53
+www IN A 192.0.2.80
+r00000 IN A 192.0.2.1
+r00001 IN A 192.0.2.2
+r00002 IN A 192.0.2.3
+r00003 IN A 192.0.2.4
+r00004 IN A 192.0.2.5
+r00005 IN A 192.0.2.6
+r00006 IN A 192.0.2.7
+r00007 IN A 192.0.2.8
+r00008 IN A 192.0.2.9
+r00009 IN A 192.0.2.10
+r00010 IN A 192.0.2.11

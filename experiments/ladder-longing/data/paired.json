@@ -1,0 +1,128 @@
+{
+  "profile": "mixed_hot_cold",
+  "seed": 20261222,
+  "messages": 16384,
+  "model": [
+    {
+      "swaps": 0,
+      "zero_slots": 4,
+      "hot_ladders": 10,
+      "weighted_depth": 1.8370601173020529,
+      "weighted_full_signature_bytes": 2763.639296187683,
+      "depth_sum": 83460,
+      "full": 46047168,
+      "dedup": 2925432
+    },
+    {
+      "swaps": 1,
+      "zero_slots": 6,
+      "hot_ladders": 11,
+      "weighted_depth": 1.7433101173020529,
+      "weighted_full_signature_bytes": 2763.7008797653957,
+      "depth_sum": 83458,
+      "full": 46051200,
+      "dedup": 2925432
+    },
+    {
+      "swaps": 2,
+      "zero_slots": 8,
+      "hot_ladders": 12,
+      "weighted_depth": 1.6495601173020529,
+      "weighted_full_signature_bytes": 2763.7624633431087,
+      "depth_sum": 83456,
+      "full": 46055232,
+      "dedup": 2925432
+    },
+    {
+      "swaps": 3,
+      "zero_slots": 10,
+      "hot_ladders": 13,
+      "weighted_depth": 1.5558101173020529,
+      "weighted_full_signature_bytes": 2763.8240469208213,
+      "depth_sum": 83454,
+      "full": 46059264,
+      "dedup": 2925432
+    },
+    {
+      "swaps": 4,
+      "zero_slots": 12,
+      "hot_ladders": 14,
+      "weighted_depth": 1.4620601173020529,
+      "weighted_full_signature_bytes": 2763.885630498534,
+      "depth_sum": 83452,
+      "full": 46063296,
+      "dedup": 2925432
+    },
+    {
+      "swaps": 5,
+      "zero_slots": 14,
+      "hot_ladders": 15,
+      "weighted_depth": 1.3683101173020529,
+      "weighted_full_signature_bytes": 2763.9472140762464,
+      "depth_sum": 83450,
+      "full": 46067328,
+      "dedup": 2925432
+    },
+    {
+      "swaps": 6,
+      "zero_slots": 16,
+      "hot_ladders": 16,
+      "weighted_depth": 1.2745601173020529,
+      "weighted_full_signature_bytes": 2764.008797653959,
+      "depth_sum": 83448,
+      "full": 46071360,
+      "dedup": 2925432
+    }
+  ],
+  "runs": [
+    {
+      "swaps": 0,
+      "mode": "full",
+      "assay_complete": {
+        "ordinary": true,
+        "strict": true
+      },
+      "signed_sha256": "6c18b301c84420f10eb45f33a98d5460c5ae1cfe7d7c4294c1dba0037c506ed2",
+      "actual_signature_payload_bytes": 46047168,
+      "signature_count": 16384,
+      "node_sets": 130
+    },
+    {
+      "swaps": 0,
+      "mode": "dedup",
+      "assay_complete": {
+        "ordinary": true,
+        "strict": true
+      },
+      "signed_sha256": "8c37db5dc8b4a121c7e339b2da17076e6fc021fad165a63814a1b0266763dd20",
+      "actual_signature_payload_bytes": 2925432,
+      "signature_count": 16384,
+      "node_sets": 130
+    },
+    {
+      "swaps": 6,
+      "mode": "full",
+      "assay_complete": {
+        "ordinary": true,
+        "strict": true
+      },
+      "signed_sha256": "18e00e2a593c4ea1c23ef438a996afad52bf69ff48282f805ac0e0c73f18a2f4",
+      "actual_signature_payload_bytes": 46071360,
+      "signature_count": 16384,
+      "node_sets": 130
+    },
+    {
+      "swaps": 6,
+      "mode": "dedup",
+      "assay_complete": {
+        "ordinary": true,
+        "strict": true
+      },
+      "signed_sha256": "0983da69b0c5210e705fe9d1d28dc15a9c0731de555aa626b96f458a68f7aff9",
+      "actual_signature_payload_bytes": 2925432,
+      "signature_count": 16384,
+      "node_sets": 130
+    }
+  ],
+  "unsigned_sha256": "5a7ac1f01e62b30e61f5261a4396a4966ff320eb827cb99cd080dd2fe7872924"
+}

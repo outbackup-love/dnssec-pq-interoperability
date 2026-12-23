@@ -1,0 +1,9 @@
+name,old_serial,new_serial,expected_a9_downstream_bytes,direct_downstream_bytes,direct_response_messages,direct_framing_ok,direct_transfer_complete,direct_actual_ixfr,direct_matches_a9_expected,secondary_upstream_to_client_bytes,secondary_messages,secondary_framing_ok,secondary_transfer_complete,secondary_actual_ixfr,secondary_ixfr_fallback,secondary_serial_after,secondary_matches_primary_axfr,direct_vs_secondary_transfer_bytes_match,destination_assay_ok
+a9_w1_alg18_inc_a_replace_hot,2026122201,2026122202,10101,10101,1,True,True,True,True,10101,1,True,True,True,False,2026122202,True,True,True
+a9_w1_alg18_inc_soa_serial,2026122201,2026122202,5128,5128,1,True,True,True,True,5128,1,True,True,True,False,2026122202,True,True,True
+a9_w1_alg18_inc_combined,2026122201,2026122202,30228,30228,2,True,True,True,True,30228,2,True,True,True,False,2026122202,True,True,True
+a9_w1_alg18_full_combined,2026122201,2026122202,5070004,5070004,342,True,True,True,True,5070004,342,True,True,True,False,2026122202,True,True,True
+a9_w2_alg19_changed_batch_distributed_e32,2026122201,2026122233,,5863482,410,True,True,True,,5863482,410,True,True,True,False,2026122233,True,True,True
+a9_w2_alg19_immutable_distributed_e32,2026122201,2026122233,,184270,13,True,True,True,,184270,13,True,True,True,False,2026122233,True,True,True
+a9_w3_compaction_incremental_e8_e9,2026122209,2026122210,27148,27148,2,True,True,True,True,27148,2,True,True,True,False,2026122210,True,True,True
+a9_w3_compaction_rebuilt_e8_e9,2026122209,2026122210,5856550,5856550,410,True,True,True,True,5856550,410,True,True,True,False,2026122210,True,True,True

@@ -1,0 +1,7 @@
+# Ladder Longing fixtures
+
+* **a6** holds three synthetic unsigned zones, their SHA-256 DS records and eight deterministic algorithm 19 draft-07 signed zones. Numbers refer to ZSK-signed data messages. The DNSKEY RRset adds one signature. The 31-message case has canonical and frequency orderings. The 127 and 128 cases use canonical order. Each comes in full and one-carrier form. The matching rows in `experiments/ladder-longing/data/node-sweep.csv` use mixed_hot_cold. The signed bytes were rebuilt from the recorded inputs and compared with those historical hashes.
+* **a7** holds the combined gzip JSON Lines file, original index, schema and summary from Wave 1. Index paths identify the original lab names. Use `tools/check-ladder-maps.py` for the bundled path. Only the combined map is needed. Algorithm 18 control rows in the summary have no MTL mapping. No signing keys are required to read the data.
+* **a10.json** is the original A10 manifest, including the change schedule, serials, hashes and transfer counts. Its eight sequences contain 264 baseline/event references. Three convenience aliases are outside that count. The large A10 zone bodies are external. Use `tools/check-ladder-lifecycle.py` for local checks.
+
+Use `python3 tools/rebuild-ladder-fixtures.py A5_ROOT A6_ROOT NEW_DIRECTORY` with a built A5 toolkit under A5_ROOT/toolkit and A6 scripts under A6_ROOT/scripts. The integrated research runner performs this in temporary storage. Review reproducibility failures before changing expected hashes. Keep new profiles in a separate fixture directory.

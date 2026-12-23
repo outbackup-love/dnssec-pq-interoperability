@@ -1,0 +1,87 @@
+{
+  "unsigned_sha256": "5a7ac1f01e62b30e61f5261a4396a4966ff320eb827cb99cd080dd2fe7872924",
+  "controls": [
+    {
+      "order": "together",
+      "hot_ladders": 6,
+      "hot_batches": [
+        0,
+        1,
+        126,
+        127,
+        128,
+        129
+      ],
+      "weighted_depth": 1.8370601173020529,
+      "weighted_full_signature_bytes": 2775.635386119257,
+      "outputs": {
+        "full": {
+          "assay_complete": {
+            "ordinary": true,
+            "strict": true
+          },
+          "signed_sha256": "75441ad2fe5e9e95636a5c753d7405069db46d704bae1fe25a05b48fb3fe382c",
+          "actual_signature_payload_bytes": 46047168,
+          "signature_count": 16384,
+          "node_sets": 130
+        },
+        "dedup": {
+          "assay_complete": {
+            "ordinary": true,
+            "strict": true
+          },
+          "signed_sha256": "8b4858a2824bec4604d420646ec7e86deac101d198d46485bf52bc64f79c1b4d",
+          "actual_signature_payload_bytes": 2925432,
+          "signature_count": 16384,
+          "node_sets": 130
+        }
+      }
+    },
+    {
+      "order": "apart",
+      "hot_ladders": 16,
+      "hot_batches": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        126,
+        127,
+        128,
+        129
+      ],
+      "weighted_depth": 1.8370601173020529,
+      "weighted_full_signature_bytes": 2763.639296187683,
+      "outputs": {
+        "full": {
+          "assay_complete": {
+            "ordinary": true,
+            "strict": true
+          },
+          "signed_sha256": "c844f16cb1ee72f8a5ce54fb2d9b47052afc7bbdc072055f275f8e7573ee5d56",
+          "actual_signature_payload_bytes": 46047168,
+          "signature_count": 16384,
+          "node_sets": 130
+        },
+        "dedup": {
+          "assay_complete": {
+            "ordinary": true,
+            "strict": true
+          },
+          "signed_sha256": "1b32239b877f448513e453ad5412aa471b2eb318f3f6f5bc5b55e0dd654b0742",
+          "actual_signature_payload_bytes": 2925432,
+          "signature_count": 16384,
+          "node_sets": 130
+        }
+      }
+    }
+  ]
+}

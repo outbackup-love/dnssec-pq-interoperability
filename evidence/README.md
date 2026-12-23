@@ -59,4 +59,6 @@ Archived public capture bundles. Lab host paths and credentials in historical ca
 | `evidence/verifier-fixes-20261215/` | Independent verifier review fixes — 2026-12-15 |
 | `evidence/verifier-trust-hardening-20261215/` | Verifier trust-binding and input-hardening evidence — 2026-12-15 |
 
+Ladder Longing research tables, signed fixtures and regression harness: [`experiments/ladder-longing/README.md`](../experiments/ladder-longing/README.md) and [`experiments/ladder-longing/data/README.md`](../experiments/ladder-longing/data/README.md).
+
 Complete test-suite and evidence documentation: `docs/TESTING.md`.

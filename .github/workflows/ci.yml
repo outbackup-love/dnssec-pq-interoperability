@@ -46,6 +46,12 @@ jobs:
           echo "$OPENSSL_PREFIX/bin" >> "$GITHUB_PATH"
           echo "LD_LIBRARY_PATH=$OPENSSL_PREFIX/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
 
+      - name: Ladder Longing offline regression
+        run: |
+          set -euo pipefail
+          python3 tests/test-ladder-longing.py --toolkit .
+          python3 tools/check-ladder-maps.py
+
       - name: Install gmssl for external SM2 validation
         run: |
           mkdir -p "$WORK"

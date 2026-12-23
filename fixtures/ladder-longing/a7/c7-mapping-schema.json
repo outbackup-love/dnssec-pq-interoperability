@@ -1,0 +1,35 @@
+{
+ "combined_rows": 262144,
+ "description": "One JSON line per signed data message in every A7 Wave 1 alg19 fixture variant (full and deduplicated separately identified series).",
+ "extra_fields": [
+  "variant",
+  "series_id",
+  "layout",
+  "hot_set",
+  "mode",
+  "node_set_size",
+  "rung_depth",
+  "siblings",
+  "signature_length_mode",
+  "full_carrier"
+ ],
+ "required_fields": {
+  "leaf_index": "zero-based leaf index within the node set (also MTL header leaf)",
+  "message_index": "canonical Mint data-message index 0..16383",
+  "node_set_identifier": "series_id:set:NNN",
+  "node_set_index": "batch index in the plan",
+  "node_set_sid": "32-octet MTL SID hex",
+  "owner": "DNS owner name as signed",
+  "proof_depth": "number of sibling hashes / MTL header depth",
+  "rr_type": "covered RR type",
+  "rung_index": "index of rung in batch ladder rung list",
+  "rung_l": "inclusive rung start leaf index",
+  "rung_r": "inclusive rung end leaf index",
+  "rung_size": "rung_r-rung_l+1",
+  "signature_length": "actual decoded signature field bytes in this variant mode",
+  "signature_length_dedup": "exact deduplicated signature length for this message/plan (leaf 0 keeps full carrier)",
+  "signature_length_full": "exact full-signature length for this message/plan"
+ },
+ "schema": "a7-c7-message-map-v1",
+ "variants": 16
+}
