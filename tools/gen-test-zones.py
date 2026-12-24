@@ -176,6 +176,8 @@ def main():
                        '--work-dir', td]
                 if alg in (17, 18, 19, 23):
                     cmd += ['--deterministic', '--seed-hex', TREE_SEED]
+                if alg in (5, 7):
+                    cmd += ['--allow-legacy']
                 cmd += ['--quiet']
                 if 'fault' in opts:
                     cmd += ['--fault', opts['fault']]

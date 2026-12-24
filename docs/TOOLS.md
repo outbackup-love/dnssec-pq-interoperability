@@ -10,14 +10,15 @@ Input is a master-format zone with `$ORIGIN`, `$TTL`, `@`, relative or absolute 
 
 | Option | Effect |
 |---|---|
-| `--algorithm N` | Single-algorithm mode for `5`, `7`, `8`, `10`, `13`, `14`, `15`, `16`, `17`, `18`, `19` or `23`; default `19`. |
+| `--algorithm N` | Single-algorithm mode for `5`, `7`, `8`, `10`, `13`, `14`, `15`, `16`, `17`, `18`, `19` or `23`; default `19`. Algorithms 5 and 7 require `--allow-legacy` (RFC 9905). |
 | `--ksk PATH`, `--zsk PATH` | Private PEM keys for single-algorithm mode; omit `--zsk` for a single CSK. |
 | `--alg-key ALG:KSK[:ZSK]` | Add an algorithm key set; repeat for mixed-algorithm zones. |
 | `--extra-ksk ALG:PATH[:sign]`, `--extra-zsk ALG:PATH` | Publish rollover DNSKEYs; `:sign` makes an extra KSK sign DNSKEY. |
 | `--out PATH`, `--ds-out PATH` | Signed zone and DS output files. |
-| `--ds-digest N` | Emit DS records for digest type 1, 2, 4, 5 or 6; repeatable. Default uses algorithm-specific 2/5/6; draft allowlist is 2/4/5/6. |
+| `--ds-digest N` | Emit DS records for digest type 1, 2, 4, 5 or 6; repeatable. Default uses algorithm-specific 2/5/6; the GoJoe signing profile allows 2/4/5/6. Digest type 1 requires `--allow-legacy` (RFC 9905). |
+| `--allow-legacy` | Test-only override for RFC 9905-deprecated algorithm 5/7 signing, DS digest type 1, or RFC 9276 legacy NSEC3 parameters. |
 | `--inception`, `--expiration`, `--now`, `--validity-days` | Signature and fault reference times; accepts `YYYYMMDDHHMMSS` or Unix time. |
-| `--nsec3`, `--nsec3-iterations N`, `--nsec3-salt-hex HEX` | Emit NSEC3 and NSEC3PARAM instead of NSEC. |
+| `--nsec3`, `--nsec3-iterations N`, `--nsec3-salt-hex HEX` | Emit NSEC3 and NSEC3PARAM instead of NSEC. Default output uses iterations `0` and empty salt (`-`); non-zero iterations and non-empty salt require `--allow-legacy` (RFC 9276), except algorithm 17 which rejects both under RFC 9563 Section 5. |
 | `--compact-denial QNAME` | Sign an RFC 9824 compact-denial response fixture for a nonexistent name (NSEC, or NSEC3 with `--nsec3`) instead of a zone denial chain. |
 | `--zonemd sha384`, `--zonemd sha512` | Emit RFC 8976 SIMPLE ZONEMD; repeat for both hashes. |
 | `--mtl-draft 05/07` | Algorithm 19 MTL framing: `05` (default, leading `0x01` MTL-Type octet) or `07` (no type octet; condensed signature starts with Flags `0x0000`). |
@@ -117,17 +118,27 @@ Status lines: `CHAIN`, `CRYPTO`, `COVERAGE`, `DENIAL`, `ZONEMD NOT_CHECKED`, `PA
 
 ## GoJoe
 
-`GoJoe` implements the policy helper for `draft-jabley-regext-allowable-dnssec-parameters-03`. It can compute the Section 5.2 allowlists from IANA XML, check proposed algorithm and digest values, validate RFC 4034 Appendix A private-algorithm prefixes, and derive DS records for allowed digest types.
+`GoJoe` is the DNSSEC policy helper for `draft-jabley-regext-allowable-dnssec-parameters-03` and the modern policy gates in `docs/POLICY-GATES.md`. It computes the Section 5.2 EPP allowlists and the `signing`, `validation` and `cds` profiles from IANA XML, checks proposed values, validates RFC 4034 Appendix A private-algorithm prefixes, checks NSEC3, ZONEMD and DNSKEY parameters, and derives DS records under a selected profile.
 
 ```sh
 python3 GoJoe allowlist --alg-xml fixtures/gojoe/dns-sec-alg-numbers.xml --ds-xml fixtures/gojoe/ds-rr-types.xml
-python3 GoJoe check --alg 18 --digest-type 2
-python3 GoJoe check --alg 3 --digest-type 1   # exit 1: denied by Section 5.2
+python3 GoJoe profiles
+python3 GoJoe check --profile epp --alg 18 --digest-type 2
+python3 GoJoe check --profile signing --alg 5           # exit 1: RFC 9905 signing MUST NOT
+python3 GoJoe check --profile validation --alg 5 --digest-type 1
+python3 GoJoe check --profile cds --alg 13 --digest-type 4
+python3 GoJoe check --alg 3 --digest-type 1             # exit 1: denied by Section 5.2
+python3 GoJoe nsec3 --iterations 0 --salt - --flags 0
+python3 GoJoe zonemd --scheme 1 --hash 1 --digest-length 48
+python3 GoJoe dnskey --flags 257 --protocol 3 --alg 13 --pubkey-base64 <base64>
 python3 GoJoe private-prefix --alg 253 --value-base64 <base64>
-python3 GoJoe ds --owner example. --flags 257 --alg 5 --pubkey-base64 <base64> --digest-type 4
+python3 GoJoe ds --profile signing --owner example. --flags 257 --alg 13 \
+  --pubkey-base64 <base64> --digest-type 2
 ```
 
-The current allowlists are algorithms `5,7,8,10,13,14,15,16,17,18,19,23,253,254` and digest types `2,4,5,6`. Private algorithms are policy values only; `GoJoe` does not implement a private signing algorithm.
+`GoJoe check` defaults to the `epp` profile. `GoJoe ds` defaults to `signing`. The `--alg-xml` and `--ds-xml` defaults are the committed IANA snapshots; pass IANA URLs to read the live registries. Each profile result includes the registry update dates.
+
+Current EPP allowlists are algorithms `5,7,8,10,13,14,15,16,17,18,19,23,253,254` and digest types `2,4,5,6`. The `signing` profile retires algorithms 5 and 7 and digest type 1; the `validation` profile retains algorithms 5 and 7 and digest type 1 with legacy warnings; the `cds` profile admits algorithms `8,10,13,14,15,16` and digest types `2,4`. Private algorithms 253 and 254 are policy values only; `GoJoe` validates their framing and derives DS records but implements no private signing algorithm. Findings and future-use notes are in `docs/PRIVATE-ALGORITHMS-253-254.md`.
 
 ## ZonedUp
 

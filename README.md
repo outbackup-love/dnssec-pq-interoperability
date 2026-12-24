@@ -1,10 +1,10 @@
-# DNSSEC toolkit 0.4.8
+# DNSSEC toolkit 0.4.9
 
 Independent DNSSEC signing, offline verification, chain verification, ZONEMD verification and record codecs for classical, post-quantum, SM2 and GOST algorithms.
 
 Seven Python tools form the core toolkit: **Mint**, **Assay**, **Chain-ganger**, **ZonedUp**, **Zone-Codecs**, **Operator-Report** and **GoJoe**. Mint, Assay, Chain-ganger and ZonedUp use Python with OpenSSL for RSA, ECDSA, EdDSA and ML-DSA-44; algorithm 17 uses the pure-Python `sm2.py` module and algorithm 23 uses the pure-Python `gost12.py` module. The core Python tools contain no Verisign MTL, ldns, NSD or Unbound code.
 
-Current release: `v0.4.8` (`VERSION` `0.4.8`). Each version has a Git tag and a GitHub Release; see `docs/RELEASING.md`. Version 0.4.8 consolidates the Ladder Longing draft-07 research overlay, fixtures, regression harness and offline CI checks; the A5 r2 MTL research core and operation-owned verifier paths; the explicit `--no-rss` measurement fallback; Phase 11 Mint planning and opt-in native packed rung construction; Phase 13 trustworthy reference controls and decimal-escape tokenizer fast path; and the shared-main Assay callable integration with scoped Operation lifecycle. Defaults remain draft 05, the ordinary Assay engine, Python cSHAKE and the standard CLI. Version 0.4.7 added algorithm 5 test-only RSA/SHA-1 support, `GoJoe` draft-jabley policy/compliance helpers, RFC 4034 Appendix A private-algorithm 253/254 framing and `Mint --ds-digest` for digest types 2/4/5/6. Version 0.4.6 refined the public-zone documentation with signer provenance, resolver-matrix snapshot caveats, live observation dates and evidence links. Release history is in `docs/RELEASES.md`.
+Current release: `v0.4.9` (`VERSION` `0.4.9`). Each version has a Git tag and a GitHub Release; see `docs/RELEASING.md`. Version 0.4.9 adds GoJoe `signing`, `validation` and `cds` policy profiles, NSEC3, ZONEMD and DNSKEY gates, Mint locks for RFC 9905/9276 retired output parameters, and the private algorithm 253/254 findings document. Version 0.4.8 consolidated the Ladder Longing draft-07 research overlay, fixtures, regression harness and offline CI checks; the A5 r2 MTL research core and operation-owned verifier paths; the explicit `--no-rss` measurement fallback; Phase 11 Mint planning and opt-in native packed rung construction; Phase 13 trustworthy reference controls and decimal-escape tokenizer fast path; and the shared-main Assay callable integration with scoped Operation lifecycle. Release history is in `docs/RELEASES.md`.
 
 No production keys, credentials or customer data are in this repository. Test keys and seeds in `fixtures/` and `tools/test_*_keys.py` are public test material.
 
@@ -18,7 +18,7 @@ No production keys, credentials or customer data are in this repository. Test ke
 | **ZonedUp** | `ZonedUp` | Recompute RFC 8976 SIMPLE SHA-384 and SHA-512 ZONEMD digests, including RFC 3597 opaque records, and validate apex ZONEMD records. |
 | **Zone-Codecs** | `Zone-Codecs` | Canonical DNS wire codec for 45 native record types plus RFC 3597 opaque `TYPE<code>` records, shared by the tools and tests. |
 | **Operator-Report** | `Operator-Report` | Read-only operator diagnostic report: parent DS to exact DNSKEY identity matching, DNSKEY inventory, Assay validity, signature expiry, NS/SOA consistency, ZONEMD, record inventory with served-by counts across every delegated nameserver, TLSA/SMIMEA/SSHFP owner checks, resolver expectations and observations; JSON and Markdown. |
-| **GoJoe** | `GoJoe` | Draft-jabley-regext-allowable-dnssec-parameters-03 policy helper: computes the IANA allowlists, checks algorithm and DS digest values, validates RFC 4034 Appendix A private-algorithm prefixes for 253/254 and derives allowed DS digests. |
+| **GoJoe** | `GoJoe` | Draft-jabley-regext-allowable-dnssec-parameters-03 and modern DNSSEC policy helper: computes IANA-derived `epp`, `signing`, `validation` and `cds` profiles, checks algorithm and DS digest values, validates RFC 4034 Appendix A private-algorithm prefixes for 253/254, checks NSEC3, ZONEMD and DNSKEY parameters, and derives profile-gated DS records. |
 
 All seven entry points run directly (`./Mint --help`) or through Python (`python3 Mint --help`). `mldsa44.py` holds the shared ML-DSA-44 and algorithm-19 MTL implementation; `dsdigest.py` holds shared DS digest and exact-key helpers; `sm2.py` and `gost12.py` hold the shared pure-Python modules for algorithms 17 and 23.
 
@@ -84,7 +84,7 @@ Mint, Assay and Chain-ganger implement MTL-ML-DSA-44 independently in Python (`m
 
 ## Supported algorithms
 
-Algorithms **5** (RSA/SHA-1, test-only signing), **7** (RSA/SHA-1 NSEC3, test-only signing), **8** (RSA/SHA-256), **10** (RSA/SHA-512), **13** (ECDSA P-256/SHA-256), **14** (ECDSA P-384/SHA-384), **15** (Ed25519), **16** (Ed448), **17** (SM2 with SM3, RFC 9563), **18** (ML-DSA-44), **19** (MTL-ML-DSA-44) and **23** (GOST R 34.10-2012 with Streebog-256, RFC 9558) are implemented. Private algorithms **253** (`PRIVATEDNS`) and **254** (`PRIVATEOID`) are supported by `GoJoe` for policy, RFC 4034 Appendix A framing and DS derivation; they have no defined private signing algorithm in this toolkit. Formats, vectors and algorithm-specific profiles are in `docs/ALGORITHMS.md`.
+Algorithms **5** (RSA/SHA-1, test-only signing with `--allow-legacy`), **7** (RSA/SHA-1 NSEC3, test-only signing with `--allow-legacy`), **8** (RSA/SHA-256), **10** (RSA/SHA-512), **13** (ECDSA P-256/SHA-256), **14** (ECDSA P-384/SHA-384), **15** (Ed25519), **16** (Ed448), **17** (SM2 with SM3, RFC 9563), **18** (ML-DSA-44), **19** (MTL-ML-DSA-44) and **23** (GOST R 34.10-2012 with Streebog-256, RFC 9558) are implemented. Private algorithms **253** (`PRIVATEDNS`) and **254** (`PRIVATEOID`) are supported by `GoJoe` for policy, RFC 4034 Appendix A framing and DS derivation; they have no defined private signing algorithm in this toolkit. Formats, vectors and algorithm-specific profiles are in `docs/ALGORITHMS.md`; modern policy gates are in `docs/POLICY-GATES.md` and private algorithm findings are in `docs/PRIVATE-ALGORITHMS-253-254.md`.
 
 ## Supported records
 
@@ -120,7 +120,7 @@ Zone-Codecs covers **45 native record types**: 38 accepted as zone input, six DN
 | `Mint`, `Assay`, `Chain-ganger`, `ZonedUp`, `Zone-Codecs`, `Operator-Report` | Core Python tools. |
 | `mldsa44.py`, `csrc/mtlcshake.c` | Shared ML-DSA-44 and MTL draft 05/07 implementation, ladder cache, condensed expansion and optional native cSHAKE128 helper. |
 | `mtl_counters.py` | Optional `MTL_COUNTERS_OUT` counters and timers used by Mint, Assay, ZonedUp and mldsa44.py. |
-| `dsdigest.py`, `sm2.py`, `gost12.py`, `GoJoe` | Shared DS digest helpers, pure-Python SM2/SM3 (algorithm 17) and GOST (algorithm 23) modules, and the draft-jabley policy helper. |
+| `dsdigest.py`, `sm2.py`, `gost12.py`, `GoJoe` | Shared DS digest helpers, pure-Python SM2/SM3 (algorithm 17) and GOST (algorithm 23) modules, and the DNSSEC policy helper. |
 | `root-anchors.txt` | Root trust anchors for Chain-ganger. |
 | `fixtures/` | Vectors, algorithm failure fixtures, policy fixtures, compact-denial fixtures, RFC 9980 OpenPGP key, showme profile, rollover stages and IANA XML snapshots for `GoJoe`. |
 | `tools/` | Generators, validators, showme helpers, resolver matrix, rollover controllers, measurement harness and test key modules. |
@@ -132,9 +132,11 @@ Zone-Codecs covers **45 native record types**: 38 accepted as zone input, six DN
 
 ## Documentation
 
-- `docs/TOOLS.md`: command reference for the six tools and helpers.
+- `docs/TOOLS.md`: command reference for the seven tools and helpers.
 - `docs/WORKFLOWS.md`: signing, verification, fixtures, rollover, CDS/CDNSKEY, compact denial, operator reports and measurement recipes.
 - `docs/ALGORITHMS.md`: algorithm formats, vectors, profiles and limits.
+- `docs/POLICY-GATES.md`: IANA-derived policy profiles, modern DNSSEC gates and consumer-software controls.
+- `docs/PRIVATE-ALGORITHMS-253-254.md`: private-use algorithm 253/254 findings and handling.
 - `docs/RELEASES.md`: release history and highlights for each version.
 - `docs/RELEASING.md`: version, tag and GitHub Release convention and checklist.
 - `docs/MTL-DRAFT-07.md`: draft 07 migration plan, wire boundary, release steps and zone rules.

@@ -562,6 +562,8 @@ def main():
                    '--ksk', kp, '--zsk', zp, '--out', signed, '--ds-out', ds,
                    '--inception', INCEPTION, '--expiration', EXPIRATION,
                    '--work-dir', td2, '--quiet'] + list(sign_extra)
+            if alg in (5, 7):
+                cmd.append('--allow-legacy')
             run(cmd)
             recs, sigs = parse_signed_zone(signed)
             key_entries = {}

@@ -4,20 +4,20 @@ Version, tag and GitHub Release conventions are in `docs/RELEASING.md`.
 
 ## Current release
 
-### 0.4.8
+### 0.4.9
 
-- Consolidated the Ladder Longing draft-07 research overlay, fixtures, regression harness, placement-map index, lifecycle checker and offline CI checks into the repository.
-- Ported the A5 r2 MTL research core and operation-owned verifier paths (`mtl_operation.py`, `mtl_strict.py`, `prepared_rrset.py`, `mldsa_inproc.py`, updated `mldsa44.py`, `Assay`, `Mint`, `ZonedUp` and `csrc/mtlcshake.c`) with existing CLI defaults retained: draft 05, ordinary Assay engine, Python cSHAKE and subprocess ML-DSA-44 unless explicitly selected.
-- Added the explicit `--no-rss` measurement fallback for environments without GNU time.
-- Added Phase 11 Mint planning and opt-in native packed rung construction, with boundary, dual-draft, carriage-mode, DS and Assay checks.
-- Added the Phase 13 trustworthy reference controls harness and the Zone-Codecs decimal-escape tokenizer fast path with the 4,062-case tokenizer regression suite in CI.
-- Integrated the B13D shared-main Assay path (`Assay.main(argv=None)`), scoped `Operation` lifecycle with explicit close and `operation_stats`, and the thin callable wrapper generator `tools/make_assay_integration_wrapper.py`; CLI invocation and output are preserved.
-- Added `tests/test-assay-shared-main.py` and documented the integrated routines and test commands. No live zone, resolver, server, key or NS-Global record changed.
+- Extended `GoJoe` with IANA-derived `signing`, `validation` and `cds` profiles in addition to the draft-jabley Section 5.2 `epp` allowlist, with registry update dates in every result.
+- Added `GoJoe profiles`, `nsec3`, `zonemd` and `dnskey` gates; `GoJoe check` accepts `--profile`, `--alg-xml` and `--ds-xml`; `GoJoe ds` defaults to the `signing` profile and derives DS records under a selected profile.
+- Added RFC 9905/9906 legacy warnings for validation and hard denials for new signing/delegation outputs; added RFC 9276/RFC 9563 NSEC3 checks, RFC 8976 ZONEMD checks, DNSKEY flag/protocol/RSA-bound/fixed-length checks and profile-gated DS derivation.
+- Fixed PRIVATEOID OID parsing for multi-byte first subidentifiers and rejected non-minimal OID length and subidentifier encodings.
+- Mint now requires `--allow-legacy` for algorithm 5/7 signing, DS digest type 1, non-zero NSEC3 iterations and non-empty NSEC3 salt (algorithm 17 retains the RFC 9563 Section 5 error).
+- Added `docs/POLICY-GATES.md`, `docs/PRIVATE-ALGORITHMS-253-254.md`, updated `docs/TOOLS.md`, `docs/ALGORITHMS.md`, `docs/NEW-STANDARDS.md`, `docs/TESTING.md`, `CLAIMS.md` and the GoJoe regression suite (153 checks). No live zone, resolver, server, key or NS-Global record changed.
 
 ## Previous releases
 
 | Version | Date | Summary |
 |---|---|---|
+| 0.4.8 | 2026-12-24 | Ladder Longing draft-07 research overlay, fixtures, regression harness and offline CI checks; A5 r2 MTL research core and operation-owned verifier paths; explicit `--no-rss` fallback; Phase 11 Mint planning and native packed rung construction; Phase 13 reference controls and decimal-escape tokenizer; shared-main Assay callable integration. |
 | 0.4.7 | 2026-12-23 | Algorithm 5 test-only RSA/SHA-1 signing and verification; `GoJoe` draft-jabley policy helper; RFC 4034 Appendix A private-algorithm 253/254 framing; `Mint --ds-digest` for digest types 1/2/4/5/6; algorithm 5 vectors and CI/documentation updates. |
 | 0.4.6 | 2026-12-22 | Public-zone documentation corrections, signer provenance and evidence path fixes; no code or fixture changes. |
 | 0.4.5 | 2026-12-21 | Independent toolkit scope, public zone estate and live proof in README; version history moved to `docs/RELEASES.md`; optional lab-stack patches reduced to a short pointer; 18-check draft 07 server harness; live matrix fixture updated to `thirteen` in place of retired `rollover19`. |

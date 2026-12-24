@@ -167,7 +167,7 @@ jobs:
           PY
 
           sign() {
-            python3 Mint "$WORK/ci.zone" \
+            python3 Mint "$WORK/ci.zone" --allow-legacy \
               --alg-key 7:"$WORK/rsa.pem" --alg-key 8:"$WORK/rsa.pem" \
               --alg-key 10:"$WORK/rsa.pem" --alg-key 13:"$WORK/p256.pem" \
               --alg-key 14:"$WORK/p384.pem" --alg-key 15:"$WORK/ed25519.pem" \

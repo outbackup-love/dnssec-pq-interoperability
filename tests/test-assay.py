@@ -847,6 +847,8 @@ a.b IN A 192.0.2.1
             if alg in (17, 18, 19, 23):
                 cmd += ['--deterministic', '--seed-hex',
                         'a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf']
+            if alg in (5, 7):
+                cmd += ['--allow-legacy']
             p = subprocess.run(cmd, capture_output=True, text=True)
             if p.returncode != 0:
                 raise RuntimeError(f'ENT signing alg {alg} failed\n{p.stdout}\n{p.stderr}')
@@ -922,6 +924,8 @@ ns.deleg IN A 192.0.2.2
             if alg in (17, 18, 19, 23):
                 cmd += ['--deterministic', '--seed-hex',
                         'b0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecf']
+            if alg in (5, 7):
+                cmd += ['--allow-legacy']
             if nsec3:
                 cmd += ['--nsec3']
             p = subprocess.run(cmd, capture_output=True, text=True)

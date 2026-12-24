@@ -1336,7 +1336,10 @@ def main():
     ap.add_argument('--ds-out', help='write DS record(s) here')
     ap.add_argument('--ds-digest', action='append', type=int, choices=(1, 2, 4, 5, 6),
                     help='DS digest type(s) to emit for KSKs; repeatable; default uses '
-                         'algorithm-specific 2/5/6 (GoJoe allowlist is 2,4,5,6)')
+                         'algorithm-specific 2/5/6 (GoJoe signing profile allows 2,4,5,6)')
+    ap.add_argument('--allow-legacy', action='store_true',
+                    help='test-only override: permit RFC 9905-deprecated algorithm 5/7 '
+                         'signing or DS digest type 1, or RFC 9276 legacy NSEC3 parameters')
     ap.add_argument('--inception', help='RRSIG inception, Unix time or YYYYMMDDHHMMSS')
     ap.add_argument('--expiration', help='RRSIG expiration, Unix time or YYYYMMDDHHMMSS')
     ap.add_argument('--now', help='reference time for faults, Unix time or YYYYMMDDHHMMSS')
@@ -1456,9 +1459,24 @@ def main():
             ap.error('--ksk or --alg-key is required')
         key_specs = [(args.algorithm, args.ksk, args.zsk or args.ksk)]
 
+    legacy_algs = sorted({alg for alg, _k, _z in key_specs if alg in (5, 7)})
+    if legacy_algs and not args.allow_legacy:
+        ap.error('algorithm %s is MUST NOT for DNSKEY, RRSIG and DS creation '
+                 '(RFC 9905); use --allow-legacy for test fixtures'
+                 % ','.join(str(a) for a in legacy_algs))
+    if args.ds_digest and 1 in args.ds_digest and not args.allow_legacy:
+        ap.error('DS digest type 1 (SHA-1) is MUST NOT for delegation (RFC 9905); '
+                 'use --allow-legacy for legacy test output')
     if (args.nsec3 and any(alg == 17 for alg, _k, _z in key_specs) and
             (args.nsec3_iterations != 0 or args.nsec3_salt_hex)):
         ap.error('algorithm 17 NSEC3 requires iterations 0 and an empty salt (RFC 9563 section 5)')
+    if args.nsec3 and not args.allow_legacy:
+        if args.nsec3_iterations != 0:
+            ap.error('RFC 9276 section 3.1 requires NSEC3 iterations 0; '
+                     'use --allow-legacy for test-only legacy output')
+        if args.nsec3_salt_hex:
+            ap.error('RFC 9276 section 3.1 recommends an empty NSEC3 salt; '
+                     'use --allow-legacy for test-only legacy output')
 
     alg_keys = {}
     for alg, ksk_path, zsk_path in key_specs:

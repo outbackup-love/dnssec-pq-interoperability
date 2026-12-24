@@ -60,6 +60,12 @@ DNS integration uses `OPENPGPKEY` (type 61, RFC 7929):
 
 The packet checker validates OpenPGP key structure and does not verify OpenPGP self-signatures. DNSSEC authenticates the `OPENPGPKEY` RRset. Live suite zones also publish an Ed25519 key at the RFC 7929 hashed owner and the RFC 9980 key at its hashed owner; `tests/live-application-checks.py` checks both and runs GnuPG DANE retrieval.
 
+## DNSSEC policy gates: GoJoe
+
+`GoJoe` evaluates the IANA columns introduced by RFC 9904 under four profiles: `epp` (draft-jabley-regext-allowable-dnssec-parameters-03 Section 5.2), `signing` (RFC 9904/9905/9906 new DNSKEY/RRSIG/DS output), `validation` (RFC 9904/9905/9906 validator support) and `cds` (RFC 10026 automated CDS/CDNSKEY eligibility). It also checks RFC 9276/RFC 9563 NSEC3 parameters, RFC 8976 ZONEMD parameters and DNSKEY flags, key lengths and protocol fields.
+
+Mint keeps retired output parameters behind `--allow-legacy`: algorithms 5 and 7, DS digest type 1, non-zero NSEC3 iterations and non-empty NSEC3 salt. Current policy sources, profile sets, consumer-software controls and audit commands are in `docs/POLICY-GATES.md`. Private algorithm findings are in `docs/PRIVATE-ALGORITHMS-253-254.md`.
+
 ## Operational record additions
 
 LOC, APL, IPSECKEY, HIP, DHCID, EUI48, EUI64, RESINFO and AMTRELAY are accepted by Mint, verified by Assay and checked for wire bytes and malformed input rejection by `tests/test-new-records.py`. Format summaries are in `docs/RECORD-COVERAGE.md`.

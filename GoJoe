@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""GoJoe — draft-jabley-regext-allowable-dnssec-parameters-03 helper.
+"""GoJoe — DNSSEC policy helper for EPP, signing, validation and modern gates.
 
-Computes the draft's DNSSEC algorithm and DS digest allowlists from the
-IANA XML registries (Appendix A), checks individual EPP secDNS values,
-validates the RFC 4034 Appendix A prefixes for private algorithms 253
-(PRIVATEDNS) and 254 (PRIVATEOID), and derives DS records for the allowed
-digest types 2 (SHA-256), 4 (SHA-384), 5 (GOST R 34.11-2012) and 6 (SM3).
+Implements the draft-jabley-regext-allowable-dnssec-parameters-03 Section
+5.2 allowlists from IANA XML, the RFC 9904/9905/9906 policy profiles for
+new signing outputs and legacy validation, the RFC 10026 / draft Section
+5.5.2 CDS/CDNSKEY eligibility filter, RFC 9276 / RFC 9563 NSEC3 checks,
+RFC 8976 ZONEMD checks, DNSKEY format checks, and the RFC 4034 Appendix
+A prefixes for private algorithms 253 (PRIVATEDNS) and 254 (PRIVATEOID).
 
 Private algorithms are policy values only: GoJoe does not implement a
 private signing algorithm, and Assay treats private RRSIGs as unsupported
@@ -23,6 +24,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+BUNDLED_ALG_XML = os.path.join(HERE, 'fixtures', 'gojoe', 'dns-sec-alg-numbers.xml')
+BUNDLED_DS_XML = os.path.join(HERE, 'fixtures', 'gojoe', 'ds-rr-types.xml')
 IANA_ALG_URL = 'https://www.iana.org/assignments/dns-sec-alg-numbers/dns-sec-alg-numbers.xml'
 IANA_DS_URL = 'https://www.iana.org/assignments/ds-rr-types/ds-rr-types.xml'
 IANA_NS = {'i': 'http://www.iana.org/assignments'}
@@ -31,27 +34,64 @@ IANA_NS = {'i': 'http://www.iana.org/assignments'}
 GOJOE_ALGORITHMS = (5, 7, 8, 10, 13, 14, 15, 16, 17, 18, 19, 23, 253, 254)
 GOJOE_DIGEST_TYPES = (2, 4, 5, 6)
 ALGORITHM_NAMES = {
-    5: 'RSASHA1',
-    7: 'RSASHA1-NSEC3-SHA1',
-    8: 'RSASHA256',
-    10: 'RSASHA512',
-    13: 'ECDSAP256SHA256',
-    14: 'ECDSAP384SHA384',
-    15: 'ED25519',
-    16: 'ED448',
-    17: 'SM2SM3',
-    18: 'MLDSA44',
-    19: 'MTLMLDSA44',
-    23: 'ECC-GOST12',
-    253: 'PRIVATEDNS',
-    254: 'PRIVATEOID',
+    0: 'DELETE', 1: 'RSAMD5', 2: 'DH', 3: 'DSA', 4: 'Reserved',
+    5: 'RSASHA1', 6: 'DSA-NSEC3-SHA1', 7: 'RSASHA1-NSEC3-SHA1',
+    8: 'RSASHA256', 9: 'Reserved', 10: 'RSASHA512', 11: 'Reserved',
+    12: 'ECC-GOST', 13: 'ECDSAP256SHA256', 14: 'ECDSAP384SHA384',
+    15: 'ED25519', 16: 'ED448', 17: 'SM2SM3', 18: 'MLDSA44',
+    19: 'MTLMLDSA44', 23: 'ECC-GOST12', 252: 'INDIRECT',
+    253: 'PRIVATEDNS', 254: 'PRIVATEOID', 255: 'Reserved',
 }
-DIGEST_NAMES = {2: 'SHA-256', 4: 'SHA-384', 5: 'GOST R 34.11-2012', 6: 'SM3'}
+DIGEST_NAMES = {
+    0: 'Reserved', 1: 'SHA-1', 2: 'SHA-256',
+    3: 'GOST R 34.11-94 (DEPRECATED)', 4: 'SHA-384',
+    5: 'GOST R 34.11-2012', 6: 'SM3', 255: 'Unassigned',
+}
+PROFILE_ORDER = ('epp', 'signing', 'validation', 'cds')
+PROFILE_REFERENCES = {
+    'epp': [
+        'draft-jabley-regext-allowable-dnssec-parameters-03 Section 5.2',
+        'RFC 9904',
+    ],
+    'signing': [
+        'RFC 9904',
+        'RFC 9905',
+        'RFC 9906',
+        'IANA Use for DNSSEC Signing and Use for DNSSEC Delegation',
+    ],
+    'validation': [
+        'RFC 9904',
+        'RFC 9905',
+        'RFC 9906',
+        'RFC 6840',
+        'IANA Use for DNSSEC Validation',
+    ],
+    'cds': [
+        'RFC 10026 Sections 4.1 and 4.2.1',
+        'draft-jabley-regext-allowable-dnssec-parameters-03 Section 5.5.2',
+        'RFC 9905',
+        'RFC 9906',
+    ],
+}
+RSA_ALGORITHMS = (5, 7, 8, 10)
+RSA_KEY_BOUNDS = {5: (512, 4096), 7: (512, 4096),
+                  8: (512, 4096), 10: (1024, 4096)}
+FIXED_PUBKEY_LENGTHS = {
+    13: 64, 14: 96, 15: 32, 16: 57,
+    17: 64, 18: 1312, 19: 1312, 23: 64,
+}
 
 _ds_spec = importlib.util.spec_from_loader(
-    'gojoe_dsdigest', importlib.machinery.SourceFileLoader('gojoe_dsdigest', os.path.join(HERE, 'dsdigest.py')))
+    'gojoe_dsdigest',
+    importlib.machinery.SourceFileLoader('gojoe_dsdigest', os.path.join(HERE, 'dsdigest.py')))
 _ds = importlib.util.module_from_spec(_ds_spec)
 _ds_spec.loader.exec_module(_ds)
+
+
+def _default_source(source, bundled, live):
+    if source:
+        return source
+    return bundled if os.path.exists(bundled) else live
 
 
 def algorithm_allowed(alg):
@@ -82,29 +122,294 @@ def _col(record, tag):
     return record.findtext('i:' + tag, '', IANA_NS).strip()
 
 
-def _allowlist(xml_bytes, registry_id, number_tag, ok):
+def _parse_registry(xml_bytes, registry_id, number_tag):
     root = ET.fromstring(xml_bytes)
-    allow = []
-    for record in root.iterfind("i:registry[@id='%s']/i:record" % registry_id, IANA_NS):
-        if not ok(record):
+    updated = root.findtext('i:updated', '', IANA_NS)
+    records = {}
+    fields = ('description', 'mnemonic', 'signing', 'transsec',
+              'usesigning', 'usevalid', 'impsigning', 'impvalid',
+              'usedeleg', 'impdeleg')
+    path = "i:registry[@id='%s']/i:record" % registry_id
+    for record in root.iterfind(path, IANA_NS):
+        raw = _col(record, number_tag)
+        if not raw:
             continue
-        lo, _, hi = _col(record, number_tag).partition('-')
-        allow.extend(range(int(lo), int(hi or lo) + 1))
-    return {'updated': root.findtext('i:updated', '', IANA_NS), 'allow': sorted(allow)}
+        lo_text, _, hi_text = raw.partition('-')
+        try:
+            lo = int(lo_text)
+            hi = int(hi_text) if hi_text else lo
+        except ValueError:
+            continue
+        meta = {}
+        for tag in fields:
+            if record.find('i:' + tag, IANA_NS) is not None:
+                meta[tag] = _col(record, tag)
+        for value in range(lo, hi + 1):
+            records[value] = dict(meta)
+    return {'updated': updated, 'records': records}
 
 
-def allowlist(alg_xml=IANA_ALG_URL, ds_xml=IANA_DS_URL):
-    """Return the Section 5.2 allowlists derived from IANA XML."""
-    def alg_ok(r):
-        return _col(r, 'signing') == 'Y' and _col(r, 'usevalid') != 'MUST NOT'
-
-    def digest_ok(r):
-        return all(_col(r, c) not in ('', 'MUST NOT') for c in ('usedeleg', 'usevalid'))
-
+def _load_policy(alg_xml=None, ds_xml=None):
+    alg_source = _default_source(alg_xml, BUNDLED_ALG_XML, IANA_ALG_URL)
+    ds_source = _default_source(ds_xml, BUNDLED_DS_XML, IANA_DS_URL)
     return {
-        'secDNS:alg': _allowlist(_read_xml(alg_xml), 'dns-sec-alg-numbers-1', 'number', alg_ok),
-        'secDNS:digestType': _allowlist(_read_xml(ds_xml), 'ds-rr-types-1', 'value', digest_ok),
+        'alg': _parse_registry(_read_xml(alg_source), 'dns-sec-alg-numbers-1', 'number'),
+        'ds': _parse_registry(_read_xml(ds_source), 'ds-rr-types-1', 'value'),
     }
+
+
+def _allowlist_from(registry, ok):
+    return {
+        'updated': registry['updated'],
+        'allow': sorted(value for value, record in registry['records'].items() if ok(record)),
+    }
+
+
+def _profile_spec(profile):
+    if profile == 'epp':
+        return {
+            'algorithm': lambda r: (r.get('signing') == 'Y' and
+                                    r.get('usevalid', '') not in ('', 'MUST NOT')),
+            'digest': lambda r: all(
+                r.get(c, '') not in ('', 'MUST NOT')
+                for c in ('usedeleg', 'usevalid')),
+        }
+    if profile == 'signing':
+        return {
+            'algorithm': lambda r: (r.get('signing') == 'Y' and
+                                    r.get('usesigning', '') not in ('', 'MUST NOT')),
+            'digest': lambda r: all(
+                r.get(c, '') not in ('', 'MUST NOT')
+                for c in ('usedeleg', 'usevalid')),
+        }
+    if profile == 'validation':
+        return {
+            'algorithm': lambda r: r.get('usevalid', '') not in ('', 'MUST NOT'),
+            'digest': lambda r: r.get('usevalid', '') not in ('', 'MUST NOT'),
+        }
+    if profile == 'cds':
+        # RFC 10026 Section 4.2.1 requires Use for DNSSEC Validation
+        # RECOMMENDED or MUST (MUST is not permitted in Use columns by
+        # RFC 9904). RFC 9905/9906 also forbid creating DS records for
+        # algorithms 5/7 and digest 1/3.
+        return {
+            'algorithm': lambda r: (
+                r.get('signing') == 'Y' and
+                r.get('usesigning', '') not in ('', 'MUST NOT') and
+                r.get('usevalid', '') == 'RECOMMENDED'),
+            'digest': lambda r: (
+                r.get('usedeleg', '') not in ('', 'MUST NOT') and
+                r.get('usevalid', '') == 'RECOMMENDED'),
+        }
+    raise ValueError('unknown policy profile %r' % (profile,))
+
+
+def _profile_values(profile, policy):
+    spec = _profile_spec(profile)
+    return {
+        'algorithms': [v for v, r in sorted(policy['alg']['records'].items())
+                       if spec['algorithm'](r)],
+        'digest_types': [v for v, r in sorted(policy['ds']['records'].items())
+                         if spec['digest'](r)],
+    }
+
+
+def allowlist(alg_xml=None, ds_xml=None):
+    """Return the draft Section 5.2 EPP allowlists derived from IANA XML."""
+    policy = _load_policy(alg_xml, ds_xml)
+    spec = _profile_spec('epp')
+    return {
+        'secDNS:alg': _allowlist_from(policy['alg'], spec['algorithm']),
+        'secDNS:digestType': _allowlist_from(policy['ds'], spec['digest']),
+    }
+
+
+def profiles(alg_xml=None, ds_xml=None):
+    """Return all policy profiles and the current NSEC3/ZONEMD rules."""
+    policy = _load_policy(alg_xml, ds_xml)
+    result = {
+        'algorithm_registry_updated': policy['alg']['updated'],
+        'digest_registry_updated': policy['ds']['updated'],
+        'profiles': {},
+        'nsec3': {
+            'references': ['RFC 9276 Section 3.1', 'RFC 9563 Section 5',
+                           'RFC 5155 Section 10.3'],
+            'required': {'hash': 1, 'iterations': 0},
+            'recommended': {'salt': '', 'flags': 0},
+            'notes': [
+                'Opt-Out is NOT RECOMMENDED for small zones and MAY be used only '
+                'for very large, sparsely signed zones.',
+                'Algorithm 17 requires iterations 0 and an empty salt.',
+            ],
+        },
+        'zonemd': {
+            'references': ['RFC 8976'],
+            'schemes': {'1': 'SIMPLE'},
+            'hash_lengths': {'1': 48, '2': 64},
+            'hash_names': {'1': 'SHA-384', '2': 'SHA-512'},
+        },
+    }
+    for name in PROFILE_ORDER:
+        values = _profile_values(name, policy)
+        result['profiles'][name] = {
+            'references': PROFILE_REFERENCES[name],
+            'algorithms': values['algorithms'],
+            'digest_types': values['digest_types'],
+        }
+    return result
+
+
+def _value_warnings(profile, kind, value, record):
+    warnings = []
+    if kind == 'algorithm':
+        uses = record.get('usesigning', '')
+        usev = record.get('usevalid', '')
+        if profile == 'epp':
+            if uses == 'MUST NOT':
+                warnings.append(
+                    'EPP acceptance is not signing approval: RFC 9905 forbids '
+                    'creating DNSKEY, RRSIG or DS records with this algorithm')
+            if value in (253, 254):
+                warnings.append(
+                    'private-use algorithm: no standard signing or verification; '
+                    'validators without a private implementation treat it as '
+                    'unsupported/insecure')
+        elif profile == 'signing':
+            if uses == 'NOT RECOMMENDED':
+                warnings.append('IANA Use for DNSSEC Signing is NOT RECOMMENDED')
+            elif uses == 'MAY':
+                warnings.append('IANA Use for DNSSEC Signing is MAY; allowed but not RECOMMENDED')
+            if value in (253, 254):
+                warnings.append(
+                    'private-use algorithm: GoJoe has no private signing implementation')
+        elif profile == 'validation':
+            if uses == 'MUST NOT' and usev not in ('', 'MUST NOT'):
+                warnings.append(
+                    'legacy validation only: RFC 9905 requires continued validation '
+                    'support for existing 5/7 signatures but forbids creating '
+                    'DNSKEY, RRSIG and DS records with them')
+            if value in (253, 254):
+                warnings.append(
+                    'private-use algorithm: validation needs a private implementation; '
+                    'without one RFC 6840 Section 5.3 treats the zone as unsigned')
+        elif profile == 'cds':
+            if uses == 'NOT RECOMMENDED':
+                warnings.append(
+                    'RFC 10026 eligibility uses Use for DNSSEC Validation; '
+                    'IANA Use for DNSSEC Signing is NOT RECOMMENDED')
+            elif uses == 'MAY':
+                warnings.append(
+                    'RFC 10026 eligibility uses Use for DNSSEC Validation; '
+                    'IANA Use for DNSSEC Signing is MAY')
+            if value in (253, 254):
+                warnings.append('private-use algorithm: not eligible for CDS/CDNSKEY automation')
+    else:
+        used = record.get('usedeleg', '')
+        usev = record.get('usevalid', '')
+        if profile in ('epp', 'signing'):
+            if profile == 'signing' and used == 'NOT RECOMMENDED':
+                warnings.append('IANA Use for DNSSEC Delegation is NOT RECOMMENDED')
+            elif profile == 'signing' and used == 'MAY':
+                warnings.append('IANA Use for DNSSEC Delegation is MAY; allowed but not RECOMMENDED')
+        elif profile == 'validation':
+            if used == 'MUST NOT' and usev not in ('', 'MUST NOT'):
+                warnings.append(
+                    'legacy validation only: RFC 9905 forbids SHA-1 DS creation '
+                    'and requires validators to treat such DS records as insecure '
+                    'while retaining validation support')
+        elif profile == 'cds' and used == 'MAY':
+            warnings.append(
+                'RFC 10026 permits this digest because Use for DNSSEC Validation '
+                'is RECOMMENDED; IANA Use for DNSSEC Delegation is MAY')
+    return warnings
+
+
+def _deny_reason(profile, kind, value, record):
+    if record is None:
+        return 'value %s is not assigned in the IANA registry' % (value,)
+    if kind == 'algorithm':
+        if record.get('signing', '') != 'Y':
+            return 'Zone Signing is not Y'
+        if profile == 'validation':
+            return 'Use for DNSSEC Validation is %s' % (record.get('usevalid', 'empty') or 'empty')
+        if profile == 'cds':
+            return ('not eligible for CDS/CDNSKEY: Use for DNSSEC Validation is %s '
+                    '(RFC 10026 requires RECOMMENDED)' %
+                    (record.get('usevalid', 'empty') or 'empty'))
+        return 'Use for DNSSEC Signing is %s' % (
+            record.get('usesigning', 'empty') or 'empty')
+    if profile == 'validation':
+        return 'Use for DNSSEC Validation is %s' % (
+            record.get('usevalid', 'empty') or 'empty')
+    if profile == 'cds':
+        return ('not eligible for CDS/CDNSKEY: Use for DNSSEC Validation is %s '
+                '(RFC 10026 requires RECOMMENDED)' %
+                (record.get('usevalid', 'empty') or 'empty'))
+    return 'Use for DNSSEC Delegation/Validation is not permitted (%s/%s)' % (
+        record.get('usedeleg', 'empty') or 'empty',
+        record.get('usevalid', 'empty') or 'empty')
+
+
+def check_policy(profile='epp', alg=None, digest_type=None, alg_xml=None, ds_xml=None):
+    """Check algorithm and/or digest values against one policy profile."""
+    if profile not in PROFILE_ORDER:
+        raise ValueError('unknown policy profile %r' % (profile,))
+    if alg is None and digest_type is None:
+        raise ValueError('check_policy needs alg and/or digest_type')
+    policy = _load_policy(alg_xml, ds_xml)
+    spec = _profile_spec(profile)
+    result = {
+        'profile': profile,
+        'algorithm_registry_updated': policy['alg']['updated'],
+        'digest_registry_updated': policy['ds']['updated'],
+    }
+    ok = True
+    if alg is not None:
+        try:
+            value = int(alg)
+        except (TypeError, ValueError):
+            value = None
+        record = policy['alg']['records'].get(value)
+        allowed = bool(record is not None and spec['algorithm'](record))
+        item = {
+            'value': alg,
+            'allowed': allowed,
+            'name': ALGORITHM_NAMES.get(value, 'unknown'),
+        }
+        if record is not None:
+            item.update({
+                'zone_signing': record.get('signing', ''),
+                'use_signing': record.get('usesigning', ''),
+                'use_validation': record.get('usevalid', ''),
+                'warnings': _value_warnings(profile, 'algorithm', value, record),
+            })
+        if not allowed:
+            item['reason'] = _deny_reason(profile, 'algorithm', value, record)
+        result['algorithm'] = item
+        ok = ok and allowed
+    if digest_type is not None:
+        try:
+            value = int(digest_type)
+        except (TypeError, ValueError):
+            value = None
+        record = policy['ds']['records'].get(value)
+        allowed = bool(record is not None and spec['digest'](record))
+        item = {
+            'value': digest_type,
+            'allowed': allowed,
+            'name': DIGEST_NAMES.get(value, 'unknown'),
+        }
+        if record is not None:
+            item.update({
+                'use_delegation': record.get('usedeleg', ''),
+                'use_validation': record.get('usevalid', ''),
+                'warnings': _value_warnings(profile, 'digest', value, record),
+            })
+        if not allowed:
+            item['reason'] = _deny_reason(profile, 'digest', value, record)
+        result['digest_type'] = item
+        ok = ok and allowed
+    return result, ok
 
 
 def _wire_name(data, off=0, label='private algorithm name'):
@@ -145,31 +450,47 @@ def _ber_oid(data, off=0):
         n = olen & 0x7F
         if n == 0 or n > 4 or off + n > len(data):
             raise ValueError('OID content length is invalid')
+        if data[off] == 0:
+            raise ValueError('OID content length is not minimally encoded')
         olen = int.from_bytes(data[off:off + n], 'big')
         off += n
+        if olen < 128:
+            raise ValueError('OID content length uses non-minimal long form')
     if olen == 0 or off + olen > len(data):
         raise ValueError('OID content length exceeds the available bytes')
     body = data[off:off + olen]
     off += olen
-    first = body[0]
-    arcs = [first // 40 if first < 80 else 2, first % 40 if first < 80 else first - 80]
+    if not body:
+        raise ValueError('OID content is empty')
+    values = []
     value = 0
     in_arc = False
-    for b in body[1:]:
+    for b in body:
+        if not in_arc and b == 0x80:
+            raise ValueError('OID subidentifier is not minimally encoded')
         value = (value << 7) | (b & 0x7F)
         in_arc = True
         if not (b & 0x80):
-            arcs.append(value)
+            values.append(value)
             value = 0
             in_arc = False
     if in_arc:
         raise ValueError('OID ends inside a subidentifier')
+    first = values[0]
+    if first < 40:
+        arcs = [0, first]
+    elif first < 80:
+        arcs = [1, first - 40]
+    else:
+        arcs = [2, first - 80]
+    arcs.extend(values[1:])
     return '.'.join(str(x) for x in arcs), off
+
 
 def private_prefix(alg, data, area='public key'):
     """Parse the RFC 4034 Appendix A prefix for algorithm 253 or 254.
 
-    Returns (kind, identifier, prefix_length, remainder_length).  The
+    Returns (kind, identifier, prefix_length, remainder_length). The
     remainder has no public format definition and is returned as opaque
     bytes by the caller.
     """
@@ -197,6 +518,37 @@ def private_prefix(alg, data, area='public key'):
     raise ValueError('private prefix applies only to algorithms 253 and 254')
 
 
+def _rsa_public_key_info(alg, pubkey):
+    if not pubkey:
+        raise ValueError('RSA public key is empty')
+    exp_len = pubkey[0]
+    if exp_len == 0:
+        if len(pubkey) < 3:
+            raise ValueError('RSA exponent length is truncated')
+        exp_len = int.from_bytes(pubkey[1:3], 'big')
+        off = 3
+        if exp_len == 0:
+            raise ValueError('RSA exponent length is zero')
+    else:
+        off = 1
+    if off + exp_len >= len(pubkey):
+        raise ValueError('RSA public key has a truncated exponent or empty modulus')
+    exponent = pubkey[off:off + exp_len]
+    modulus = pubkey[off + exp_len:]
+    if not any(exponent):
+        raise ValueError('RSA exponent is zero')
+    if not any(modulus):
+        raise ValueError('RSA modulus is zero')
+    bits = int.from_bytes(modulus, 'big').bit_length()
+    lo, hi = RSA_KEY_BOUNDS[alg]
+    if not (lo <= bits <= hi):
+        raise ValueError(
+            'RSA modulus %d bits is outside the %d..%d bit bounds for algorithm %d'
+            % (bits, lo, hi, alg))
+    return {'kind': 'RSA', 'exponent_length': exp_len,
+            'modulus_bits': bits, 'modulus_length': len(modulus)}
+
+
 def validate_dnskey_public_key(alg, pubkey):
     """Validate the algorithm-specific DNSKEY public-key framing GoJoe knows."""
     try:
@@ -205,9 +557,193 @@ def validate_dnskey_public_key(alg, pubkey):
         raise ValueError('algorithm must be an integer')
     if not isinstance(pubkey, (bytes, bytearray)):
         raise ValueError('public key must be bytes')
+    pubkey = bytes(pubkey)
     if alg in (253, 254):
-        return private_prefix(alg, bytes(pubkey), 'DNSKEY public key')
-    return {'kind': 'opaque', 'prefix_length': 0, 'remainder_length': len(pubkey)}
+        return private_prefix(alg, pubkey, 'DNSKEY public key')
+    if alg in FIXED_PUBKEY_LENGTHS:
+        expected = FIXED_PUBKEY_LENGTHS[alg]
+        if len(pubkey) != expected:
+            raise ValueError(
+                '%s public key length %d does not match %d octets'
+                % (ALGORITHM_NAMES.get(alg, 'algorithm %d' % alg),
+                   len(pubkey), expected))
+        return {'kind': 'fixed', 'expected_length': expected,
+                'prefix_length': 0, 'remainder_length': 0}
+    if alg in RSA_ALGORITHMS:
+        return _rsa_public_key_info(alg, pubkey)
+    raise ValueError('unsupported algorithm %s' % (alg,))
+
+
+def validate_dnskey(flags, protocol, alg, pubkey):
+    """Validate DNSKEY flags, protocol, algorithm and public key framing."""
+    errors = []
+    warnings = []
+    try:
+        flags = int(flags)
+    except (TypeError, ValueError):
+        errors.append('flags must be an integer')
+        flags = None
+    try:
+        protocol = int(protocol)
+    except (TypeError, ValueError):
+        errors.append('protocol must be an integer')
+        protocol = None
+    try:
+        alg = int(alg)
+    except (TypeError, ValueError):
+        errors.append('algorithm must be an integer')
+        alg = None
+    if flags is not None:
+        if not (0 <= flags <= 65535):
+            errors.append('DNSKEY flags must be 0..65535')
+        else:
+            if not (flags & 0x0100):
+                errors.append('DNSKEY Zone Key flag (0x0100) is not set')
+            if flags & 0x0080:
+                warnings.append('DNSKEY Revoke flag (RFC 5011) is set; do not use for new DS publication')
+            if flags & ~0x0181:
+                warnings.append('DNSKEY reserved flag bits are set')
+    if protocol is not None and protocol != 3:
+        errors.append('DNSKEY protocol must be 3')
+    info = None
+    if alg is not None and isinstance(pubkey, (bytes, bytearray)):
+        try:
+            info = validate_dnskey_public_key(alg, pubkey)
+        except ValueError as exc:
+            errors.append(str(exc))
+    elif not isinstance(pubkey, (bytes, bytearray)):
+        errors.append('public key must be bytes')
+    if alg in (5, 7):
+        warnings.append('RFC 9905: algorithms 5 and 7 MUST NOT be used to create DNSKEY, RRSIG or DS records')
+    elif alg in (253, 254):
+        warnings.append('private-use algorithm: no standard signing or verification implementation')
+    key_tag_value = None
+    if info is not None and flags is not None and protocol is not None and alg is not None:
+        key_tag_value = key_tag(struct.pack('>HBB', flags, protocol, alg) + bytes(pubkey))
+    return {
+        'valid': not errors,
+        'algorithm': alg,
+        'flags': flags,
+        'protocol': protocol,
+        'key_tag': key_tag_value,
+        'public_key': info,
+        'errors': errors,
+        'warnings': warnings,
+    }
+
+
+def check_nsec3(hash_alg=1, flags=0, iterations=0, salt='-', zone_algorithm=None,
+                strict=False):
+    """Check NSEC3 parameters against RFC 9276 and RFC 9563 Section 5."""
+    errors = []
+    warnings = []
+    try:
+        hash_alg = int(hash_alg)
+    except (TypeError, ValueError):
+        errors.append('NSEC3 hash algorithm must be an integer')
+        hash_alg = None
+    if hash_alg is not None and hash_alg != 1:
+        errors.append('NSEC3 hash algorithm must be 1 (SHA-1)')
+    try:
+        flags = int(flags)
+    except (TypeError, ValueError):
+        errors.append('NSEC3 flags must be an integer')
+        flags = None
+    if flags is not None:
+        if flags not in (0, 1):
+            errors.append('NSEC3 flags must be 0 or 1 (Opt-Out); reserved bits must be zero')
+        elif flags & 1:
+            warnings.append(
+                'RFC 9276 Section 3.1: Opt-Out is NOT RECOMMENDED for small zones '
+                'and MAY be used only for very large, sparsely signed zones')
+    try:
+        iterations = int(iterations)
+    except (TypeError, ValueError):
+        errors.append('NSEC3 iterations must be an integer')
+        iterations = None
+    if iterations is not None:
+        if iterations < 0:
+            errors.append('NSEC3 iterations must not be negative')
+        elif iterations != 0:
+            errors.append('RFC 9276 Section 3.1 requires NSEC3 iterations 0')
+    salt_text = str(salt).strip()
+    salt_bytes = None
+    if salt_text in ('', '-'):
+        salt_bytes = b''
+    else:
+        try:
+            salt_bytes = bytes.fromhex(salt_text)
+        except ValueError:
+            errors.append('NSEC3 salt must be empty (-) or an even-length hex string')
+        if salt_bytes is not None and len(salt_bytes) > 255:
+            errors.append('NSEC3 salt exceeds 255 octets')
+    if salt_bytes:
+        warnings.append(
+            'RFC 9276 Section 3.1: operators SHOULD NOT use a salt; an empty salt is recommended')
+        if zone_algorithm is not None and int(zone_algorithm) == 17:
+            errors.append('RFC 9563 Section 5 requires an empty NSEC3 salt for algorithm 17')
+    if strict and warnings:
+        errors.extend('strict: ' + w for w in warnings)
+    return {
+        'ok': not errors,
+        'errors': errors,
+        'warnings': warnings,
+        'parameters': {
+            'hash': hash_alg,
+            'flags': flags,
+            'iterations': iterations,
+            'salt_hex': salt_bytes.hex() if salt_bytes is not None else None,
+            'zone_algorithm': zone_algorithm,
+        },
+        'references': ['RFC 9276 Section 3.1', 'RFC 9563 Section 5', 'RFC 5155'],
+    }
+
+
+def check_zonemd(scheme=1, hash_alg=1, digest_length=None):
+    """Check ZONEMD scheme and hash parameters against RFC 8976."""
+    errors = []
+    warnings = []
+    try:
+        scheme = int(scheme)
+    except (TypeError, ValueError):
+        errors.append('ZONEMD scheme must be an integer')
+        scheme = None
+    if scheme is not None and scheme != 1:
+        errors.append('RFC 8976 SIMPLE scheme is 1')
+    try:
+        hash_alg = int(hash_alg)
+    except (TypeError, ValueError):
+        errors.append('ZONEMD hash algorithm must be an integer')
+        hash_alg = None
+    expected = None
+    if hash_alg == 1:
+        expected = 48
+    elif hash_alg == 2:
+        expected = 64
+    elif hash_alg is not None:
+        errors.append('RFC 8976 hash algorithm must be 1 (SHA-384) or 2 (SHA-512)')
+    if digest_length is not None and expected is not None:
+        try:
+            digest_length = int(digest_length)
+        except (TypeError, ValueError):
+            errors.append('ZONEMD digest length must be an integer')
+            digest_length = None
+        if digest_length is not None and digest_length != expected:
+            errors.append(
+                'ZONEMD digest length %d does not match %d octets for hash algorithm %d'
+                % (digest_length, expected, hash_alg))
+    return {
+        'ok': not errors,
+        'errors': errors,
+        'warnings': warnings,
+        'parameters': {
+            'scheme': scheme,
+            'hash': hash_alg,
+            'digest_length': digest_length,
+            'expected_digest_length': expected,
+        },
+        'references': ['RFC 8976'],
+    }
 
 
 def key_tag(rdata):
@@ -218,33 +754,51 @@ def key_tag(rdata):
     return ac & 0xFFFF
 
 
-def ds_for_dnskey(owner, flags, protocol, alg, pubkey, digest_type):
+def ds_for_dnskey(owner, flags, protocol, alg, pubkey, digest_type,
+                  alg_allow=None, digest_allow=None):
     """Build a DS record for one DNSKEY and an allowed digest type.
 
-    `pubkey` may be bytes or base64 text.  The algorithm and digest type
-    must be in the GoJoe draft-03 allowlists.
+    `pubkey` may be bytes or base64 text. The algorithm and digest type
+    must be in the supplied allowlists (default: GoJoe draft-03 EPP).
     """
-    if not algorithm_allowed(alg):
-        raise ValueError('algorithm %s is not in the draft allowlist' % (alg,))
-    if not digest_type_allowed(digest_type):
-        raise ValueError('digest type %s is not in the draft allowlist' % (digest_type,))
-    if int(protocol) != 3 or not (0 <= int(flags) <= 65535):
+    try:
+        alg = int(alg)
+        digest_type = int(digest_type)
+        protocol = int(protocol)
+        flags = int(flags)
+    except (TypeError, ValueError):
+        raise ValueError('algorithm, digest type, protocol and flags must be integers')
+    allowed_algs = GOJOE_ALGORITHMS if alg_allow is None else tuple(int(x) for x in alg_allow)
+    allowed_digests = (GOJOE_DIGEST_TYPES if digest_allow is None
+                       else tuple(int(x) for x in digest_allow))
+    if alg not in allowed_algs:
+        raise ValueError('algorithm %s is not allowed by the selected policy profile' % (alg,))
+    if digest_type not in allowed_digests:
+        raise ValueError('digest type %s is not allowed by the selected policy profile' % (digest_type,))
+    if protocol != 3 or not (0 <= flags <= 65535):
         raise ValueError('invalid DNSKEY flags or protocol')
+    if not (flags & 0x0100):
+        raise ValueError('DNSKEY Zone Key flag (0x0100) is required for DS derivation')
+    if flags & 0x0080:
+        raise ValueError('DNSKEY Revoke flag (0x0080) is not permitted for new DS publication')
     if isinstance(pubkey, str):
-        pubkey = base64.b64decode(''.join(pubkey.split()), validate=True)
+        try:
+            pubkey = base64.b64decode(''.join(pubkey.split()), validate=True)
+        except (ValueError, base64.binascii.Error) as exc:
+            raise ValueError('invalid public key base64: %s' % exc)
     else:
         pubkey = bytes(pubkey)
     validate_dnskey_public_key(alg, pubkey)
-    rdata = struct.pack('>HBB', int(flags), int(protocol), int(alg)) + pubkey
-    digest = _ds.ds_digest(owner, rdata, int(digest_type))
+    rdata = struct.pack('>HBB', flags, protocol, alg) + pubkey
+    digest = _ds.ds_digest(owner, rdata, digest_type)
     if digest is None:
         raise ValueError('unsupported digest type %s' % (digest_type,))
     return {
         'owner': owner,
         'key_tag': key_tag(rdata),
-        'algorithm': int(alg),
-        'digest_type': int(digest_type),
-        'digest_type_name': DIGEST_NAMES[int(digest_type)],
+        'algorithm': alg,
+        'digest_type': digest_type,
+        'digest_type_name': DIGEST_NAMES.get(digest_type, 'unknown'),
         'digest': digest,
     }
 
@@ -253,42 +807,64 @@ def _json_default(obj):
     raise TypeError('not JSON serializable: %r' % (obj,))
 
 
-def main():
-    ap = argparse.ArgumentParser(description='GoJoe draft-jabley DNSSEC EPP policy helper')
+def main(argv=None):
+    ap = argparse.ArgumentParser(description='GoJoe DNSSEC policy helper')
     sub = ap.add_subparsers(dest='command')
-    p_allow = sub.add_parser('allowlist', help='compute Section 5.2 allowlists from IANA XML')
-    p_allow.add_argument('--alg-xml', default=IANA_ALG_URL)
-    p_allow.add_argument('--ds-xml', default=IANA_DS_URL)
-    p_check = sub.add_parser('check', help='check algorithm and/or digest values against the draft')
+    p_allow = sub.add_parser('allowlist', help='compute draft Section 5.2 EPP allowlists from IANA XML')
+    p_allow.add_argument('--alg-xml', default=None,
+                         help='IANA algorithm XML path/URL (default: committed snapshot)')
+    p_allow.add_argument('--ds-xml', default=None,
+                         help='IANA digest XML path/URL (default: committed snapshot)')
+    p_profiles = sub.add_parser('profiles', help='show signing, validation and CDS policy profiles')
+    p_profiles.add_argument('--alg-xml', default=None)
+    p_profiles.add_argument('--ds-xml', default=None)
+    p_check = sub.add_parser('check', help='check algorithm and/or digest values against a profile')
+    p_check.add_argument('--profile', choices=PROFILE_ORDER, default='epp')
     p_check.add_argument('--alg', type=int)
     p_check.add_argument('--digest-type', type=int)
+    p_check.add_argument('--alg-xml', default=None)
+    p_check.add_argument('--ds-xml', default=None)
     p_priv = sub.add_parser('private-prefix', help='parse RFC 4034 Appendix A private prefix')
     p_priv.add_argument('--alg', type=int, required=True, choices=(253, 254))
     p_priv.add_argument('--value-base64', required=True)
-    p_ds = sub.add_parser('ds', help='derive an allowed DS record for a DNSKEY')
+    p_dnskey = sub.add_parser('dnskey', help='validate DNSKEY flags, algorithm and public key framing')
+    p_dnskey.add_argument('--flags', type=int, required=True)
+    p_dnskey.add_argument('--protocol', type=int, default=3)
+    p_dnskey.add_argument('--alg', type=int, required=True)
+    p_dnskey.add_argument('--pubkey-base64', required=True)
+    p_ds = sub.add_parser('ds', help='derive a DS record for a DNSKEY under a policy profile')
     p_ds.add_argument('--owner', required=True)
     p_ds.add_argument('--flags', type=int, required=True)
     p_ds.add_argument('--alg', type=int, required=True)
     p_ds.add_argument('--pubkey-base64', required=True)
     p_ds.add_argument('--digest-type', type=int, required=True)
-    args = ap.parse_args()
+    p_ds.add_argument('--profile', choices=PROFILE_ORDER, default='signing')
+    p_ds.add_argument('--alg-xml', default=None)
+    p_ds.add_argument('--ds-xml', default=None)
+    p_nsec3 = sub.add_parser('nsec3', help='check NSEC3 parameters against RFC 9276/RFC 9563')
+    p_nsec3.add_argument('--hash', type=int, default=1)
+    p_nsec3.add_argument('--flags', type=int, default=0)
+    p_nsec3.add_argument('--iterations', type=int, required=True)
+    p_nsec3.add_argument('--salt', default='-', help='hex salt or - for empty')
+    p_nsec3.add_argument('--algorithm', type=int, help='zone signing algorithm number')
+    p_nsec3.add_argument('--strict', action='store_true',
+                         help='treat warnings as errors')
+    p_zonemd = sub.add_parser('zonemd', help='check ZONEMD scheme and hash parameters against RFC 8976')
+    p_zonemd.add_argument('--scheme', type=int, default=1)
+    p_zonemd.add_argument('--hash', type=int, default=1)
+    p_zonemd.add_argument('--digest-length', type=int)
+    args = ap.parse_args(argv)
     if args.command == 'allowlist':
         print(json.dumps(allowlist(args.alg_xml, args.ds_xml), indent=2, sort_keys=True))
+        return 0
+    if args.command == 'profiles':
+        print(json.dumps(profiles(args.alg_xml, args.ds_xml), indent=2, sort_keys=True))
         return 0
     if args.command == 'check':
         if args.alg is None and args.digest_type is None:
             ap.error('check needs --alg and/or --digest-type')
-        result = {}
-        ok = True
-        if args.alg is not None:
-            result['algorithm'] = {'value': args.alg, 'allowed': algorithm_allowed(args.alg),
-                                   'name': ALGORITHM_NAMES.get(args.alg, 'unknown')}
-            ok &= algorithm_allowed(args.alg)
-        if args.digest_type is not None:
-            result['digest_type'] = {'value': args.digest_type,
-                                     'allowed': digest_type_allowed(args.digest_type),
-                                     'name': DIGEST_NAMES.get(args.digest_type, 'unknown')}
-            ok &= digest_type_allowed(args.digest_type)
+        result, ok = check_policy(args.profile, args.alg, args.digest_type,
+                                  args.alg_xml, args.ds_xml)
         print(json.dumps(result, sort_keys=True))
         return 0 if ok else 1
     if args.command == 'private-prefix':
@@ -297,18 +873,41 @@ def main():
             result = private_prefix(args.alg, value, 'private algorithm value')
             print(json.dumps(result, sort_keys=True))
             return 0
-        except ValueError as exc:
+        except (ValueError, base64.binascii.Error) as exc:
             print(json.dumps({'error': str(exc)}))
             return 1
+    if args.command == 'dnskey':
+        try:
+            value = base64.b64decode(args.pubkey_base64, validate=True)
+        except (ValueError, base64.binascii.Error) as exc:
+            print(json.dumps({'valid': False, 'errors': ['invalid public key base64: %s' % exc]},
+                             sort_keys=True))
+            return 1
+        result = validate_dnskey(args.flags, args.protocol, args.alg, value)
+        print(json.dumps(result, sort_keys=True))
+        return 0 if result['valid'] else 1
     if args.command == 'ds':
         try:
+            policy = _load_policy(args.alg_xml, args.ds_xml)
+            allowed = _profile_values(args.profile, policy)
             result = ds_for_dnskey(args.owner, args.flags, 3, args.alg,
-                                   args.pubkey_base64, args.digest_type)
+                                   args.pubkey_base64, args.digest_type,
+                                   alg_allow=allowed['algorithms'],
+                                   digest_allow=allowed['digest_types'])
             print(json.dumps(result, sort_keys=True))
             return 0
         except (ValueError, base64.binascii.Error) as exc:
             print(json.dumps({'error': str(exc)}))
             return 1
+    if args.command == 'nsec3':
+        result = check_nsec3(args.hash, args.flags, args.iterations,
+                             args.salt, args.algorithm, args.strict)
+        print(json.dumps(result, sort_keys=True))
+        return 0 if result['ok'] else 1
+    if args.command == 'zonemd':
+        result = check_zonemd(args.scheme, args.hash, args.digest_length)
+        print(json.dumps(result, sort_keys=True))
+        return 0 if result['ok'] else 1
     ap.print_help()
     return 2
 
