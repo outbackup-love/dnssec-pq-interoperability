@@ -111,6 +111,7 @@ jobs:
           python3 tests/test-dsdigest.py --work-dir "$WORK/dsdigest"
           python3 tests/test-gojoe.py --work-dir "$WORK/gojoe"
           python3 tests/test-assay.py --work-dir "$WORK/assay-tests"
+          python3 tests/test-assay-shared-main.py --work-dir "$WORK/assay-shared-main"
           python3 tests/test-chain-ganger.py --work-dir "$WORK/chain-ganger"
           python3 tests/test-operator-report.py --work-dir "$WORK/operator-report"
           python3 tests/test-dhcid.py --work-dir "$WORK/dhcid"

@@ -217,7 +217,8 @@ algorithm 18, algorithm 19 draft 07 full and algorithm 19 draft 07
 `--mtl-dedup`. Options: `--counts` (default `1,16,64,256`; `512` is supported),
 `--repeats` (default `1`), `--repeats-512` (default `--repeats`), `--warmup`
 (default `0` unrecorded warm-up rounds), `--seed` (default `20261220`),
-`--no-shuffle`, `--theoretical-counts`, `--at-time`, `--out-json` and
+`--no-shuffle`, `--theoretical-counts`, `--no-rss` (explicit no-RSS fallback
+for environments without GNU time), `--at-time`, `--out-json` and
 `--out-md`. Recorded rounds are written as `measurements` with per-round
 counters and timers; `summary` holds median, minimum, maximum, mean and
 standard deviation per count and variant; the Markdown output includes the
@@ -241,7 +242,8 @@ python3 tools/measure-mtl.py --work-dir ./work/measure \
 | `tools/to-nsd-generic.py` | Convert non-structural RRsets to RFC 3597 generic presentation for NSD 4.10.1, preserving signed wire RDATA. |
 | `tools/compact-auth-server.py` | Authoritative RFC 9824 NSEC compact-denial responder with on-demand ZSK signing; explicit NXNAME queries return FORMERR. |
 | `tools/resolver-matrix.py` | Query the public zone list through configured resolvers (public defaults, `--resolvers-file` for lab endpoints) and write JSON and Markdown. |
-| `tools/measure-mtl.py` | Measure algorithm 18/19 signing, verification, ZONEMD, signature payload sizes, unique ladders, peak RSS, warm-up and repeated round statistics and measured MTL counters; write JSON and Markdown. |
+| `tools/measure-mtl.py` | Measure algorithm 18/19 signing, verification, ZONEMD, signature payload sizes, unique ladders, peak RSS, warm-up and repeated round statistics and measured MTL counters; write JSON and Markdown; `--no-rss` uses an explicit no-RSS fallback. |
+| `tools/make_assay_integration_wrapper.py` | Generate a thin persistent callable wrapper over the shared `Assay.main(argv=None)` verification body; preserves CLI arguments, verdicts, `run()`/`SystemExit` behavior and scoped Operation statistics. |
 | `tools/dhcid.py` | Compute RFC 4701 DHCID RDATA from a DHCP client-id/DUID, read a dnsmasq IPv4/IPv6 lease file, and print base64 or JSON. |
 | `tools/monitor-draft07-zone.py` | Check `draft07.postquantum.love` primary/NS-Global serial parity, algorithm-19 RRSIG lifetime, parent DS and optional draft 07 resolver AD. |
 | `tools/rollover-lab/`, `tools/rollover/` | Rollover fixture generator/validator and lab/live controllers. |

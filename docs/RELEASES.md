@@ -4,32 +4,21 @@ Version, tag and GitHub Release conventions are in `docs/RELEASING.md`.
 
 ## Current release
 
-### 0.4.7
+### 0.4.8
 
-- Added algorithm 5 (RSA/SHA-1) test-only signing and verification across Mint, Assay, Chain-ganger and Operator-Report, with independent `alg5` vectors and regression coverage.
-- Added `GoJoe`, a draft-jabley-regext-allowable-dnssec-parameters-03 policy helper: IANA XML allowlist generation, algorithm/digest decisions, RFC 4034 Appendix A PRIVATEOID/PRIVATEDNS prefix validation, and allowed DS digests 2/4/5/6. Private algorithms 253/254 are policy/codec support only, not signing implementations.
-- Added `Mint --ds-digest` for explicit DS digest types 1/2/4/5/6 (GoJoe allowlist 2/4/5/6), `fixtures/gojoe/` IANA XML snapshots, and `tests/test-gojoe.py` (92 checks).
-- Added algorithm 5 vectors (`alg5-vectors.json`, `vector.test.alg5.signed`, `.ds`) and updated CI, README and tool/algorithm documentation.
-
-### 0.4.6
-
-- Public-zone documentation corrections: exact signer provenance (Mint static fixtures and postquantum children; `ldns-signzone` baseline suites; Porkbun-signed parents), current delegation and secondary nameservers, live observation dates for compact-denial resolver behaviour, archived-versus-live postquantum serial mapping, and resolver-matrix snapshot/version/composition caveats.
-- `docs/TEST-ZONES.md` scopes ZONEMD, clarifies the `smtp` MX owner, records `9teen-bind.outbackup.love` primary/secondary and `seal` TXT details, and adds evidence links.
-- `CLAIMS.md` and four evidence READMEs point to current documentation paths for zone and compact-denial scope.
-- No code, tool, patch, fixture or live zone changes.
-
-### 0.4.5
-
-- README rewritten around the independent Python toolkit: Mint, Assay, Chain-ganger, ZonedUp, Zone-Codecs and Operator-Report; algorithms 7, 8, 10, 13, 14, 15, 16, 17, 18, 19 and 23; no Verisign MTL, ldns, NSD or Unbound code in the core Python tools.
-- Public zone estate documented with live proof: 25 `sk8scott.love` zones, 12 `postquantum.love` children, `9teen-bind.outbackup.love`, live application and compact-denial checks, resolver matrix and interoperability evidence.
-- Draft 07 / algorithm 19 material presented as independent Mint/Assay/Chain-ganger work, with optional lab-stack patches moved to a short section pointing to `docs/PATCHES.md`.
-- `tests/test-draft07-server.py` expands from 12 to 18 checks: evicted-condensed, no-ladder substitution, cached-candidate inspection, multi-signer CNAME stage pre-scan, suspended validation and cold DNSKEY validation budget, in addition to the existing framing, malformed-input, reuse and eviction checks.
-- Long version-by-version history moved out of `README.md` into this file.
+- Consolidated the Ladder Longing draft-07 research overlay, fixtures, regression harness, placement-map index, lifecycle checker and offline CI checks into the repository.
+- Ported the A5 r2 MTL research core and operation-owned verifier paths (`mtl_operation.py`, `mtl_strict.py`, `prepared_rrset.py`, `mldsa_inproc.py`, updated `mldsa44.py`, `Assay`, `Mint`, `ZonedUp` and `csrc/mtlcshake.c`) with existing CLI defaults retained: draft 05, ordinary Assay engine, Python cSHAKE and subprocess ML-DSA-44 unless explicitly selected.
+- Added the explicit `--no-rss` measurement fallback for environments without GNU time.
+- Added Phase 11 Mint planning and opt-in native packed rung construction, with boundary, dual-draft, carriage-mode, DS and Assay checks.
+- Added the Phase 13 trustworthy reference controls harness and the Zone-Codecs decimal-escape tokenizer fast path with the 4,062-case tokenizer regression suite in CI.
+- Integrated the B13D shared-main Assay path (`Assay.main(argv=None)`), scoped `Operation` lifecycle with explicit close and `operation_stats`, and the thin callable wrapper generator `tools/make_assay_integration_wrapper.py`; CLI invocation and output are preserved.
+- Added `tests/test-assay-shared-main.py` and documented the integrated routines and test commands. No live zone, resolver, server, key or NS-Global record changed.
 
 ## Previous releases
 
 | Version | Date | Summary |
 |---|---|---|
+| 0.4.7 | 2026-12-23 | Algorithm 5 test-only RSA/SHA-1 signing and verification; `GoJoe` draft-jabley policy helper; RFC 4034 Appendix A private-algorithm 253/254 framing; `Mint --ds-digest` for digest types 1/2/4/5/6; algorithm 5 vectors and CI/documentation updates. |
 | 0.4.6 | 2026-12-22 | Public-zone documentation corrections, signer provenance and evidence path fixes; no code or fixture changes. |
 | 0.4.5 | 2026-12-21 | Independent toolkit scope, public zone estate and live proof in README; version history moved to `docs/RELEASES.md`; optional lab-stack patches reduced to a short pointer; 18-check draft 07 server harness; live matrix fixture updated to `thirteen` in place of retired `rollover19`. |
 | 0.4.4 | 2026-12-21 | MTL 1.3.3 and Unbound 1.26.3 (`c2ba247`) base upgrade; in-tree cSHAKE128/256, four lazy atomic prefix states and counters in MTL; query-local ladder pre-authentication, cache-eviction independence, condensed-before-carrier verification, downstream cached-ladder append with full-signature fallback, removal of destructive cache compaction, SID-filtered bounded pre-scan and `mtl.*` counters in the optional Unbound patches; 12-check draft 07 server run and 88-check draft 05 operational suite. |
