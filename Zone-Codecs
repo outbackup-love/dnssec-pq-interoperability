@@ -48,6 +48,22 @@ class UnsupportedRdataError(RdataError):
     """Structurally valid code point or parameter not supported by this policy."""
 
 
+# Plain labels have no escapes or characters that need decimal quoting.
+# Keep the complete parser as the fallback, including all error diagnostics.
+_PLAIN_NAME = re.compile(r'[a-zA-Z0-9_.*-]+')
+
+def _plain_labels(name):
+    if not 1 <= len(name) <= 254 or not _PLAIN_NAME.fullmatch(name):
+        return None
+    body = name.removesuffix('.')
+    if len(body) > 253:
+        return None
+    labels = body.encode('ascii').split(b'.')
+    if b'' in labels or max(map(len, labels)) > 63:
+        return None
+    return labels
+
+
 def split_labels(name):
     """Parse a presentation DNS name into wire labels, decoding escapes."""
     name = name.strip()
@@ -55,6 +71,9 @@ def split_labels(name):
         return []
     if name == '.':
         return []
+    plain = _plain_labels(name)
+    if plain is not None:
+        return plain
     labels = []
     cur = bytearray()
     i = 0
@@ -104,6 +123,9 @@ def split_labels(name):
 
 
 def _lower_label(label):
+    # bytes.lower() folds ASCII only and preserves octets 128 through 255.
+    if type(label) is bytes:
+        return label.lower()
     return bytes(b + 32 if 65 <= b <= 90 else b for b in label)
 
 
@@ -124,6 +146,9 @@ def labels_to_text(labels):
 
 def canonical_name(name):
     """Return lower-cased canonical presentation text, preserving escapes."""
+    text = name.strip()
+    if _plain_labels(text) is not None:
+        return text.removesuffix('.').lower() + '.'
     return labels_to_text([_lower_label(x) for x in split_labels(name)])
 
 
@@ -202,11 +227,18 @@ def name_labels_count(name):
 
 
 _ZONE_FAST_TOKEN_RE = re.compile(r'[^ \t\r\n]+')
+_nondecimal_escape = re.compile(r'\\(?![0-9]{3})')
 
 
 def tokenize_zone_line(line):
     """Tokenize one master-file record, preserving DNS backslash escapes."""
     if '"' not in line and '\\' not in line and ';' not in line:
+        return _ZONE_FAST_TOKEN_RE.findall(line)
+    if (
+        '"' not in line
+        and ';' not in line
+        and not _nondecimal_escape.search(line)
+    ):
         return _ZONE_FAST_TOKEN_RE.findall(line)
     tokens = []
     cur = []
