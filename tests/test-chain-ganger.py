@@ -249,10 +249,11 @@ def main():
             checks += 1
             if label == 'alg19-d07':
                 p = subprocess.run([sys.executable, CHAIN, child_signed, anchor,
+                                    '--mtl-draft', '05',
                                     '--at-time', '20261220000000', '--json'],
                                    capture_output=True, text=True, env=env)
                 if p.returncode == 0 or 'CRYPTO FAIL' not in p.stdout:
-                    raise AssertionError(f'draft 07 chain accepted under default draft 05\n{p.stdout}')
+                    raise AssertionError(f'draft 07 chain accepted under draft 05 framing\n{p.stdout}')
                 checks += 1
             if label == 'mixed':
                 # A mismatched intermediate DS must fail the chain while the
@@ -268,6 +269,7 @@ def main():
                 open(bad_map_path, 'w').write(json.dumps(bad_map))
                 env['FAKE_DIG_MAP'] = bad_map_path
                 p = subprocess.run([sys.executable, CHAIN, child_signed, anchor,
+                                    '--mtl-draft', '05',
                                     '--at-time', '20261220000000', '--json'],
                                    capture_output=True, text=True, env=env)
                 if p.returncode == 0 or '"ok": false' not in p.stdout or 'CRYPTO FAIL' not in p.stdout:
@@ -285,6 +287,7 @@ def main():
         env['FAKE_DIG_MAP'] = map_path
         env['CHAIN_WORK'] = os.path.join(td, f'chain-{label}')
         p = subprocess.run([sys.executable, CHAIN, child_signed, anchor,
+                            '--mtl-draft', '05',
                             '--at-time', '20261220000000', '--json'],
                            capture_output=True, text=True, env=env)
         if p.returncode != 0 or 'CHAIN PASS' not in p.stdout:

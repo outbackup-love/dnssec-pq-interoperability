@@ -1,8 +1,9 @@
 # MTL-ML-DSA draft 07 migration plan
 
-Status: 2026-12-25 at toolkit 0.4.10. Draft 05 remains the tool default and
-the frozen vector/evidence baseline. Draft 07 is the live framing for
-`draft07.postquantum.love`, `nineteen.postquantum.love` and
+Status: 2026-12-25 at toolkit 0.4.11. Draft 07 is the tool default for
+algorithm 19; 0.4.11 is the cutover row. Draft 05 remains selectable with
+`--mtl-draft 05` and is the frozen vector/evidence baseline. Draft 07 is the
+live framing for `draft07.postquantum.love`, `nineteen.postquantum.love` and
 `9teen-bind.outbackup.love`. Draft 07 migration rows through 0.3.25 increment the version
 by 0.0.1 and keep the draft 05 vectors and evidence frozen; 0.4.0 is the
 measurement and instrumentation release.
@@ -71,7 +72,7 @@ measurement and instrumentation release.
 
 Draft 07 migration rows through 0.3.25 are one small change and one 0.0.1
 version increment; 0.4.0 groups the measurement and instrumentation work.
-Draft 05 remains the default until the cutover row.
+0.4.11 is the cutover row: draft 07 is the default and draft 05 stays selectable with `--mtl-draft 05`.
 
 | Version | Change | Status |
 | --- | --- | --- |
@@ -105,6 +106,7 @@ Draft 05 remains the default until the cutover row.
 | 0.4.8 | Ladder Longing research overlay/fixtures/regression harness, A5 r2 MTL research core and operation-owned verifier paths, explicit `--no-rss` fallback, Phase 11 Mint planning/native packed rung construction, Phase 13 reference controls and decimal-escape tokenizer, and shared-main Assay callable integration. Defaults remain draft 05, ordinary engine, Python cSHAKE, subprocess ML-DSA-44 and standard CLI; no live zone, resolver or server changes. | Done in 0.4.8 |
 | 0.4.9 | Modern DNSSEC policy gates: GoJoe IANA-derived `epp`, `signing`, `validation` and `cds` profiles, NSEC3/ZONEMD/DNSKEY checks, PRIVATEOID parser fixes, Mint legacy locks for RFC 9905/9276 parameters, private algorithm 253/254 findings document and 153-check GoJoe regression. No live zone, resolver or server changes. | Done in 0.4.9 |
 | 0.4.10 | Ladder Longing Phase 11–13 research presentation: review, corrected Phase 12/13 run results, derived publication tables and offline data check. No toolkit runtime, default, fixture or live change. | Done in 0.4.10 |
+| 0.4.11 | Cutover: Mint, Assay, Chain-ganger, Operator-Report and `mldsa44.py` default to draft 07 framing; `--mtl-draft 05` keeps draft 05 framing selectable for the frozen vectors and fixtures; tests and CI pass explicit `--mtl-draft 05` when verifying frozen draft 05 assets. No live zone, resolver or server changes. | Done in 0.4.11 |
 
 ## Zone and server rules for the steps
 

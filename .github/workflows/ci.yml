@@ -95,12 +95,16 @@ jobs:
           fi
           grep -q "refuses to run" "$WORK/opt.out"
 
-          for alg in 5 7 8 10 13 14 15 16 17 18 19 23; do
+          for alg in 5 7 8 10 13 14 15 16 17 18 23; do
             ds=$(awk '{print $7}' "fixtures/vectors/vector.test.alg${alg}.ds")
             ASSAY_WORK="$WORK/v${alg}" python3 Assay \
               "fixtures/vectors/vector.test.alg${alg}.signed" "$ds" \
               --at-time 20261220000000 --require-algorithms "$alg" --json >/dev/null
           done
+          ds19=$(awk '{print $7}' fixtures/vectors/vector.test.alg19.ds)
+          ASSAY_WORK="$WORK/v19" python3 Assay \
+            fixtures/vectors/vector.test.alg19.signed "$ds19" \
+            --at-time 20261220000000 --require-algorithms 19 --mtl-draft 05 --json >/dev/null
           ds19d07=$(awk '{print $7}' fixtures/vectors/vector.test.alg19-draft07.ds)
           ASSAY_WORK="$WORK/v19d07" python3 Assay \
             fixtures/vectors/vector.test.alg19-draft07.signed "$ds19d07" \

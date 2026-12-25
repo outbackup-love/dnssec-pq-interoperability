@@ -232,7 +232,7 @@ def main():
             signed = os.path.join(args.out_dir, f'vector.test.alg{alg}.signed')
             ds = os.path.join(args.out_dir, f'vector.test.alg{alg}.ds')
             run([sys.executable, SIGNER, zone_path, '--algorithm', str(alg),
-                 '--ksk', ksk_path, '--zsk', zsk_path,
+                 '--ksk', ksk_path, '--zsk', zsk_path, '--mtl-draft', '05',
                  '--out', signed, '--ds-out', ds,
                  '--inception', INCEPTION, '--expiration', EXPIRATION,
                  '--work-dir', td, '--deterministic', '--seed-hex', TREE_SEED,

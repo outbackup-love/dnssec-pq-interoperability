@@ -3,9 +3,9 @@
 
 Does not use the Verisign forks, mtllib or unbound: cSHAKE128 is implemented
 from SP 800-185, the Merkle path is walked from
-draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05 sections 5.1 and 5.2 by default,
---mtl-draft 07 selects draft-kaizer-dnsop-ml-dsa-mtl-dnssec-07 full-signature
-framing, and RSA/SHA-1/256/512, ECDSA P-256/P-384, Ed25519/Ed448 and ML-DSA-44
+draft-kaizer-dnsop-ml-dsa-mtl-dnssec-07 sections 5.1 and 5.2 by default,
+--mtl-draft 05 selects the earlier draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05
+full-signature framing, and RSA/SHA-1/256/512, ECDSA P-256/P-384, Ed25519/Ed448 and ML-DSA-44
 signatures are checked with OpenSSL, algorithm 17 (SM2/SM3, RFC 9563) is
 implemented in sm2.py, and algorithm 23 (GOST R 34.10-2012) with Streebog-256
 (RFC 9558) is implemented in gost12.py.
@@ -86,9 +86,9 @@ def main(argv=None):
                     help='ALG:TAG[:RDATA_SHA256],... list; at least one listed key must validly sign DNSKEY RRset')
     ap.add_argument('--compact-denial', metavar='QNAME', default=None,
                     help='verify an RFC 9824 compact-denial response fixture for nonexistent QNAME')
-    ap.add_argument('--mtl-draft', choices=('05', '07'), default='05',
-                    help='algorithm 19 MTL draft framing: 05 (default, leading 0x01 MTL-Type octet) '
-                         'or 07 (no type octet; condensed signature starts with Flags)')
+    ap.add_argument('--mtl-draft', choices=('05', '07'), default='07',
+                    help='algorithm 19 MTL draft framing: 07 (default, no type octet; condensed '
+                         'signature starts with Flags) or 05 (leading 0x01 MTL-Type octet)')
     ap.add_argument('--hash-backend', choices=('python', 'native', 'auto'), default='python',
                     help='cSHAKE128 backend for algorithms 18/19: python reference (default), '
                          'native libmtlcshake.so (csrc/mtlcshake.c), or auto (native when built, '

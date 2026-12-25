@@ -236,7 +236,7 @@ def main():
               if len(line.split()) >= 7 and line.split()[4] == '19')
     env = {**os.environ, 'ASSAY_WORK': os.path.join(args.work_dir, 'assay')}
     p = subprocess.run([sys.executable, VERIFY, SIGNED, ds, '--at-time', '20261220000000',
-                        '--require-algorithms', '19', '--json'],
+                        '--require-algorithms', '19', '--mtl-draft', '05', '--json'],
                        capture_output=True, text=True, env=env)
     if p.returncode != 0:
         raise AssertionError(f'Assay failed on RFC 9980 OPENPGPKEY fixture\n{p.stdout}\n{p.stderr}')

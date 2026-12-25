@@ -888,7 +888,7 @@ def mtl_preverify_prepared(parsed, pubkey, workdir, draft='07',
     return ok, out
 
 
-def mtl_verify_prepared(parsed, msg, pubkey, workdir, draft='05',
+def mtl_verify_prepared(parsed, msg, pubkey, workdir, draft='07',
                         ladder_cache=None, authenticate=None,
                         precomputed_roots=None, ladder_parse=None,
                         tailhash=None):
@@ -911,7 +911,7 @@ def mtl_verify_prepared(parsed, msg, pubkey, workdir, draft='05',
         _mc.add_timer('mtl_verify_seconds', time.perf_counter() - _t0)
 
 
-def _mtl_verify_prepared_impl(parsed, msg, pubkey, workdir, draft='05',
+def _mtl_verify_prepared_impl(parsed, msg, pubkey, workdir, draft='07',
                               ladder_cache=None, authenticate=None,
                               precomputed_roots=None, ladder_parse=None,
                               tailhash=None):
@@ -978,7 +978,7 @@ def _mtl_verify_prepared_impl(parsed, msg, pubkey, workdir, draft='05',
     return False, False, 'no signed ladder matches condensed signature'
 
 
-def mtl_verify(msg, sig, pubkey, workdir, draft='05', ladder_cache=None):
+def mtl_verify(msg, sig, pubkey, workdir, draft='07', ladder_cache=None):
     if not _mc.ENABLED:
         return _mtl_verify_impl(msg, sig, pubkey, workdir, draft=draft,
                                 ladder_cache=ladder_cache)
@@ -991,7 +991,7 @@ def mtl_verify(msg, sig, pubkey, workdir, draft='05', ladder_cache=None):
         _mc.add_timer('mtl_verify_seconds', time.perf_counter() - _t0)
 
 
-def _mtl_verify_impl(msg, sig, pubkey, workdir, draft='05', ladder_cache=None):
+def _mtl_verify_impl(msg, sig, pubkey, workdir, draft='07', ladder_cache=None):
     parsed, err = _parse_signature(sig, draft)
     if err:
         return False, False, err

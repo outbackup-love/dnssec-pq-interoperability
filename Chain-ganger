@@ -11,8 +11,8 @@ Verifies:
 Zone boundaries are discovered from DS records at each parent, so a delegation
 may skip several DNS labels. Intermediate DNSKEY and DS signatures use the
 same RSA/ECDSA/EdDSA, SM2, GOST, ML-DSA-44 and MTL verification paths as Assay.
-Algorithm 19 follows draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05 by default;
---mtl-draft 07 selects draft-kaizer-dnsop-ml-dsa-mtl-dnssec-07 full-signature
+Algorithm 19 follows draft-kaizer-dnsop-ml-dsa-mtl-dnssec-07 by default;
+--mtl-draft 05 selects draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05 full-signature
 framing for both intermediate and child verification.
 
 Uses live authoritative DNS via `dig`, OpenSSL for RSA/ECDSA/ML-DSA-44,
@@ -60,9 +60,9 @@ ap.add_argument('--require-algorithms', default='',
                 help='optional comma-separated child algorithms for coverage; default from child DNSKEYs')
 ap.add_argument('--at-time', default=None,
                 help='evaluation time as YYYYMMDDHHMMSS or Unix time (default: now)')
-ap.add_argument('--mtl-draft', choices=('05', '07'), default='05',
-                help='algorithm 19 MTL draft framing: 05 (default, leading 0x01 MTL-Type octet) '
-                     'or 07 (no type octet; condensed signature starts with Flags)')
+ap.add_argument('--mtl-draft', choices=('05', '07'), default='07',
+                help='algorithm 19 MTL draft framing: 07 (default, no type octet; condensed '
+                     'signature starts with Flags) or 05 (leading 0x01 MTL-Type octet)')
 ap.add_argument('--hash-backend', choices=('python', 'native', 'auto'), default='python',
                 help='cSHAKE128 backend for algorithms 18/19: python reference (default), '
                      'native libmtlcshake.so, or auto (native when built, else python)')

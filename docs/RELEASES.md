@@ -4,17 +4,17 @@ Version, tag and GitHub Release conventions are in `docs/RELEASING.md`.
 
 ## Current release
 
-### 0.4.10
+### 0.4.11
 
-- Published the Ladder Longing Phase 11–13 results and review in `experiments/ladder-longing/PHASE-11-13.md`, covering the Phase 11 review decision, Phase 12 name-codec signing and verification runs with the R710 stale-bytecode correction, Phase 13 reference controls, decimal-escape tokenizer, scoped verifier and renewal/cache lifecycle measurements.
-- Added derived publication tables under `experiments/ladder-longing/data/phase12-13/` with `README.md`, `SHA256SUMS` and `check.py` offline validation.
-- Linked the research record from `experiments/ladder-longing/README.md`, `docs/MTL-MEASUREMENTS.md`, `docs/TESTING.md` and `docs/README.md`.
-- No toolkit runtime code, defaults, fixtures, live zone, resolver, server, key or NS-Global record changed from 0.4.9.
+- Draft 07 cutover: Mint, Assay, Chain-ganger, Operator-Report, `mldsa44.py` and the wrapper generator default to `draft-kaizer-dnsop-ml-dsa-mtl-dnssec-07` framing; `--mtl-draft 05` keeps draft 05 selectable for the frozen vectors and fixtures.
+- Default-flip tests: frozen draft 05 assets and draft 05/07 contrast checks pass explicit `--mtl-draft 05` or `07`; the wrapper review pin is updated to the new Assay hash; the CI vector loop verifies the draft 05 alg-19 vector with `--mtl-draft 05`; `gen-vectors.py` signs the draft 05 vectors explicitly and reproduces the frozen fixtures byte for byte.
+- No live zone, resolver, server, key or NS-Global record changed.
 
 ## Previous releases
 
 | Version | Date | Summary |
 |---|---|---|
+| 0.4.10 | 2026-12-25 | Ladder Longing Phase 11–13 research record and publication tables; no toolkit behavior or default change. |
 | 0.4.9 | 2026-12-24 | GoJoe `signing`, `validation` and `cds` policy profiles; NSEC3, ZONEMD and DNSKEY gates; Mint RFC 9905/9276 legacy locks; PRIVATEOID parser fixes; algorithm 253/254 findings and 153-check GoJoe regression. |
 | 0.4.8 | 2026-12-24 | Ladder Longing draft-07 research overlay, fixtures, regression harness and offline CI checks; A5 r2 MTL research core and operation-owned verifier paths; explicit `--no-rss` fallback; Phase 11 Mint planning and native packed rung construction; Phase 13 reference controls and decimal-escape tokenizer; shared-main Assay callable integration. |
 | 0.4.7 | 2026-12-23 | Algorithm 5 test-only RSA/SHA-1 signing and verification; `GoJoe` draft-jabley policy helper; RFC 4034 Appendix A private-algorithm 253/254 framing; `Mint --ds-digest` for digest types 1/2/4/5/6; algorithm 5 vectors and CI/documentation updates. |

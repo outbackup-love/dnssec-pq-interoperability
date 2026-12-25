@@ -143,7 +143,7 @@ def run_report(bin_dir, map_path, work_dir, *extra):
     cmd = [sys.executable, REPORT, 'vector.test',
            '--work-dir', os.path.join(work_dir, 'work'),
            '--out-json', out_json, '--out-md', out_md,
-           '--at-time', '20261220000000'] + list(extra)
+           '--mtl-draft', '05', '--at-time', '20261220000000'] + list(extra)
     p = subprocess.run(cmd, capture_output=True, text=True, env=env)
     return p, out_json, out_md
 

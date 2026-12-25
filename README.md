@@ -1,10 +1,10 @@
-# DNSSEC toolkit 0.4.10
+# DNSSEC toolkit 0.4.11
 
 Independent DNSSEC signing, offline verification, chain verification, ZONEMD verification and record codecs for classical, post-quantum, SM2 and GOST algorithms.
 
 Seven Python tools form the core toolkit: **Mint**, **Assay**, **Chain-ganger**, **ZonedUp**, **Zone-Codecs**, **Operator-Report** and **GoJoe**. Mint, Assay, Chain-ganger and ZonedUp use Python with OpenSSL for RSA, ECDSA, EdDSA and ML-DSA-44; algorithm 17 uses the pure-Python `sm2.py` module and algorithm 23 uses the pure-Python `gost12.py` module. The core Python tools contain no Verisign MTL, ldns, NSD or Unbound code.
 
-Current release: `v0.4.10` (`VERSION` `0.4.10`). Each version has a Git tag and a GitHub Release; see `docs/RELEASING.md`. Version 0.4.10 publishes the Ladder Longing Phase 11–13 results and review in `experiments/ladder-longing/PHASE-11-13.md` with derived publication tables in `experiments/ladder-longing/data/phase12-13/`; toolkit behavior and defaults are unchanged from 0.4.9. Version 0.4.9 adds GoJoe `signing`, `validation` and `cds` policy profiles, NSEC3, ZONEMD and DNSKEY gates, Mint locks for RFC 9905/9276 retired output parameters, and the private algorithm 253/254 findings document. Version 0.4.8 consolidated the Ladder Longing draft-07 research overlay, fixtures, regression harness and offline CI checks; the A5 r2 MTL research core and operation-owned verifier paths; the explicit `--no-rss` measurement fallback; Phase 11 Mint planning and opt-in native packed rung construction; Phase 13 trustworthy reference controls and decimal-escape tokenizer fast path; and the shared-main Assay callable integration with scoped Operation lifecycle. Release history is in `docs/RELEASES.md`.
+Current release: `v0.4.11` (`VERSION` `0.4.11`). Each version has a Git tag and a GitHub Release; see `docs/RELEASING.md`. Version 0.4.11 makes `draft-kaizer-dnsop-ml-dsa-mtl-dnssec-07` framing the default for algorithm 19 in Mint, Assay, Chain-ganger, Operator-Report and `mldsa44.py`; `--mtl-draft 05` keeps draft 05 framing selectable for the frozen vectors and fixtures. Version 0.4.10 published the Ladder Longing Phase 11–13 results and review in `experiments/ladder-longing/PHASE-11-13.md` with derived publication tables in `experiments/ladder-longing/data/phase12-13/`; toolkit behavior and defaults were unchanged from 0.4.9. Version 0.4.9 adds GoJoe `signing`, `validation` and `cds` policy profiles, NSEC3, ZONEMD and DNSKEY gates, Mint locks for RFC 9905/9276 retired output parameters, and the private algorithm 253/254 findings document. Version 0.4.8 consolidated the Ladder Longing draft-07 research overlay, fixtures, regression harness and offline CI checks; the A5 r2 MTL research core and operation-owned verifier paths; the explicit `--no-rss` measurement fallback; Phase 11 Mint planning and opt-in native packed rung construction; Phase 13 trustworthy reference controls and decimal-escape tokenizer fast path; and the shared-main Assay callable integration with scoped Operation lifecycle. Release history is in `docs/RELEASES.md`.
 
 No production keys, credentials or customer data are in this repository. Test keys and seeds in `fixtures/` and `tools/test_*_keys.py` are public test material.
 
@@ -87,7 +87,7 @@ The public estate comprises 38 delegated zones (25 under `sk8scott.love`, 12 und
 
 Mint, Assay and Chain-ganger implement MTL-ML-DSA-44 independently in Python (`mldsa44.py`, with an optional native cSHAKE128 helper in `csrc/mtlcshake.c`; Python remains the default reference).
 
-- `--mtl-draft 05|07` selects the framing. Draft 05, with the leading `0x01` MTL-Type octet, is the tool default and frozen vector baseline. Draft 07 omits the type octet and starts with the condensed Flags field `0x0000`; full signatures carry an optional single signed ladder with strictly ascending, non-overlapping rungs, relative-offset rung proofs, a 2420-octet inner ML-DSA-44 signature and a 1312-octet DNSKEY key.
+- `--mtl-draft 05|07` selects the framing. Draft 07 is the tool default: it omits the type octet and starts with the condensed Flags field `0x0000`; full signatures carry an optional single signed ladder with strictly ascending, non-overlapping rungs, relative-offset rung proofs, a 2420-octet inner ML-DSA-44 signature and a 1312-octet DNSKEY key. Draft 05, with the leading `0x01` MTL-Type octet, stays selectable with `--mtl-draft 05` and is the frozen vector baseline.
 - Separate draft 05 and draft 07 known-answer vectors and signed fixtures are in `fixtures/vectors/`. `Mint --mtl-dedup` emits a verifier fixture with one full signature followed by condensed signatures for a node set.
 - Assay and Chain-ganger pre-authenticate full signed ladders, key caches by SID and public key, retain every authenticated exact tail, reuse exact tails, re-verify altered tails and verify condensed signatures independently of file order. `mldsa44.mtl_expand` expands condensed signatures with the authenticated ladder.
 - Live draft 07 zones: `draft07.postquantum.love`, `nineteen.postquantum.love` and `9teen-bind.outbackup.love`. The plan, wire boundary and zone rules are in `docs/MTL-DRAFT-07.md`.
@@ -117,7 +117,7 @@ Zone-Codecs covers **45 native record types**: 38 accepted as zone input, six DN
 
 ## Limits
 
-- Algorithms 18 and 19 are Internet-Draft code points. Algorithm 19 defaults to `draft-kaizer-dnsop-ml-dsa-mtl-dnssec-05`; `--mtl-draft 07` selects draft 07 framing. Draft 05 vectors and evidence remain frozen.
+- Algorithms 18 and 19 are Internet-Draft code points. Algorithm 19 defaults to `draft-kaizer-dnsop-ml-dsa-mtl-dnssec-07`; `--mtl-draft 05` selects draft 05 framing. Draft 05 vectors and evidence remain frozen.
 - Algorithm 17 is RFC 9563. RFC 9563 does not state the SM2 distinguishing ID; the tools use the GM/T default ID `1234567812345678` that verifies the RFC example.
 - Algorithm 23 is RFC 9558 (Informational). The IETF has not assessed the cryptographic algorithm's suitability; the IANA registry fields are MAY.
 - Algorithm 7 signing is for test fixtures only.

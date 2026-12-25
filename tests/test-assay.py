@@ -98,11 +98,13 @@ def main():
         z8 = os.path.join(VECTORS, 'vector.test.alg8.signed')
         kid = key_record_id(z19, 19)
         res = run_verify(z19, os.path.join(td, 'v-good'), '--at-time', '20261220000000',
+                         '--mtl-draft', '05',
                          '--require-dnskey-signers', f'19:59830:{kid}')
         if res.returncode != 0 or 'PASS' not in res.stdout:
             raise AssertionError(f'exact key id should pass\n{res.stdout}')
         checks += 1
         res = run_verify(z19, os.path.join(td, 'v-bad'), '--at-time', '20261220000000',
+                         '--mtl-draft', '05',
                          '--require-dnskey-signers', f'19:59830:{"0" * 64}')
         expect_fail(res, ['MISSING required DNSKEY signer alg=19', 'COVERAGE FAIL'],
                     'wrong key id')
@@ -166,7 +168,7 @@ def main():
 
         # Coverage separation: alg 19 zone has no alg 13 signatures.
         res = run_verify(z19, os.path.join(td, 'v-cov'), '--at-time', '20261220000000',
-                         '--require-algorithms', '13')
+                         '--mtl-draft', '05', '--require-algorithms', '13')
         expect_fail(res, ['MISSING required alg13 RRSIG', 'COVERAGE FAIL'], 'coverage')
         if 'CRYPTO PASS' not in res.stdout:
             raise AssertionError(f'coverage failure should keep CRYPTO PASS\n{res.stdout}')
@@ -197,7 +199,8 @@ ns1 IN A 192.0.2.53
         cds_signed = os.path.join(td, 'cds.test.signed')
         cds_ds = os.path.join(td, 'cds.test.ds')
         p = subprocess.run([sys.executable, SIGNER, cds_zone, '--algorithm', '19',
-                            '--ksk', ksk, '--zsk', zsk, '--out', cds_signed,
+                            '--ksk', ksk, '--zsk', zsk, '--mtl-draft', '05',
+                            '--out', cds_signed,
                             '--ds-out', cds_ds, '--inception', '20261215000000',
                             '--expiration', '20270114000000', '--work-dir',
                             os.path.join(td, 'cds-sign'), '--deterministic',
@@ -209,7 +212,8 @@ ns1 IN A 192.0.2.53
         ds_value = next(line.split()[6] for line in open(cds_ds)
                         if len(line.split()) >= 7 and line.split()[4] == '19')
         res = run_verify(cds_signed, os.path.join(td, 'v-cds'), ds_value,
-                         '--at-time', '20261220000000', '--require-algorithms', '19')
+                         '--at-time', '20261220000000', '--require-algorithms', '19',
+                         '--mtl-draft', '05')
         if res.returncode != 0 or 'PASS' not in res.stdout:
             raise AssertionError(f'CDS/CDNSKEY signed zone should pass\n{res.stdout}')
         for needle in ('ALG19 CDS ', 'ALG19 CDNSKEY '):
@@ -220,7 +224,8 @@ ns1 IN A 192.0.2.53
                      lambda f: f[0] == 'CDNSKEY' and f[1] == '19',
                      8, lambda v: ('B' if v[0] != 'B' else 'C') + v[1:])
         res = run_verify(os.path.join(td, 'cds-bad.zone'), os.path.join(td, 'v-cds-bad'),
-                         ds_value, '--at-time', '20261220000000', '--require-algorithms', '19')
+                         ds_value, '--at-time', '20261220000000', '--require-algorithms', '19',
+                         '--mtl-draft', '05')
         expect_fail(res, ['CRYPTO FAIL'], 'corrupt CDNSKEY RRSIG')
         checks += 1
 
@@ -262,7 +267,8 @@ ns1 IN A 192.0.2.53
             raise AssertionError(f'draft 07 signed zone should pass with selector\n{res.stdout}')
         checks += 1
         res = run_verify(d07_signed, os.path.join(td, 'v-d07-as-05'), ds_value,
-                         '--at-time', '20261220000000', '--require-algorithms', '19')
+                         '--at-time', '20261220000000', '--require-algorithms', '19',
+                         '--mtl-draft', '05')
         expect_fail(res, ['CRYPTO FAIL', 'not full (0x01)'], 'draft 07 signature under draft 05 framing')
         checks += 1
 
@@ -417,7 +423,8 @@ ns1 IN A 192.0.2.53
                       if '\tA\t' in ln and not ln.split('\t')[0].startswith('www.'))
         open(dup_zone, 'w').write('\n'.join(z19_lines + [a_line]) + '\n')
         res = run_verify(dup_zone, os.path.join(td, 'v-z19-dup'),
-                         '--at-time', '20261220000000', '--require-algorithms', '19')
+                         '--at-time', '20261220000000', '--require-algorithms', '19',
+                         '--mtl-draft', '05')
         if res.returncode != 0 or 'PASS' not in res.stdout:
             raise AssertionError(f'duplicate RR in signed zone should verify\n{res.stdout}')
         checks += 1
@@ -1106,7 +1113,8 @@ www IN A 192.0.2.80
         # Complete DS-file authentication and all supported DS digest types.
         z19_ds = os.path.join(VECTORS, 'vector.test.alg19.ds')
         res = run_verify(z19, os.path.join(td, 'v-dsfile'), '--ds-file', z19_ds,
-                         '--at-time', '20261220000000', '--require-algorithms', '19')
+                         '--at-time', '20261220000000', '--require-algorithms', '19',
+                         '--mtl-draft', '05')
         if res.returncode != 0 or 'AUTH PASS' not in res.stdout:
             raise AssertionError(f'DS file authentication failed\n{res.stdout}')
         checks += 1
@@ -1125,7 +1133,8 @@ www IN A 192.0.2.80
             path = os.path.join(td, f'z19-ds-{dtype}.ds')
             open(path, 'w').write(f'vector.test.\tIN\tDS\t{ds_tag} 19 {dtype} {digest}\n')
             res = run_verify(z19, os.path.join(td, f'v-dsfile-{dtype}'), '--ds-file', path,
-                             '--at-time', '20261220000000', '--require-algorithms', '19')
+                             '--at-time', '20261220000000', '--require-algorithms', '19',
+                             '--mtl-draft', '05')
             if res.returncode != 0 or 'AUTH PASS' not in res.stdout:
                 raise AssertionError(f'DS file type {dtype} failed\n{res.stdout}')
             checks += 1
@@ -1134,7 +1143,7 @@ www IN A 192.0.2.80
             f'vector.test.\tIN\tDS\t{ds_tag} 19 3 {"AB" * 20}\n')
         res = run_verify(z19, os.path.join(td, 'v-dsfile-unsupported'),
                          '--ds-file', unsupported, '--at-time', '20261220000000',
-                         '--require-algorithms', '19')
+                         '--require-algorithms', '19', '--mtl-draft', '05')
         expect_fail(res, ['DS FAIL', 'AUTH FAIL',
                           'expected DS file did not match any served zone key'],
                     'unsupported DS digest type')
@@ -1146,18 +1155,20 @@ www IN A 192.0.2.80
         open(wrong_tag, 'w').write(' '.join(parts) + '\n')
         res = run_verify(z19, os.path.join(td, 'v-dsfile-wrong-tag'),
                          '--ds-file', wrong_tag, '--at-time', '20261220000000',
-                         '--require-algorithms', '19')
+                         '--require-algorithms', '19', '--mtl-draft', '05')
         expect_fail(res, ['DS FAIL', 'AUTH FAIL'], 'DS file wrong key tag')
         checks += 1
         multi = os.path.join(td, 'z19-ds-multi.ds')
         open(multi, 'w').write(valid_ds_line + '\n' + ' '.join(parts) + '\n')
         res = run_verify(z19, os.path.join(td, 'v-dsfile-multi'), '--ds-file', multi,
-                         '--at-time', '20261220000000', '--require-algorithms', '19')
+                         '--at-time', '20261220000000', '--require-algorithms', '19',
+                         '--mtl-draft', '05')
         if res.returncode != 0 or 'AUTH PASS' not in res.stdout:
             raise AssertionError(f'DS file valid plus non-matching DS failed\n{res.stdout}')
         checks += 1
         res = run_verify(z19, os.path.join(td, 'v-dsfile-profile'), '--ds-file', z19_ds,
-                         '--profile', 'complete', '--at-time', '20261220000000')
+                         '--profile', 'complete', '--at-time', '20261220000000',
+                         '--mtl-draft', '05')
         if res.returncode != 2 or 'incompatible' not in res.stderr:
             raise AssertionError(f'--ds-file with complete profile not rejected\n{res.stderr}')
         checks += 1
