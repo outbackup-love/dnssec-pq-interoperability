@@ -1178,7 +1178,7 @@ fca3f64c3cc8228167180063397a9cfdd4cb49d7137bba31f1da33347d228e2a  ./evidence/que
 8971d2046b0ce2573e3fff5e63c043ec8bd6d5f8961681966b412cf21fbd0c51  ./evidence/queensland-ods-mldsa-20261216/unsigned/eighteen.queensland.sk8scott.love
 f83a6a87484c4b16423bccbb1692d980922e7b4403657ffc686552d245d0367f  ./evidence/queensland-ods-mldsa-20261216/unsigned/nineteen.queensland.sk8scott.love
 228f2cd853bef374f40e22eb55dbda7754370f578344c36737788b98cfe933a8  ./evidence/queensland-ods-mldsa-20261216/zonelist.xml
-5e4ceefea36d3a00731f292e60c335fb087a14b0d150bcf4000b23b44155e68e  ./evidence/README.md
+54807289883679c6b5d16f2f7528c1c9a88aa27750360835a77503c9049d5c0b  ./evidence/README.md
 5e6c574b448863195983a9e5198fb5dfdd7d182e583b7920963a683b2d5169aa  ./evidence/showme-applications-20261216/certbot-and-certificate.txt
 ab46ebf28df67671b1f83feefc1a840d4f081f603435efdc1b39913562cf10b0  ./evidence/showme-applications-20261216/live-application-checks.txt
 e69684e967e4e262ea640304f355f4995dfef6344efedb361a0a585864e25059  ./evidence/showme-applications-20261216/live-nxname-checks.txt
@@ -1195,6 +1195,7 @@ bbc2eee9ee6b900762a3d650eeea3576ffd7ff8e4232194b175e5c7a3ff1d96b  ./evidence/sho
 10ea1e1aec9620df388b6e06c99ad16bf4ea06c162283dcd476e5e2e3daae857  ./evidence/showme-operational-suite-20261216/report.txt
 000718607b91ef9621a442ee96fa47af4a9791d90f90e5127217cb8b93351b9e  ./evidence/showme-operational-suite-20261216/SHA256SUMS
 a8a19ca04b9f9116f91cf4a2f688d4ef97817fd5518078d3fd6a02d4f257c1df  ./evidence/showme-operational-suite-20261216/stdout.txt
+57c900cdbca5a22f1261bb2f2aa3aef97cb52cda7a4af6d1fd0aedc19e5474bb  ./evidence/unbound-rebuild-20261225/README.md
 80875e1d520bf6763f6a59a80ce579d27fe918badbc498159ae650655b535989  ./evidence/verifier-fixes-20261215/chain-quanta-classic.txt
 754910a78d82d33429e5c8c0513c955535d2e49909ac21a73bfb7fe25d424ecc  ./evidence/verifier-fixes-20261215/completeness-no19-present.txt
 26dd944d73a58912e3fccc74e1f9f490478afb76221cce4452b0eea1dd157c38  ./evidence/verifier-fixes-20261215/completeness-no19-require.txt
@@ -1660,7 +1661,7 @@ f0d32dbebe3b8047c4dd51ca2ade4cb8e9b00efa0bddc97d6439eea2187d87ae  ./patches/draf
 560c697edf90cee2e0de61d3030d16430390bdcf93880ff3fd7c9ffa1ae2664d  ./patches/draft07/opendnssec-mldsa.patch
 54d99281664af41d07c7315434cfa6c555aed748d5427989fb68818ea9794d80  ./patches/opendnssec-mldsa.patch
 8f094c2b9f1ae455f86bbb62468827df58062d93550434050ec53601d8547434  ./prepared_rrset.py
-f9516e9653c903ea69149a9914d559d453ec3041335082bfde99a9cee74f22c0  ./README.md
+090c793bb9a552dfcd0da18f4167977d994e79ecbf36b653fdd1fbd966ac3487  ./README.md
 da099b67863c326effaa2f137a6a4dfd35de3f3ef12a8ce93134a4bbc3104264  ./root-anchors.txt
 cdb49948e0cfe40fa7ff04cc0ebd6fddd8c84ffe24723a53c816ef7339e61e7b  ./sm2.py
 61794c87fff3459da49e7c540b3c51aeee095799033e31d078d26250b6519680  ./tests/differential.py

@@ -56,6 +56,7 @@ Archived public capture bundles. Lab host paths and credentials in historical ca
 | `evidence/showme-applications-20261216/` | Showme live application and compact-denial checks — 2026-12-16 |
 | `evidence/showme-existing-suite-20261216/` | Showme suite on existing sk8scott.love zones — 2026-12-16 |
 | `evidence/showme-operational-suite-20261216/` | Showme operational NSD/Unbound suite — 2026-12-16 |
+| `evidence/unbound-rebuild-20261225/` | Unbound rebuild on `e1a99ed4`, docs footprint, live deploy and hard test — 2026-12-25 |
 | `evidence/verifier-fixes-20261215/` | Independent verifier review fixes — 2026-12-15 |
 | `evidence/verifier-trust-hardening-20261215/` | Verifier trust-binding and input-hardening evidence — 2026-12-15 |
 

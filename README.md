@@ -65,6 +65,14 @@ dig +tcp @148.113.58.240 -p 5357 draft07.postquantum.love A +dnssec      # ad
 dig +tcp @148.113.58.240 -p 5357 nineteen.postquantum.love A +dnssec     # ad
 ```
 
+**algorithm-apostle.com — the world's only algorithm 19 root — runs live on this patch.** Its apex DNSKEY and RRSIG sets carry algorithms 18 and 19, and it answers `ad` through the same public validator:
+
+```sh
+dig +tcp @148.113.58.240 -p 5357 algorithm-apostle.com SOA +dnssec       # ad
+```
+
+With humble respect we offer this work. The validator binary running the live deployment was rebuilt on NLnetLabs/unbound `e1a99ed4` with the authors' documentation footprint and passes their `make test` suite; build, deploy and hard-test records are in [`evidence/unbound-rebuild-20261225/`](evidence/unbound-rebuild-20261225/README.md).
+
 ## Public test zones and live proof
 
 The public estate comprises 38 delegated zones (25 under `sk8scott.love`, 12 under `postquantum.love` and `9teen-bind.outbackup.love`) plus the compact-denial child `nxname.thirteen.sk8scott.love`. Mint signs the 12 `postquantum.love` children, the 19 static `sk8scott.love` fixtures and `9teen-bind.outbackup.love`; the six `sk8scott.love` baseline suite zones were signed with `ldns-signzone` from RFC 3597 generic inputs (`evidence/showme-existing-suite-20261216/`); the `sk8scott.love` and `postquantum.love` parents are signed by Porkbun with algorithm 13. The estate is served by public authoritative servers and exercised through Cloudflare `1.1.1.1`, Google `8.8.8.8`, Quad9 `9.9.9.9`, Assay, ZonedUp, Chain-ganger, Operator-Report and optional patched-stack consumers. Details: `docs/TEST-ZONES.md` and `evidence/README.md`.
