@@ -71,7 +71,7 @@ Evidence: `evidence/postquantum-love-20261216/`, `evidence/quantum-pentagon-2026
 | `algorithm-apostle.com` | 18+19 | Verisign root DS experiment 2026-12-22, Mint alg 18+19 draft 07; apex DNSKEY and RRSIG sets carry 18 and 19. |
 | `zone-zealot.net` | 13+18+19 | Verisign root DS experiment 2026-12-22, Mint alg 18+19 draft 07; apex DNSKEY and RRSIG sets carry 13, 18 and 19. |
 
-Both zones delegate to `ns-mtl.sk8scott.love.` and `ns.postquantum.love.`, publish the TXT record `<zone> Verisign root DS experiment 2026-12-22 Mint alg18+19 draft07`, and answer `ad` through the patched Unbound validator (TCP 5357) and from 1.1.1.1.
+Both zones delegate to `ns-mtl.sk8scott.love.` and `ns.postquantum.love.`, publish the TXT record `<zone> Verisign root DS experiment 2026-12-22 Mint alg18+19 draft07`, and answer `ad` through the patched Unbound validator (TCP 5357) and from 1.1.1.1. Parent DS records (digest type 2, SHA-256): `algorithm-apostle.com` 18 and 19; `zone-zealot.net` 13, 18 and 19.
 
 ## BIND algorithm-19 public trial
 

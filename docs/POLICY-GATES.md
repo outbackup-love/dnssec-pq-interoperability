@@ -4,11 +4,11 @@
 
 ## Policy sources
 
-Checked 2026-12-24.
+Checked 2026-12-25.
 
 | Document or registry | Revision and date | Gate |
 |---|---|---|
-| `draft-jabley-regext-allowable-dnssec-parameters` | `-03`, 2026-12-18 | EPP `secDNS:alg` and `secDNS:digestType` acceptance; CDS/CDNSKEY relationship in Section 5.5.2. |
+| `draft-jabley-regext-allowable-dnssec-parameters` | `-03`, 2026-12-18 (editor's copy `-04`) | EPP `secDNS:alg` and `secDNS:digestType` acceptance; CDS/CDNSKEY relationship in Section 5.5.2. `-04` changes wording and refers to the transition registry workstream. |
 | RFC 9904 | November 2025 | IANA `Use for DNSSEC Signing`, `Use for DNSSEC Validation`, `Use for DNSSEC Delegation` and `Implement for` columns are canonical. |
 | RFC 9905 | November 2025 | Algorithms 5 and 7 and digest type 1 are `MUST NOT` for DNSKEY, RRSIG and DS creation; validators retain validation support for existing records. |
 | RFC 9906 | November 2025 | Algorithm 12 and digest type 3 are `MUST NOT` in all four IANA columns. |
@@ -21,7 +21,13 @@ Checked 2026-12-24.
 | RFC 6781, RFC 7583, RFC 6841 | 2012, 2015, 2013 | Rollover sequencing, timing and published DNSSEC practice statements. |
 | `draft-westerbaan-dnssec-mldsa` | `-05`, 2026-12-21 | Algorithm 18 ML-DSA-44 framing and key/signature lengths. |
 | `draft-kaizer-dnsop-ml-dsa-mtl-dnssec` | `-07`, 2026-12-16 | Algorithm 19 MTL-ML-DSA-44 framing, ladder structure and SID rules. |
-| `draft-jabley-dnsop-pq-dnssec-transition` | `-00`, 2026-12-18 | PQ transition context; cites allowable-parameters `-02` while `-03` is current. |
+| `draft-jabley-dnsop-pq-dnssec-transition` | `-00`, 2026-12-18 (editor's copy `-01`) | PQ transition context: registry, authoritative and resolver workstreams plus retirement of traditional algorithms; stream transports first; signed-ladder deduplication acknowledged in scope. `-01` names three parallel workstreams instead of phases. |
+| `draft-jabley-dnsop-selective-rrsig` | `-00`, 2026-12-18 (editor's copy `-01`) | UDP RRSIG omission keeping one Validation-Mandatory algorithm signature from the Reference Algorithm Set; stream transports carry every signature; TC is not set for omitted RRSIGs; EDE "Signatures Omitted" (TBD1). |
+| `draft-jabley-dnsop-local-signing-algorithm-policy` | `-01`, 2026-12-18 (editor's copy `-02`) | Local validator policy keyed on the Reference Algorithm Set from the authenticated DS RRSet or trust anchor; EDE "DNSSEC Bogus (Local Policy)" (TBD1); chain dependency; stream retry for omitted signatures. |
+
+Revision notes: the table gives the Datatracker revision where published and the repository editor's copy where it is ahead. These are individual submissions, not working-group documents.
+
+The live estate sits in the transition workstreams. Registry: the parent publishes algorithm 19 DS records (digest type 2, SHA-256) for `algorithm-apostle.com` (18, 19) and `zone-zealot.net` (13, 18, 19). Authoritative: the roots and draft 07 zones are dual signed. Resolver: the patched Unbound validator requires draft 07 algorithm 19 and answers standard queries over stream transport after UDP TC. Selective RRSIG omission and the local-policy EDE are not implemented; our authoritative servers return every RRSIG. Per the transition security considerations, dual signing provides no post-quantum protection while validators accept any valid path to a trust anchor.
 
 The IANA registry snapshots current on 2026-12-24 have algorithm XML `updated` 2026-12-03 and digest XML `updated` 2026-01-13. `GoJoe profiles` prints both dates and every derived set.
 
@@ -84,7 +90,7 @@ Validators may return insecure or SERVFAIL for non-zero NSEC3 iterations under R
 |---|---|---|
 | Mint, Assay, Chain-ganger, ZonedUp, Operator-Report | Mint legacy and NSEC3 locks; Assay validation profile | Run `GoJoe` profiles, `nsec3`, `zonemd` and `dnskey` on generated fixtures and operator reports. |
 | BIND 9 | `dnssec-policy` algorithm/key settings, `nsec3param`, `disable-algorithms`, `disable-ds-digests`, `cds-digest-types` | Audit policy configuration against `GoJoe` `signing` and `cds`; set NSEC3 `iterations 0`, `salt-length 0` and `optout no` unless the zone qualifies for Opt-Out. The algorithm-19 patch uses the `dnssec-policy` engine. |
-| Unbound | `trust-anchor`, `harden-algo-downgrade`, `val-nsec3-keysize-iterations` | Audit configured algorithms and digests against `GoJoe` `validation` and NSEC3 policy. The algorithm 17, 23 and 19 patches add cryptographic support and validator framing; they add no policy gate. `harden-algo-downgrade` enforces signature completeness; RFC 6840 Section 5.11 accepts any single valid path. Record the lab choice in the zone policy. |
+| Unbound | `trust-anchor`, `harden-algo-downgrade`, `val-nsec3-keysize-iterations` | Audit configured algorithms and digests against `GoJoe` `validation` and NSEC3 policy. The algorithm 17, 23 and 19 patches add cryptographic support and validator framing; they add no policy gate. `harden-algo-downgrade` enforces signature completeness; RFC 6840 Section 5.11 accepts any single valid path, and selective RRSIG inclusion applies the check to stream-transport responses only. Record the lab choice in the zone policy. |
 | NSD | Serves zone data and NSEC3 parameters from the signed zone | Gate zone generation in Mint or a pre-sign wrapper with `GoJoe` `signing` and `nsec3`. |
 | ldns | `ldns-signzone`, `ldns-verify-zone`; no policy engine | Wrap signing and verification with `GoJoe` checks. The algorithm-19 patches enforce framing. |
 | OpenDNSSEC | `kasp.xml` algorithm and NSEC3 policy fields; `ods-kaspcheck` | Audit `kasp.xml` against `GoJoe` `signing`, `cds` and `nsec3` before policy import. The ML-DSA patch adds algorithms 18 and 19 without policy validation. |
