@@ -1,0 +1,8 @@
+DoT kenzie.outbackup.love:853 algorithm-apostle.com SOA
+  bytes=5378 rcode=0 qr=1 tc=0 ra=1 ad=1 answers=3
+DoT kenzie.outbackup.love:853 zone-zealot.net A
+  bytes=5477 rcode=0 qr=1 tc=0 ra=1 ad=1 answers=4
+DoH https://kenzie.outbackup.love:4443/dns-query algorithm-apostle.com SOA
+  bytes=5378 rcode=0 qr=1 tc=0 ra=1 ad=1 answers=3
+DoH https://kenzie.outbackup.love:4443/dns-query zone-zealot.net A
+  bytes=5477 rcode=0 qr=1 tc=0 ra=1 ad=1 answers=4
