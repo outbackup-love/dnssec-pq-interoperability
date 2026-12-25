@@ -2,7 +2,7 @@
 
 The `sk8scott.love` test family is served by patched NSD on a public lab authoritative server (IPv4 and IPv6) and delegated through Porkbun to `ns-mtl.sk8scott.love.` with TTL 300. Every zone in the 25-zone family publishes RFC 8976 ZONEMD SIMPLE SHA-384 and SHA-512 records signed by its ZSKs. Baseline zones carry the full showme record suite and application profile; the six baseline suites were signed with `ldns-signzone` from RFC 3597 generic inputs (`evidence/showme-existing-suite-20261216/`) and are re-signed by the weekly signer. Feature and failure zones are static Mint-signed fixtures. `rollover19.sk8scott.love` was retired on 2026-12-16 (legacy `cccp.sk8scott.love` retired on 2026-12-15).
 
-The public estate spans 38 delegated zones (25 `sk8scott.love` zones, 12 `postquantum.love` children and `9teen-bind.outbackup.love`) plus the compact-denial child `nxname.thirteen.sk8scott.love`. The resolver-matrix fixture `fixtures/public-matrix-config.json` carries the current 25-zone `sk8scott.love` set (`thirteen.sk8scott.love` replaces retired `rollover19.sk8scott.love`); the archived 2026-12-15 matrix capture retains the earlier composition (`rollover19`, no `thirteen`). Live DNS wire, RRSIG payload and resolver AD/EDE observations for six zones across `postquantum.love` and `9teen-bind.outbackup.love` are in `evidence/alg18-19-live-wire-20261220/`.
+The public estate spans 40 delegated zones (25 `sk8scott.love` zones, 12 `postquantum.love` children, `9teen-bind.outbackup.love` and the algorithm 19 roots `algorithm-apostle.com` and `zone-zealot.net`) plus the compact-denial child `nxname.thirteen.sk8scott.love`. The resolver-matrix fixture `fixtures/public-matrix-config.json` carries the current 25-zone `sk8scott.love` set (`thirteen.sk8scott.love` replaces retired `rollover19.sk8scott.love`); the archived 2026-12-15 matrix capture retains the earlier composition (`rollover19`, no `thirteen`). Live DNS wire, RRSIG payload and resolver AD/EDE observations for six zones across `postquantum.love` and `9teen-bind.outbackup.love` are in `evidence/alg18-19-live-wire-20261220/`.
 
 ## Baseline zones
 
@@ -63,6 +63,15 @@ Resolver AD matrix for `www.<zone>.postquantum.love A +dnssec`:
 | `quantum-pentagon` | 13+17+18+19+23 | AD | AD | AD | AD |
 
 Evidence: `evidence/postquantum-love-20261216/`, `evidence/quantum-pentagon-20261216/`, `evidence/alg19-draft07-zone-20261217/`, `evidence/alg19-draft07-cutover-20261217/` and `evidence/alg18-19-live-wire-20261220/` (signed snapshots, DS files, resolver AD matrices, `delv`, trace, Assay, Chain-ganger, ZonedUp and live wire output). Archived signed snapshots are serial `2026121601` for the initial ten children and `quantum-pentagon`, `2026121701` for `draft07`, and `2026121703` for cut-over `nineteen`; live serials on 2026-12-20/21 are `2026121702` for ten children (including `draft07`) and `2026121703` for `nineteen` and `quantum-pentagon`. `delv @1.1.1.1` locally validates 13–16 and marks `eighteen`/`nineteen` `unsigned answer` (2026-12-16 capture). The draft 05 patched Unbound build rejects draft 07 `draft07` and `nineteen`; the draft 07 patched build returns AD for both. Porkbun child DS API accepts digest types 1, 2 and 4 only, so the live `quantum-pentagon` parent DS records are SHA-256 type 2; the Mint `.ds` file keeps native digest type 6 for algorithm 17 and type 5 for algorithm 23 and both DS sets pass Assay.
+
+## Algorithm 19 roots
+
+| Zone | Algorithms | Notes |
+| --- | --- | --- |
+| `algorithm-apostle.com` | 18+19 | Verisign root DS experiment 2026-12-22, Mint alg 18+19 draft 07; apex DNSKEY and RRSIG sets carry 18 and 19. |
+| `zone-zealot.net` | 13+18+19 | Verisign root DS experiment 2026-12-22, Mint alg 18+19 draft 07; apex DNSKEY and RRSIG sets carry 13, 18 and 19. |
+
+Both zones delegate to `ns-mtl.sk8scott.love.` and `ns.postquantum.love.`, publish the TXT record `<zone> Verisign root DS experiment 2026-12-22 Mint alg18+19 draft07`, and answer `ad` through the patched Unbound validator (TCP 5357) and from 1.1.1.1.
 
 ## BIND algorithm-19 public trial
 

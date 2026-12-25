@@ -18,7 +18,7 @@ fc3b548b70707b4ffef9d03d232aef96ad5d49dccffde5a31e630846e99018c8  ./docs/RELEASE
 72278ffa58e74548c819d2c376d2743052d2123178d16f7572550193894acc9d  ./docs/RELEASING.md
 40f9534e23c75f35de64e756338a47089832c755ed5e2cf79e17c00a81b09d09  ./docs/ROLLOVER.md
 519b1611ad3a5f59299e1d690cd16c55a0f31b204c5ff56c1765c128ab291c99  ./docs/TESTING.md
-ced714d8ad827f8dd941843fb81d503c392e6bb5beed61c1c6ac44b35a3a86e5  ./docs/TEST-ZONES.md
+0e0ce74a451ab0eac80822b74e22acf37651965528a212c8ad162edcf79fca9c  ./docs/TEST-ZONES.md
 db317157c60ff08246f5e5661d3338c05ae93e05720f9bd7cdd09e718aec7242  ./docs/TOOLS.md
 46b96b5512925a655d8b50026087c44f08280a26a83367f5c939b83f55853041  ./docs/WORKFLOWS.md
 5fe501362514104864b9b766c59a1a53c9bfe744b0423a7fa7c22bb07fcc6105  ./docs/ZONEMD.md
@@ -1195,7 +1195,7 @@ bbc2eee9ee6b900762a3d650eeea3576ffd7ff8e4232194b175e5c7a3ff1d96b  ./evidence/sho
 10ea1e1aec9620df388b6e06c99ad16bf4ea06c162283dcd476e5e2e3daae857  ./evidence/showme-operational-suite-20261216/report.txt
 000718607b91ef9621a442ee96fa47af4a9791d90f90e5127217cb8b93351b9e  ./evidence/showme-operational-suite-20261216/SHA256SUMS
 a8a19ca04b9f9116f91cf4a2f688d4ef97817fd5518078d3fd6a02d4f257c1df  ./evidence/showme-operational-suite-20261216/stdout.txt
-57c900cdbca5a22f1261bb2f2aa3aef97cb52cda7a4af6d1fd0aedc19e5474bb  ./evidence/unbound-rebuild-20261225/README.md
+39f8f5cc411b6dd1e1dfab3b1dca64d9f6b7908ed7d735548a4ac88d612d1a59  ./evidence/unbound-rebuild-20261225/README.md
 80875e1d520bf6763f6a59a80ce579d27fe918badbc498159ae650655b535989  ./evidence/verifier-fixes-20261215/chain-quanta-classic.txt
 754910a78d82d33429e5c8c0513c955535d2e49909ac21a73bfb7fe25d424ecc  ./evidence/verifier-fixes-20261215/completeness-no19-present.txt
 26dd944d73a58912e3fccc74e1f9f490478afb76221cce4452b0eea1dd157c38  ./evidence/verifier-fixes-20261215/completeness-no19-require.txt
@@ -1661,7 +1661,7 @@ f0d32dbebe3b8047c4dd51ca2ade4cb8e9b00efa0bddc97d6439eea2187d87ae  ./patches/draf
 560c697edf90cee2e0de61d3030d16430390bdcf93880ff3fd7c9ffa1ae2664d  ./patches/draft07/opendnssec-mldsa.patch
 54d99281664af41d07c7315434cfa6c555aed748d5427989fb68818ea9794d80  ./patches/opendnssec-mldsa.patch
 8f094c2b9f1ae455f86bbb62468827df58062d93550434050ec53601d8547434  ./prepared_rrset.py
-53ea812d628b4cf92e5f68b26fa759462e28b5eac2440d36d1190f013dbb37c5  ./README.md
+b3e6510b3a7ce5023d563e63376c6393142adea1459644b94e27ad5b75d9f4c4  ./README.md
 da099b67863c326effaa2f137a6a4dfd35de3f3ef12a8ce93134a4bbc3104264  ./root-anchors.txt
 cdb49948e0cfe40fa7ff04cc0ebd6fddd8c84ffe24723a53c816ef7339e61e7b  ./sm2.py
 61794c87fff3459da49e7c540b3c51aeee095799033e31d078d26250b6519680  ./tests/differential.py

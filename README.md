@@ -57,7 +57,15 @@ python3 Operator-Report example.love --zone-file example.signed \
 
 `Chain-ganger` reads `root-anchors.txt` at the repository root by default. See `docs/WORKFLOWS.md` for recipes and `docs/TOOLS.md` for every option.
 
-**Live algorithm 19 validation, running since 2026-12-21.** The only publicly delegated algorithm-19 zones we are aware of are signed by Mint and validated live by the patched Unbound draft-07 validator from [PR #1590](https://github.com/NLnetLabs/unbound/pull/1590) (offered as a draft under the NLnet Labs LLM policy), on a public resolver at TCP port 5357. Anyone can check today:
+**algorithm-apostle.com and zone-zealot.net — the world's only algorithm 19 roots — run live on this patch.** Both are Verisign root DS experiment zones signed with Mint on 2026-12-22 (alg 18+19 draft 07). `algorithm-apostle.com` carries algorithms 18 and 19 in its apex DNSKEY and RRSIG sets; `zone-zealot.net` carries 13, 18 and 19. Both answer `ad` through the patched Unbound validator and from 1.1.1.1:
+
+```sh
+dig +tcp @148.113.58.240 -p 5357 algorithm-apostle.com SOA +dnssec    # ad
+dig +tcp @148.113.58.240 -p 5357 zone-zealot.net SOA +dnssec          # ad (13, 18 and 19 RRSIGs)
+dig +dnssec zone-zealot.net A @1.1.1.1                                 # algorithm 19 RRSIGs on the wire
+```
+
+**Algorithm 19 validation, running live since 2026-12-21.** The public algorithm-19 zones are signed by Mint and validated live by the patched Unbound draft-07 validator from [PR #1590](https://github.com/NLnetLabs/unbound/pull/1590) (offered as a draft under the NLnet Labs LLM policy), on a public resolver at TCP port 5357. Anyone can check today:
 
 ```sh
 dig +dnssec draft07.postquantum.love @1.1.1.1          # algorithm 19 RRSIGs on the wire
@@ -65,18 +73,13 @@ dig +tcp @148.113.58.240 -p 5357 draft07.postquantum.love A +dnssec      # ad
 dig +tcp @148.113.58.240 -p 5357 nineteen.postquantum.love A +dnssec     # ad
 ```
 
-**algorithm-apostle.com — the world's only algorithm 19 root — runs live on this patch.** Its apex DNSKEY and RRSIG sets carry algorithms 18 and 19, and it answers `ad` through the same public validator:
-
-```sh
-dig +tcp @148.113.58.240 -p 5357 algorithm-apostle.com SOA +dnssec       # ad
-```
-
 With humble respect we offer this work. The validator binary running the live deployment was rebuilt on NLnetLabs/unbound `e1a99ed4` with the authors' documentation footprint and passes their `make test` suite; build, deploy and hard-test records are in [`evidence/unbound-rebuild-20261225/`](evidence/unbound-rebuild-20261225/README.md).
 
 ## Public test zones and live proof
 
-The public estate comprises 38 delegated zones (25 under `sk8scott.love`, 12 under `postquantum.love` and `9teen-bind.outbackup.love`) plus the compact-denial child `nxname.thirteen.sk8scott.love`. Mint signs the 12 `postquantum.love` children, the 19 static `sk8scott.love` fixtures and `9teen-bind.outbackup.love`; the six `sk8scott.love` baseline suite zones were signed with `ldns-signzone` from RFC 3597 generic inputs (`evidence/showme-existing-suite-20261216/`); the `sk8scott.love` and `postquantum.love` parents are signed by Porkbun with algorithm 13. The estate is served by public authoritative servers and exercised through Cloudflare `1.1.1.1`, Google `8.8.8.8`, Quad9 `9.9.9.9`, Assay, ZonedUp, Chain-ganger, Operator-Report and optional patched-stack consumers. Details: `docs/TEST-ZONES.md` and `evidence/README.md`.
+The public estate comprises 40 delegated zones (25 under `sk8scott.love`, 12 under `postquantum.love`, `9teen-bind.outbackup.love`, and the algorithm 19 roots `algorithm-apostle.com` and `zone-zealot.net`) plus the compact-denial child `nxname.thirteen.sk8scott.love`. Mint signs the 12 `postquantum.love` children, the 19 static `sk8scott.love` fixtures and `9teen-bind.outbackup.love`; the six `sk8scott.love` baseline suite zones were signed with `ldns-signzone` from RFC 3597 generic inputs (`evidence/showme-existing-suite-20261216/`); the `sk8scott.love` and `postquantum.love` parents are signed by Porkbun with algorithm 13. The estate is served by public authoritative servers and exercised through Cloudflare `1.1.1.1`, Google `8.8.8.8`, Quad9 `9.9.9.9`, Assay, ZonedUp, Chain-ganger, Operator-Report and optional patched-stack consumers. Details: `docs/TEST-ZONES.md` and `evidence/README.md`.
 
+- **Algorithm 19 roots:** `algorithm-apostle.com` and `zone-zealot.net` — Verisign root DS experiment zones signed by Mint on 2026-12-22 (alg 18+19 draft 07). `algorithm-apostle.com` signs algorithms 18 and 19; `zone-zealot.net` signs 13, 18 and 19. Both answer `ad` through the patched Unbound validator and from 1.1.1.1.
 - **`sk8scott.love` family:** 25 public test zones (10 valid, 15 failure or policy), each publishing RFC 8976 ZONEMD SHA-384 and SHA-512. Six baseline zones (`thirteen`, `quanta-classic`, `quantum-jewels`, `nineteen`, `eighteen`, `3teen-9teen`) carry the showme record suite and application profile; four feature zones cover NSEC3 and wildcards; 15 failure and policy zones cover wrong DS, corrupted DNSKEY or answer RRSIGs, expired and future signatures, and downgrade/upgrade controls. `cccp19` is the corrupted-RRSIG control. `rollover19.sk8scott.love` was retired on 2026-12-16. Evidence: `evidence/showme-existing-suite-20261216/`, `evidence/alg19-public-fixtures-zonemd-20261215/`, `evidence/alg19-zonemd-20261215/`, `evidence/alg19-rollover19-cycle-20261215/`.
 - **`postquantum.love` validation parent:** Porkbun-signed algorithm-13 parent delegates 12 Mint-signed children to `ns.postquantum.love.` and `ns-global.kjsl.com.`: `thirteen` (13), `fourteen` (14), `fifteen` (15), `sixteen` (16), `eighteen` (18), `nineteen` (19 draft 07), `draft07` (19 draft 07), `3teen-8teen` (13+18), `3teen-9teen` (13+19), `8teen-9teen` (18+19), `quanta-classic` (13+18+19) and `quantum-pentagon` (13+17+18+19+23). `quantum-pentagon` publishes five live parent DS records (SHA-256 type 2) and dual SHA-384/SHA-512 ZONEMD. Signed snapshots, DS files and resolver AD matrices: `evidence/postquantum-love-20261216/`, `evidence/quantum-pentagon-20261216/`, `evidence/alg19-draft07-zone-20261217/`, `evidence/alg19-draft07-cutover-20261217/`.
 - **`9teen-bind.outbackup.love` public BIND trial:** Mint-signed algorithms 13 and 19 draft 07 at serial `2026122004`; patched BIND 9.21.30-dev primary `eminem.outbackup.love` with NS-Global secondary `ns-global.kjsl.com`; multi-leaf node sets, 35 algorithm-13 and 35 algorithm-19 RRSIGs, dual SHA-384/SHA-512 ZONEMD, SIP NAPTR/SRV discovery and an HTTP 308 redirect. The parent publishes DS13 only; Cloudflare, Google and Quad9 validate through algorithm 13 while algorithm 19 signatures travel in-zone. Assay with DS13 or DS19, ZonedUp, BIND `dnssec-verify` and `named-checkzone` pass. Evidence: `evidence/alg19-bind-live-20261220/`.

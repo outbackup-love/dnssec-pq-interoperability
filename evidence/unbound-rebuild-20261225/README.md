@@ -48,9 +48,9 @@ built on the lab host and on Kenzie, and re-proved the public deployment.
 - UDP: no firewall issue. Unbound answers external UDP with `TC`
   (`qr tc rd ra ad`, 53 bytes) because the algorithm-19 RRSIG exceeds the
   1,232-byte EDNS buffer; clients retry over TCP.
-- algorithm-apostle.com (apex DNSKEY and RRSIG sets carry algorithms 18 and 19;
-  NS `ns-mtl.sk8scott.love`, `ns.postquantum.love`) answers `NOERROR ad` for
-  SOA and NS through the patched validator.
+- algorithm-apostle.com (apex DNSKEY and RRSIG sets carry algorithms 18 and 19)
+  and zone-zealot.net (13, 18 and 19), the algorithm 19 roots, answer
+  `NOERROR ad` for SOA and NS through the patched validator.
 
 ## Upstream activity, 2026-12-11 to 2026-12-25
 
