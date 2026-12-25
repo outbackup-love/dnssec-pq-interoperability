@@ -26,19 +26,19 @@ python3 tools/selective-rrsig-proxy.py \
 Rules implemented
 -----------------
 1. *Omission condition*: An RRSIG covering an RRSet in the answer or
-   authority section MAY be omitted only when **every** remaining RRSIG
-   covering that RRSet is made by a DNSKEY whose algorithm is BOTH
-   (a) a Validation-Mandatory Algorithm (IANA column 'Implement for
-   DNSSEC Validation' == "MUST") AND
-   (b) a member of the zone's Reference Algorithm Set (from parent DS
-   or explicit ``--reference-alg`` list).
+   authority section MAY be omitted only when the response still includes
+   at least one RRSIG covering that RRSet made by a DNSKEY whose algorithm
+   is BOTH (a) a Validation-Mandatory Algorithm (IANA column 'Implement
+   for DNSSEC Validation' == "MUST") AND (b) a member of the zone's
+   Reference Algorithm Set (from parent DS or explicit
+   ``--reference-alg`` list).
 
-2. *No partial omission*: If no remaining RRSIG after any potential
-   omission satisfies both conditions, **no** RRSIG covering that RRSet
-   may be omitted.
+2. *No partial omission*: If no RRSIG covering an RRSet satisfies both
+   conditions, **no** RRSIG covering that RRSet may be omitted.
 
 3. *DNSKEY RRSet*: The DNSKEY RRSet itself is never modified; its
-   covering RRSIGs are subject to the same rules.
+   covering RRSIGs are subject to the same rules (this tool keeps all of
+   them as a conservative choice).
 
 4. *Stream transports*: Responses sent over stream transports (TCP, DoT,
    DoH) carry every RRSIG — no omission occurs.
@@ -47,8 +47,9 @@ Rules implemented
    client's advertised EDNS payload size; never solely because signatures
    were omitted.
 
-6. *EDE*: Responses with omitted signatures include an EDE with code TBD
-   (disabled by default; use ``--ede-enable`` to emit).
+6. *EDE*: The "Signatures Omitted" EDE code is unassigned (TBD1). The
+   option is off by default; ``--ede-enable --ede-code N`` appends EDNS
+   option 15 with the supplied code and EXTRA-TEXT "Signatures Omitted".
 """
 
 import argparse
@@ -402,8 +403,15 @@ def safe_algos_for_group(group, mandatory_set, ref_set):
 
 
 def reduce_message(msg, validation_mandatory_algs, reference_alg_set,
-                   ede_enabled=False):
-    """Apply selective RRSIG omission to a parsed DNS message."""
+                   ede_enabled=False, ede_code=None, client_payload=None):
+    """Apply selective RRSIG omission to a parsed DNS message.
+
+    client_payload is the UDP payload size advertised by the client. When
+    omitted, the OPT RR size in the message is used as a fallback.
+    ede_code is the IANA EDE INFO-CODE to emit with EXTRA-TEXT
+    "Signatures Omitted"; the draft asks for TBD1, so no code is emitted
+    unless the caller supplies one.
+    """
     mandatory_set = set(validation_mandatory_algs)
     stats = {
         'total_rrsigs': 0, 'kept_rrsigs': 0, 'omitted_rrsigs': 0,
@@ -544,13 +552,15 @@ def reduce_message(msg, validation_mandatory_algs, reference_alg_set,
     reduced['nscount'] = len(filtered_authorities)
 
     # TC bit check
-    client_advertised = 4096
-    for rr in reduced.get('additional', []):
-        if rr['rtype'] == TYPE_OPT:
-            rd = rr.get('rdata', b'')
-            if len(rd) >= 3:
-                client_advertised = struct.unpack('>H', rd[1:3])[0]
-            break
+    client_advertised = client_payload
+    if client_advertised is None:
+        client_advertised = 4096
+        for rr in msg.get('additional', []):
+            if rr['rtype'] == TYPE_OPT:
+                rd = rr.get('rdata', b'')
+                if len(rd) >= 3:
+                    client_advertised = struct.unpack('>H', rd[1:3])[0]
+                break
 
     if stats['omitted_any']:
         pre_tc = build_response_wire(reduced)
@@ -558,8 +568,9 @@ def reduce_message(msg, validation_mandatory_algs, reference_alg_set,
             reduced['flags'] |= 0x8000
             reduced['tc'] = True
 
-    # EDE
-    if stats['omitted_any'] and ede_enabled:
+    # EDE (EDNS option 15, RFC 8914). INFO-CODE is unassigned in the draft;
+    # emitted only when the caller passes an explicit code.
+    if stats['omitted_any'] and ede_enabled and ede_code is not None:
         stats['ede_added'] = True
         opt_rr = None
         for rr in reduced.get('additional', []):
@@ -568,9 +579,9 @@ def reduce_message(msg, validation_mandatory_algs, reference_alg_set,
                 break
         if opt_rr:
             old_rd = opt_rr.get('rdata', b'')
-            ede_option_data = struct.pack('>H', 0) + b'Signatures Omitted'
+            ede_option_data = struct.pack('>H', int(ede_code)) + b'Signatures Omitted'
             option_payload = struct.pack('>H', len(ede_option_data)) + ede_option_data
-            opt_rdata = old_rd + struct.pack('>H', 65000) + option_payload
+            opt_rdata = old_rd + struct.pack('>H', 15) + option_payload
             opt_rr['rdata'] = opt_rdata
             opt_rr['rdlength'] = len(opt_rdata)
 
@@ -655,17 +666,29 @@ class SelectiveRRSIGHandler:
     """Handle queries for UDP reduction or TCP passthrough."""
 
     def __init__(self, upstream_host, upstream_port, val_mand, ref_algs,
-                 ede_enabled, stats, log_fn=None):
+                 ede_enabled, stats, log_fn=None, ede_code=None):
         self.upstream_host = upstream_host
         self.upstream_port = upstream_port
         self.val_mand = val_mand
         self.ref_algs = ref_algs
         self.ede_enabled = ede_enabled
+        self.ede_code = ede_code
         self.stats = stats
         self.log = log_fn or (lambda *a, **k: None)
 
     def handle_udp(self, query_wire, client_addr):
         self.stats.inc('udp_queries')
+        client_payload = None
+        try:
+            qmsg = unpack_dns_message(query_wire)
+            for rr in qmsg.get('additional', []):
+                if rr['rtype'] == TYPE_OPT:
+                    rd = rr.get('rdata', b'')
+                    if len(rd) >= 3:
+                        client_payload = struct.unpack('>H', rd[1:3])[0]
+                    break
+        except Exception:
+            client_payload = None
         try:
             full_resp = fetch_over_tcp(self.upstream_host, self.upstream_port,
                                        query_wire)
@@ -682,6 +705,7 @@ class SelectiveRRSIGHandler:
 
         reduced_wire, rstats = reduce_message(
             msg, self.val_mand, self.ref_algs, ede_enabled=self.ede_enabled,
+            ede_code=self.ede_code, client_payload=client_payload,
         )
 
         self.log(
@@ -810,6 +834,8 @@ def main(argv=None):
                     help='Log detailed info to stderr')
     ap.add_argument('--ede-enable', action='store_true',
                     help='Emit EDE when RRSIGs dropped')
+    ap.add_argument('--ede-code', type=int, default=None,
+                    help='IANA EDE INFO-CODE for Signatures Omitted (unassigned; required with --ede-enable)')
     ap.add_argument('--val-mand', nargs='+', type=int,
                     help='Override validation-mandatory algorithm list')
     args = ap.parse_args(argv)
@@ -838,6 +864,7 @@ def main(argv=None):
     handler = SelectiveRRSIGHandler(
         args.upstream, args.upstream_port,
         val_mand, ref_algs, args.ede_enable, stats, log_fn,
+        ede_code=args.ede_code,
     )
 
     # Periodic stats writer

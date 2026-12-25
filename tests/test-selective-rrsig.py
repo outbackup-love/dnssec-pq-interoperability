@@ -501,7 +501,7 @@ class TestSelectiveRRSIGOmission(unittest.TestCase):
         self.assertEqual(reduced_wire, SRR.build_response_wire(msg))
 
     def test_e_de_enable_false_by_default(self):
-        """EDE option should NOT appear unless ede_enabled=True."""
+        """EDE option should NOT appear unless enabled with an explicit code."""
         val_mand = SRR.parse_validation_mandatory_algs(SRR.DEFAULT_ALG_XML)
         ref_set = {13, 19}
 
@@ -510,24 +510,45 @@ class TestSelectiveRRSIGOmission(unittest.TestCase):
         reduced_wire, stats = SRR.reduce_message(
             msg, val_mand, ref_set, ede_enabled=False,
         )
-
         self.assertFalse(stats['ede_added'], 'EDE should not be added by default')
 
-        reduced_wire_edel = SRR.reduce_message(
+        # Enabled without an assigned INFO-CODE: nothing emitted.
+        _, stats_nocode = SRR.reduce_message(
             msg, val_mand, ref_set, ede_enabled=True,
-        )[0]
-        stats_edel = SRR.reduce_message(
-            msg, val_mand, ref_set, ede_enabled=True,
-        )[1]
+        )
+        self.assertFalse(stats_nocode['ede_added'],
+                         'No EDE code should be emitted while unassigned')
 
-        self.assertTrue(stats_edel['ede_added'], 'EDE should be added when enabled')
-        reduced_msg = SRR.unpack_dns_message(reduced_wire_edel)
+        reduced_wire_ede, stats_ede = SRR.reduce_message(
+            msg, val_mand, ref_set, ede_enabled=True, ede_code=1234,
+        )
+        self.assertTrue(stats_ede['ede_added'], 'EDE should be added when enabled')
+        reduced_msg = SRR.unpack_dns_message(reduced_wire_ede)
         for rr in reduced_msg.get('additional', []):
             if rr['rtype'] == TYPE_OPT:
                 rd = rr.get('rdata', b'')
-                # Option code 65000 = 0xFEED in big-endian
-                self.assertIn(b'\xfe\xed', rd,
-                              'EDE option code FEED (65000) should be in OPT rdata')
+                self.assertIn(b'\x00\x0f', rd, 'EDNS option code 15')
+                self.assertIn(b'\x04\xd2', rd, 'EDE INFO-CODE 1234')
+                self.assertIn(b'Signatures Omitted', rd)
+
+    def test_tc_uses_client_payload(self):
+        """TC bit follows the client-advertised payload size."""
+        val_mand = SRR.parse_validation_mandatory_algs(SRR.DEFAULT_ALG_XML)
+        ref_set = {13, 19}
+        msg = self.make_rrset_msg({13: 1, 19: 1}, include_dnskey=False)
+        wire_small, stats_small = SRR.reduce_message(
+            msg, val_mand, ref_set, client_payload=64,
+        )
+        self.assertTrue(stats_small['omitted_any'])
+        small_msg = SRR.unpack_dns_message(wire_small)
+        self.assertTrue(small_msg.get('tc') or (small_msg['flags'] & 0x8000),
+                        'TC set when reduced response exceeds 64 bytes')
+        wire_big, _ = SRR.reduce_message(
+            msg, val_mand, ref_set, client_payload=4096,
+        )
+        big_msg = SRR.unpack_dns_message(wire_big)
+        self.assertFalse(big_msg.get('tc') or (big_msg['flags'] & 0x8000),
+                         'TC clear when reduced response fits 4096 bytes')
 
 
 class TestSelectiveRRSIGHandler(unittest.TestCase):

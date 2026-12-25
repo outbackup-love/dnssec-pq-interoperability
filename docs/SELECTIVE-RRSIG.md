@@ -5,9 +5,9 @@
 This document implements draft-jabley-dnsop-selective-rrsig (editor's copy -01).
 
 **Over UDP only**, an authoritative server MAY omit one or more RRSIG records
-covering an RRSet in the answer or authority section, provided that **every**
-remaining RRSIG covering that RRSet is made by a DNSKEY whose algorithm satisfies
-both conditions:
+covering an RRSet in the answer or authority section, provided that the response
+still includes at least one RRSIG covering that RRSet that was made by a DNSKEY
+whose algorithm satisfies both conditions:
 
 1. The algorithm is a **Validation-Mandatory Algorithm**: its entry in the IANA
    DNSKEY Algorithm Numbers registry has `impvalid` ("Implement for DNSSEC
@@ -17,9 +17,9 @@ both conditions:
    of algorithms from the parent's DS RRSet, or an explicit list provided via
    `--reference-alg`.
 
-If no remaining RRSIG after any potential omission satisfies both conditions,
-**no RRSIG** covering that RRSet may be omitted. The DNSKEY RRSet itself is
-never modified; its covering RRSIGs are subject to the same rules.
+If no RRSIG covering an RRSet satisfies both conditions, **no RRSIG** covering
+that RRSet may be omitted. The DNSKEY RRSet itself is never modified; its
+covering RRSIGs follow the same rule (this tool keeps all of them).
 
 Responses sent over stream transports (TCP, DoT, DoH) carry every RRSIG.
 
@@ -44,7 +44,8 @@ A Python UDP+TCP front-end for an authoritative server. It:
 4. For **TCP clients**: passes through the upstream response unchanged.
 5. Writes optional statistics counters to a JSON file (`--stats-json`).
 6. Optionally adds an EDE option to responses where RRSIGs were omitted
-   (`--ede-enable`).
+   (`--ede-enable --ede-code N`; no code is assigned yet so none is sent
+   unless supplied).
 
 ### CLI options
 
@@ -59,6 +60,7 @@ A Python UDP+TCP front-end for an authoritative server. It:
 --stats-json FILE         Write stats counters to JSON file
 --log                     Verbose logging to stderr
 --ede-enable              Emit EDE "Signatures Omitted" when RRSIGs dropped
+--ede-code N              EDE INFO-CODE to send (unassigned; required with --ede-enable)
 --val-mand ALG [ALG]      Override validation-mandatory algorithm list
 ```
 
@@ -70,7 +72,7 @@ python3 tools/selective-rrsig-proxy.py \
     --upstream 10.0.0.53 --upstream-port 53 \
     --reference-alg 13 19 \
     --listen-address 127.0.0.1 --listen-port 11053 \
-    --stats-json /tmp/srr-stats.json --log
+    --stats-json ./srr-stats.json --log
 
 # 2. Query over UDP (reduced response)
 dig @127.0.0.1 -p 11053 www.example.com. +noall +answer
@@ -98,12 +100,12 @@ periodically from https://www.iana.org/assignments/dns-sec-alg-numbers/dns-sec-a
 
 Run: `python3 tests/test-selective-rrsig.py`
 
-Covers 17 test cases across 5 test classes:
+Covers 18 test cases across 5 test classes:
 - Validation-mandatory extraction from IANA XML
 - DNS wire parsing correctness
 - Core reduction logic (omission, non-omission, DNSKEY protection)
-- TC bit handling
-- EDE emission control
+- TC bit handling and client-advertised payload size
+- EDE emission control (EDNS option 15, explicit code only)
 - Stats counter accuracy
 - Handler integration
 
@@ -111,11 +113,11 @@ Covers 17 test cases across 5 test classes:
 
 ### No assigned EDE code yet
 
-An official IANA-assigned Extended DNS Error code for "Signatures Omitted" (TBD1)
-is expected but not yet assigned. The current tool uses placeholder extended-error-code
-0 with option-code 65000 (experimental range). This is documented and disabled by default
-(`--ede-enable` required). Once an official code is assigned, update the constant in
-`reduce_message()`.
+An official IANA-assigned Extended DNS Error INFO-CODE for "Signatures Omitted"
+(TBD1) is not yet assigned. The tool emits no EDE by default; `--ede-enable`
+requires `--ede-code N`, which appends EDNS option 15 with INFO-CODE N and
+EXTRA-TEXT "Signatures Omitted". Once the code is assigned, pass it or make it
+the default in `reduce_message()`.
 
 ### Not deployed on public authorities
 
