@@ -53,9 +53,15 @@ name = rest[-2].lower().rstrip('.') + '.'
 rtype = rest[-1].upper()
 key = name + '|' + rtype
 d = json.load(open(os.environ['FAKE_DIG_MAP']))
-entry = d.get(key, {'status': 'NOERROR', 'flags': [], 'answers': []})
+entry = dict(d.get(key, {'status': 'NOERROR', 'flags': [], 'answers': []}))
+if '+ignore' in args and 'udp' in entry:
+    entry.update(entry['udp'])
+elif '+tcp' in args and 'tcp' in entry:
+    entry.update(entry['tcp'])
 status = entry.get('status', 'NOERROR')
-flags = entry.get('flags', [])
+flags = list(entry.get('flags', []))
+if entry.get('tc') and 'tc' not in flags:
+    flags.append('tc')
 print(';; ->>HEADER<<- opcode: QUERY, status: %s, id: 1' % status)
 print(';; flags: %s; QUERY: 1, ANSWER: %d, AUTHORITY: 0, ADDITIONAL: 1' %
       (' '.join(flags), len(entry.get('answers', []))))
@@ -63,11 +69,16 @@ print()
 print(';; QUESTION SECTION:')
 print(';%s IN %s' % (name, rtype))
 print()
+for ede in entry.get('ede', []):
+    print(';; EDE: %s' % ede)
 if entry.get('answers'):
     print(';; ANSWER SECTION:')
     for line in entry['answers']:
         print(line)
     print()
+size = entry.get('size')
+if size:
+    print(';; MSG SIZE  rcvd: %d' % size)
 '''
     path = os.path.join(bin_dir, 'dig')
     open(path, 'w').write(script)
@@ -197,6 +208,36 @@ def main():
                 or 'Record inventory' not in md):
             fail('markdown missing sections')
         checks += 6
+
+        # EDE parsing (named code, pending draft text) and transport probe.
+        probe_map = json.loads(json.dumps(good_map))
+        probe_map['www.vector.test.|A']['udp'] = {
+            'flags': ['qr', 'tc', 'rd', 'ra'], 'answers': [], 'size': 50}
+        probe_map['www.vector.test.|A']['tcp'] = {'size': 5378}
+        probe_map['www.vector.test.|A']['ede'] = ['15 (Blocked)', 'Signatures Omitted']
+        probe_path = os.path.join(td, 'probe.json')
+        open(probe_path, 'w').write(json.dumps(probe_map))
+        workp = os.path.join(td, 'probe')
+        os.makedirs(workp)
+        pp, jp, mp = run_report(bin_dir, probe_path, workp)
+        if pp.returncode != 0:
+            fail('probe report failed:\n%s\n%s' % (pp.stdout, pp.stderr))
+        dp = json.load(open(jp))
+        r0 = next(iter(dp['resolvers']['results'].values()))
+        t = r0.get('transport')
+        if (not t or not t.get('udp_tc') or t.get('udp_size') != 50
+                or t.get('tcp_size') != 5378 or not t.get('stream_required')):
+            fail('transport probe bad: %s' % t)
+        edes = r0.get('ede_detail') or []
+        if not edes or edes[0].get('code') != 15 or edes[0].get('name') != 'Blocked':
+            fail('EDE numeric parse bad: %s' % edes)
+        if not any(e.get('code') is None and e.get('name') == 'Signatures Omitted'
+                   for e in edes):
+            fail('pending EDE text parse bad: %s' % edes)
+        mdp = open(mp).read()
+        if '## Transport' not in mdp or '| 50 B |' not in mdp:
+            fail('transport markdown missing')
+        checks += 4
 
         # A deliberately wrong DS digest must fail.
         bad_map = json.loads(json.dumps(good_map))

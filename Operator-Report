@@ -67,6 +67,108 @@ CERT_ALG_NAMES = {v.upper(): k for k, v in ALG_NAMES.items()}
 DS_DIGEST_NAMES = _ds.DS_DIGEST_NAMES
 DEFAULT_RESOLVERS = ['cloudflare=1.1.1.1', 'google=8.8.8.8', 'quad9=9.9.9.9']
 
+# Extended DNS Error Codes (EDE) -- IANA registry checked 2026-12-26.
+# Source: https://www.iana.org/assignments/dns-parameters/dns-parameters.xhtml
+# RFC 8914 registered codes plus later additions (FCFS up to 49151).
+EdeNames = {
+    0:  ('Other Error', 'RFC 8914'),
+    1:  ('Unsupported DNSKEY Algorithm', 'RFC 8914'),
+    2:  ('Unsupported DS Digest Type', 'RFC 8914'),
+    3:  ('Stale Answer', 'RFC 8914 / RFC 8767'),
+    4:  ('Forged Answer', 'RFC 8914'),
+    5:  ('DNSSEC Indeterminate', 'RFC 8914'),
+    6:  ('DNSSEC Bogus', 'RFC 8914'),
+    7:  ('Signature Expired', 'RFC 8914'),
+    8:  ('Signature Not Yet Valid', 'RFC 8914'),
+    9:  ('DNSKEY Missing', 'RFC 8914'),
+    10: ('RRSIGs Missing', 'RFC 8914'),
+    11: ('No Zone Key Bit Set', 'RFC 8914'),
+    12: ('NSEC Missing', 'RFC 8914'),
+    13: ('Cached Error', 'RFC 8914'),
+    14: ('Not Ready', 'RFC 8914'),
+    15: ('Blocked', 'RFC 8914'),
+    16: ('Censored', 'RFC 8914'),
+    17: ('Filtered', 'RFC 8914'),
+    18: ('Prohibited', 'RFC 8914'),
+    19: ('Stale NXDomain Answer', 'RFC 8914'),
+    20: ('Not Authoritative', 'RFC 8914'),
+    21: ('Not Supported', 'RFC 8914'),
+    22: ('No Reachable Authority', 'RFC 8914'),
+    23: ('Network Error', 'RFC 8914'),
+    24: ('Invalid Data', 'RFC 8914'),
+    25: ('Signature Expired before Valid', 'Unbound / Willem Toorop'),
+    26: ('Too Early', 'RFC 9250'),
+    27: ('Unsupported NSEC3 Iterations Value', 'RFC 9276'),
+    28: ('Unable to conform to policy', 'draft-homburg-dnsop-codcp-00'),
+    29: ('Synthesized', 'Otto Moerbeek'),
+    30: ('Invalid Query Type', 'RFC 9824'),
+    31: ('Rate Limited', 'draft-muks-dns-ede-rate-limited-02'),
+    32: ('Over Quota', 'draft-muks-dns-ede-rate-limited-02'),
+    33: ('Negative Trust Anchor', 'draft-farrokhi-dnsop-ede-nta-00'),
+    34: ('New Delegation Only', 'draft-ietf-deleg-10'),
+    35: ('Blocked by Upstream DNS Server', 'draft-ietf-dnsop-structured-dns-error-27'),
+}
+
+# Pending individual-draft EDE purposes matched by EXTRA-TEXT only.
+# Codes are unassigned (TBD). Name from the draft, marked as such.
+_PENDING_EDE_TEXTS = {
+    # draft-jabley-dnsop-selective-rrsig -- purpose "Signatures Omitted"
+    'Signatures Omitted': {'code': None, 'name': 'Signatures Omitted',
+                           'source': 'draft-jabley-dnsop-selective-rrsig (unassigned)'},
+    # draft-jabley-dnsop-local-signing-algorithm-policy -- purpose "DNSSEC Bogus (Local Policy)"
+    'DNSSEC Bogus (Local Policy)': {'code': None, 'name': 'DNSSEC Bogus (Local Policy)',
+                                    'source': 'draft-jabley-dnsop-local-signing-algorithm-policy (unassigned)'},
+}
+
+
+def _parse_ed_line(raw):
+    """Parse one raw EDE line like ``15 (Blocked)`` or ``6``.
+
+    Returns a dict::
+
+        {'code': int|None, 'text': str|None, 'name': str, 'source': str}
+    """
+    text_part = None
+    m = re.match(r'(\d+)(?:\s+\((.+?)\))?$', raw.strip())
+    if m:
+        code = int(m.group(1))
+        text_part = m.group(2)
+    else:
+        # Could be just the extra-text without a number (uncommon but possible).
+        code = None
+
+    # Numbered lookup first.
+    if code is not None and code in EdeNames:
+        name, source = EdeNames[code]
+        if text_part and text_part != name:
+            name = '%s (%s)' % (text_part, name)
+        return {'code': code, 'text': text_part, 'name': name, 'source': source}
+
+    # If we have extra-text, check pending drafts *only* by that text.
+    if text_part and text_part in _PENDING_EDE_TEXTS:
+        entry = _PENDING_EDE_TEXTS[text_part]
+        return {'code': entry['code'], 'text': text_part,
+                'name': entry['name'], 'source': entry['source']}
+
+    # Fallback: use whatever was parsed.
+    name = text_part if text_part else raw.strip()
+    return {'code': code, 'text': text_part, 'name': name, 'source': 'unregistered'}
+
+
+def parse_edes(raw_lines):
+    """Parse dig's ``EDE: ...`` lines into structured entries.
+
+    Also returns a compact list of raw tokens for backward compatibility.
+    """
+    details = []
+    raw_tokens = []
+    for raw in raw_lines:
+        entry = _parse_ed_line(raw)
+        details.append(entry)
+        raw_tokens.append('%s%s' % (entry['code'] if entry['code'] is not None else '?',
+                                     '' if entry.get('text') is None else ' ' + entry['text']))
+    return raw_tokens, details
+
 
 def now_utc():
     return datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0)
@@ -215,15 +317,16 @@ def ds_digest(apex, rdata_bytes, dtype):
 def dig_meta(text):
     status = None
     flags = set()
-    ede = []
+    raw_edes = []
     for line in text.splitlines():
         if '->>HEADER<<-' in line and 'status:' in line:
             status = line.split('status:', 1)[1].split(',')[0].strip()
         if line.startswith(';; flags:'):
             flags = set(line.split('flags:', 1)[1].split(';', 1)[0].split())
         if 'EDE:' in line:
-            ede.append(line.split('EDE:', 1)[1].strip())
-    return status, flags, ede
+            raw_edes.append(line.split('EDE:', 1)[1].strip())
+    raw_tokens, ede_detail = parse_edes(raw_edes)
+    return status, flags, ede_detail, raw_tokens
 
 
 def parse_rr_lines(text, include_authority=False):
@@ -548,14 +651,86 @@ def dig_query(dig_bin, server, host, port, name, rtype, dnssec=False, tcp=None):
     text = ''
     status = None
     flags = set()
-    ede = []
+    ede_detail = []
+    raw_edes = []
     for _ in range(2):
         _, out, err = run_cmd(cmd)
         text = out + err
-        status, flags, ede = dig_meta(text)
+        status, flags, ede_detail, raw_edes = dig_meta(text)
         if status not in (None, ''):
             break
-    return text, {'status': status, 'flags': sorted(flags), 'ad': 'ad' in flags, 'ede': ede}
+    return text, {'status': status, 'flags': sorted(flags),
+                  'ad': 'ad' in flags, 'ede': raw_edes, 'ede_detail': ede_detail}
+
+
+def _dig_transport_probe(dig_bin, server, port, qname, rtype, buffer_size=1232):
+    """Run a UDP (EDNS buffer + ignore to catch TC) and TCP probe.
+
+    Returns (udp_result, tcp_result, transport) dicts with status, tc/ad/size keys.
+    """
+    udp_raw = ''
+    udp_status = None
+    udp_flags = set()
+    udp_ede_detail = []
+    udp_raw_edes = []
+    udp_sz = 0
+    for _ in range(2):
+        # UDP query with EDNS buffer hint; +ignore means do not retry on TC.
+        ucmd = [dig_bin, '@' + server, '-p', str(port),
+                qname, rtype, '+dnssec', '+time=3', '+tries=1',
+                '+bufsize=%d' % buffer_size, '+ignore']
+        _, stdout, stderr = run_cmd(ucmd)
+        udp_raw = stdout + stderr
+        m = re.search(r'MSG SIZE\s+rcvd:\s*(\d+)', udp_raw)
+        udp_sz = int(m.group(1)) if m else 0
+        udp_status, flags, udp_ede_detail, udp_raw_edes = dig_meta(udp_raw)
+        fm = re.search(r';; flags: (.+?);', udp_raw)
+        if fm:
+            udp_flags = set(fm.group(1).split())
+        if udp_status not in (None, ''):
+            break
+    udp_tc = 'tc' in udp_flags
+
+    # TCP probe (stream transport: full response)
+    tcmd = [dig_bin, '@' + server, '-p', str(port),
+            qname, rtype, '+dnssec', '+time=5', '+tries=1', '+tcp']
+    tcp_text = ''
+    tcp_status = None
+    tcp_flags = set()
+    tcp_ad = False
+    tcp_sz = 0
+    tcp_raw_edes = []
+    tcp_ede_detail = []
+    for _ in range(2):
+        _, stdout, stderr = run_cmd(tcmd)
+        tcp_text = stdout + stderr
+        tcp_status, tcp_flags, tcp_ede_detail, tcp_raw_edes = dig_meta(tcp_text)
+        tm = re.search(r'MSG SIZE\s+rcvd:\s*(\d+)', tcp_text)
+        tcp_sz = int(tm.group(1)) if tm else 0
+        if tcp_status not in (None, ''):
+            break
+    tcp_ad = 'ad' in tcp_flags
+
+    stream_required = udp_tc
+    udp_res = {
+        'udp_status': udp_status,
+        'udp_tc': udp_tc,
+        'udp_ad': 'ad' in udp_flags,
+        'udp_size': udp_sz,
+        'udp_raw_edes': udp_raw_edes,
+        'udp_ede_detail': udp_ede_detail,
+    }
+    tcp_res = {
+        'tcp_status': tcp_status,
+        'tcp_ad': tcp_ad,
+        'tcp_size': tcp_sz,
+        'tcp_raw_edes': tcp_raw_edes,
+        'tcp_ede_detail': tcp_ede_detail,
+    }
+    transport = dict(udp_res)
+    transport.update(tcp_res)
+    transport['stream_required'] = stream_required
+    return udp_res, tcp_res, transport
 
 
 def parse_resolver(spec):
@@ -978,7 +1153,20 @@ def label_resolver_result(r):
         bits.append('ad')
     if r['rrsig_algs']:
         bits.append('sig:' + '+'.join(str(a) for a in r['rrsig_algs']))
-    if r['ede']:
+    ede_entries = r.get('ede_detail', [])
+    if ede_entries:
+        parts = []
+        for e in ede_entries:
+            code = e.get('code')
+            code_s = str(code) if code is not None else 'unassigned'
+            name = e.get('name', '')
+            if name:
+                parts.append('%s %s' % (code_s, name))
+            else:
+                parts.append(code_s)
+        bits.append('EDE:' + '|'.join(parts))
+    elif r.get('ede'):
+        # Fallback for compat.
         bits.append('EDE:' + '|'.join(e.split()[0] for e in r['ede']))
     return ' '.join(bits)
 
@@ -994,6 +1182,7 @@ def query_resolver_a(ep, qname, dig_bin):
         'server': ep['server'], 'port': ep['port'],
         'status': meta['status'], 'ad': meta['ad'],
         'rrsig_algs': algs, 'ede': meta['ede'],
+        'ede_detail': meta.get('ede_detail', []),
         'answer_count': len(answers),
     }, text
 
@@ -1164,6 +1353,27 @@ def build_markdown(doc):
         lines.append('')
         lines.append('Differences: ' + '; '.join(
             f"{k}: {', '.join(v)}" for k, v in r['differences'].items()))
+    # Transport probe -- UDP vs TCP stream detection.
+    _has_transport = any(r.get('transport') is not None
+                         for r in r.get('results', {}).values())
+    if _has_transport:
+        lines += ['', '## Transport', '']
+        lines.append('| Resolver | UDP status | TC | AD | UDP size | TCP status | TCP AD | TCP size | Stream? |')
+        lines.append('|---|---|---|---|---|---|---|---|---|')
+        for name, res in r.get('results', {}).items():
+            t = res.get('transport')
+            if t is None:
+                continue
+            udp_s = t.get('udp_status') or ''
+            tc = 'yes' if t.get('udp_tc') else '-'
+            uad = 'yes' if t.get('udp_ad') else '-'
+            usz = str(t.get('udp_size') or 0)
+            tcp_s = t.get('tcp_status') or ''
+            tad = 'yes' if t.get('tcp_ad') else '-'
+            tsz = str(t.get('tcp_size') or 0)
+            stream = 'yes' if t.get('stream_required') else '-'
+            lines.append('| %s | %s | %s | %s | %s B | %s | %s | %s B | %s |' % (
+                name, udp_s, tc, uad, usz, tcp_s, tad, tsz, stream))
     lines += ['', '## Limits', '',
               '- v0.3 does not run Chain-ganger root-to-child chain verification.',
               '- TLSA/SMIMEA/SSHFP target matching is not performed in v0.3.',
@@ -1200,6 +1410,8 @@ def main():
     ap.add_argument('--mtl-draft', choices=('05', '07'), default='07')
     ap.add_argument('--expect-resolver', action='append', default=[],
                     help='NAME=STATUS[,ad|no-ad] expectation; NAME may be all; repeatable')
+    ap.add_argument('--no-transport-probe', action='store_true', default=False,
+                    help='do not run UDP/TCP transport probe on each resolver (default: probe)')
     args = ap.parse_args()
 
     zone = args.zone.rstrip('.').lower()
@@ -1448,6 +1660,10 @@ def main():
         res, text = query_resolver_a(ep, qname, args.dig)
         resolver_results[ep['name']] = res
         raws[ep['name']] = text
+        if not args.no_transport_probe:
+            _, _, transport = _dig_transport_probe(
+                args.dig, ep['server'], ep['port'], qname, 'A')
+            res['transport'] = transport
     classes = {}
     for name, res in resolver_results.items():
         key = '%s%s%s' % (
