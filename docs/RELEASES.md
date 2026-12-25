@@ -4,19 +4,18 @@ Version, tag and GitHub Release conventions are in `docs/RELEASING.md`.
 
 ## Current release
 
-### 0.4.9
+### 0.4.10
 
-- Extended `GoJoe` with IANA-derived `signing`, `validation` and `cds` profiles in addition to the draft-jabley Section 5.2 `epp` allowlist, with registry update dates in every result.
-- Added `GoJoe profiles`, `nsec3`, `zonemd` and `dnskey` gates; `GoJoe check` accepts `--profile`, `--alg-xml` and `--ds-xml`; `GoJoe ds` defaults to the `signing` profile and derives DS records under a selected profile.
-- Added RFC 9905/9906 legacy warnings for validation and hard denials for new signing/delegation outputs; added RFC 9276/RFC 9563 NSEC3 checks, RFC 8976 ZONEMD checks, DNSKEY flag/protocol/RSA-bound/fixed-length checks and profile-gated DS derivation.
-- Fixed PRIVATEOID OID parsing for multi-byte first subidentifiers and rejected non-minimal OID length and subidentifier encodings.
-- Mint now requires `--allow-legacy` for algorithm 5/7 signing, DS digest type 1, non-zero NSEC3 iterations and non-empty NSEC3 salt (algorithm 17 retains the RFC 9563 Section 5 error).
-- Added `docs/POLICY-GATES.md`, `docs/PRIVATE-ALGORITHMS-253-254.md`, updated `docs/TOOLS.md`, `docs/ALGORITHMS.md`, `docs/NEW-STANDARDS.md`, `docs/TESTING.md`, `CLAIMS.md` and the GoJoe regression suite (153 checks). No live zone, resolver, server, key or NS-Global record changed.
+- Published the Ladder Longing Phase 11–13 results and review in `experiments/ladder-longing/PHASE-11-13.md`, covering the Phase 11 review decision, Phase 12 name-codec signing and verification runs with the R710 stale-bytecode correction, Phase 13 reference controls, decimal-escape tokenizer, scoped verifier and renewal/cache lifecycle measurements.
+- Added derived publication tables under `experiments/ladder-longing/data/phase12-13/` with `README.md`, `SHA256SUMS` and `check.py` offline validation.
+- Linked the research record from `experiments/ladder-longing/README.md`, `docs/MTL-MEASUREMENTS.md`, `docs/TESTING.md` and `docs/README.md`.
+- No toolkit runtime code, defaults, fixtures, live zone, resolver, server, key or NS-Global record changed from 0.4.9.
 
 ## Previous releases
 
 | Version | Date | Summary |
 |---|---|---|
+| 0.4.9 | 2026-12-24 | GoJoe `signing`, `validation` and `cds` policy profiles; NSEC3, ZONEMD and DNSKEY gates; Mint RFC 9905/9276 legacy locks; PRIVATEOID parser fixes; algorithm 253/254 findings and 153-check GoJoe regression. |
 | 0.4.8 | 2026-12-24 | Ladder Longing draft-07 research overlay, fixtures, regression harness and offline CI checks; A5 r2 MTL research core and operation-owned verifier paths; explicit `--no-rss` fallback; Phase 11 Mint planning and native packed rung construction; Phase 13 reference controls and decimal-escape tokenizer; shared-main Assay callable integration. |
 | 0.4.7 | 2026-12-23 | Algorithm 5 test-only RSA/SHA-1 signing and verification; `GoJoe` draft-jabley policy helper; RFC 4034 Appendix A private-algorithm 253/254 framing; `Mint --ds-digest` for digest types 1/2/4/5/6; algorithm 5 vectors and CI/documentation updates. |
 | 0.4.6 | 2026-12-22 | Public-zone documentation corrections, signer provenance and evidence path fixes; no code or fixture changes. |

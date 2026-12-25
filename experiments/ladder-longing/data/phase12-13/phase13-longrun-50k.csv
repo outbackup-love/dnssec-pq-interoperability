@@ -1,0 +1,2 @@
+cell,waves,latency_ms_med,p95_ms_med,p99_ms_med,rss_delta_kib_med,uss_delta_kib_med,rss_late_slope_kib_1000_med,first_half_med,second_half_med,last_quarter_med,hwm_kib_med,fd_max,all_ok
+alg19-ordinary-n144-batch127-dedup-unchanged,3,16.1429225,16.9698015,19.06218710000001,5360,5320,136.59980628384665,83.18350263616193,136.59980628384665,111.26729652817302,35724,6,True

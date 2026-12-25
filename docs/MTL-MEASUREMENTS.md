@@ -337,7 +337,7 @@ signatures are available together.
 
 ## Ladder Longing research records
 
-The draft-07 ladder-longing workload, placement, transfer-accounting and compaction experiments are preserved with publication tables and regression harnesses in [`experiments/ladder-longing/README.md`](../experiments/ladder-longing/README.md) and `fixtures/ladder-longing/`. These are separate experimental records for draft-07 ladder layout and lifecycle research; they do not change Mint or Assay defaults. The offline checks run with `python3 tests/test-ladder-longing.py --toolkit .` and `python3 tools/check-ladder-maps.py`; the extended isolated reproduction runs with `python3 experiments/ladder-longing/run.py --extended`.
+The draft-07 ladder-longing workload, placement, transfer-accounting and compaction experiments are preserved with publication tables and regression harnesses in [`experiments/ladder-longing/README.md`](../experiments/ladder-longing/README.md) and `fixtures/ladder-longing/`. Phase 11 review and Phase 12–13 results are in [`experiments/ladder-longing/PHASE-11-13.md`](../experiments/ladder-longing/PHASE-11-13.md) with derived tables in `experiments/ladder-longing/data/phase12-13/`. These are separate experimental records for draft-07 ladder layout and lifecycle research; they do not change Mint or Assay defaults. The offline checks run with `python3 tests/test-ladder-longing.py --toolkit .`, `python3 tools/check-ladder-maps.py` and `python3 experiments/ladder-longing/data/phase12-13/check.py`; the extended isolated reproduction runs with `python3 experiments/ladder-longing/run.py --extended`.
 
 ## Limits
 

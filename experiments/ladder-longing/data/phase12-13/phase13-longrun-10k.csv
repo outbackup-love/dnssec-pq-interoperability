@@ -1,0 +1,3 @@
+cell,waves,latency_ms_med,p95_ms_med,p99_ms_med,rss_delta_kib_med,uss_delta_kib_med,rss_late_slope_kib_1000_med,rss_slope_first_half_med,rss_slope_second_half_med,rss_slope_last_quarter_med,hwm_kib_med,fd_max,all_ok,verdict_chains_equal
+alg19-ordinary-n144-batch127-dedup-unchanged,3,16.166942,17.015454050000002,18.642003110000005,1136,1096,54.32545136866628,84.85404775771694,54.32545136866628,18.66425339366516,31492,6,True,True
+alg19-ordinary-n512-batch127-dedup-unchanged,3,54.4296595,57.50391955,60.477518630000006,1500,1448,14.041234711706464,177.32696563774024,14.041234711706464,0,35096,6,True,True

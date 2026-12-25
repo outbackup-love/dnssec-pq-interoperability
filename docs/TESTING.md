@@ -41,7 +41,7 @@ Commands run from the repository root and write only to the supplied `--work-dir
 
 ## Ladder Longing research corpus
 
-The draft-07 ladder-longing regression harness, A6 signed fixtures, A7 mapping index, A10 lifecycle index and publication tables are documented in [`experiments/ladder-longing/README.md`](../experiments/ladder-longing/README.md). The offline checks are `python3 tests/test-ladder-longing.py --toolkit .` and `python3 tools/check-ladder-maps.py`; the isolated research reproduction is `python3 experiments/ladder-longing/run.py --extended`. The local A10 signed-zone set is checked with `python3 tools/check-ladder-lifecycle.py --zones /path/to/fixtures-c10`.
+The draft-07 ladder-longing regression harness, A6 signed fixtures, A7 mapping index, A10 lifecycle index and publication tables are documented in [`experiments/ladder-longing/README.md`](../experiments/ladder-longing/README.md). Phase 11–13 results and derived tables are in [`experiments/ladder-longing/PHASE-11-13.md`](../experiments/ladder-longing/PHASE-11-13.md) and `experiments/ladder-longing/data/phase12-13/`; the data check is `python3 experiments/ladder-longing/data/phase12-13/check.py`. The offline checks are `python3 tests/test-ladder-longing.py --toolkit .` and `python3 tools/check-ladder-maps.py`; the isolated research reproduction is `python3 experiments/ladder-longing/run.py --extended`. The local A10 signed-zone set is checked with `python3 tools/check-ladder-lifecycle.py --zones /path/to/fixtures-c10`.
 
 ## Fixtures
 

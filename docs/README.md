@@ -11,6 +11,7 @@ Start with [`../README.md`](../README.md) for the tools and quick start.
 | [`RELEASING.md`](RELEASING.md) | Version, tag and GitHub Release convention and checklist. |
 | [`MTL-DRAFT-07.md`](MTL-DRAFT-07.md) | Draft 07 migration plan, release steps and zone/server rules. |
 | [`MTL-MEASUREMENTS.md`](MTL-MEASUREMENTS.md) | Algorithm 18/19 signing, verification, size, memory, measured counters, repeated sweeps, C cSHAKE diagnostic and 0.4.2 native backend, parsing profile, BIND verification and live wire observations. |
+| [`../experiments/ladder-longing/PHASE-11-13.md`](../experiments/ladder-longing/PHASE-11-13.md) | Ladder Longing Phase 11 review and Phase 12–13 results: codec signing/verification, reference controls, tokenizer, scoped verifier and renewal/cache economics, with derived tables in `experiments/ladder-longing/data/phase12-13/`. |
 | [`RECORD-COVERAGE.md`](RECORD-COVERAGE.md) | Record types, wire formats and validation scope. |
 | [`NEW-STANDARDS.md`](NEW-STANDARDS.md) | RFC 9824 compact denial, CSYNC/DSYNC, DELEG/DELEGPARAM and RFC 9980. |
 | [`TESTING.md`](TESTING.md) | Test suites, commands, count summary and evidence layout. |

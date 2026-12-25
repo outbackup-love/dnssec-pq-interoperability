@@ -63,3 +63,14 @@ and stale-bytecode controls, compares candidate and original trees under
 symmetric cold and precompiled bytecode conditions on separate physical cores,
 and records interpreter startup, import, parsing and verification timings.
 See [phase13/README.md](phase13/README.md).
+
+## Phase 11–13 results and review
+
+The Phase 11 review decision, Phase 12 name-codec signing and verification
+runs, Phase 13 reference controls, decimal-escape tokenizer, scoped callable
+verifier and renewal/cache lifecycle results are collected in
+[PHASE-11-13.md](PHASE-11-13.md). Derived publication tables are in
+[data/phase12-13/README.md](data/phase12-13/README.md); the offline check is
+`python3 experiments/ladder-longing/data/phase12-13/check.py`. The R710
+Phase 12 verification anomaly and its stale-bytecode correction are retained
+there as part of the record.

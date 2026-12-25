@@ -1,6 +1,6 @@
 # MTL-ML-DSA draft 07 migration plan
 
-Status: 2026-12-24 at toolkit 0.4.9. Draft 05 remains the tool default and
+Status: 2026-12-25 at toolkit 0.4.10. Draft 05 remains the tool default and
 the frozen vector/evidence baseline. Draft 07 is the live framing for
 `draft07.postquantum.love`, `nineteen.postquantum.love` and
 `9teen-bind.outbackup.love`. Draft 07 migration rows through 0.3.25 increment the version
@@ -104,6 +104,7 @@ Draft 05 remains the default until the cutover row.
 | 0.4.7 | Algorithm 5 test-only RSA/SHA-1 support, `GoJoe` draft-jabley policy helper, RFC 4034 Appendix A private-algorithm 253/254 framing and `Mint --ds-digest` for types 1/2/4/5/6; algorithm 5 vectors and documentation updates. | Done in 0.4.7 |
 | 0.4.8 | Ladder Longing research overlay/fixtures/regression harness, A5 r2 MTL research core and operation-owned verifier paths, explicit `--no-rss` fallback, Phase 11 Mint planning/native packed rung construction, Phase 13 reference controls and decimal-escape tokenizer, and shared-main Assay callable integration. Defaults remain draft 05, ordinary engine, Python cSHAKE, subprocess ML-DSA-44 and standard CLI; no live zone, resolver or server changes. | Done in 0.4.8 |
 | 0.4.9 | Modern DNSSEC policy gates: GoJoe IANA-derived `epp`, `signing`, `validation` and `cds` profiles, NSEC3/ZONEMD/DNSKEY checks, PRIVATEOID parser fixes, Mint legacy locks for RFC 9905/9276 parameters, private algorithm 253/254 findings document and 153-check GoJoe regression. No live zone, resolver or server changes. | Done in 0.4.9 |
+| 0.4.10 | Ladder Longing Phase 11–13 research presentation: review, corrected Phase 12/13 run results, derived publication tables and offline data check. No toolkit runtime, default, fixture or live change. | Done in 0.4.10 |
 
 ## Zone and server rules for the steps
 
