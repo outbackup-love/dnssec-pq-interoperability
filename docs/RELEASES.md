@@ -4,18 +4,17 @@ Version, tag and GitHub Release conventions are in `docs/RELEASING.md`.
 
 ## Current release
 
-### 0.4.12
+### 0.4.13
 
-- Operator-Report: structured EDE decoding (`ede_detail`: code, EXTRA-TEXT, IANA name, source; registry checked 2026-12-26; pending draft purposes "Signatures Omitted" and "DNSSEC Bogus (Local Policy)" by EXTRA-TEXT with code null) and a per-resolver stream-transport probe (`transport`: UDP 1,232-octet buffer with `+ignore` versus `+tcp`; `--no-transport-probe` skips). Tests: 42 checks.
-- Selective RRSIG omission experiment: `tools/selective-rrsig-proxy.py` (UDP omission keeping one Validation-Mandatory algorithm signature from the Reference Algorithm Set; TCP passes every signature; EDE only with explicit `--ede-code`), `tests/test-selective-rrsig.py` (18 checks), `docs/SELECTIVE-RRSIG.md`, loopback evidence in `evidence/selective-rrsig-20261226/`. Not deployed on public authorities.
-- Post-quantum transition position: `docs/PQ-TRANSITION.md`; policy-gate table rows for the four draft-jabley drafts; EDE section in `docs/POLICY-GATES.md`.
-- Encrypted stream transport: dnsdist 2.1.4 on the public validator forwards to patched Unbound over TCP; DoT on 853 and DoH on 4443 with the existing `kenzie.outbackup.love` Let's Encrypt certificate answer `ad` for the algorithm 19 roots; DoQ not offered (build without QUIC). Evidence: `evidence/stream-transport-20261226/`.
-- No live zone, key or resolver validation change; plain TCP/UDP 5357 unchanged.
+- Selective-RRSIG proxy fixes for real authoritative responses: compressed owner and RDATA names (NS, CNAME, PTR, DNAME, MX, RT, KX, SRV, SOA, NSEC, RRSIG signer, SVCB/HTTPS) are expanded on unpack and re-emitted uncompressed; TC is set for any response larger than the client-advertised EDNS payload, with or without omission.
+- Real-zone capture in `evidence/selective-rrsig-20261226/real-zone-capture.txt`: `zone-zealot.net A` UDP 424 bytes with RRSIG A/NS 13 only, TCP 10,957 bytes with 13, 18 and 19; `algorithm-apostle.com SOA` no omission, UDP 10,850 bytes with TC, TCP 10,675 bytes with all RRSIGs.
+- Tests: `tests/test-selective-rrsig.py` 20 checks (compressed RDATA round trip and no-omission TC added).
 
 ## Previous releases
 
 | Version | Date | Summary |
 |---|---|---|
+| 0.4.12 | 2026-12-26 | Operator-Report EDE decoding and UDP/TCP stream probe; selective-RRSIG proxy, tests and doc; PQ transition position; DoT and DoH on the public validator (dnsdist 2.1.4, DoQ not offered); no live zone or resolver validation change. |
 | 0.4.11 | 2026-12-25 | Draft 07 cutover default in Mint, Assay, Chain-ganger, Operator-Report and `mldsa44.py`; explicit `--mtl-draft 05` for frozen draft 05 assets; CI and wrapper pin updates. |
 | 0.4.10 | 2026-12-25 | Ladder Longing Phase 11–13 research record and publication tables; no toolkit behavior or default change. |
 | 0.4.9 | 2026-12-24 | GoJoe `signing`, `validation` and `cds` policy profiles; NSEC3, ZONEMD and DNSKEY gates; Mint RFC 9905/9276 legacy locks; PRIVATEOID parser fixes; algorithm 253/254 findings and 153-check GoJoe regression. |

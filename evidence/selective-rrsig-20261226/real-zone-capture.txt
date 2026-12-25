@@ -1,0 +1,36 @@
+# Real-zone selective RRSIG proxy capture 2026-12-26
+
+Proxy: tools/selective-rrsig-proxy.py
+Upstream: ns-mtl.sk8scott.love (148.113.58.240), TCP port 53
+Reference algorithm set: 13 18 19 (the DS set of both zones)
+Validation-mandatory set from committed IANA XML: 5, 7, 8, 10, 13
+Host: R710; queries over loopback to the proxy, 127.0.0.1:12053
+
+## zone-zealot.net A
+
+UDP (EDNS 1232, +ignore):
+- status NOERROR, flags qr aa rd, ANSWER 2, AUTHORITY 3, MSG SIZE 424
+- RRSIG records: A 13, NS 13 (the 18 and 19 RRSIGs are omitted)
+
+TCP:
+- status NOERROR, flags qr aa rd, ANSWER 4, AUTHORITY 5, MSG SIZE 10957
+- RRSIG records: A 13, A 18, A 19, NS 13, NS 18, NS 19
+
+## algorithm-apostle.com SOA
+
+UDP (EDNS 1232, +ignore):
+- status NOERROR, flags qr aa tc rd, ANSWER 3, AUTHORITY 4, MSG SIZE 10850
+- RRSIG records: SOA 18, SOA 19, NS 18, NS 19 (no omission: the DS set
+  18+19 contains no validation-mandatory algorithm)
+
+TCP:
+- status NOERROR, flags qr aa rd, ANSWER 3, AUTHORITY 4, MSG SIZE 10675
+- RRSIG records: SOA 18, SOA 19, NS 18, NS 19
+
+Notes:
+- Upstream serves compressed owner and RDATA names. The proxy expands embedded
+  names (owner, NS, SOA, MX, SRV, NAPTR, RRSIG signer, NSEC, SVCB/HTTPS) on
+  unpack and re-emits records without compression pointers.
+- No public authoritative server or zone was modified; queries are ordinary
+  DNS reads against the public authoritative address.
+- Resolver validation of the reduced response was not measured in this capture.

@@ -101,14 +101,19 @@ periodically from https://www.iana.org/assignments/dns-sec-alg-numbers/dns-sec-a
 
 Run: `python3 tests/test-selective-rrsig.py`
 
-Covers 18 test cases across 5 test classes:
+Covers 20 test cases across 5 test classes:
 - Validation-mandatory extraction from IANA XML
-- DNS wire parsing correctness
+- DNS wire parsing correctness, compressed RDATA name expansion and round trip
 - Core reduction logic (omission, non-omission, DNSKEY protection)
-- TC bit handling and client-advertised payload size
+- TC handling against client payload (omission and no-omission responses)
 - EDE emission control (EDNS option 15, explicit code only)
 - Stats counter accuracy
 - Handler integration
+
+Real-zone capture: `evidence/selective-rrsig-20261226/real-zone-capture.txt`
+(proxy in front of the public authoritative over TCP; `zone-zealot.net` UDP
+424 bytes with RRSIG A/NS 13 only, TCP 10,957 bytes with 13, 18 and 19;
+`algorithm-apostle.com` no omission, UDP TC set, TCP all RRSIGs).
 
 ## Limits
 

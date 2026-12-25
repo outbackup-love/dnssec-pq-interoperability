@@ -9,7 +9,7 @@ the proxy returned the UDP reduced response and passed the TCP response through.
 
 ## Unit tests
 
-Command: `python3 tests/test-selective-rrsig.py` -- 18 tests, OK.
+Command: `python3 tests/test-selective-rrsig.py` -- 20 tests, OK.
 
 Covers validation-mandatory extraction from `fixtures/gojoe/dns-sec-alg-numbers.xml`
 (algorithms 5, 7, 8, 10, 13 have `impvalid=MUST`; 18 and 19 are `MAY`), wire parsing,
@@ -43,6 +43,18 @@ Measured:
 `fixtures/gojoe/dns-sec-alg-numbers.xml` (IANA registry updated 2026-12-03):
 algorithms 5, 7, 8, 10 and 13 have `impvalid=MUST`; 14 and 15 are RECOMMENDED;
 18 and 19 are MAY.
+
+## Real-zone capture
+
+File: `evidence/selective-rrsig-20261226/real-zone-capture.txt`. Proxy in front
+of the public authoritative `ns-mtl.sk8scott.love` over TCP, reference algorithm
+set {13, 18, 19}:
+
+- `zone-zealot.net A`: UDP 424 bytes carrying RRSIG A 13 and NS 13 (18 and 19
+  omitted); TCP 10,957 bytes carrying A/NS 13, 18 and 19.
+- `algorithm-apostle.com SOA`: no omission (DS set 18+19 has no
+  validation-mandatory algorithm); UDP 10,850 bytes with TC set; TCP 10,675
+  bytes with the same 18 and 19 RRSIGs.
 
 ## Limits
 

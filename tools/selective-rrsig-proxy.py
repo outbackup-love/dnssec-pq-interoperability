@@ -131,6 +131,40 @@ TYPE_RRSIG = 46
 TYPE_NSEC = 47
 TYPE_DNSKEY = 48
 TYPE_OPT = 41
+
+# RDATA types that embed domain names subject to compression.
+_NAME_RDATA = {2, 5, 12, 39}          # NS, CNAME, PTR, DNAME
+_NAME_PREFIX_RDATA = {15: 2, 21: 2, 36: 2, 33: 6, 64: 2, 65: 2}  # MX, RT, KX, SRV, SVCB, HTTPS
+
+
+def normalize_rdata(rtype, raw, rd_start, rdlength):
+    """Decompress embedded names in RDATA so the record can be re-emitted."""
+    rd_end = rd_start + rdlength
+    data = raw[rd_start:rd_end]
+    if rtype in _NAME_RDATA:
+        name, end = read_name(raw, rd_start)
+        if end == rd_end:
+            return wire_name(name)
+        return wire_name(name) + raw[end:rd_end]
+    if rtype in _NAME_PREFIX_RDATA:
+        p = _NAME_PREFIX_RDATA[rtype]
+        if rdlength >= p:
+            name, end = read_name(raw, rd_start + p)
+            return data[:p] + wire_name(name) + raw[end:rd_end]
+        return data
+    if rtype == 6:  # SOA: mname, rname, 20 fixed octets
+        mname, off = read_name(raw, rd_start)
+        rname, off = read_name(raw, off)
+        return wire_name(mname) + wire_name(rname) + raw[off:rd_end]
+    if rtype == 47:  # NSEC: next domain name + bitmap
+        nxt, off = read_name(raw, rd_start)
+        return wire_name(nxt) + raw[off:rd_end]
+    if rtype == 46:  # RRSIG: 18 fixed octets, signer name, signature
+        if rdlength >= RRSIG_FIXED_LEN:
+            signer, off = read_name(raw, rd_start + RRSIG_FIXED_LEN)
+            return data[:RRSIG_FIXED_LEN] + wire_name(signer) + raw[off:rd_end]
+        return data
+    return data
 TYPE_DS = 43
 TYPE_TXT = 16
 
@@ -250,14 +284,14 @@ def unpack_dns_message(raw):
         off += 10
         if off + rdlength > len(raw):
             raise ValueError('truncated RDATA')
-        rdata = raw[off:off + rdlength]
+        rdata = normalize_rdata(rtype, raw, off, rdlength)
         off += rdlength
         return {
             'owner': name,
             'rtype': rtype,
             'rclass': rclass,
             'ttl': ttl,
-            'rdlength': rdlength,
+            'rdlength': len(rdata),
             'rdata': rdata,
         }
 
@@ -552,7 +586,9 @@ def reduce_message(msg, validation_mandatory_algs, reference_alg_set,
     reduced['ancount'] = len(filtered_answers)
     reduced['nscount'] = len(filtered_authorities)
 
-    # TC bit check (DNS header TC flag is 0x0200)
+    # TC bit check (DNS header TC flag is 0x0200); a response that does not
+    # fit the client-advertised payload gets TC whether or not RRSIGs were
+    # omitted.
     client_advertised = client_payload
     if client_advertised is None:
         client_advertised = 4096
@@ -561,11 +597,10 @@ def reduce_message(msg, validation_mandatory_algs, reference_alg_set,
                 client_advertised = rr.get('rclass') or 4096
                 break
 
-    if stats['omitted_any']:
-        pre_tc = build_response_wire(reduced)
-        if len(pre_tc) > client_advertised:
-            reduced['flags'] |= 0x0200
-            reduced['tc'] = True
+    pre_tc = build_response_wire(reduced)
+    if len(pre_tc) > client_advertised:
+        reduced['flags'] |= 0x0200
+        reduced['tc'] = True
 
     # EDE (EDNS option 15, RFC 8914). INFO-CODE is unassigned in the draft;
     # emitted only when the caller passes an explicit code.

@@ -553,6 +553,44 @@ class TestSelectiveRRSIGOmission(unittest.TestCase):
                          'TC clear when reduced response fits 4096 bytes')
 
 
+    def test_tc_set_when_no_omission_response_exceeds_client_payload(self):
+        """TC is set for any response larger than the client payload."""
+        val_mand = SRR.parse_validation_mandatory_algs(SRR.DEFAULT_ALG_XML)
+        msg = self.make_rrset_msg({18: 1, 19: 1}, include_dnskey=False)
+        wire, stats = SRR.reduce_message(
+            msg, val_mand, {18, 19}, client_payload=64,
+        )
+        self.assertFalse(stats['omitted_any'])
+        m = SRR.unpack_dns_message(wire)
+        self.assertTrue(m.get('tc') or (m['flags'] & 0x0200),
+                        'TC set when full response exceeds client payload')
+
+    def test_compressed_rdata_names_roundtrip(self):
+        """Compressed owner and RDATA names are expanded on rebuild."""
+        qname = wire_name('comp.test.')
+        header = struct.pack('>HHHHHH', 0x1234, 0x8400, 1, 2, 0, 0)
+        question = qname + struct.pack('>HH', TYPE_A, 1)
+        answer_a = (b'\xc0\x0c' +
+                    struct.pack('>HHIH', TYPE_A, 1, 300, 4) +
+                    bytes([192, 0, 2, 1]))
+        fixed = struct.pack('>HBBIIIH', TYPE_A, 13, 2, 300,
+                            1830000000, 1800000000, 12345)
+        rdata = fixed + b'\xc0\x0c' + b'\x00' * 32
+        answer_sig = (b'\xc0\x0c' +
+                      struct.pack('>HHIH', TYPE_RRSIG, 1, 300, len(rdata)) +
+                      rdata)
+        raw = header + question + answer_a + answer_sig
+        msg = SRR.unpack_dns_message(raw)
+        self.assertEqual(msg['answers'][1]['owner'], 'comp.test')
+        self.assertEqual(
+            SRR.extract_rrsig_info(msg['answers'][1]['rdata'])['algorithm'], 13)
+        rebuilt = SRR.build_response_wire(msg)
+        self.assertNotIn(b'\xc0\x0c', rebuilt[12:15])
+        msg2 = SRR.unpack_dns_message(rebuilt)
+        self.assertEqual(
+            SRR.extract_rrsig_info(msg2['answers'][1]['rdata'])['algorithm'], 13)
+
+
 class TestSelectiveRRSIGHandler(unittest.TestCase):
     """Integration-style tests for the SelectiveRRSIGHandler class."""
 

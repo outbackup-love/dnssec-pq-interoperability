@@ -42,7 +42,7 @@ in `evidence/selective-rrsig-20261226/`.
 
 - Validation-mandatory algorithms from the committed IANA XML: 5, 7, 8, 10 and
   13 have `impvalid=MUST`; 14 and 15 are RECOMMENDED; 18 and 19 are MAY.
-- Unit tests: 18 checks pass (`python3 tests/test-selective-rrsig.py`).
+- Unit tests: 20 checks pass (`python3 tests/test-selective-rrsig.py`).
 - Loopback experiment (synthetic 13+19 answer, placeholder 32-octet signature
   bytes, reference algorithm set {13, 19}): UDP response 161 bytes carrying
   `RRSIG A 13` only, TC clear; TCP response 251 bytes carrying RRSIG
@@ -50,6 +50,13 @@ in `evidence/selective-rrsig-20261226/`.
   `evidence/selective-rrsig-20261226/experiment-output.txt`.
 - The 18+19 scenario keeps both RRSIGs: neither algorithm is
   validation-mandatory, so the rule forbids omission.
+- Real-zone capture through the proxy against the public authoritative
+  `ns-mtl.sk8scott.love` over TCP, reference set {13, 18, 19}:
+  `zone-zealot.net A` UDP 424 bytes carrying RRSIG A 13 and NS 13 (18 and 19
+  omitted), TCP 10,957 bytes carrying 13, 18 and 19; `algorithm-apostle.com
+  SOA` UDP 10,850 bytes with TC set and no omission, TCP 10,675 bytes with the
+  same 18 and 19 RRSIGs. Raw capture in
+  `evidence/selective-rrsig-20261226/real-zone-capture.txt`.
 - The DNSKEY RRSet is left intact; this tool keeps all of its covering RRSIGs.
 - EDE "Signatures Omitted" has no assigned INFO-CODE (TBD1). The proxy emits EDE
   only with `--ede-enable --ede-code N`, as EDNS option 15 with EXTRA-TEXT

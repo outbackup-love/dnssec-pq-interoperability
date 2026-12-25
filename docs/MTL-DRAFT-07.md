@@ -1,6 +1,6 @@
 # MTL-ML-DSA draft 07 migration plan
 
-Status: 2026-12-26 at toolkit 0.4.12. Draft 07 is the tool default for
+Status: 2026-12-26 at toolkit 0.4.13. Draft 07 is the tool default for
 algorithm 19; 0.4.11 is the cutover row. Draft 05 remains selectable with
 `--mtl-draft 05` and is the frozen vector/evidence baseline. Draft 07 is the
 live framing for `draft07.postquantum.love`, `nineteen.postquantum.love` and
@@ -108,6 +108,7 @@ version increment; 0.4.0 groups the measurement and instrumentation work.
 | 0.4.10 | Ladder Longing Phase 11–13 research presentation: review, corrected Phase 12/13 run results, derived publication tables and offline data check. No toolkit runtime, default, fixture or live change. | Done in 0.4.10 |
 | 0.4.11 | Cutover: Mint, Assay, Chain-ganger, Operator-Report and `mldsa44.py` default to draft 07 framing; `--mtl-draft 05` keeps draft 05 framing selectable for the frozen vectors and fixtures; tests and CI pass explicit `--mtl-draft 05` when verifying frozen draft 05 assets. No live zone, resolver or server changes. | Done in 0.4.11 |
 | 0.4.12 | Operator-Report EDE decoding and UDP/TCP stream-transport probe; selective-RRSIG omission experiment (`tools/selective-rrsig-proxy.py`, tests, evidence); PQ transition position (`docs/PQ-TRANSITION.md`); DoT and DoH on the public validator; no draft 07 default change. | Done in 0.4.12 |
+| 0.4.13 | Selective-RRSIG proxy fixes: compressed RDATA name expansion on rebuild; TC for oversized responses with or without omission; real-zone capture and 20-check tests. | Done in 0.4.13 |
 
 ## Zone and server rules for the steps
 
