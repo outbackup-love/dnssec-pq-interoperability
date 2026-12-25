@@ -181,7 +181,7 @@ python3 Operator-Report zone.example --zone-file zone.signed \
   [--tlsa-owner _443._tcp.zone.example] \
   [--smimea-email user@zone.example] [--smimea-owner HASH._smimecert.zone.example] \
   [--sshfp-owner host.zone.example] \
-  [--query www] [--dig dig] [--work-dir ./work/report] \
+  [--query www] [--dig dig] [--work-dir ./work/report] [--no-transport-probe] \
   [--expect-resolver cloudflare=NOERROR,ad ...] \
   [--out-json report.json] [--out-md report.md] \
   [--at-time YYYYMMDDHHMMSS] [--require-algorithms 13,19] [--mtl-draft 05|07]
@@ -200,7 +200,8 @@ Report sections:
 - ZONEMD tuples and validity from ZonedUp, or `not_present`.
 - Record inventory: every non-RRSIG record in the zone file and/or `--inventory` JSON is queried at every delegated nameserver. Each record reports `served_by`, `missing_from`, `unanswered_by`, `served_count` and `nameserver_count`. Missing records and nameservers that do not answer are issues. `--inventory` accepts the ClouDNS/Porkbun-style records list or an object with a `records` list (`name`, `type`, `content`).
 - TLSA, SMIMEA and SSHFP records from the zone file and/or explicit `--tlsa-owner`, `--smimea-owner`, `--smimea-email` and `--sshfp-owner` requests, queried at every delegated nameserver. `--smimea-email` applies RFC 8162: SHA-256 of the lowercased local-part truncated to 28 octets in hex, then `_smimecert.<domain>`. An explicit owner with no record is an issue; partial service and RDATA differences are reported with counts. DNSSEC validation for explicit live owners comes from the resolver query; target certificate or SSH host-key matching is marked `not_checked` in v0.3.
-- Per-resolver status, AD, RRSIG algorithms, EDE and policy class differences for one query name.
+- Per-resolver status, AD, RRSIG algorithms, EDE and policy class differences for one query name. `ede_detail` carries each EDE code, EXTRA-TEXT, IANA name and source; codes are decoded against the IANA Extended DNS Error Codes registry (checked 2026-12-26). Pending individual-draft purposes "Signatures Omitted" and "DNSSEC Bogus (Local Policy)" are recognised by EXTRA-TEXT with code `null` until IANA assigns one.
+- Stream-transport probe per resolver (default; `--no-transport-probe` skips): a UDP query at the 1,232-octet EDNS buffer with `+ignore` records TC, status, AD and size; a `+tcp` query records the full response. `transport` carries `udp_status`, `udp_tc`, `udp_ad`, `udp_size`, `tcp_status`, `tcp_ad`, `tcp_size`, `stream_required`; Markdown adds a Transport table.
 - Explicit resolver expectations: `--expect-resolver NAME=STATUS[,ad|no-ad]` (NAME may be `all`; repeatable). Supported statuses include `NOERROR`, `SERVFAIL`, `NXDOMAIN`, `REFUSED`, `NO-RESPONSE` or `ANY`; `ad` requires the AD flag, `no-ad` requires its absence, and omitting both ignores AD. A mismatch is an issue and exits 1 while the observation remains recorded. Matching is NOT required for success; agreed failure is reported as consistent observation and fails an expectation of success. Without expectations, consistency is informational.
 - Parent DS matching and DNSKEY comparison use exact DNSKEY identity (SHA-256 of DNSKEY RDATA) rather than key tag alone, so same-tag keys are reported separately. The report prints DS digest matches and `matched_key_ids` in JSON.
 
@@ -252,6 +253,7 @@ python3 tools/measure-mtl.py --work-dir ./work/measure \
 | `tools/to-ldns-input.py` | Convert a named unsigned zone into RFC 3597 generic input for patched `ldns-signzone`; SOA, NS, CNAME and DNAME stay native. |
 | `tools/to-nsd-generic.py` | Convert non-structural RRsets to RFC 3597 generic presentation for NSD 4.10.1, preserving signed wire RDATA. |
 | `tools/compact-auth-server.py` | Authoritative RFC 9824 NSEC compact-denial responder with on-demand ZSK signing; explicit NXNAME queries return FORMERR. |
+| `tools/selective-rrsig-proxy.py` | UDP/TCP front for an authoritative server implementing draft-jabley-dnsop-selective-rrsig: omits RRSIGs from UDP responses where at least one remaining RRSIG uses a Validation-Mandatory algorithm in the Reference Algorithm Set; TCP passes every signature; statistics JSON; optional EDE with an explicit code. |
 | `tools/resolver-matrix.py` | Query the public zone list through configured resolvers (public defaults, `--resolvers-file` for lab endpoints) and write JSON and Markdown. |
 | `tools/measure-mtl.py` | Measure algorithm 18/19 signing, verification, ZONEMD, signature payload sizes, unique ladders, peak RSS, warm-up and repeated round statistics and measured MTL counters; write JSON and Markdown; `--no-rss` uses an explicit no-RSS fallback. |
 | `tools/make_assay_integration_wrapper.py` | Generate a thin persistent callable wrapper over the shared `Assay.main(argv=None)` verification body; preserves CLI arguments, verdicts, `run()`/`SystemExit` behavior and scoped Operation statistics. |

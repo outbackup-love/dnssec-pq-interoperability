@@ -27,7 +27,11 @@ Checked 2026-12-25.
 
 Revision notes: the table gives the Datatracker revision where published and the repository editor's copy where it is ahead. These are individual submissions, not working-group documents.
 
-The live estate sits in the transition workstreams. Registry: the parent publishes algorithm 19 DS records (digest type 2, SHA-256) for `algorithm-apostle.com` (18, 19) and `zone-zealot.net` (13, 18, 19). Authoritative: the roots and draft 07 zones are dual signed. Resolver: the patched Unbound validator requires draft 07 algorithm 19 and answers standard queries over stream transport after UDP TC. Selective RRSIG omission and the local-policy EDE are not implemented; our authoritative servers return every RRSIG. Per the transition security considerations, dual signing provides no post-quantum protection while validators accept any valid path to a trust anchor.
+The live estate sits in the transition workstreams. Registry: the parent publishes algorithm 19 DS records (digest type 2, SHA-256) for `algorithm-apostle.com` (18, 19) and `zone-zealot.net` (13, 18, 19). Authoritative: the roots and draft 07 zones are dual signed. Resolver: the patched Unbound validator requires draft 07 algorithm 19 and answers standard queries over stream transport after UDP TC. Selective RRSIG omission is implemented as the local experiment `tools/selective-rrsig-proxy.py` (`docs/SELECTIVE-RRSIG.md`), not deployed on public authorities; the local-policy EDE is not implemented. Our authoritative servers return every RRSIG. Per the transition security considerations, dual signing provides no post-quantum protection while validators accept any valid path to a trust anchor.
+
+## Extended DNS Errors
+
+`Operator-Report` decodes dig's `EDE:` lines against the IANA "Extended DNS Error Codes" registry (checked 2026-12-26, codes 0-35). Each resolver result carries `ede_detail` entries with `code`, `text`, `name` and `source`; Markdown prints the code with its name. Two individual-draft purposes are recognised by EXTRA-TEXT only, with code `null`: "Signatures Omitted" (draft-jabley-dnsop-selective-rrsig) and "DNSSEC Bogus (Local Policy)" (draft-jabley-dnsop-local-signing-algorithm-policy). No numeric code is assumed until IANA assigns one.
 
 The IANA registry snapshots current on 2026-12-24 have algorithm XML `updated` 2026-12-03 and digest XML `updated` 2026-01-13. `GoJoe profiles` prints both dates and every derived set.
 

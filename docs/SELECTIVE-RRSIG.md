@@ -87,6 +87,7 @@ The tool parses the IANA DNSSEC Algorithm Numbers registry XML at startup to
 extract algorithms with `impvalid="MUST"`:
 
 - Algorithm 5 (RSASHA1): MUST
+- Algorithm 7 (RSASHA1-NSEC3-SHA1): MUST
 - Algorithm 8 (RSASHA256): MUST
 - Algorithm 10 (RSASHA512): MUST
 - Algorithm 13 (ECDSAP256SHA256): MUST

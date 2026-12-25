@@ -40,8 +40,8 @@ current IANA XML (updated 2026-12-03).
 The rule, the tool and the limits are in `docs/SELECTIVE-RRSIG.md`; evidence is
 in `evidence/selective-rrsig-20261226/`.
 
-- Validation-mandatory algorithms from the committed IANA XML: 5, 8, 10, 13
-  have `impvalid=MUST`; 14 and 15 are RECOMMENDED; 18 and 19 are MAY.
+- Validation-mandatory algorithms from the committed IANA XML: 5, 7, 8, 10 and
+  13 have `impvalid=MUST`; 14 and 15 are RECOMMENDED; 18 and 19 are MAY.
 - Unit tests: 18 checks pass (`python3 tests/test-selective-rrsig.py`).
 - Loopback experiment (synthetic 13+19 answer, placeholder 32-octet signature
   bytes, reference algorithm set {13, 19}): UDP response 161 bytes carrying

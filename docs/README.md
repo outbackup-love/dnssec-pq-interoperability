@@ -15,6 +15,9 @@ Start with [`../README.md`](../README.md) for the tools and quick start.
 | [`RECORD-COVERAGE.md`](RECORD-COVERAGE.md) | Record types, wire formats and validation scope. |
 | [`NEW-STANDARDS.md`](NEW-STANDARDS.md) | RFC 9824 compact denial, CSYNC/DSYNC, DELEG/DELEGPARAM and RFC 9980. |
 | [`TESTING.md`](TESTING.md) | Test suites, commands, count summary and evidence layout. |
+| [`PQ-TRANSITION.md`](PQ-TRANSITION.md) | Position and measurements against the transition, selective RRSIG, local resolver policy and allowable DS parameter drafts. |
+| [`SELECTIVE-RRSIG.md`](SELECTIVE-RRSIG.md) | Selective RRSIG omission rule, proxy tool and local experiment. |
+| [`POLICY-GATES.md`](POLICY-GATES.md) | IANA-derived policy profiles, modern DNSSEC gates, EDE decoding and consumer-software controls. |
 | [`TEST-ZONES.md`](TEST-ZONES.md) | Public `sk8scott.love` zones, live application records and resolver classes. |
 | [`ROLLOVER.md`](ROLLOVER.md) | Rollover tools, stage model, cache behaviour and retired zone. |
 | [`ZONEMD.md`](ZONEMD.md) | RFC 8976 ZONEMD support and commands. |

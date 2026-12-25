@@ -4,16 +4,19 @@ Version, tag and GitHub Release conventions are in `docs/RELEASING.md`.
 
 ## Current release
 
-### 0.4.11
+### 0.4.12
 
-- Draft 07 cutover: Mint, Assay, Chain-ganger, Operator-Report, `mldsa44.py` and the wrapper generator default to `draft-kaizer-dnsop-ml-dsa-mtl-dnssec-07` framing; `--mtl-draft 05` keeps draft 05 selectable for the frozen vectors and fixtures.
-- Default-flip tests: frozen draft 05 assets and draft 05/07 contrast checks pass explicit `--mtl-draft 05` or `07`; the wrapper review pin is updated to the new Assay hash; the CI vector loop verifies the draft 05 alg-19 vector with `--mtl-draft 05`; `gen-vectors.py` signs the draft 05 vectors explicitly and reproduces the frozen fixtures byte for byte.
-- No live zone, resolver, server, key or NS-Global record changed.
+- Operator-Report: structured EDE decoding (`ede_detail`: code, EXTRA-TEXT, IANA name, source; registry checked 2026-12-26; pending draft purposes "Signatures Omitted" and "DNSSEC Bogus (Local Policy)" by EXTRA-TEXT with code null) and a per-resolver stream-transport probe (`transport`: UDP 1,232-octet buffer with `+ignore` versus `+tcp`; `--no-transport-probe` skips). Tests: 42 checks.
+- Selective RRSIG omission experiment: `tools/selective-rrsig-proxy.py` (UDP omission keeping one Validation-Mandatory algorithm signature from the Reference Algorithm Set; TCP passes every signature; EDE only with explicit `--ede-code`), `tests/test-selective-rrsig.py` (18 checks), `docs/SELECTIVE-RRSIG.md`, loopback evidence in `evidence/selective-rrsig-20261226/`. Not deployed on public authorities.
+- Post-quantum transition position: `docs/PQ-TRANSITION.md`; policy-gate table rows for the four draft-jabley drafts; EDE section in `docs/POLICY-GATES.md`.
+- Encrypted stream transport: dnsdist 2.1.4 on the public validator forwards to patched Unbound over TCP; DoT on 853 and DoH on 4443 with the existing `kenzie.outbackup.love` Let's Encrypt certificate answer `ad` for the algorithm 19 roots; DoQ not offered (build without QUIC). Evidence: `evidence/stream-transport-20261226/`.
+- No live zone, key or resolver validation change; plain TCP/UDP 5357 unchanged.
 
 ## Previous releases
 
 | Version | Date | Summary |
 |---|---|---|
+| 0.4.11 | 2026-12-25 | Draft 07 cutover default in Mint, Assay, Chain-ganger, Operator-Report and `mldsa44.py`; explicit `--mtl-draft 05` for frozen draft 05 assets; CI and wrapper pin updates. |
 | 0.4.10 | 2026-12-25 | Ladder Longing Phase 11–13 research record and publication tables; no toolkit behavior or default change. |
 | 0.4.9 | 2026-12-24 | GoJoe `signing`, `validation` and `cds` policy profiles; NSEC3, ZONEMD and DNSKEY gates; Mint RFC 9905/9276 legacy locks; PRIVATEOID parser fixes; algorithm 253/254 findings and 153-check GoJoe regression. |
 | 0.4.8 | 2026-12-24 | Ladder Longing draft-07 research overlay, fixtures, regression harness and offline CI checks; A5 r2 MTL research core and operation-owned verifier paths; explicit `--no-rss` fallback; Phase 11 Mint planning and native packed rung construction; Phase 13 reference controls and decimal-escape tokenizer; shared-main Assay callable integration. |

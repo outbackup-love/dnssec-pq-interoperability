@@ -12,7 +12,7 @@ the proxy returned the UDP reduced response and passed the TCP response through.
 Command: `python3 tests/test-selective-rrsig.py` -- 18 tests, OK.
 
 Covers validation-mandatory extraction from `fixtures/gojoe/dns-sec-alg-numbers.xml`
-(algorithms 5, 8, 10, 13 have `impvalid=MUST`; 18 and 19 are `MAY`), wire parsing,
+(algorithms 5, 7, 8, 10, 13 have `impvalid=MUST`; 18 and 19 are `MAY`), wire parsing,
 reduction scenarios, DNSKEY handling, TC handling against client payload, EDE
 emission, stats and handler integration.
 
@@ -41,7 +41,7 @@ Measured:
 ## Validation-mandatory algorithm source
 
 `fixtures/gojoe/dns-sec-alg-numbers.xml` (IANA registry updated 2026-12-03):
-algorithms 5, 8, 10 and 13 have `impvalid=MUST`; 14 and 15 are RECOMMENDED;
+algorithms 5, 7, 8, 10 and 13 have `impvalid=MUST`; 14 and 15 are RECOMMENDED;
 18 and 19 are MAY.
 
 ## Limits
