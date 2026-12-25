@@ -142,9 +142,10 @@ def wire_name(name_str):
     if isinstance(name_str, bytes):
         name_str = name_str.decode('ascii', errors='replace')
     name_str = name_str.rstrip('.')
-    parts = name_str.split('.')
     out = b''
-    for part in parts:
+    for part in name_str.split('.'):
+        if not part:
+            continue
         encoded = part.lower().encode('ascii', errors='replace')
         out += bytes([len(encoded)]) + encoded
     out += b'\x00'
@@ -551,21 +552,19 @@ def reduce_message(msg, validation_mandatory_algs, reference_alg_set,
     reduced['ancount'] = len(filtered_answers)
     reduced['nscount'] = len(filtered_authorities)
 
-    # TC bit check
+    # TC bit check (DNS header TC flag is 0x0200)
     client_advertised = client_payload
     if client_advertised is None:
         client_advertised = 4096
         for rr in msg.get('additional', []):
             if rr['rtype'] == TYPE_OPT:
-                rd = rr.get('rdata', b'')
-                if len(rd) >= 3:
-                    client_advertised = struct.unpack('>H', rd[1:3])[0]
+                client_advertised = rr.get('rclass') or 4096
                 break
 
     if stats['omitted_any']:
         pre_tc = build_response_wire(reduced)
         if len(pre_tc) > client_advertised:
-            reduced['flags'] |= 0x8000
+            reduced['flags'] |= 0x0200
             reduced['tc'] = True
 
     # EDE (EDNS option 15, RFC 8914). INFO-CODE is unassigned in the draft;
@@ -683,9 +682,7 @@ class SelectiveRRSIGHandler:
             qmsg = unpack_dns_message(query_wire)
             for rr in qmsg.get('additional', []):
                 if rr['rtype'] == TYPE_OPT:
-                    rd = rr.get('rdata', b'')
-                    if len(rd) >= 3:
-                        client_payload = struct.unpack('>H', rd[1:3])[0]
+                    client_payload = rr.get('rclass') or None
                     break
         except Exception:
             client_payload = None

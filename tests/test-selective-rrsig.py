@@ -59,6 +59,8 @@ def wire_name(name_str):
     name_str = name_str.rstrip('.')
     out = b''
     for part in name_str.split('.'):
+        if not part:
+            continue
         enc = part.lower().encode('ascii', errors='replace')
         out += bytes([len(enc)]) + enc
     return out + b'\x00'
@@ -110,7 +112,8 @@ def build_test_message(question_name, answers=None, authorities=None,
         for rr in (rr_list or []):
             ow = wire_name(rr['owner'])
             rd = rr.get('rdata', b'')
-            out += ow + struct.pack('>HHIH', rr['rtype'], 1, rr['ttl'] if 'ttl' in rr else 300, len(rd)) + rd
+            out += ow + struct.pack('>HHIH', rr['rtype'], rr.get('rclass', 1),
+                                    rr['ttl'] if 'ttl' in rr else 300, len(rd)) + rd
         return out
 
     body += pack_rrs(answers)
@@ -119,8 +122,7 @@ def build_test_message(question_name, answers=None, authorities=None,
 
     raw = header + body
     msg = SRR.unpack_dns_message(raw)
-    # Set DO bit
-    msg['flags'] |= 0x1000
+    # DO bit lives in the OPT TTL (see make_opt_rr), not in header flags.
     return msg, raw
 
 
@@ -150,14 +152,14 @@ def make_dnskey_rr(owner, flags, protocol, algorithm, pubkey_bytes, ttl=300):
 
 
 def make_opt_rr(payload_size=4096, do_bit=True):
-    """Create an OPT RR (in additional section)."""
-    flags = 0
-    if do_bit:
-        flags = 0x8000  # DO
-    # OPT rdata: udp-size(2) + extended-RCODE(1) + EDNS version(1) + flags(2)
-    rdata = struct.pack('>HBBH', payload_size, 0, 0, flags)
-    return {'owner': '.', 'rtype': TYPE_OPT, 'ttl': 0, 'rdlength': len(rdata),
-            'rclass': 0, 'rdata': rdata}
+    """Create an OPT RR (in additional section).
+
+    RFC 6891: CLASS carries the UDP payload size, TTL carries ext-RCODE,
+    EDNS version and flags (DO bit 0x8000), RDATA carries EDNS options.
+    """
+    ttl = 0x8000 if do_bit else 0
+    return {'owner': '.', 'rtype': TYPE_OPT, 'ttl': ttl,
+            'rclass': payload_size, 'rdata': b''}
 
 
 def dnskey_pubkey_ec_p256():
@@ -426,7 +428,7 @@ class TestSelectiveRRSIGOmission(unittest.TestCase):
 
         # TC should not be set since reduced response fits within 4096
         tc_bits = reduced_wire[2:4]
-        tc_flag = struct.unpack('>H', tc_bits)[0] & 0x8000
+        tc_flag = struct.unpack('>H', tc_bits)[0] & 0x0200
         self.assertEqual(tc_flag, 0, 'TC bit must NOT be set for fitting response')
 
     def test_tcp_passthrough_no_reduction(self):
@@ -541,13 +543,13 @@ class TestSelectiveRRSIGOmission(unittest.TestCase):
         )
         self.assertTrue(stats_small['omitted_any'])
         small_msg = SRR.unpack_dns_message(wire_small)
-        self.assertTrue(small_msg.get('tc') or (small_msg['flags'] & 0x8000),
+        self.assertTrue(small_msg.get('tc') or (small_msg['flags'] & 0x0200),
                         'TC set when reduced response exceeds 64 bytes')
         wire_big, _ = SRR.reduce_message(
             msg, val_mand, ref_set, client_payload=4096,
         )
         big_msg = SRR.unpack_dns_message(wire_big)
-        self.assertFalse(big_msg.get('tc') or (big_msg['flags'] & 0x8000),
+        self.assertFalse(big_msg.get('tc') or (big_msg['flags'] & 0x0200),
                          'TC clear when reduced response fits 4096 bytes')
 
 
