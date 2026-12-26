@@ -4,16 +4,16 @@ Version, tag and GitHub Release conventions are in `docs/RELEASING.md`.
 
 ## Current release
 
-### 0.4.13
+### 0.4.14
 
-- Selective-RRSIG proxy fixes for real authoritative responses: compressed owner and RDATA names (NS, CNAME, PTR, DNAME, MX, RT, KX, SRV, SOA, NSEC, RRSIG signer, SVCB/HTTPS) are expanded on unpack and re-emitted uncompressed; TC is set for any response larger than the client-advertised EDNS payload, with or without omission.
-- Real-zone capture in `evidence/selective-rrsig-20261226/real-zone-capture.txt`: `zone-zealot.net A` UDP 424 bytes with RRSIG A/NS 13 only, TCP 10,957 bytes with 13, 18 and 19; `algorithm-apostle.com SOA` no omission, UDP 10,850 bytes with TC, TCP 10,675 bytes with all RRSIGs.
-- Tests: `tests/test-selective-rrsig.py` 20 checks (compressed RDATA round trip and no-omission TC added).
+- End-to-end reduced-response validation: `evidence/reduced-response-e2e-20261226/`. Patched Unbound 1.26.4 (alg19-mtl-rebuilt `74ea8aca`) returns NOERROR `ad` for the selective proxy's reduced UDP `zone-zealot.net A` response (RRSIG A 13 only; 18 and 19 omitted), for `algorithm-apostle.com SOA` after UDP TC and TCP retry (MTL signature 19 Full and Condensed verification SUCCESS), and for both zones with TCP-only upstream. Stock Unbound 1.21.0 returns NOERROR `ad` for the reduced `zone-zealot.net` path. Fresh-name proxy counters show the apostle query adds one UDP and one TCP query with no omissions, while the zealot query adds one UDP query, no TCP query and four omitted RRSIGs.
+- `docs/PQ-TRANSITION.md`: records the measured resolver result and notes that RFC 8484 Section 5.2 calls HTTP/2 the minimum recommended version for DoH; dnsdist 2.1.4 (nghttp2) has no HTTP/1.1 DoH listener.
 
 ## Previous releases
 
 | Version | Date | Summary |
 |---|---|---|
+| 0.4.13 | 2026-12-26 | Selective-RRSIG proxy fixes: compressed RDATA name expansion, TC for oversized responses with or without omission; real-zone capture; 20-check tests. |
 | 0.4.12 | 2026-12-26 | Operator-Report EDE decoding and UDP/TCP stream probe; selective-RRSIG proxy, tests and doc; PQ transition position; DoT and DoH on the public validator (dnsdist 2.1.4, DoQ not offered); no live zone or resolver validation change. |
 | 0.4.11 | 2026-12-25 | Draft 07 cutover default in Mint, Assay, Chain-ganger, Operator-Report and `mldsa44.py`; explicit `--mtl-draft 05` for frozen draft 05 assets; CI and wrapper pin updates. |
 | 0.4.10 | 2026-12-25 | Ladder Longing Phase 11–13 research record and publication tables; no toolkit behavior or default change. |

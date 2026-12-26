@@ -1,0 +1,67 @@
+=== patched Unbound UDP-to-proxy (15353), last run
+[1798250955] unbound[1795456:0] info: start of service (unbound 1.26.4).
+[1798250963] unbound[1795456:0] info: resolving zone-zealot.net. A IN
+[1798250966] unbound[1795456:0] info: reply from <zone-zealot.net.> 127.0.0.1#12053
+[1798250966] unbound[1795456:0] info: query response was ANSWER
+[1798250966] unbound[1795456:0] info: resolving zone-zealot.net. DNSKEY IN
+[1798250966] unbound[1795456:0] info: resolving _ta-75a5-e29d-f592.zone-zealot.net. NULL IN
+[1798250968] unbound[1795456:0] info: reply from <zone-zealot.net.> 127.0.0.1#12053
+[1798250968] unbound[1795456:0] info: query response was ANSWER
+[1798250968] unbound[1795456:0] info: Successfully primed trust anchor zone-zealot.net. DNSKEY IN
+[1798250968] unbound[1795456:0] info: validation success zone-zealot.net. A IN
+[1798250968] unbound[1795456:0] info: resolving algorithm-apostle.com. SOA IN
+[1798250970] unbound[1795456:0] info: reply from <zone-zealot.net.> 127.0.0.1#12053
+[1798250970] unbound[1795456:0] info: query response was NXDOMAIN ANSWER
+[1798250975] unbound[1795456:0] info: reply from <algorithm-apostle.com.> 127.0.0.1#12053
+[1798250975] unbound[1795456:0] info: query response was ANSWER
+[1798250975] unbound[1795456:0] info: resolving algorithm-apostle.com. DNSKEY IN
+[1798250975] unbound[1795456:0] info: resolving _ta-876d-ee3f.algorithm-apostle.com. NULL IN
+[1798250976] unbound[1795456:0] info: reply from <algorithm-apostle.com.> 127.0.0.1#12053
+[1798250976] unbound[1795456:0] info: query response was ANSWER
+[1798250976] unbound[1795456:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+[1798250976] unbound[1795456:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+[1798250976] unbound[1795456:0] info: Successfully primed trust anchor algorithm-apostle.com. DNSKEY IN
+[1798250976] unbound[1795456:0] info: validation success algorithm-apostle.com. SOA IN
+[1798250978] unbound[1795456:0] info: reply from <algorithm-apostle.com.> 127.0.0.1#12053
+[1798250978] unbound[1795456:0] info: query response was NXDOMAIN ANSWER
+
+=== patched Unbound TCP-to-proxy (15354), last run
+[1798250955] unbound[1795579:0] info: start of service (unbound 1.26.4).
+[1798250977] unbound[1795579:0] info: resolving zone-zealot.net. A IN
+[1798250977] unbound[1795579:0] info: reply from <zone-zealot.net.> 127.0.0.1#12053
+[1798250977] unbound[1795579:0] info: query response was ANSWER
+[1798250977] unbound[1795579:0] info: resolving zone-zealot.net. DNSKEY IN
+[1798250977] unbound[1795579:0] info: resolving _ta-75a5-e29d-f592.zone-zealot.net. NULL IN
+[1798250978] unbound[1795579:0] info: reply from <zone-zealot.net.> 127.0.0.1#12053
+[1798250978] unbound[1795579:0] info: query response was ANSWER
+[1798250978] unbound[1795579:0] info: Successfully primed trust anchor zone-zealot.net. DNSKEY IN
+[1798250978] unbound[1795579:0] info: validation success zone-zealot.net. A IN
+[1798250978] unbound[1795579:0] info: resolving algorithm-apostle.com. SOA IN
+[1798250980] unbound[1795579:0] info: reply from <zone-zealot.net.> 127.0.0.1#12053
+[1798250980] unbound[1795579:0] info: query response was NXDOMAIN ANSWER
+[1798250981] unbound[1795579:0] info: reply from <algorithm-apostle.com.> 127.0.0.1#12053
+[1798250981] unbound[1795579:0] info: query response was ANSWER
+[1798250981] unbound[1795579:0] info: resolving algorithm-apostle.com. DNSKEY IN
+[1798250981] unbound[1795579:0] info: resolving _ta-876d-ee3f.algorithm-apostle.com. NULL IN
+[1798250982] unbound[1795579:0] info: reply from <algorithm-apostle.com.> 127.0.0.1#12053
+[1798250982] unbound[1795579:0] info: query response was NXDOMAIN ANSWER
+[1798250983] unbound[1795579:0] info: reply from <algorithm-apostle.com.> 127.0.0.1#12053
+[1798250983] unbound[1795579:0] info: query response was ANSWER
+[1798250983] unbound[1795579:0] info: MTL signature (19) - Full Signature Verification SUCCESS!
+[1798250983] unbound[1795579:0] info: MTL signature (19) - Condensed Signature Verification SUCCESS!
+[1798250983] unbound[1795579:0] info: Successfully primed trust anchor algorithm-apostle.com. DNSKEY IN
+[1798250983] unbound[1795579:0] info: validation success algorithm-apostle.com. SOA IN
+
+=== stock Unbound 1.21.0 UDP-to-proxy (15355), last run
+[1798250955] unbound[1795699:0] info: start of service (unbound 1.21.0).
+[1798250983] unbound[1795699:0] info: resolving zone-zealot.net. A IN
+[1798250987] unbound[1795699:0] info: reply from <zone-zealot.net.> 127.0.0.1#12053
+[1798250987] unbound[1795699:0] info: query response was ANSWER
+[1798250987] unbound[1795699:0] info: resolving zone-zealot.net. DNSKEY IN
+[1798250987] unbound[1795699:0] info: resolving _ta-75a5-e29d-f592.zone-zealot.net. NULL IN
+[1798250988] unbound[1795699:0] info: reply from <zone-zealot.net.> 127.0.0.1#12053
+[1798250988] unbound[1795699:0] info: query response was ANSWER
+[1798250988] unbound[1795699:0] info: Successfully primed trust anchor zone-zealot.net. DNSKEY IN
+[1798250988] unbound[1795699:0] info: validation success zone-zealot.net. A IN
+[1798250990] unbound[1795699:0] info: reply from <zone-zealot.net.> 127.0.0.1#12053
+[1798250990] unbound[1795699:0] info: query response was NXDOMAIN ANSWER

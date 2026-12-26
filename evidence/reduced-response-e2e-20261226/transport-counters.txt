@@ -1,0 +1,35 @@
+# Fresh-name transport counters through the patched Unbound UDP-to-proxy instance (port 15353)
+
+## Before
+{
+  "udp_queries": 72,
+  "tcp_queries": 35,
+  "forward_failures": 0,
+  "udp_responses": 72,
+  "tcp_responses": 35,
+  "rrsig_omissions_total": 202
+}
+## Query algorithm-apostle.com TXT (expect UDP query gets TC, then TCP retry)
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 14846
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 5, AUTHORITY: 0, ADDITIONAL: 1
+## After algorithm-apostle.com TXT
+{
+  "udp_queries": 73,
+  "tcp_queries": 36,
+  "forward_failures": 0,
+  "udp_responses": 73,
+  "tcp_responses": 36,
+  "rrsig_omissions_total": 202
+}
+## Query zone-zealot.net TXT (expect one UDP query, reduced response, no TCP retry)
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 40766
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+## After zone-zealot.net TXT
+{
+  "udp_queries": 74,
+  "tcp_queries": 36,
+  "forward_failures": 0,
+  "udp_responses": 74,
+  "tcp_responses": 36,
+  "rrsig_omissions_total": 206
+}

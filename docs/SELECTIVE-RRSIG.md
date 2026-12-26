@@ -115,6 +115,20 @@ Real-zone capture: `evidence/selective-rrsig-20261226/real-zone-capture.txt`
 424 bytes with RRSIG A/NS 13 only, TCP 10,957 bytes with 13, 18 and 19;
 `algorithm-apostle.com` no omission, UDP TC set, TCP all RRSIGs).
 
+## End-to-end validation
+
+Evidence: `evidence/reduced-response-e2e-20261226/`. Patched Unbound 1.26.4
+returned NOERROR `ad` through an upstream UDP path to the proxy for
+`zone-zealot.net A`, whose reduced response carried only RRSIG A 13 (18 and 19
+omitted; Answer count 2); stock Unbound 1.21.0 returned NOERROR `ad` for the
+same reduced response. For `algorithm-apostle.com SOA`, the proxy's UDP
+response exceeded the client payload with no omission allowed (TC set); Unbound
+retried TCP and validated (MTL signature 19 Full and Condensed verification
+SUCCESS, `ad`). Forced TCP upstream validated both zones (`zone-zealot.net A`
+Answer count 4 with RRSIG 13, 18 and 19). The test configs use local trust
+anchors from the parent DS RRsets, `do-not-query-localhost: no` and
+`discard-timeout: 30000` for cold-cache algorithm 19 validation.
+
 ## Limits
 
 ### No assigned EDE code yet

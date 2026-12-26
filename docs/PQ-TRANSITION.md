@@ -1,6 +1,6 @@
 # Post-quantum DNSSEC transition: toolkit position and measurements
 
-Status: 2026-12-26, toolkit 0.4.12.
+Status: 2026-12-26, toolkit 0.4.14.
 
 Sources are individual Internet-Drafts by Joe Abley, not working-group documents:
 `draft-jabley-dnsop-pq-dnssec-transition` (Datatracker `-00`, editor's copy
@@ -14,7 +14,7 @@ Sources are individual Internet-Drafts by Joe Abley, not working-group documents
 |---|---|---|
 | Registry | Registries and registrars accept DS records for new algorithms | Parent publishes algorithm 19 DS records (digest type 2, SHA-256) for `algorithm-apostle.com` (18, 19) and `zone-zealot.net` (13, 18, 19). `GoJoe` `epp` profile implements allowable-parameters Section 5.2. |
 | Authoritative | Dual sign and omit signatures from UDP responses where needed | The roots and draft 07 zones are dual signed. All RRSIGs are served today. `tools/selective-rrsig-proxy.py` implements the omission rule as a local experiment (`docs/SELECTIVE-RRSIG.md`). |
-| Resolver | Local policy keyed on the Reference Algorithm Set; stream transports | Patched Unbound requires draft 07 algorithm 19 for zones carrying algorithm 19. Stream transport is used after UDP TC; DoT and DoH listeners run on the public validator. |
+| Resolver | Local policy keyed on the Reference Algorithm Set; stream transports | Patched Unbound verifies draft 07 algorithm 19 and validates any single secure path (RFC 6840 Section 5.11); stream transport is used after UDP TC; DoT and DoH listeners run on the public validator. |
 | Final step | Remove traditional algorithms from the DS RRSet | Not attempted; no zone in the estate has retired a traditional algorithm. |
 
 Dual signing alone provides no post-quantum protection while validators accept
@@ -77,6 +77,20 @@ authenticated DS RRSet, as the local-policy draft requires, and not on the
 signatures present in a response. No EDE "DNSSEC Bogus (Local Policy)" is
 emitted; the code is unassigned (TBD1).
 
+End-to-end reduced-response validation (2026-12-26): with the selective proxy in
+front of the public authoritative and the parent DS RRsets as local trust
+anchors, patched Unbound 1.26.4 returned NOERROR `ad` for `zone-zealot.net A`
+over a UDP upstream path carrying only RRSIG A 13 (18 and 19 omitted); stock
+Unbound 1.21.0 returned NOERROR `ad` for the same reduced response; for
+`algorithm-apostle.com SOA` the proxy returned TC over UDP and Unbound retried
+TCP, with both patched instances logging MTL signature 19 Full and Condensed
+verification SUCCESS and returning `ad`. Fresh-name proxy counters:
+`algorithm-apostle.com TXT` added one UDP query and one TCP query with no
+omissions; `zone-zealot.net TXT` added one UDP query, no TCP query and four
+omitted RRSIGs. Evidence: `evidence/reduced-response-e2e-20261226/`. The test
+configs used `discard-timeout: 30000` so cold-cache algorithm 19 validation
+completed; a cold query on R710 loopback took several seconds.
+
 The chain dependency from the draft applies to the estate: the parents of the
 two roots (Verisign `.com` and `.net`) are signed with traditional algorithms,
 so protection above the estate depends on those signatures.
@@ -94,7 +108,7 @@ until IANA assigns numbers. See `docs/POLICY-GATES.md`.
 | `<public-ip>:5357` UDP, EDNS 1,232 | Plain UDP | `algorithm-apostle.com SOA` returns TC, 0 answers, 50 bytes |
 | `<public-ip>:5357` TCP | DNS over TCP | `algorithm-apostle.com SOA` returns NOERROR, ad, 5,378 bytes |
 | `kenzie.outbackup.love:853` | DoT (TLS 1.3, ALPN dot) | `algorithm-apostle.com SOA` 5,378 bytes ad; `zone-zealot.net A` 5,477 bytes ad |
-| `https://kenzie.outbackup.love:4443/dns-query` | DoH (HTTP/2 POST, `application/dns-message`) | Same two answers, sizes and ad; HTTP/1.1 returns 505 |
+| `https://kenzie.outbackup.love:4443/dns-query` | DoH (HTTP/2 POST, `application/dns-message`) | Same two answers, sizes and ad; HTTP/1.1 returns 505 (dnsdist 2.1.4 uses nghttp2 and has no HTTP/1.1 listener; RFC 8484 Section 5.2 calls HTTP/2 the minimum recommended version) |
 | UDP 853 | DoQ | Not offered: dnsdist 2.1.4 build has no QUIC support |
 
 Implementation: `dnsdist 2.1.4` on the public validator forwards to patched
@@ -115,8 +129,10 @@ bytes; `stream_required` true.
 The resolver's own upstream queries remain UDP with TCP fallback. The TLS
 listeners change the client-facing transport. While public authorities return
 all RRSIGs, the UDP TC path yields the stream path for algorithm 19 answers.
-A public selective-omission deployment would require a resolver-side stream-first
-choice for algorithm 19 zones or retry on the EDE, as the drafts describe.
+The end-to-end test above shows a reduced UDP response validates while a
+validation-mandatory algorithm from the Reference Algorithm Set remains in the
+response; stream-first or EDE-based retry applies when no such signature
+remains or a deployer's local policy requires a particular algorithm.
 
 ## Limits and open items
 

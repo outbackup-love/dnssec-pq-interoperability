@@ -53,6 +53,7 @@ Archived public capture bundles. Lab host paths and credentials in historical ca
 | `evidence/quantum-pentagon-20261216/` | Quantum Pentagon — 2026-12-16 |
 | `evidence/queensland-ods-alg18-20261216/` | Queensland OpenDNSSEC/libhsm algorithm 18 signing — 2026-12-16 |
 | `evidence/queensland-ods-mldsa-20261216/` | Queensland OpenDNSSEC/libhsm ML-DSA algorithms 18 and 19 — 2026-12-16/17 |
+| `evidence/reduced-response-e2e-20261226/` | End-to-end reduced-response validation through the selective proxy: patched Unbound 1.26.4 and stock Unbound 1.21.0, reduced UDP path and TC/TCP retry — 2026-12-26 |
 | `evidence/selective-rrsig-20261226/` | Selective RRSIG omission experiment and loopback UDP/TCP capture — 2026-12-26 |
 | `evidence/stream-transport-20261226/` | DoT and DoH front on the public validator (dnsdist, certificate, off-host probe) — 2026-12-26 |
 | `evidence/showme-applications-20261216/` | Showme live application and compact-denial checks — 2026-12-16 |

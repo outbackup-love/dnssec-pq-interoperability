@@ -1,0 +1,49 @@
+# End-to-end reduced-response validation capture 2026-12-26
+# Proxy: tools/selective-rrsig-proxy.py 127.0.0.1:12053 -> 148.113.58.240:53, reference set 13 18 19
+# Resolver instances: patched Unbound 1.26.4 (alg19-mtl-rebuilt 74ea8aca) ports 15353 (UDP to proxy) and 15354 (TCP to proxy); stock Unbound 1.21.0 port 15355 (UDP to proxy)
+# Test configs use discard-timeout: 30000 so cold-cache algorithm-19 validation completes before the reply is discarded
+
+proxy-stats before:
+{
+  "udp_queries": 52,
+  "tcp_queries": 24,
+  "forward_failures": 0,
+  "udp_responses": 52,
+  "tcp_responses": 24,
+  "rrsig_omissions_total": 146
+}
+
+## Case 1: patched Unbound, upstream UDP to proxy, query zone-zealot.net A
+$ dig +time=30 +tries=1 +dnssec @127.0.0.1 -p 15353 zone-zealot.net A
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 15719
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+## Case 2: patched Unbound, upstream UDP to proxy, query algorithm-apostle.com SOA
+$ dig +time=30 +tries=1 +dnssec @127.0.0.1 -p 15353 algorithm-apostle.com SOA
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 13348
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+
+## Case 3: patched Unbound, upstream TCP only to proxy, query zone-zealot.net A
+$ dig +time=30 +tries=1 +dnssec @127.0.0.1 -p 15354 zone-zealot.net A
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 6084
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+
+## Case 4: patched Unbound, upstream TCP only to proxy, query algorithm-apostle.com SOA
+$ dig +time=30 +tries=1 +dnssec @127.0.0.1 -p 15354 algorithm-apostle.com SOA
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 39794
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 3, AUTHORITY: 0, ADDITIONAL: 1
+
+## Case 5: stock Unbound 1.21.0, upstream UDP to proxy, query zone-zealot.net A
+$ dig +time=30 +tries=1 +dnssec @127.0.0.1 -p 15355 zone-zealot.net A
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 40384
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+proxy-stats after:
+{
+  "udp_queries": 72,
+  "tcp_queries": 35,
+  "forward_failures": 0,
+  "udp_responses": 72,
+  "tcp_responses": 35,
+  "rrsig_omissions_total": 202
+}
